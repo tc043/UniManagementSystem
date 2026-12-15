@@ -617,4 +617,302 @@ Enter your option:
  1. Show Student List                              2. Amend Student Details
  3. Exit                                          
 
+Enter your option: *Sorted by registered date*
+[1]All
+[2]Recent Ten(10)
+[3]Oldest Ten(10)
+[4]Fail Registration Fee Payment
+[5]Fail Tuition Fee Payment
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+All Students:
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Wong Kah Hui         | S000023    | RME        | 2024-03-03           |
+| Michael Tan          | S000004    | RSW        | 2024-03-04           |
+| Lewis Milton         | S000005    | RME        | 2024-03-04           |
+| Jerry Tay Kien Hui   | S000006    | RSW        | 2024-03-06           |
+| Kong Jia Le          | S000007    | RDS        | 2024-03-06           |
+| Wong Shi Lu          | S000008    | REE        | 2024-03-06           |
+| Tong Chun Mun        | S000009    | RSW        | 2024-03-06           |
+| Johnny Pang          | S000010    | REE        | 2024-03-06           |
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
+| Felicia Chin         | S000019    | REE        | 2024-03-06           |
+| Alex Chong           | S000020    | REE        | 2024-03-06           |
+| John Lim             | S000021    | RSW        | 2024-03-06           |
+| Johnny Pang          | S000022    | REE        | 2024-03-06           |
+| David Lim            | S000012    | RSW        | 2024-03-07           |
+| Liew Jia Jia         | S000013    | RME        | 2024-03-08           |
+| Linda Tan            | S000014    | RDS        | 2024-03-08           |
+| Max Low              | S000015    | RME        | 2024-03-09           |
+| Mary Ng              | S000016    | RDS        | 2024-03-09           |
+| John Tay             | S000017    | REE        | 2024-03-10           |
+| Steven Chew          | S000018    | RSW        | 2024-03-10           |
+| ZED KOH              | S000024    | RDS        | 2026-12-15           |
+=========================================================================
+*Sorted by registered date*
+[1]All
+[2]Recent Ten(10)
+[3]Oldest Ten(10)
+[4]Fail Registration Fee Payment
+[5]Fail Tuition Fee Payment
+[Else]Exit
+Enter your selection: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | About Student ::
+
+ 1. Show Student List                              2. Amend Student Details
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
 Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Fail to pay registration fee: 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Wong Kah Hui         | S000023    | RME        | 2024-03-03           |
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
+| Felicia Chin         | S000019    | REE        | 2024-03-06           |
+| David Lim            | S000012    | RSW        | 2024-03-07           |
+=========================================================================
+Fail to pay tuition fee: 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Michael Tan          | S000004    | RSW        | 2024-03-04           |
+=========================================================================
+
+*Search for adding to blacklist*
+Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Michael Tan           |
+| Email                   : michaeltan123@gma...  |
+| Chosen Program          : RSW                   |
+| Registration Date       : 04-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.5                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000004               |
+| Tuition Fee             : $1499.98              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Michael Tan          | S000004    | RSW        | 2024-03-04           |
+=========================================================================
+[34mMessage: Press any key to continue...[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Registration Management Report ::
+
+ 1. Student Roster Report                          2. Courses Registration Report
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[========================= Student Roster Report =========================]
+
+Number of Admission => 22 (100%)        Number of Rejection => 0 (0%)
+
+Gender Distribution:
+Male Admission      => 14 (63%)         Male Rejection      => 0 (0%)
+Female Admission    => 8 (36%)          Female Rejection    => 0 (0%)
+
+Registrant Highschool CGPA: Average = 3.75
+Avg Admission CGPA  => 3.75             Avg Rejection CGPA  => NaN
+
+Programme Summary:
+--------------------------------------
+  RDS        | 6 (27%)
+  REE        | 7 (31%)
+  RME        | 4 (18%)
+  RSW        | 5 (22%)
+--------------------------------------
+
+Registration Fee Payment Summary:
+--------------------------------------
+  Amount of Paid         : 1020.00
+  Amount of Unpaid       : 300.00
+--------------------------------------
+  Total Registration Fee : 1320.00
+
+[============================= END of Report =============================]
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Registration Management Report ::
+
+ 1. Student Roster Report                          2. Courses Registration Report
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[===================== Courses Registration Report =====================]
+
+Number of Courses               => 12
+Number of Student               => 22
+Number of Student Registered    => 2 (9%)
+Number of Student No Registered => 20 (90%)
+
+Course Apply Summary:
+-------------------------------------------------------------------------
+Course Code  | Number of Register | Course Price | Subtotal
+-------------------------------------------------------------------------
+BACS1111     | 2                  | 777.00       | 1554.00 
+BACS2222     | 2                  | 777.00       | 1554.00 
+BACS4444     | 4                  | 1080.00      | 4320.00 
+BACS5555     | 2                  | 777.00       | 1554.00 
+-------------------------------------------------------------------------
+                                            Total: 8982.00
+-------------------------------------------------------------------------
+
+Tuition Fee Summary:
+Average Tuition Fee per Student => $4491.00
+----------------------------------------------
+  Amount of Paid         : $0.00
+  Amount of Unpaid       : $8982.00
+----------------------------------------------
+  Total Registration Fee : $8982.00
+
+[============================= END of Report =============================]
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Registration Management Report ::
+
+ 1. Student Roster Report                          2. Courses Registration Report
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m

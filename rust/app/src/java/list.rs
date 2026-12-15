@@ -164,8 +164,8 @@ impl<T: JObj> Inner<T> {
         };
         let next_to_middle = self.nodes[middle].next;
         self.nodes[middle].next = None;
-        let left = self.merge_sort(head, size / 2);
-        let right = self.merge_sort(next_to_middle, size - size / 2);
+        let left = self.merge_sort(head, (size + 1) / 2);
+        let right = self.merge_sort(next_to_middle, size / 2);
         self.merge(left, right)
     }
 
@@ -372,12 +372,24 @@ impl<T: JObj> DList<T> {
         }
     }
 
-    /// `sort()`: sorts the chain but discards the returned head (original bug).
+    /// `sort()`: merge-sorts the chain, then resets `head` and `tail`.
     pub fn sort(&self) {
         let mut l = self.0.borrow_mut();
         let head = l.head;
         let size = l.size;
-        let _ = l.merge_sort(head, size);
+        let head = l.merge_sort(head, size);
+        l.head = head;
+        if let Some(h) = head {
+            l.nodes[h].prev = None;
+        }
+        let mut tail = head;
+        while let Some(t) = tail {
+            match l.nodes[t].next {
+                Some(n) => tail = Some(n),
+                None => break,
+            }
+        }
+        l.tail = tail;
     }
 
     /// `for (T e : list)`: walks `next` links from `head`, reading each
@@ -582,20 +594,20 @@ impl<T: Clone> Queue<T> {
 mod tests {
     use super::*;
 
-    /// Expected values were observed from the Java `adt.DoublyLinkedList`
-    /// (see `rust/DECISIONS.md`, "the sort bug"): `sort()` relinks nodes but
-    /// keeps the old `head` and `tail`, so the chain from `head` can be cut
-    /// short and a later `add` can be lost behind a stale `tail`.
+    /// Expected values were observed from the fixed Java
+    /// `adt.DoublyLinkedList`: `sort()` keeps every node and a later `add`
+    /// lands at the end.
     #[test]
-    fn sort_keeps_stale_head_and_tail_like_java() {
-        let cases: [(&[i32], &str, &str); 5] = [
-            (&[3, 1, 2], "3\n1\n", "3\n1\n"),
-            (&[1, 2, 3], "1\n2\n3\n", "1\n2\n3\n9\n"),
-            (&[2, 1], "2\n", "2\n"),
-            (&[5, 4, 3, 2, 1], "5\n4\n", "5\n4\n"),
-            (&[1, 3, 2, 4], "1\n2\n3\n4\n", "1\n2\n3\n4\n9\n"),
+    fn sort_orders_the_whole_list() {
+        let cases: [(&[i32], &str); 6] = [
+            (&[3, 1, 2], "1\n2\n3\n"),
+            (&[1, 2, 3], "1\n2\n3\n"),
+            (&[2, 1], "1\n2\n"),
+            (&[5, 4, 3, 2, 1], "1\n2\n3\n4\n5\n"),
+            (&[1, 3, 2, 4], "1\n2\n3\n4\n"),
+            (&[], ""),
         ];
-        for (input, sorted, after_add) in cases {
+        for (input, sorted) in cases {
             let l: DList<i32> = DList::new();
             for v in input {
                 l.add(*v);
@@ -604,7 +616,14 @@ mod tests {
             assert_eq!(l.to_jstring(), sorted, "sort of {input:?}");
             assert_eq!(l.size(), i32::try_from(input.len()).unwrap_or(0));
             l.add(9);
-            assert_eq!(l.to_jstring(), after_add, "add after sort of {input:?}");
+            assert_eq!(
+                l.to_jstring(),
+                format!("{sorted}9\n"),
+                "add after sort of {input:?}"
+            );
+            l.add_at(0, 0);
+            assert_eq!(l.size(), i32::try_from(input.len()).unwrap_or(0) + 2);
+            assert_eq!(l.get(0), Some(0), "add at 0 after sort of {input:?}");
         }
     }
 

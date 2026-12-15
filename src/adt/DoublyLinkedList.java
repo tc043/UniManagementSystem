@@ -178,7 +178,14 @@ public class DoublyLinkedList<T> implements ListInterface<T>, Iterable<T> {
     @Override
     public void sort() {
         checkModifiable();
-        mergeSort(head, size);
+        head = mergeSort(head, size);
+        if (head != null) {
+            head.prev = null;
+        }
+        tail = head;
+        while (tail != null && tail.next != null) {
+            tail = tail.next;
+        }
     }
 
     private Node<T> mergeSort(Node<T> head, int size) {
@@ -190,8 +197,8 @@ public class DoublyLinkedList<T> implements ListInterface<T>, Iterable<T> {
         Node<T> nextToMiddle = middle.next;
         middle.next = null;
 
-        Node<T> left = mergeSort(head, size / 2);
-        Node<T> right = mergeSort(nextToMiddle, size - size / 2);
+        Node<T> left = mergeSort(head, (size + 1) / 2);
+        Node<T> right = mergeSort(nextToMiddle, size / 2);
 
         return merge(left, right);
     }
