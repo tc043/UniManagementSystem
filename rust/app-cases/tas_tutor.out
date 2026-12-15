@@ -1,0 +1,621 @@
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management ::
+
+ 1. Tutor Management                               2. Course Tutor Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management ::
+
+ 1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
+ 3. Search/List Courses by tutor Id                4. Filter Tutor
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+Tutor List Contents:
+T0001
+T0002
+T0003
+T0004
+T0005
+T0006
+Enter Tutor Id :
+List tutorial group Contents:
+G0001
+G0002
+G0003
+G0004
+Enter Tutorial group No :
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: This tutor is already assigned to this tutorial group.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+List tutorial group Contents:
+G0001
+G0002
+G0003
+G0004
+Enter Tutorial group No :
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+       Add tutor to tutorial Group Information
+/-------------------------------------------------\
+| Tutor Id                : T0001                 |
+| Tutorial Group No:      : G0002                 |
+\-------------------------------------------------/
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0mDo you want to assign more tutorial groups to this tutor?
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m
+List tutorial group Contents:
+G0001
+G0002
+G0003
+G0004
+Enter Tutorial group No :
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+       Add tutor to tutorial Group Information
+/-------------------------------------------------\
+| Tutor Id                : T0001                 |
+| Tutorial Group No:      : G0003                 |
+\-------------------------------------------------/
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0mDo you want to assign more tutorial groups to this tutor?
+Please confirm your action. Proceed? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management ::
+
+ 1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
+ 3. Search/List Courses by tutor Id                4. Filter Tutor
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+Tutor List Contents:
+T0001
+T0002
+T0003
+T0004
+T0005
+T0006
+Enter Tutor Id :
+List tutorial group Contents:
+G0001
+G0002
+G0003
+G0004
+Enter Tutorial group No :
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+       Add tutor to tutorial Group Information
+/-------------------------------------------------\
+| Tutor Id                : T0001                 |
+| Tutorial Group No:      : G0004                 |
+\-------------------------------------------------/
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Assign tutor cancelled.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management ::
+
+ 1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
+ 3. Search/List Courses by tutor Id                4. Filter Tutor
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+Tutor List Contents:
+T0001
+T0002
+T0003
+T0004
+T0005
+T0006
+Enter Tutor Id :
+List tutorial group Contents:
+G0001
+G0002
+G0003
+G0004
+Enter Tutorial group No :
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: This Tutorial Group does not exist.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management ::
+
+ 1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
+ 3. Search/List Courses by tutor Id                4. Filter Tutor
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+Tutor List Contents:
+T0001
+T0002
+T0003
+T0004
+T0005
+T0006
+Enter Tutor Id :
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: This tutor does not exist.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management ::
+
+ 1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
+ 3. Search/List Courses by tutor Id                4. Filter Tutor
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of tutorial groups added to tutor ::
+
+
+Tutor ID: T0001
+-------------------
+Tutorial Group:
+- G0001
+- G0002
+- G0003
+
+Tutor ID: T0002
+-------------------
+Tutorial Group:
+- G0002
+
+Tutor ID: T0003
+-------------------
+Tutorial Group:
+- G0003
+
+Tutor ID: T0005
+-------------------
+Tutorial Group:
+- G0005
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management ::
+
+ 1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
+ 3. Search/List Courses by tutor Id                4. Filter Tutor
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management | Search/List Courses by tutor Id ::
+
+ 1. Search Course by tutor id                      2. List Course for each tutor
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+Tutor List Contents:
+T0001
+T0002
+T0003
+T0004
+T0005
+T0006
+Enter Tutor Id: 
+Course Code: BACS1111
+Tutor Type: TUTORIAL
+
+
+Course Code: BAET2222
+Tutor Type: PRACTICAL
+
+
+Course Code: BACS6666
+Tutor Type: LECTURE
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management | Search/List Courses by tutor Id ::
+
+ 1. Search Course by tutor id                      2. List Course for each tutor
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+Tutor List Contents:
+T0001
+T0002
+T0003
+T0004
+T0005
+T0006
+Enter Tutor Id: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: No courses found for the specified tutor.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management | Search/List Courses by tutor Id ::
+
+ 1. Search Course by tutor id                      2. List Course for each tutor
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of tutors added to courses ::
+
+
+Tutor ID: T0001
+Courses:
+-------------------
+- BACS1111    - TUTORIAL
+- BAET1111    - PRACTICAL
+- BAET4444    - LECTURE
+
+Tutor ID: T0002
+Courses:
+-------------------
+- BACS1111    - TUTORIAL
+- BAET2222    - PRACTICAL
+- BACS6666    - LECTURE
+
+Tutor ID: T0003
+Courses:
+-------------------
+- BAET4444    - PRACTICAL
+
+Tutor ID: T0004
+Courses:
+-------------------
+- BACS3333    - LECTURE
+- BAET1111    - PRACTICAL
+
+Tutor ID: T0005
+Courses:
+-------------------
+- BACS5555    - PRACTICAL
+- BACS5555    - LECTURE
+
+Tutor ID: T0006
+Courses:
+-------------------
+- BACS5555    - LECTURE
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management | Search/List Courses by tutor Id ::
+
+ 1. Search Course by tutor id                      2. List Course for each tutor
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management ::
+
+ 1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
+ 3. Search/List Courses by tutor Id                4. Filter Tutor
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management | Filter Tutor ::
+
+ 1. Display all tutor details                      2. Filter by tutor id
+ 3. Filter by tutor name                           4. Filter by tutor age
+ 5. Filter by tutor gender                         6. Filter by tutor education level
+ 7. Exit                                          
+
+Enter your option: | Tutor ID | Name                      | Age | Gender | Education Level |
+ -----------------------------------------------------------------------
+| T0001    | CHAN WEI KIEN             | 30  | M      | DEGREE          |
+| T0002    | CHONG WEI LE              | 40  | M      | DEGREE          |
+| T0003    | KONG JIA XIN              | 25  | M      | MASTER          |
+| T0004    | JEERY TAY KIEN MUN        | 35  | F      | DOCTORATE       |
+| T0005    | YAP JIE YING              | 30  | F      | DOCTORATE       |
+| T0006    | WONG JIA MEI              | 50  | F      | MASTER          |
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management | Filter Tutor ::
+
+ 1. Display all tutor details                      2. Filter by tutor id
+ 3. Filter by tutor name                           4. Filter by tutor age
+ 5. Filter by tutor gender                         6. Filter by tutor education level
+ 7. Exit                                          
+
+Enter your option: Enter tutor Id: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+| Tutor ID | Name                      | Age | Gender | Education Level |
+ -----------------------------------------------------------------------
+| T0003    | KONG JIA XIN              | 25  | M      | MASTER          |
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management | Filter Tutor ::
+
+ 1. Display all tutor details                      2. Filter by tutor id
+ 3. Filter by tutor name                           4. Filter by tutor age
+ 5. Filter by tutor gender                         6. Filter by tutor education level
+ 7. Exit                                          
+
+Enter your option: Enter tutor Name (with space): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+| Tutor ID | Name                      | Age | Gender | Education Level |
+ -----------------------------------------------------------------------
+| T0001    | CHAN WEI KIEN             | 30  | M      | DEGREE          |
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management | Filter Tutor ::
+
+ 1. Display all tutor details                      2. Filter by tutor id
+ 3. Filter by tutor name                           4. Filter by tutor age
+ 5. Filter by tutor gender                         6. Filter by tutor education level
+ 7. Exit                                          
+
+Enter your option: Enter tutor Name (with space): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Not Match.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management | Filter Tutor ::
+
+ 1. Display all tutor details                      2. Filter by tutor id
+ 3. Filter by tutor name                           4. Filter by tutor age
+ 5. Filter by tutor gender                         6. Filter by tutor education level
+ 7. Exit                                          
+
+Enter your option: Enter tutor age: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+| Tutor ID | Name                      | Age | Gender | Education Level |
+ -----------------------------------------------------------------------
+| T0001    | CHAN WEI KIEN             | 30  | M      | DEGREE          |
+| T0005    | YAP JIE YING              | 30  | F      | DOCTORATE       |
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management | Filter Tutor ::
+
+ 1. Display all tutor details                      2. Filter by tutor id
+ 3. Filter by tutor name                           4. Filter by tutor age
+ 5. Filter by tutor gender                         6. Filter by tutor education level
+ 7. Exit                                          
+
+Enter your option: Enter tutor age: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+| Tutor ID | Name                      | Age | Gender | Education Level |
+ -----------------------------------------------------------------------
+| T0006    | WONG JIA MEI              | 50  | F      | MASTER          |
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management | Filter Tutor ::
+
+ 1. Display all tutor details                      2. Filter by tutor id
+ 3. Filter by tutor name                           4. Filter by tutor age
+ 5. Filter by tutor gender                         6. Filter by tutor education level
+ 7. Exit                                          
+
+Enter your option: Enter tutor gender: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+| Tutor ID | Name                      | Age | Gender | Education Level |
+ -----------------------------------------------------------------------
+| T0004    | JEERY TAY KIEN MUN        | 35  | F      | DOCTORATE       |
+| T0005    | YAP JIE YING              | 30  | F      | DOCTORATE       |
+| T0006    | WONG JIA MEI              | 50  | F      | MASTER          |
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management | Filter Tutor ::
+
+ 1. Display all tutor details                      2. Filter by tutor id
+ 3. Filter by tutor name                           4. Filter by tutor age
+ 5. Filter by tutor gender                         6. Filter by tutor education level
+ 7. Exit                                          
+
+Enter your option: Enter tutor education background: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+| Tutor ID | Name                      | Age | Gender | Education Level |
+ -----------------------------------------------------------------------
+| T0003    | KONG JIA XIN              | 25  | M      | MASTER          |
+| T0006    | WONG JIA MEI              | 50  | F      | MASTER          |
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management | Filter Tutor ::
+
+ 1. Display all tutor details                      2. Filter by tutor id
+ 3. Filter by tutor name                           4. Filter by tutor age
+ 5. Filter by tutor gender                         6. Filter by tutor education level
+ 7. Exit                                          
+
+Enter your option: Enter tutor education background: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Not Match.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management | Filter Tutor ::
+
+ 1. Display all tutor details                      2. Filter by tutor id
+ 3. Filter by tutor name                           4. Filter by tutor age
+ 5. Filter by tutor gender                         6. Filter by tutor education level
+ 7. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management ::
+
+ 1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
+ 3. Search/List Courses by tutor Id                4. Filter Tutor
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management ::
+
+ 1. Tutor Management                               2. Course Tutor Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m

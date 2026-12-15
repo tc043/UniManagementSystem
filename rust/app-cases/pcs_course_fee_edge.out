@@ -1,0 +1,516 @@
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Serach for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS1111            DATA SCIENCE
+BACS2222            ARTIFICIAL INTELLIGENCE
+BACS3333            STATISTICS FOR DATA SCIENCE
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code of the course to edit: Editing course: BACS1111 - DATA SCIENCE
+Enter new course code (current: BACS1111): Enter new course name (current: DATA SCIENCE): Enter new course type (current: MAIN): Enter new fee (current: 777.0): Enter new credit hour (current: 3): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to save changes? (Yes/No)
+[34mMessage: Course details updated successfully.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS1111            X
+BACS2222            ARTIFICIAL INTELLIGENCE
+BACS3333            STATISTICS FOR DATA SCIENCE
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code of the course to edit: Editing course: BACS1111 - X
+Enter new course code (current: BACS1111): Enter new course name (current: X): Enter new course type (current: MAIN): Enter new fee (current: Infinity): Enter new credit hour (current: 1): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to save changes? (Yes/No)
+[34mMessage: Course details updated successfully.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS1111            X
+BACS2222            ARTIFICIAL INTELLIGENCE
+BACS3333            STATISTICS FOR DATA SCIENCE
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code of the course to edit: Editing course: BACS1111 - X
+Enter new course code (current: BACS1111): Enter new course name (current: X): Enter new course type (current: MAIN): Enter new fee (current: -0.0): Enter new credit hour (current: 1): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to save changes? (Yes/No)
+[34mMessage: Course details updated successfully.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: :: Current semester available courses ::
+
+Course Code  : BACS1111
+Name         : X
+Course Type  : MAIN
+Course Fee   : RM1.005E7
+Credit Hours : 1
+
+Course Code  : BACS2222
+Name         : ARTIFICIAL INTELLIGENCE
+Course Type  : ELECTIVE
+Course Fee   : RM777.0
+Credit Hours : 4
+
+Course Code  : BACS3333
+Name         : STATISTICS FOR DATA SCIENCE
+Course Type  : REPEAT
+Course Fee   : RM777.0
+Credit Hours : 3
+
+Course Code  : BACS4444
+Name         : DATABASE MANAGEMENT
+Course Type  : MAIN
+Course Fee   : RM1080.0
+Credit Hours : 3
+
+Course Code  : BACS5555
+Name         : CYBER SECURITY
+Course Type  : ELECTIVE
+Course Fee   : RM777.0
+Credit Hours : 4
+
+Course Code  : BACS6666
+Name         : NATURAL LANGUAGE PROCESSING
+Course Type  : MAIN
+Course Fee   : RM7777.0
+Credit Hours : 3
+
+[34mMessage: Press any key to continue...[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS1111            X
+BACS2222            ARTIFICIAL INTELLIGENCE
+BACS3333            STATISTICS FOR DATA SCIENCE
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code of the course to edit: Editing course: BACS1111 - X
+Enter new course code (current: BACS1111): Enter new course name (current: X): Enter new course type (current: MAIN): Enter new fee (current: 1.005E7): Enter new credit hour (current: 1): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to save changes? (Yes/No)
+[34mMessage: Course details updated successfully.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: :: Current semester available courses ::
+
+Course Code  : BACS1111
+Name         : X
+Course Type  : MAIN
+Course Fee   : RMNaN
+Credit Hours : 1
+
+Course Code  : BACS2222
+Name         : ARTIFICIAL INTELLIGENCE
+Course Type  : ELECTIVE
+Course Fee   : RM777.0
+Credit Hours : 4
+
+Course Code  : BACS3333
+Name         : STATISTICS FOR DATA SCIENCE
+Course Type  : REPEAT
+Course Fee   : RM777.0
+Credit Hours : 3
+
+Course Code  : BACS4444
+Name         : DATABASE MANAGEMENT
+Course Type  : MAIN
+Course Fee   : RM1080.0
+Credit Hours : 3
+
+Course Code  : BACS5555
+Name         : CYBER SECURITY
+Course Type  : ELECTIVE
+Course Fee   : RM777.0
+Credit Hours : 4
+
+Course Code  : BACS6666
+Name         : NATURAL LANGUAGE PROCESSING
+Course Type  : MAIN
+Course Fee   : RM7777.0
+Credit Hours : 3
+
+[34mMessage: Press any key to continue...[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS1111            X
+BACS2222            ARTIFICIAL INTELLIGENCE
+BACS3333            STATISTICS FOR DATA SCIENCE
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code of the course to edit: Editing course: BACS1111 - X
+Enter new course code (current: BACS1111): Enter new course name (current: X): Enter new course type (current: MAIN): Enter new fee (current: NaN): Enter new credit hour (current: 1): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to save changes? (Yes/No)
+[34mMessage: Course details updated successfully.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: :: Current semester available courses ::
+
+Course Code  : BACS1111
+Name         : X
+Course Type  : MAIN
+Course Fee   : RM0.001
+Credit Hours : 1
+
+Course Code  : BACS2222
+Name         : ARTIFICIAL INTELLIGENCE
+Course Type  : ELECTIVE
+Course Fee   : RM777.0
+Credit Hours : 4
+
+Course Code  : BACS3333
+Name         : STATISTICS FOR DATA SCIENCE
+Course Type  : REPEAT
+Course Fee   : RM777.0
+Credit Hours : 3
+
+Course Code  : BACS4444
+Name         : DATABASE MANAGEMENT
+Course Type  : MAIN
+Course Fee   : RM1080.0
+Credit Hours : 3
+
+Course Code  : BACS5555
+Name         : CYBER SECURITY
+Course Type  : ELECTIVE
+Course Fee   : RM777.0
+Credit Hours : 4
+
+Course Code  : BACS6666
+Name         : NATURAL LANGUAGE PROCESSING
+Course Type  : MAIN
+Course Fee   : RM7777.0
+Credit Hours : 3
+
+[34mMessage: Press any key to continue...[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS1111            X
+BACS2222            ARTIFICIAL INTELLIGENCE
+BACS3333            STATISTICS FOR DATA SCIENCE
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code of the course to edit: Editing course: BACS1111 - X
+Enter new course code (current: BACS1111): Enter new course name (current: X): Enter new course type (current: MAIN): Enter new fee (current: 0.001): Enter new credit hour (current: 1): [34mMessage: Credit Hours must be a valid number.
+[0mEnter new credit hour (current: 1): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to save changes? (Yes/No)
+[34mMessage: Course details updated successfully.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: :: Current semester available courses ::
+
+Course Code  : BACS1111
+Name         : X
+Course Type  : MAIN
+Course Fee   : RM0.5
+Credit Hours : -7
+
+Course Code  : BACS2222
+Name         : ARTIFICIAL INTELLIGENCE
+Course Type  : ELECTIVE
+Course Fee   : RM777.0
+Credit Hours : 4
+
+Course Code  : BACS3333
+Name         : STATISTICS FOR DATA SCIENCE
+Course Type  : REPEAT
+Course Fee   : RM777.0
+Credit Hours : 3
+
+Course Code  : BACS4444
+Name         : DATABASE MANAGEMENT
+Course Type  : MAIN
+Course Fee   : RM1080.0
+Credit Hours : 3
+
+Course Code  : BACS5555
+Name         : CYBER SECURITY
+Course Type  : ELECTIVE
+Course Fee   : RM777.0
+Credit Hours : 4
+
+Course Code  : BACS6666
+Name         : NATURAL LANGUAGE PROCESSING
+Course Type  : MAIN
+Course Fee   : RM7777.0
+Credit Hours : 3
+
+[34mMessage: Press any key to continue...[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Serach for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m

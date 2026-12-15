@@ -1,0 +1,834 @@
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management ::
+
+ 1. Tutor Management                               2. Course Tutor Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Course Tutor Management ::
+
+ 1. Assign tutor to courses                        2. Add tutor to a tutorial group for a course
+ 3. Search tutor for a course                      4. List tutors and tutorial groups for a course
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutor List Contents: ::
+
+T0001
+T0002
+T0003
+T0004
+T0005
+T0006
+Enter tutor Id :
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List Contents: ::
+
+BACS1111
+BACS2222
+BACS3333
+BACS4444
+BACS5555
+BACS6666
+BAET1111
+BAET2222
+BAET3333
+BAET4444
+BAET5555
+BAET6666
+Enter course Id :Enter Tutor Type (Lecture/Tutorial/Practical): Invalid tutor type. Please enter either 'Lecture', 'Tutorial', or 'Practical'.
+Enter Tutor Type (Lecture/Tutorial/Practical): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+          Add tutor to courses Information
+/-------------------------------------------------\
+| Tutor Id                : T0003                 |
+| Course Code             : BACS1111              |
+| Tutor Type              : LECTURE               |
+\-------------------------------------------------/
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Course Tutor Management ::
+
+ 1. Assign tutor to courses                        2. Add tutor to a tutorial group for a course
+ 3. Search tutor for a course                      4. List tutors and tutorial groups for a course
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutor List Contents: ::
+
+T0001
+T0002
+T0003
+T0004
+T0005
+T0006
+Enter tutor Id :
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List Contents: ::
+
+BACS1111
+BACS2222
+BACS3333
+BACS4444
+BACS5555
+BACS6666
+BAET1111
+BAET2222
+BAET3333
+BAET4444
+BAET5555
+BAET6666
+Enter course Id :
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: This tutor is already assigned to this course.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Course Tutor Management ::
+
+ 1. Assign tutor to courses                        2. Add tutor to a tutorial group for a course
+ 3. Search tutor for a course                      4. List tutors and tutorial groups for a course
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutor List Contents: ::
+
+T0001
+T0002
+T0003
+T0004
+T0005
+T0006
+Enter tutor Id :
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Tutor not exist.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Course Tutor Management ::
+
+ 1. Assign tutor to courses                        2. Add tutor to a tutorial group for a course
+ 3. Search tutor for a course                      4. List tutors and tutorial groups for a course
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutor List Contents: ::
+
+T0001
+T0002
+T0003
+T0004
+T0005
+T0006
+Enter tutor Id :
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List Contents: ::
+
+BACS1111
+BACS2222
+BACS3333
+BACS4444
+BACS5555
+BACS6666
+BAET1111
+BAET2222
+BAET3333
+BAET4444
+BAET5555
+BAET6666
+Enter course Id :
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: This course does not exist.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Course Tutor Management ::
+
+ 1. Assign tutor to courses                        2. Add tutor to a tutorial group for a course
+ 3. Search tutor for a course                      4. List tutors and tutorial groups for a course
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutor List Contents: ::
+
+T0001
+T0002
+T0003
+T0004
+T0005
+T0006
+Enter tutor Id :
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List Contents: ::
+
+BACS1111
+BACS2222
+BACS3333
+BACS4444
+BACS5555
+BACS6666
+BAET1111
+BAET2222
+BAET3333
+BAET4444
+BAET5555
+BAET6666
+Enter course Id :Enter Tutor Type (Lecture/Tutorial/Practical): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+          Add tutor to courses Information
+/-------------------------------------------------\
+| Tutor Id                : T0004                 |
+| Course Code             : BACS6666              |
+| Tutor Type              : PRACTICAL             |
+\-------------------------------------------------/
+
+Please confirm your action. Proceed? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Assign tutor cancelled.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Course Tutor Management ::
+
+ 1. Assign tutor to courses                        2. Add tutor to a tutorial group for a course
+ 3. Search tutor for a course                      4. List tutors and tutorial groups for a course
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of tutor added in courses ::
+
+Course          Tutorial Group       Tutor Id
+BACS1111             G0001                   null
+BAET4444             G0001                   null
+BACS3333             G0002                   null
+BAET4444             G0002                   null
+BACS6666             G0003                   null
+BAET6666             G0003                   null
+BACS2222             G0004                   null
+BAET4444             G0004                   null
+Enter Tutorial group No :
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List tutor course Contents: ::
+
+Tutor id         Course code
+T0001               BACS1111
+T0001               BAET1111
+T0001               BAET4444
+T0002               BACS1111
+T0002               BAET2222
+T0002               BACS6666
+T0003               BAET4444
+T0004               BACS3333
+T0004               BAET1111
+T0005               BACS5555
+T0005               BACS5555
+T0006               BACS5555
+T0003               BACS1111
+Enter Course Code: Enter Tutor Id: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+       Add tutor to tutorial Group Information
+/-------------------------------------------------\
+| Tutorial Group No:      : G0001                 |
+| Course Code:            : BACS1111              |
+| Tutor Id                : T0001                 |
+\-------------------------------------------------/
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Course Tutor Management ::
+
+ 1. Assign tutor to courses                        2. Add tutor to a tutorial group for a course
+ 3. Search tutor for a course                      4. List tutors and tutorial groups for a course
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of tutor added in courses ::
+
+Course          Tutorial Group       Tutor Id
+BAET4444             G0001                   null
+BACS3333             G0002                   null
+BAET4444             G0002                   null
+BACS6666             G0003                   null
+BAET6666             G0003                   null
+BACS2222             G0004                   null
+BAET4444             G0004                   null
+BACS1111             G0001                   T0001
+Enter Tutorial group No :
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List tutor course Contents: ::
+
+Tutor id         Course code
+T0001               BACS1111
+T0001               BAET1111
+T0001               BAET4444
+T0002               BACS1111
+T0002               BAET2222
+T0002               BACS6666
+T0003               BAET4444
+T0004               BACS3333
+T0004               BAET1111
+T0005               BACS5555
+T0005               BACS5555
+T0006               BACS5555
+T0003               BACS1111
+Enter Course Code: Enter Tutor Id: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: This tutor is invalid for this course.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Course Tutor Management ::
+
+ 1. Assign tutor to courses                        2. Add tutor to a tutorial group for a course
+ 3. Search tutor for a course                      4. List tutors and tutorial groups for a course
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of tutor added in courses ::
+
+Course          Tutorial Group       Tutor Id
+BAET4444             G0001                   null
+BACS3333             G0002                   null
+BAET4444             G0002                   null
+BACS6666             G0003                   null
+BAET6666             G0003                   null
+BACS2222             G0004                   null
+BAET4444             G0004                   null
+BACS1111             G0001                   T0001
+Enter Tutorial group No :
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List tutor course Contents: ::
+
+Tutor id         Course code
+T0001               BACS1111
+T0001               BAET1111
+T0001               BAET4444
+T0002               BACS1111
+T0002               BAET2222
+T0002               BACS6666
+T0003               BAET4444
+T0004               BACS3333
+T0004               BAET1111
+T0005               BACS5555
+T0005               BACS5555
+T0006               BACS5555
+T0003               BACS1111
+Enter Course Code: Enter Tutor Id: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+       Add tutor to tutorial Group Information
+/-------------------------------------------------\
+| Tutorial Group No:      : G0001                 |
+| Course Code:            : BAET4444              |
+| Tutor Id                : T0003                 |
+\-------------------------------------------------/
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Assign tutor cancelled.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Course Tutor Management ::
+
+ 1. Assign tutor to courses                        2. Add tutor to a tutorial group for a course
+ 3. Search tutor for a course                      4. List tutors and tutorial groups for a course
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of tutor added in courses ::
+
+Course          Tutorial Group       Tutor Id
+BAET4444             G0001                   null
+BACS3333             G0002                   null
+BAET4444             G0002                   null
+BACS6666             G0003                   null
+BAET6666             G0003                   null
+BACS2222             G0004                   null
+BAET4444             G0004                   null
+BACS1111             G0001                   T0001
+Enter Tutorial group No :
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List tutor course Contents: ::
+
+Tutor id         Course code
+T0001               BACS1111
+T0001               BAET1111
+T0001               BAET4444
+T0002               BACS1111
+T0002               BAET2222
+T0002               BACS6666
+T0003               BAET4444
+T0004               BACS3333
+T0004               BAET1111
+T0005               BACS5555
+T0005               BACS5555
+T0006               BACS5555
+T0003               BACS1111
+Enter Course Code: Enter Tutor Id: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Invalid tutor to tutorial group assignment.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Course Tutor Management ::
+
+ 1. Assign tutor to courses                        2. Add tutor to a tutorial group for a course
+ 3. Search tutor for a course                      4. List tutors and tutorial groups for a course
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of tutor added in courses ::
+
+Course          Tutorial Group       Tutor Id
+BAET4444             G0001                   null
+BACS3333             G0002                   null
+BAET4444             G0002                   null
+BACS6666             G0003                   null
+BAET6666             G0003                   null
+BACS2222             G0004                   null
+BAET4444             G0004                   null
+BACS1111             G0001                   T0001
+Enter Tutorial group No :
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Tutorial group not found.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Course Tutor Management ::
+
+ 1. Assign tutor to courses                        2. Add tutor to a tutorial group for a course
+ 3. Search tutor for a course                      4. List tutors and tutorial groups for a course
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Course Tutor Management | Search / List tutor for a course ::
+
+ 1. Search tutor by course Id                      2. List all tutor added in courses
+ 3. Exit                                          
+
+Enter your option: :: List course code contents: ::
+
+BACS1111
+BAET1111
+BAET4444
+BAET2222
+BACS6666
+BACS3333
+BACS5555
+Enter Course Code: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Tutor Id: T0005
+Tutor Type: PRACTICAL
+
+Tutor Id: T0005
+Tutor Type: LECTURE
+
+Tutor Id: T0006
+Tutor Type: LECTURE
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Course Tutor Management | Search / List tutor for a course ::
+
+ 1. Search tutor by course Id                      2. List all tutor added in courses
+ 3. Exit                                          
+
+Enter your option: :: List course code contents: ::
+
+BACS1111
+BAET1111
+BAET4444
+BAET2222
+BACS6666
+BACS3333
+BACS5555
+Enter Course Code: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+No courses found for the specified tutor.
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Course Tutor Management | Search / List tutor for a course ::
+
+ 1. Search tutor by course Id                      2. List all tutor added in courses
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of tutors added to tutorial group ::
+
+Tutor ID    Course Codes
+T0001       BACS1111, BAET1111, BAET4444
+T0002       BACS1111, BAET2222, BACS6666
+T0003       BAET4444, BACS1111
+T0004       BACS3333, BAET1111
+T0005       BACS5555, BACS5555
+T0006       BACS5555
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Course Tutor Management | Search / List tutor for a course ::
+
+ 1. Search tutor by course Id                      2. List all tutor added in courses
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Course Tutor Management ::
+
+ 1. Assign tutor to courses                        2. Add tutor to a tutorial group for a course
+ 3. Search tutor for a course                      4. List tutors and tutorial groups for a course
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of tutor added in courses ::
+
+Course          Tutorial Group       Tutor Id
+BAET4444             G0001                   null
+BACS3333             G0002                   null
+BAET4444             G0002                   null
+BACS6666             G0003                   null
+BAET6666             G0003                   null
+BACS2222             G0004                   null
+BAET4444             G0004                   null
+BACS1111             G0001                   T0001
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Course Tutor Management ::
+
+ 1. Assign tutor to courses                        2. Add tutor to a tutorial group for a course
+ 3. Search tutor for a course                      4. List tutors and tutorial groups for a course
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management ::
+
+ 1. Tutor Management                               2. Course Tutor Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Teaching Assignment Management Report ::
+
+ 1. Tutor Course Association Summary Report        2. Tutor workload summary report
+ 3. Exit                                          
+
+Enter your option: 
+|--------------- Tutor-Course Association Summary ---------------|
+
+List of Tutors and Courses:
+Tutor ID: T0001
+-----------------------
+Courses:
+- BACS1111 (TUTORIAL)
+- BAET1111 (PRACTICAL)
+- BAET4444 (LECTURE)
+
+Tutor ID: T0002
+-----------------------
+Courses:
+- BACS1111 (TUTORIAL)
+- BAET2222 (PRACTICAL)
+- BACS6666 (LECTURE)
+
+Tutor ID: T0003
+-----------------------
+Courses:
+- BAET4444 (PRACTICAL)
+- BACS1111 (LECTURE)
+
+Tutor ID: T0004
+-----------------------
+Courses:
+- BACS3333 (LECTURE)
+- BAET1111 (PRACTICAL)
+
+Tutor ID: T0005
+-----------------------
+Courses:
+- BACS5555 (PRACTICAL)
+- BACS5555 (LECTURE)
+
+Tutor ID: T0006
+-----------------------
+Courses:
+- BACS5555 (LECTURE)
+
+
+======================================================
+--- Tutor Statistics ---
+Total Tutors: 6
+Total Courses: 13
+
+Course Coverage Analysis:
+Courses Covered by Tutors:
+-> BACS1111, Tutors Assigned: 3
+-> BAET1111, Tutors Assigned: 2
+-> BAET4444, Tutors Assigned: 2
+-> BAET2222, Tutors Assigned: 1
+-> BACS6666, Tutors Assigned: 1
+-> BACS3333, Tutors Assigned: 1
+-> BACS5555, Tutors Assigned: 3
+=======================================================
+[34mMessage: Press any key to continue...[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Teaching Assignment Management Report ::
+
+ 1. Tutor Course Association Summary Report        2. Tutor workload summary report
+ 3. Exit                                          
+
+Enter your option: 
+|--------------- Tutor Performance Analysis ---------------|
+
+=========================================================
+
+Tutor ID: T0001
+Tutor Name: CHAN WEI KIEN
+Number of Courses Assigned: 3
+Number of Tutorial Groups Assigned: 1
+
+=========================================================
+
+Tutor ID: T0002
+Tutor Name: CHONG WEI LE
+Number of Courses Assigned: 3
+Number of Tutorial Groups Assigned: 1
+
+=========================================================
+
+Tutor ID: T0003
+Tutor Name: KONG JIA XIN
+Number of Courses Assigned: 2
+Number of Tutorial Groups Assigned: 1
+
+=========================================================
+
+Tutor ID: T0004
+Tutor Name: JEERY TAY KIEN MUN
+Number of Courses Assigned: 2
+Number of Tutorial Groups Assigned: 0
+
+=========================================================
+
+Tutor ID: T0005
+Tutor Name: YAP JIE YING
+Number of Courses Assigned: 2
+Number of Tutorial Groups Assigned: 1
+
+=========================================================
+
+Tutor ID: T0006
+Tutor Name: WONG JIA MEI
+Number of Courses Assigned: 1
+Number of Tutorial Groups Assigned: 0
+
+=========================================================
+
+[34mMessage: Press any key to continue...[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Teaching Assignment Management Report ::
+
+ 1. Tutor Course Association Summary Report        2. Tutor workload summary report
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management ::
+
+ 1. Tutor Management                               2. Course Tutor Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m

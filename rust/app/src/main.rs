@@ -1,0 +1,93 @@
+//! University Management System: Rust port of the Java console application
+//! in `src/` (entry point `tester.Tester`). See `rust/MAP.md` for the
+//! file-by-file mapping and `rust/DECISIONS.md` for why it is built this way.
+
+mod dao;
+mod entity;
+mod java;
+mod pcs;
+mod srms;
+mod tas;
+mod tgms;
+mod ui;
+
+use entity::R;
+use java::DList;
+
+/// `tester.Tester.main` followed by `control.UniSystem.run`.
+fn main() {
+    let registrant_queue = dao::initialize_registrant();
+    let student_list = dao::initialize_student(&registrant_queue);
+    let rejected_list = DList::new();
+    let black_list = DList::new();
+    let removed_list = DList::new();
+    let student_course_list = dao::initialize_student_course();
+    let student_course_history = DList::new();
+    let faculty_list = dao::initialize_faculty();
+    let mut course_list = DList::new();
+    let mut programme_list = DList::new();
+    let mut programme_course_list = DList::new();
+    for e in faculty_list.iter() {
+        let f = e.borrow();
+        course_list = DList::combine(&course_list, &f.course_list);
+        programme_list = DList::combine(&programme_list, &f.programme_list);
+        programme_course_list = DList::combine(&programme_course_list, &f.programme_course_list);
+    }
+    let tutorial_group_list = dao::initialize_tut_group(&programme_list, &student_list);
+    let waiting_list_history: DList<R<entity::Student>> = DList::new();
+    let tutor_list = dao::initialize_tutor();
+    let tutor_course_list = dao::initialize_tutor_course();
+    let tutorial_grp_course_list = dao::initialize_tut_grp_course();
+    let tutorial_grps_tutor_list = dao::initialize_tutor_tut_group();
+
+    // control.UniSystem
+    let mut srms = srms::StudentRegistrationManagementSubsystem::new(srms::SrmsData {
+        registrant_queue,
+        student_list: student_list.clone(),
+        course_list: course_list.clone(),
+        rejected_list,
+        black_list,
+        removed_list,
+        student_course_list,
+        student_course_history,
+        programme_course_list,
+        programme_list: programme_list.clone(),
+    });
+    let mut pcs = pcs::ProgrammeCourseSubsystem::new(faculty_list);
+    let mut tgms = tgms::TutorialGroupManagementSubsystem::new(
+        student_list,
+        tutorial_group_list.clone(),
+        programme_list,
+        waiting_list_history,
+    );
+    let mut tas = tas::TeachingAssignmentSubsystem::new(tas::TasData {
+        tutor_list,
+        tutor_course_list,
+        tutorial_grp_course_list,
+        tutorial_grps_tutor_list,
+        tutorial_group_list,
+        course_list,
+    });
+    let menu = ui::Menu::of(
+        "University Management System",
+        &[
+            "Student Registration Management Subsystem",
+            "Course Management Subsystem",
+            "Tutorial Group Management Subsystem",
+            "Teaching Assignment Subsystem",
+            "Exit",
+        ],
+    );
+    loop {
+        match menu.display_and_get_choice() {
+            1 => srms.run(),
+            2 => pcs.run(),
+            3 => tgms.run(),
+            4 => tas.run(),
+            5 => break,
+            _ => {}
+        }
+    }
+    ui::exit();
+    java::io::flush();
+}

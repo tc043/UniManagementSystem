@@ -1,0 +1,1043 @@
+//! Tutorial Group Management Subsystem: the original
+//! `TutorialGroupManagementSubsystem`, `TutorialGroupAdministration`,
+//! `TutorialGroupStudentManagement`, `TutorialGroupManagementReport` and
+//! their boundary classes.
+//!
+//! Every input method of these boundary classes opens its own
+//! `new Scanner(System.in)`, so each one here does too.
+
+use crate::entity::{Programme, Student, TutorialGroup, R};
+use crate::java::num::parse_int;
+use crate::java::text::{is_ascii_digits, left, right, trim, upper};
+use crate::java::{crash, print, println, DList, Scanner};
+use crate::ui::{self, Menu};
+use std::rc::Rc;
+
+// ============================================================ shared prompts
+
+/// `getProgramme(programmeList)`: the last programme with the ID wins.
+fn get_programme(programme_list: &DList<R<Programme>>) -> Option<R<Programme>> {
+    let mut scanner = Scanner::new();
+    let mut s = None;
+    print("Enter Programme ID (eg. RDS) : ");
+    let programme_id = upper(&trim(&scanner.next_line()));
+    if !programme_list.is_empty() {
+        for e in programme_list.iter() {
+            if e.borrow().programme_id == programme_id {
+                s = Some(e);
+            }
+        }
+    }
+    s
+}
+
+/// `getTutorialGroup(programmeId, tutorialGroupList)`: the last group with
+/// the ID wins; the programme ID is unused.
+fn get_tutorial_group(group_list: &DList<R<TutorialGroup>>) -> Option<R<TutorialGroup>> {
+    let mut scanner = Scanner::new();
+    let mut s = None;
+    print("Enter Group ID (eg. G0001) : ");
+    let group_id = upper(&trim(&scanner.next_line()));
+    if !group_list.is_empty() {
+        for e in group_list.iter() {
+            if e.borrow().group_id == group_id {
+                s = Some(e);
+            }
+        }
+    }
+    s
+}
+
+/// `getStudent(studentList)`: the last student with the ID wins.
+fn get_student(student_list: &DList<R<Student>>) -> Option<R<Student>> {
+    let mut scanner = Scanner::new();
+    let mut s = None;
+    print("Enter Student ID (eg. S000001): ");
+    let student_id = upper(&trim(&scanner.next_line()));
+    if !student_list.is_empty() {
+        for e in student_list.iter() {
+            if e.borrow().student_id == student_id {
+                s = Some(e);
+            }
+        }
+    }
+    s
+}
+
+/// `showStudentList`; the administration UI starts with a blank line.
+fn show_student_list(student_list: &DList<R<Student>>, leading_newline: bool) {
+    if leading_newline {
+        println("\nStudent List : ");
+    } else {
+        println("Student List : ");
+    }
+    let rule = "=".repeat(73);
+    println(&rule);
+    println(&format!(
+        "| {} | {} | {} | {} |",
+        left("Student Name", 20),
+        left("Student ID", 10),
+        left("Programme", 10),
+        left("Registered at", 20)
+    ));
+    println(&rule);
+    print(&student_list.to_jstring());
+    println(&rule);
+}
+
+/// The `input.matches("^\\d+$") ? Integer.parseInt(input) : 0` prompts.
+fn read_count(prompt: &str) -> i32 {
+    let mut scanner = Scanner::new();
+    print(prompt);
+    let input = scanner.next_line();
+    if is_ascii_digits(&input) {
+        match parse_int(&input) {
+            Ok(v) => v,
+            Err(e) => crash(&e),
+        }
+    } else {
+        0
+    }
+}
+
+fn student_name(student: &R<Student>) -> String {
+    student.borrow().reg.name.clone()
+}
+
+fn student_details(student: &R<Student>) -> String {
+    student.borrow().details()
+}
+
+fn group_id(group: &R<TutorialGroup>) -> String {
+    group.borrow().group_id.clone()
+}
+
+fn enrolled(group: &R<TutorialGroup>) -> DList<R<Student>> {
+    group.borrow().enrolled_students.clone()
+}
+
+fn groups_of(programme: &R<Programme>) -> DList<R<TutorialGroup>> {
+    programme.borrow().tutorial_group_list.clone()
+}
+
+fn programme_id(programme: &R<Programme>) -> String {
+    programme.borrow().programme_id.clone()
+}
+
+// ======================================== TutorialGroupManagementSubsystem
+
+pub struct TutorialGroupManagementSubsystem {
+    menu: Menu,
+    administration: TutorialGroupAdministration,
+    student_management: TutorialGroupStudentManagement,
+    report: TutorialGroupManagementReport,
+}
+
+impl TutorialGroupManagementSubsystem {
+    pub fn new(
+        student_list: DList<R<Student>>,
+        tutorial_group_list: DList<R<TutorialGroup>>,
+        programme_list: DList<R<Programme>>,
+        waiting_list_history: DList<R<Student>>,
+    ) -> Self {
+        Self {
+            menu: Menu::of(
+                "Tutorial Group Management",
+                &[
+                    "Tutorial Group Management",
+                    "Tutorial Group Student Management",
+                    "Report",
+                    "Exit",
+                ],
+            ),
+            administration: TutorialGroupAdministration::new(
+                tutorial_group_list.clone(),
+                programme_list.clone(),
+            ),
+            student_management: TutorialGroupStudentManagement {
+                menu: Menu::of(
+                    "Tutorial Group Student Management",
+                    &[
+                        "Add Student to Tutorial Group",
+                        "Remove Student from Tutorial Group",
+                        "Change Tutorial Group for Student",
+                        "List All Students in Tutorial Group",
+                        "Search Student in Tutorial Group",
+                        "Manage Waiting List Queue",
+                        "Exit",
+                    ],
+                ),
+                sub_menu: Menu::of(
+                    "Waiting List Queue Management",
+                    &[
+                        "Add Students to Waiting List Queue",
+                        "View Waiting List Queue",
+                        "Exit",
+                    ],
+                ),
+                student_list,
+                programme_list: programme_list.clone(),
+                waiting_list_history,
+            },
+            report: TutorialGroupManagementReport {
+                menu: Menu::of(
+                    "Tutorial Group Management Reports",
+                    &[
+                        "Generate Tutorial Group Summary Report",
+                        "Generate Student Waiting List Report",
+                        "Exit",
+                    ],
+                ),
+                tutorial_group_list,
+                programme_list,
+            },
+        }
+    }
+
+    pub fn run(&mut self) {
+        let mut exit = false;
+        while !exit {
+            match self.menu.display_and_get_choice() {
+                1 => self.administration.run(),
+                2 => self.student_management.run(),
+                3 => self.report.run(),
+                4 => exit = true,
+                _ => {}
+            }
+        }
+        ui::exit();
+    }
+}
+
+// ============================================= TutorialGroupAdministration
+
+struct TutorialGroupAdministration {
+    menu: Menu,
+    sub_menu1: Menu,
+    sub_menu2: Menu,
+    tutorial_group_list: DList<R<TutorialGroup>>,
+    programme_list: DList<R<Programme>>,
+}
+
+impl TutorialGroupAdministration {
+    fn new(
+        tutorial_group_list: DList<R<TutorialGroup>>,
+        programme_list: DList<R<Programme>>,
+    ) -> Self {
+        Self {
+            menu: Menu::of(
+                "Tutorial Group Management | Tutorial Group Administration",
+                &[
+                    "Creation And Modification",
+                    "Assign Representative",
+                    "Group Information",
+                    "Exit",
+                ],
+            ),
+            sub_menu1: Menu::of(
+                "Tutorial Group Management | Tutorial Group Administration | Creation And Modification",
+                &[
+                    "Add New Tutorial Group",
+                    "Remove Tutorial Group",
+                    "Merge Tutorial Groups",
+                    "Set Group Capacity",
+                    "Exit",
+                ],
+            ),
+            sub_menu2: Menu::of(
+                "Tutorial Group Management | Tutorial Group Administration | Representative",
+                &[
+                    "Add Representative",
+                    "Change Representative",
+                    "Remove Representative",
+                    "Exit",
+                ],
+            ),
+            tutorial_group_list,
+            programme_list,
+        }
+    }
+
+    fn run(&mut self) {
+        let mut exit = false;
+        while !exit {
+            match self.menu.display_and_get_choice() {
+                1 => self.handle_creation_and_modification(),
+                2 => self.assign_representative(),
+                3 => self.show_group_information(),
+                4 => exit = true,
+                _ => {}
+            }
+        }
+        ui::exit();
+    }
+
+    fn handle_creation_and_modification(&mut self) {
+        let mut exit = false;
+        while !exit {
+            match self.sub_menu1.display_and_get_choice() {
+                1 => self.create_tutorial_group(),
+                2 => self.remove_tutorial_group(),
+                3 => self.merge_tutorial_group(),
+                4 => self.customize_capacity(),
+                5 => exit = true,
+                _ => {}
+            }
+        }
+        ui::exit();
+    }
+
+    fn create_tutorial_group(&self) {
+        ui::next_slide();
+        ui::title("Create Tutorial Group");
+        let Some(programme) = get_programme(&self.programme_list) else {
+            ui::message("Programme not found.");
+            return;
+        };
+        let no_of_group_to_add = read_count("Number of group to add : ");
+        let new_groups: DList<R<TutorialGroup>> = DList::new();
+        let pid = programme_id(&programme);
+        let mut i = 0;
+        while i < no_of_group_to_add {
+            new_groups.add(TutorialGroup::new(&pid));
+            i += 1;
+        }
+        if new_groups.is_empty() {
+            ui::message("invalid new group(s).");
+        } else {
+            ui::next_slide();
+            if ui::confirm_ui(&format!(
+                "{} new tutorial group(s) will be created.",
+                new_groups.size()
+            )) {
+                for new_group in new_groups.iter() {
+                    groups_of(&programme).add(new_group.clone());
+                    self.tutorial_group_list.add(new_group);
+                }
+                println(&format!(
+                    "{} Tutorial group(s) created successfully.",
+                    new_groups.size()
+                ));
+            } else {
+                ui::message("Programme not found.");
+                ui::next_slide();
+            }
+        }
+    }
+
+    fn show_groups(group_list: &DList<R<TutorialGroup>>) {
+        let rule = "=".repeat(94);
+        println(&rule);
+        println(&format!(
+            "| {} | {} | {} | {} | {} |",
+            left("Group ID", 5),
+            left("Capacity", 10),
+            left("Group Representative", 30),
+            left("Enrolled Students", 20),
+            left("Programme", 10)
+        ));
+        println(&rule);
+        print(&group_list.to_jstring());
+        println(&rule);
+    }
+
+    fn remove_tutorial_group(&self) {
+        ui::next_slide();
+        ui::title("Remove Tutorial Group");
+        let Some(programme) = get_programme(&self.programme_list) else {
+            return;
+        };
+        let group_list = groups_of(&programme);
+        println("\nGroup List : ");
+        Self::show_groups(&group_list);
+        if group_list.is_empty() {
+            ui::message("No group in the List.");
+            return;
+        }
+        let Some(group_to_remove) = get_tutorial_group(&group_list) else {
+            ui::message("Group not found.");
+            return;
+        };
+        ui::next_slide();
+        let gid = group_id(&group_to_remove);
+        if ui::confirm_ui(&format!(
+            "{}Tutorial Group {gid} will be removed",
+            group_to_remove.borrow().details()
+        )) {
+            group_list.remove(group_list.position_of(&group_to_remove));
+            self.tutorial_group_list
+                .remove(self.tutorial_group_list.position_of(&group_to_remove));
+            println(&format!("Tutorial Group {gid} is removed successfully. "));
+        } else {
+            ui::message("Group removal cancelled.");
+        }
+    }
+
+    fn merge_tutorial_group(&self) {
+        ui::next_slide();
+        ui::title("Tutorial Group Merger");
+        let Some(programme) = get_programme(&self.programme_list) else {
+            ui::message("Programme not found.");
+            return;
+        };
+        let group_list = groups_of(&programme);
+        println("\nGroup List : ");
+        Self::show_groups(&group_list);
+        if group_list.is_empty() {
+            ui::message("No group(s) in the list.");
+            return;
+        }
+        let Some(group1) = get_tutorial_group(&group_list) else {
+            ui::message("Group not found.");
+            return;
+        };
+        let group2 = match get_tutorial_group(&group_list) {
+            Some(g) if !Rc::ptr_eq(&g, &group1) => g,
+            _ => {
+                ui::message("Group not found or duplicate group.");
+                return;
+            }
+        };
+        let capacity = read_count("Enter New Capacity For Mergeed Group : ");
+        if capacity == 0 {
+            ui::message("Invalid capacity.");
+            return;
+        }
+        if !ui::confirm_ui(&format!(
+            "Tutorial Groups {} and {} will be merged. ",
+            group_id(&group1),
+            group_id(&group2)
+        )) {
+            ui::message("Merge cancelled. ");
+            return;
+        }
+        let total_enrolled_students = enrolled(&group1)
+            .size()
+            .wrapping_add(enrolled(&group2).size());
+        if total_enrolled_students > capacity {
+            ui::message("Merge failed: Total enrolled students exceed capacity.");
+            return;
+        }
+        let merged_group = TutorialGroup::new(&programme_id(&programme));
+        let merge_student_list = DList::combine(&enrolled(&group1), &enrolled(&group2));
+        {
+            let mut m = merged_group.borrow_mut();
+            m.enrolled_students = merge_student_list;
+            m.capacity = capacity;
+        }
+        groups_of(&programme).add(merged_group.clone());
+        self.tutorial_group_list.add(merged_group);
+        group_list.remove(group_list.position_of(&group1));
+        self.tutorial_group_list
+            .remove(self.tutorial_group_list.position_of(&group1));
+        group_list.remove(group_list.position_of(&group2));
+        self.tutorial_group_list
+            .remove(self.tutorial_group_list.position_of(&group2));
+        ui::message(" Merge successful.");
+    }
+
+    fn customize_capacity(&self) {
+        ui::next_slide();
+        ui::title("Set New Capacity");
+        let Some(programme) = get_programme(&self.programme_list) else {
+            return;
+        };
+        let group_list = groups_of(&programme);
+        println("\nGroup List : ");
+        Self::show_groups(&group_list);
+        if group_list.is_empty() {
+            ui::message("No group in the List.");
+            return;
+        }
+        let Some(group_to_customize) = get_tutorial_group(&group_list) else {
+            ui::message("Group not found.");
+            return;
+        };
+        let new_capacity = read_count("Enter new capacity: ");
+        if new_capacity == 0 {
+            ui::message("Invalid capacity.");
+            return;
+        }
+        ui::next_slide();
+        let gid = group_id(&group_to_customize);
+        if ui::confirm_ui(&format!(
+            "{}The capacity of tutorial Group {gid} will be customized.",
+            group_to_customize.borrow().details()
+        )) {
+            group_to_customize.borrow_mut().capacity = new_capacity;
+            println(&format!(
+                "The capacity of tutorial Group {gid} has been customized to {new_capacity}."
+            ));
+        } else {
+            ui::message("Customization cancelled.");
+        }
+    }
+
+    fn assign_representative(&mut self) {
+        let mut exit = false;
+        while !exit {
+            match self.sub_menu2.display_and_get_choice() {
+                1 => self.add_representative(),
+                2 => self.modify_representative(),
+                3 => self.remove_representative(),
+                4 => exit = true,
+                _ => {}
+            }
+        }
+        ui::exit();
+    }
+
+    fn add_representative(&self) {
+        ui::next_slide();
+        ui::title("Assign Group Representative");
+        let Some(programme) = get_programme(&self.programme_list) else {
+            return;
+        };
+        let group_list = groups_of(&programme);
+        if group_list.is_empty() {
+            ui::message("No group in the List.");
+            return;
+        }
+        let Some(group) = get_tutorial_group(&group_list) else {
+            ui::message("Group not found.");
+            return;
+        };
+        let group_students = enrolled(&group);
+        show_student_list(&group_students, true);
+        let Some(student_to_rep) = get_student(&group_students) else {
+            ui::message("Student not found.");
+            return;
+        };
+        ui::next_slide();
+        let gid = group_id(&group);
+        if ui::confirm_ui(&format!(
+            "{}{} will be assigned as group representative of {gid}",
+            student_details(&student_to_rep),
+            student_name(&student_to_rep)
+        )) {
+            group.borrow_mut().group_rep = Some(student_to_rep);
+            ui::message(&format!(
+                "\nGroup representative of {gid} is assigned successfully. "
+            ));
+        } else {
+            ui::message("Group Representative Assignment cancelled.");
+        }
+    }
+
+    fn remove_representative(&self) {
+        ui::next_slide();
+        ui::title("Remove Group Representative");
+        let Some(programme) = get_programme(&self.programme_list) else {
+            return;
+        };
+        let group_list = groups_of(&programme);
+        if group_list.is_empty() {
+            ui::message("No group in the List.");
+            return;
+        }
+        let Some(group) = get_tutorial_group(&group_list) else {
+            ui::message("Group not found.");
+            return;
+        };
+        ui::next_slide();
+        let group_rep = group.borrow().group_rep.clone();
+        let Some(group_rep) = group_rep else {
+            ui::message("Group representative not found.");
+            return;
+        };
+        let gid = group_id(&group);
+        if ui::confirm_ui(&format!(
+            "{} will be removed as group representative of {gid}",
+            student_details(&group_rep)
+        )) {
+            group.borrow_mut().group_rep = None;
+            ui::message(&format!(
+                " Group representative of {gid} is removed successfully. "
+            ));
+        } else {
+            ui::message("Group Representative removal cancelled.");
+        }
+    }
+
+    fn modify_representative(&self) {
+        ui::next_slide();
+        ui::title("Change Group Representative");
+        let Some(programme) = get_programme(&self.programme_list) else {
+            return;
+        };
+        let group_list = groups_of(&programme);
+        if group_list.is_empty() {
+            ui::message("No group in the List.");
+            return;
+        }
+        let Some(group) = get_tutorial_group(&group_list) else {
+            ui::message("Group not found.");
+            return;
+        };
+        let group_students = enrolled(&group);
+        let group_rep = group.borrow().group_rep.clone();
+        let Some(group_rep) = group_rep else {
+            ui::message("Group representative not found.");
+            return;
+        };
+        let gid = group_id(&group);
+        ui::next_slide();
+        ui::title(&format!("Group Representative of {gid}"));
+        println(&student_details(&group_rep));
+        ui::next_slide();
+        ui::title("New Representative");
+        show_student_list(&group_students, true);
+        let student_to_rep = get_student(&group_students);
+        let current = group.borrow().group_rep.clone();
+        let student_to_rep = match (student_to_rep, current) {
+            (Some(s), Some(c)) if Rc::ptr_eq(&s, &c) => None,
+            (s, _) => s,
+        };
+        let Some(student_to_rep) = student_to_rep else {
+            ui::message("Student not found or duplicate student.");
+            return;
+        };
+        ui::next_slide();
+        if ui::confirm_ui(&format!(
+            "{}{} will be assigned as new group representative of {gid}",
+            student_details(&student_to_rep),
+            student_name(&student_to_rep)
+        )) {
+            group.borrow_mut().group_rep = Some(student_to_rep);
+            ui::message(&format!(
+                " New group representative of {gid} is assigned successfully."
+            ));
+        } else {
+            ui::message("Group Representative Assignment cancelled.");
+        }
+    }
+
+    fn show_group_information(&self) {
+        if !self.tutorial_group_list.is_empty() || !self.programme_list.is_empty() {
+            self.show_group_list();
+        }
+        ui::exit();
+    }
+
+    /// `TutorialGroupAdministrationUI.showGroupList`. `sort()` relinks the
+    /// nodes but keeps the old head, so the listing can lose groups.
+    fn show_group_list(&self) {
+        let mut scanner = Scanner::new();
+        let mut exit = false;
+        while !exit {
+            self.tutorial_group_list.sort();
+            ui::next_slide();
+            ui::title("Show Tutorial Group List");
+            println("*Sorted by registered date*");
+            println("[1]List all groups\n[2]List groups by programme\n[Else]Exit");
+            print("Enter your selection: ");
+            let select = scanner.next_line();
+            match select.as_str() {
+                "1" => {
+                    ui::next_slide();
+                    ui::title("All Tutorial Group");
+                    Self::show_groups(&self.tutorial_group_list);
+                    ui::press_to_cont();
+                }
+                "2" => {
+                    ui::next_slide();
+                    if let Some(programme) = get_programme(&self.programme_list) {
+                        ui::next_slide();
+                        ui::title(&format!(
+                            "Tutorial Groups For Programme {}",
+                            programme_id(&programme)
+                        ));
+                        let groups = groups_of(&programme);
+                        groups.sort();
+                        Self::show_groups(&groups);
+                        ui::press_to_cont();
+                    } else {
+                        ui::message("Programme not found.");
+                    }
+                }
+                _ => exit = true,
+            }
+        }
+    }
+}
+
+// ========================================== TutorialGroupStudentManagement
+
+struct TutorialGroupStudentManagement {
+    menu: Menu,
+    sub_menu: Menu,
+    student_list: DList<R<Student>>,
+    programme_list: DList<R<Programme>>,
+    waiting_list_history: DList<R<Student>>,
+}
+
+/// `TutorialGroupStudentManagementUI.nextStudent()`.
+fn next_student() -> bool {
+    print("Continue? (Y/Else): ");
+    let mut scanner = Scanner::new();
+    let confirm = upper(&trim(&scanner.next_line()));
+    confirm == "Y"
+}
+
+impl TutorialGroupStudentManagement {
+    fn run(&mut self) {
+        let mut exit = false;
+        while !exit {
+            match self.menu.display_and_get_choice() {
+                1 => self.add_student_to_tutorial_group(),
+                2 => self.remove_student_from_tutorial_group(),
+                3 => self.change_tutorial_group_for_student(),
+                4 => self.list_all_students_in_tutorial_group(),
+                5 => self.search_student_in_tutorial_group(),
+                6 => self.manage_waiting_list(),
+                7 => exit = true,
+                _ => {}
+            }
+        }
+        ui::exit();
+    }
+
+    /// The opening of most actions: a programme, then one of its groups.
+    fn programme_and_group(&self) -> Option<(R<Programme>, R<TutorialGroup>)> {
+        let Some(programme) = get_programme(&self.programme_list) else {
+            ui::message("Programme not found.");
+            return None;
+        };
+        let Some(group) = get_tutorial_group(&groups_of(&programme)) else {
+            ui::message("Tutorial Group not found.");
+            return None;
+        };
+        Some((programme, group))
+    }
+
+    fn add_student_to_tutorial_group(&self) {
+        ui::next_slide();
+        ui::title("Add Student To Tutorial Group");
+        let Some((programme, group)) = self.programme_and_group() else {
+            return;
+        };
+        let queue = programme.borrow().waiting_list_queue.clone();
+        if queue.is_empty() {
+            ui::message("Waiting list queue is empty.");
+            return;
+        }
+        let gid = group_id(&group);
+        let pid = programme_id(&programme);
+        loop {
+            let Some(student_to_add) = queue.peek() else {
+                println("Student not found.");
+                break;
+            };
+            if ui::confirm_ui(&format!(
+                "{}{} will be added to tutorial group {gid}",
+                student_details(&student_to_add),
+                student_name(&student_to_add)
+            )) {
+                queue.dequeue();
+                enrolled(&group).add(student_to_add);
+                println(&format!(
+                    "Student added successfully to tutorial group {gid} Of Programme {pid}"
+                ));
+            } else {
+                ui::message("Adding student to tutorial group is cancelled.");
+            }
+            if !next_student() {
+                break;
+            }
+        }
+    }
+
+    fn remove_student_from_tutorial_group(&self) {
+        ui::next_slide();
+        ui::title("Remove Student From Tutorial Group");
+        let Some((programme, group)) = self.programme_and_group() else {
+            return;
+        };
+        let selected_student_list = enrolled(&group);
+        show_student_list(&selected_student_list, false);
+        let Some(student_to_remove) = get_student(&selected_student_list) else {
+            ui::message("Student not found.");
+            return;
+        };
+        let gid = group_id(&group);
+        if ui::confirm_ui(&format!(
+            "{}{} will be removed from tutorial group {gid}",
+            student_details(&student_to_remove),
+            student_name(&student_to_remove)
+        )) {
+            enrolled(&group).remove(selected_student_list.position_of(&student_to_remove));
+            println(&format!(
+                "Student is removed successfully from tutorial group {gid} Of Programme {}",
+                programme_id(&programme)
+            ));
+        } else {
+            ui::message("Removing Student from tutorial group is cancelled.");
+        }
+    }
+
+    fn change_tutorial_group_for_student(&self) {
+        ui::next_slide();
+        ui::title("Change Tutorial Group For Student");
+        let Some(programme) = get_programme(&self.programme_list) else {
+            ui::message("Programme not found.");
+            return;
+        };
+        // A missing first group prints nothing at all.
+        let Some(group1) = get_tutorial_group(&groups_of(&programme)) else {
+            return;
+        };
+        let selected_student_list = enrolled(&group1);
+        let Some(student_to_change) = get_student(&selected_student_list) else {
+            ui::message("Student not found.");
+            return;
+        };
+        println("Change to : ");
+        let Some(group2) = get_tutorial_group(&groups_of(&programme)) else {
+            ui::message("Tutorial Group not found.");
+            return;
+        };
+        let (size2, capacity2) = {
+            let g = group2.borrow();
+            (g.enrolled_students.size(), g.capacity)
+        };
+        if size2 >= capacity2 {
+            ui::message("Out of capacity. ");
+            return;
+        }
+        if ui::confirm_ui(&format!(
+            "{}{} will be changed from tutorial group {} to {}",
+            student_details(&student_to_change),
+            student_name(&student_to_change),
+            group_id(&group1),
+            group_id(&group2)
+        )) {
+            enrolled(&group2).add(student_to_change.clone());
+            enrolled(&group1).remove(selected_student_list.position_of(&student_to_change));
+        } else {
+            ui::message("Changing tutorial groups for student is cancelled.");
+        }
+    }
+
+    fn list_all_students_in_tutorial_group(&self) {
+        ui::next_slide();
+        ui::title("List All Students");
+        let Some((_, group)) = self.programme_and_group() else {
+            return;
+        };
+        let selected_student_list = enrolled(&group);
+        if selected_student_list.is_empty() {
+            ui::message("Student not found.");
+        } else {
+            show_student_list(&selected_student_list, false);
+            ui::press_to_cont();
+        }
+    }
+
+    fn search_student_in_tutorial_group(&self) {
+        ui::next_slide();
+        ui::title("Search Student");
+        let Some((_, group)) = self.programme_and_group() else {
+            return;
+        };
+        if let Some(student) = get_student(&enrolled(&group)) {
+            println(&student_details(&student));
+            ui::press_to_cont();
+        } else {
+            ui::message("Student not found.");
+        }
+    }
+
+    fn manage_waiting_list(&mut self) {
+        ui::next_slide();
+        let mut exit = false;
+        while !exit {
+            match self.sub_menu.display_and_get_choice() {
+                1 => self.add_to_waiting_list(),
+                2 => {
+                    ui::next_slide();
+                    ui::title("View Waiting List Queue");
+                    if let Some(programme) = get_programme(&self.programme_list) {
+                        let size = programme.borrow().waiting_list_queue.size();
+                        if size > 0 {
+                            println(&format!("Waiting list queue: {size}"));
+                        } else {
+                            ui::message(" No Students are in the queue.");
+                        }
+                    } else {
+                        ui::message("Programme Not Found.F");
+                    }
+                }
+                3 => exit = true,
+                _ => {}
+            }
+        }
+    }
+
+    fn add_to_waiting_list(&self) {
+        ui::next_slide();
+        ui::title("Add Students To Waiting List Queue");
+        let Some(programme) = get_programme(&self.programme_list) else {
+            ui::message("Programme not found.");
+            return;
+        };
+        if self.student_list.is_empty() {
+            ui::message("Students not found.");
+            return;
+        }
+        let pid = programme_id(&programme);
+        let eligible_students: DList<R<Student>> = DList::new();
+        let mut no_of_student_add = 0;
+        for student in self.student_list.iter() {
+            if student.borrow().reg.chosen_programme == pid {
+                eligible_students.add(student);
+            }
+        }
+        for student in eligible_students.iter() {
+            if !self.waiting_list_history.contains(&student) {
+                if ui::confirm_ui(&format!(
+                    "{}{} will be added to waiting list queue.",
+                    student_details(&student),
+                    student_name(&student)
+                )) {
+                    programme
+                        .borrow()
+                        .waiting_list_queue
+                        .enqueue(student.clone());
+                    self.waiting_list_history.add(student);
+                    no_of_student_add += 1;
+                    println("Student added to waiting list.");
+                    if !next_student() {
+                        break;
+                    }
+                } else {
+                    ui::message("Action cancelled.");
+                }
+            }
+        }
+        if no_of_student_add == 0 {
+            ui::message("Student Not found.");
+        }
+    }
+}
+
+// =========================================== TutorialGroupManagementReport
+
+struct TutorialGroupManagementReport {
+    menu: Menu,
+    tutorial_group_list: DList<R<TutorialGroup>>,
+    programme_list: DList<R<Programme>>,
+}
+
+/// `String.format(" %-35s %-3d ", label, n)`.
+fn report_row(label: &str, n: i32) -> String {
+    format!(" {} {} ", left(label, 35), left(&n.to_string(), 3))
+}
+
+impl TutorialGroupManagementReport {
+    fn run(&mut self) {
+        let mut exit = false;
+        while !exit {
+            match self.menu.display_and_get_choice() {
+                1 => self.generate_tutorial_group_summary_report(),
+                2 => self.generate_student_waiting_list_report(),
+                3 => exit = true,
+                _ => {}
+            }
+        }
+        ui::exit();
+    }
+
+    fn generate_tutorial_group_summary_report(&self) {
+        ui::next_slide();
+        println(
+            "+------------------------- Tutorial Group Summary Report -------------------------+",
+        );
+        let grand_total_groups = self.tutorial_group_list.size();
+        let mut grant_total_capacity: i32 = 0;
+        let mut grant_total_enrolled_students: i32 = 0;
+        println(&format!("\nTotal Tutorial Groups : {grand_total_groups}"));
+        println("\nTutorial Groups By Programme : ");
+        for programme in self.programme_list.iter() {
+            let mut total_groups: i32 = 0;
+            let mut total_capacity: i32 = 0;
+            let mut total_enrolled_students: i32 = 0;
+            println(&format!(
+                "\n{} {} ",
+                left("Programme ", 10),
+                left(&programme_id(&programme), 10)
+            ));
+            println("===============");
+            for group in groups_of(&programme).iter() {
+                let g = group.borrow();
+                total_groups = total_groups.wrapping_add(1);
+                total_capacity = total_capacity.wrapping_add(g.capacity);
+                total_enrolled_students =
+                    total_enrolled_students.wrapping_add(g.enrolled_students.size());
+            }
+            println(&report_row(
+                "Total Number of Tutorial Groups  : ",
+                total_groups,
+            ));
+            println(&report_row(
+                "Total Capacity of Tutorial Groups: ",
+                total_capacity,
+            ));
+            println(&report_row(
+                "Total Number of Enrolled Students: ",
+                total_enrolled_students,
+            ));
+            println("-------------------------------------------\n");
+            grant_total_capacity = grant_total_capacity.wrapping_add(total_capacity);
+            grant_total_enrolled_students =
+                grant_total_enrolled_students.wrapping_add(total_enrolled_students);
+        }
+        println(&left(" Overall Summary", 20));
+        println("------------------------------------------------");
+        println(&report_row(
+            "Total Number of All Tutorial Groups   : ",
+            grand_total_groups,
+        ));
+        println(&report_row(
+            "Total Capacity of All Tutorial Groups : ",
+            grant_total_capacity,
+        ));
+        println(&report_row(
+            "Total Number of All Enrolled Students : ",
+            grant_total_enrolled_students,
+        ));
+        println("------------------------------------------------\n");
+        println(
+            "+--------------------------------- End Of Report ---------------------------------+",
+        );
+        ui::press_to_cont();
+    }
+
+    fn generate_student_waiting_list_report(&self) {
+        ui::next_slide();
+        println(
+            "+------------------------- Tutorial Group Summary Report -------------------------+",
+        );
+        let mut total_waiting_list_queue: i32 = 0;
+        println("\nTotal Of Students In Waiting List Queue :\n");
+        for programme in self.programme_list.iter() {
+            let waiting_list_size = programme.borrow().waiting_list_queue.size();
+            println(&format!(
+                "{} {} {}",
+                left("Programme ", 10),
+                left(&programme_id(&programme), 10),
+                right(&waiting_list_size.to_string(), 3)
+            ));
+            total_waiting_list_queue = total_waiting_list_queue.wrapping_add(waiting_list_size);
+        }
+        println("---------------------------------------------");
+        println(&format!(
+            "{} {}\n",
+            left("Overall       ", 21),
+            right(&total_waiting_list_queue.to_string(), 3)
+        ));
+        println(
+            "+--------------------------------- End Of Report ---------------------------------+",
+        );
+        ui::press_to_cont();
+    }
+}

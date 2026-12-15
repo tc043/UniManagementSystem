@@ -1,0 +1,2 @@
+1
+Exception in thread "main" java.lang.NullPointerException: Cannot read field "data" because the return value of "adt.DoublyLinkedList.getNodeAtIndex(int)" is null

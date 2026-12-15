@@ -1,0 +1,50 @@
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Create Tutorial Group ::
+
+Enter Programme ID (eg. RDS) : Number of group to add : 

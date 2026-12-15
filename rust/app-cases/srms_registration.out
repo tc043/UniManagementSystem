@@ -1,0 +1,977 @@
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Registrant Details =
+Registrant Name  : [34mMessage: Invalid name format.[0mPress 'R' to retry or ELSE to quit: Registrant Name  : Registrant Email : [34mMessage: Invalid email format.[0mPress 'R' to retry or ELSE to quit: Registrant Email : 
+Programme List   :
+- RDS: Data Science
+- RSW: Software Engineering
+- REE: Electrical And Electronics Engineering
+- RME: Mechanical Engineering
+Chosen Program ID: [34mMessage: Invalid program.[0mPress 'R' to retry or ELSE to quit: Chosen Program ID: 
+Gender (M/F)     : [34mMessage: Invalid gender.[0mPress 'R' to retry or ELSE to quit: 
+Gender (M/F)     : High School CGPA : Invalid input. Please enter a valid number.
+Press 'R' to retry or ELSE to quit: High School CGPA : Registration Fee Paid  (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : ALICE TAN             |
+| Email                   : alice@x.com           |
+| Chosen Program          : RDS                   |
+| Registration Date       : 15-12-2026            |
+| Gender                  : F                     |
+| High School Result      : 3.8                   |
+| Registration Fee Payment: Paid                  |
+\=================================================|
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Registrant Details =
+Registrant Name  : Registrant Email : [34mMessage: Invalid email format.[0mPress 'R' to retry or ELSE to quit: [34mMessage: Invalid new registrant.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Registrant Details =
+Registrant Name  : Registrant Email : 
+Programme List   :
+- RDS: Data Science
+- RSW: Software Engineering
+- REE: Electrical And Electronics Engineering
+- RME: Mechanical Engineering
+Chosen Program ID: 
+Gender (M/F)     : High School CGPA : Invalid CGPA.
+Press 'R' to retry or ELSE to quit: High School CGPA : Registration Fee Paid  (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : CAROL LIM             |
+| Email                   : carol@y.com           |
+| Chosen Program          : RSW                   |
+| Registration Date       : 15-12-2026            |
+| Gender                  : M                     |
+| High School Result      : 2.5                   |
+| Registration Fee Payment: Unpaid                |
+\=================================================|
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Add new registrant cancelled.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: [34mMessage: No rejected registrant in the system.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : Liew Jia Jia          |
+| Email                   : lindatan123@gmail...  |
+| Chosen Program          : RME                   |
+| Registration Date       : 08-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 3.6                   |
+| Registration Fee Payment: Paid                  |
+\=================================================|
+
+Appove registrant? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Liew Jia Jia          |
+| Email                   : lindatan123@gmail...  |
+| Chosen Program          : RME                   |
+| Registration Date       : 08-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 3.6                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000013               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+
+[34mMessage: Registrant Approved.[0mContinue? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : Linda Tan             |
+| Email                   : lindatan123@gmail...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 08-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 3.6                   |
+| Registration Fee Payment: Paid                  |
+\=================================================|
+
+Appove registrant? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Registrant Rejected.[0mContinue? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : Max Low               |
+| Email                   : maryng123@gmail.com   |
+| Chosen Program          : RME                   |
+| Registration Date       : 09-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Paid                  |
+\=================================================|
+
+Appove registrant? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Max Low               |
+| Email                   : maryng123@gmail.com   |
+| Chosen Program          : RME                   |
+| Registration Date       : 09-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000014               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+
+[34mMessage: Registrant Approved.[0mContinue? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : Mary Ng               |
+| Email                   : maryng123@gmail.com   |
+| Chosen Program          : RDS                   |
+| Registration Date       : 09-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Paid                  |
+\=================================================|
+
+Appove registrant? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Mary Ng               |
+| Email                   : maryng123@gmail.com   |
+| Chosen Program          : RDS                   |
+| Registration Date       : 09-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000015               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+
+[34mMessage: Registrant Approved.[0mContinue? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : John Tay              |
+| Email                   : stevenchew123@gma...  |
+| Chosen Program          : REE                   |
+| Registration Date       : 10-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.8                   |
+| Registration Fee Payment: Paid                  |
+\=================================================|
+
+Appove registrant? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : John Tay              |
+| Email                   : stevenchew123@gma...  |
+| Chosen Program          : REE                   |
+| Registration Date       : 10-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.8                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000016               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+
+[34mMessage: Registrant Approved.[0mContinue? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : Steven Chew           |
+| Email                   : stevenchew123@gma...  |
+| Chosen Program          : RSW                   |
+| Registration Date       : 10-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.8                   |
+| Registration Fee Payment: Paid                  |
+\=================================================|
+
+Appove registrant? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Registrant Rejected.[0mContinue? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : Felicia Chin          |
+| Email                   : sarahlee123@gmail...  |
+| Chosen Program          : REE                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 3.9                   |
+| Registration Fee Payment: Unpaid                |
+\=================================================|
+
+Appove registrant? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Felicia Chin          |
+| Email                   : sarahlee123@gmail...  |
+| Chosen Program          : REE                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 3.9                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000017               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+
+[34mMessage: Registrant Approved.[0mContinue? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : Alex Chong            |
+| Email                   : jerrytay123@gmail...  |
+| Chosen Program          : REE                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Paid                  |
+\=================================================|
+
+Appove registrant? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Alex Chong            |
+| Email                   : jerrytay123@gmail...  |
+| Chosen Program          : REE                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000018               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+
+[34mMessage: Registrant Approved.[0mContinue? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : John Lim              |
+| Email                   : johnlim123@gmail.com  |
+| Chosen Program          : RSW                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.9                   |
+| Registration Fee Payment: Paid                  |
+\=================================================|
+
+Appove registrant? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : John Lim              |
+| Email                   : johnlim123@gmail.com  |
+| Chosen Program          : RSW                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.9                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000019               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+
+[34mMessage: Registrant Approved.[0mContinue? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : Johnny Pang           |
+| Email                   : johnnyp123@gmail.com  |
+| Chosen Program          : REE                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.5                   |
+| Registration Fee Payment: Paid                  |
+\=================================================|
+
+Appove registrant? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Johnny Pang           |
+| Email                   : johnnyp123@gmail.com  |
+| Chosen Program          : REE                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.5                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000020               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+
+[34mMessage: Registrant Approved.[0mContinue? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : Wong Kah Hui          |
+| Email                   : emilywong123@gmai...  |
+| Chosen Program          : RME                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Unpaid                |
+\=================================================|
+
+Appove registrant? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Wong Kah Hui          |
+| Email                   : emilywong123@gmai...  |
+| Chosen Program          : RME                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000021               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+
+[34mMessage: Registrant Approved.[0mContinue? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : ALICE TAN             |
+| Email                   : alice@x.com           |
+| Chosen Program          : RDS                   |
+| Registration Date       : 15-12-2026            |
+| Gender                  : F                     |
+| High School Result      : 3.8                   |
+| Registration Fee Payment: Paid                  |
+\=================================================|
+
+Appove registrant? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : ALICE TAN             |
+| Email                   : alice@x.com           |
+| Chosen Program          : RDS                   |
+| Registration Date       : 15-12-2026            |
+| Gender                  : F                     |
+| High School Result      : 3.8                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000022               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+
+[34mMessage: Registrant Approved.[0mContinue? (Y/Else): [34mMessage: No registrant in the system.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+===================================================================================
+| Registrant Name      | Email                | Programme  | Registration Date    |
+===================================================================================
+| Linda Tan            | lindatan123@gmail... | RDS        | 2024-03-08           |
+| Steven Chew          | stevenchew123@gma... | RSW        | 2024-03-10           |
+===================================================================================
+[34mMessage: Press any key to continue...[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Registrant Details =
+Registrant Name  : Registrant Email : 
+Programme List   :
+- RDS: Data Science
+- RSW: Software Engineering
+- REE: Electrical And Electronics Engineering
+- RME: Mechanical Engineering
+Chosen Program ID: 
+Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : DAN HO                |
+| Email                   : dan@z.com             |
+| Chosen Program          : REE                   |
+| Registration Date       : 15-12-2026            |
+| Gender                  : M                     |
+| High School Result      : 3.0                   |
+| Registration Fee Payment: Paid                  |
+\=================================================|
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : DAN HO                |
+| Email                   : dan@z.com             |
+| Chosen Program          : REE                   |
+| Registration Date       : 15-12-2026            |
+| Gender                  : M                     |
+| High School Result      : 3.0                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000023               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: [34mMessage: Registration now is open.[0mSwitch registration status? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Registration now is close.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: [34mMessage: Registration now is close.[0mSwitch registration status? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Registrant Details =
+Registrant Name  : Registrant Email : 
+Programme List   :
+- RDS: Data Science
+- RSW: Software Engineering
+- REE: Electrical And Electronics Engineering
+- RME: Mechanical Engineering
+Chosen Program ID: 
+Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : EVE LEE               |
+| Email                   : e@e.com               |
+| Chosen Program          : RME                   |
+| Registration Date       : 15-12-2026            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Unpaid                |
+\=================================================|
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : EVE LEE               |
+| Email                   : e@e.com               |
+| Chosen Program          : RME                   |
+| Registration Date       : 15-12-2026            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Unpaid                |
+\=================================================|
+
+Appove registrant? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : EVE LEE               |
+| Email                   : e@e.com               |
+| Chosen Program          : RME                   |
+| Registration Date       : 15-12-2026            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000024               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+
+[34mMessage: Registrant Approved.[0mContinue? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | About Student ::
+
+ 1. Show Student List                              2. Amend Student Details
+ 3. Exit                                          
+
+Enter your option: *Sorted by registered date*
+[1]All
+[2]Recent Ten(10)
+[3]Oldest Ten(10)
+[4]Fail Registration Fee Payment
+[5]Fail Tuition Fee Payment
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+All Students:
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Wong Kah Hui         | S000021    | RME        | 2024-03-03           |
+| Michael Tan          | S000004    | RSW        | 2024-03-04           |
+| Lewis Milton         | S000005    | RME        | 2024-03-04           |
+| Jerry Tay Kien Hui   | S000006    | RSW        | 2024-03-06           |
+| Kong Jia Le          | S000007    | RDS        | 2024-03-06           |
+| Wong Shi Lu          | S000008    | REE        | 2024-03-06           |
+| Tong Chun Mun        | S000009    | RSW        | 2024-03-06           |
+| Johnny Pang          | S000010    | REE        | 2024-03-06           |
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
+| Felicia Chin         | S000017    | REE        | 2024-03-06           |
+| Alex Chong           | S000018    | REE        | 2024-03-06           |
+| John Lim             | S000019    | RSW        | 2024-03-06           |
+| Johnny Pang          | S000020    | REE        | 2024-03-06           |
+| David Lim            | S000012    | RSW        | 2024-03-07           |
+| Liew Jia Jia         | S000013    | RME        | 2024-03-08           |
+| Max Low              | S000014    | RME        | 2024-03-09           |
+| Mary Ng              | S000015    | RDS        | 2024-03-09           |
+| John Tay             | S000016    | REE        | 2024-03-10           |
+| ALICE TAN            | S000022    | RDS        | 2026-12-15           |
+| DAN HO               | S000023    | REE        | 2026-12-15           |
+| EVE LEE              | S000024    | RME        | 2026-12-15           |
+=========================================================================
+*Sorted by registered date*
+[1]All
+[2]Recent Ten(10)
+[3]Oldest Ten(10)
+[4]Fail Registration Fee Payment
+[5]Fail Tuition Fee Payment
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Recent Ten Students:
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| EVE LEE              | S000024    | RME        | 2026-12-15           |
+| DAN HO               | S000023    | REE        | 2026-12-15           |
+| ALICE TAN            | S000022    | RDS        | 2026-12-15           |
+| John Tay             | S000016    | REE        | 2024-03-10           |
+| Mary Ng              | S000015    | RDS        | 2024-03-09           |
+| Max Low              | S000014    | RME        | 2024-03-09           |
+| Liew Jia Jia         | S000013    | RME        | 2024-03-08           |
+| David Lim            | S000012    | RSW        | 2024-03-07           |
+| Johnny Pang          | S000020    | REE        | 2024-03-06           |
+| John Lim             | S000019    | RSW        | 2024-03-06           |
+=========================================================================
+*Sorted by registered date*
+[1]All
+[2]Recent Ten(10)
+[3]Oldest Ten(10)
+[4]Fail Registration Fee Payment
+[5]Fail Tuition Fee Payment
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Oldest Ten Students:
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Wong Kah Hui         | S000021    | RME        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Lewis Milton         | S000005    | RME        | 2024-03-04           |
+| Michael Tan          | S000004    | RSW        | 2024-03-04           |
+| Johnny Pang          | S000020    | REE        | 2024-03-06           |
+| John Lim             | S000019    | RSW        | 2024-03-06           |
+| Alex Chong           | S000018    | REE        | 2024-03-06           |
+| Felicia Chin         | S000017    | REE        | 2024-03-06           |
+=========================================================================
+*Sorted by registered date*
+[1]All
+[2]Recent Ten(10)
+[3]Oldest Ten(10)
+[4]Fail Registration Fee Payment
+[5]Fail Tuition Fee Payment
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Students who Fail Registration Fee Payment:
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
+| David Lim            | S000012    | RSW        | 2024-03-07           |
+| Felicia Chin         | S000017    | REE        | 2024-03-06           |
+| Wong Kah Hui         | S000021    | RME        | 2024-03-03           |
+| EVE LEE              | S000024    | RME        | 2026-12-15           |
+=========================================================================
+*Sorted by registered date*
+[1]All
+[2]Recent Ten(10)
+[3]Oldest Ten(10)
+[4]Fail Registration Fee Payment
+[5]Fail Tuition Fee Payment
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Students who Fail Tuition Fee Payment:
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Michael Tan          | S000004    | RSW        | 2024-03-04           |
+=========================================================================
+*Sorted by registered date*
+[1]All
+[2]Recent Ten(10)
+[3]Oldest Ten(10)
+[4]Fail Registration Fee Payment
+[5]Fail Tuition Fee Payment
+[Else]Exit
+Enter your selection: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | About Student ::
+
+ 1. Show Student List                              2. Amend Student Details
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m

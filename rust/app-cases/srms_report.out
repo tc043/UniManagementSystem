@@ -1,0 +1,141 @@
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Registration Management Report ::
+
+ 1. Student Roster Report                          2. Courses Registration Report
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[========================= Student Roster Report =========================]
+
+Number of Admission => 12 (100%)        Number of Rejection => 0 (0%)
+
+Gender Distribution:
+Male Admission      => 9 (75%)          Male Rejection      => 0 (0%)
+Female Admission    => 3 (25%)          Female Rejection    => 0 (0%)
+
+Registrant Highschool CGPA: Average = 3.71
+Avg Admission CGPA  => 3.71             Avg Rejection CGPA  => NaN
+
+Programme Summary:
+--------------------------------------
+  RDS        | 4 (33%)
+  REE        | 3 (25%)
+  RSW        | 4 (33%)
+  RME        | 1 (8%)
+--------------------------------------
+
+Registration Fee Payment Summary:
+--------------------------------------
+  Amount of Paid         : 540.00
+  Amount of Unpaid       : 180.00
+--------------------------------------
+  Total Registration Fee : 720.00
+
+[============================= END of Report =============================]
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Registration Management Report ::
+
+ 1. Student Roster Report                          2. Courses Registration Report
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[===================== Courses Registration Report =====================]
+
+Number of Courses               => 12
+Number of Student               => 12
+Number of Student Registered    => 4 (33%)
+Number of Student No Registered => 8 (66%)
+
+Course Apply Summary:
+-------------------------------------------------------------------------
+Course Code  | Number of Register | Course Price | Subtotal
+-------------------------------------------------------------------------
+BACS1111     | 2                  | 777.00       | 1554.00 
+BACS2222     | 2                  | 777.00       | 1554.00 
+BACS4444     | 4                  | 1080.00      | 4320.00 
+BACS5555     | 2                  | 777.00       | 1554.00 
+-------------------------------------------------------------------------
+                                            Total: 8982.00
+-------------------------------------------------------------------------
+
+Tuition Fee Summary:
+Average Tuition Fee per Student => $2245.50
+----------------------------------------------
+  Amount of Paid         : $0.00
+  Amount of Unpaid       : $8982.00
+----------------------------------------------
+  Total Registration Fee : $8982.00
+
+[============================= END of Report =============================]
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Registration Management Report ::
+
+ 1. Student Roster Report                          2. Courses Registration Report
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
