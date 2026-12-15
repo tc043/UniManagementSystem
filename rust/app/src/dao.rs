@@ -334,10 +334,10 @@ pub fn initialize_student(queue: &Queue<R<Registrant>>) -> DList<R<Student>> {
         list.add(Student::from_registrant(&registrant));
     }
     let fees = [
-        (2299.7, LocalDate::dmy(31, 3, 2024)),
-        (2299.7, LocalDate::dmy(28, 4, 2024)),
-        (1499.98, LocalDate::dmy(12, 5, 2024)),
-        (1499.98, LocalDate::dmy(23, 5, 2024)),
+        (2634.0, LocalDate::dmy(31, 3, 2024)),
+        (2634.0, LocalDate::dmy(28, 4, 2024)),
+        (1857.0, LocalDate::dmy(12, 5, 2024)),
+        (1857.0, LocalDate::dmy(23, 5, 2024)),
     ];
     for (i, (fee, due)) in (0..).zip(fees) {
         if let Some(s) = list.get(i) {

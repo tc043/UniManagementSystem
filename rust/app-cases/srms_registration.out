@@ -168,7 +168,7 @@ Enter your option:
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -203,7 +203,7 @@ Appove registrant? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -224,7 +224,7 @@ Appove registrant? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -259,7 +259,7 @@ Appove registrant? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -294,7 +294,7 @@ Appove registrant? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -329,7 +329,7 @@ Appove registrant? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -350,7 +350,7 @@ Appove registrant? (Y/Else):
 | Registration Fee Payment: Unpaid                |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -385,7 +385,7 @@ Appove registrant? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -420,7 +420,7 @@ Appove registrant? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -455,7 +455,7 @@ Appove registrant? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -490,7 +490,7 @@ Appove registrant? (Y/Else):
 | Registration Fee Payment: Unpaid                |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -525,7 +525,7 @@ Appove registrant? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -731,7 +731,7 @@ Enter your option:
 | Registration Fee Payment: Unpaid                |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -893,11 +893,11 @@ Students who Fail Registration Fee Payment:
 =========================================================================
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
+| Wong Kah Hui         | S000021    | RME        | 2024-03-03           |
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Felicia Chin         | S000017    | REE        | 2024-03-06           |
 | Sarah Lee            | S000011    | RDS        | 2024-03-06           |
 | David Lim            | S000012    | RSW        | 2024-03-07           |
-| Felicia Chin         | S000017    | REE        | 2024-03-06           |
-| Wong Kah Hui         | S000021    | RME        | 2024-03-03           |
 | EVE LEE              | S000024    | RME        | 2026-12-15           |
 =========================================================================
 *Sorted by registered date*

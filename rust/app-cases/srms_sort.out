@@ -56,7 +56,7 @@ Enter your option:
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -91,7 +91,7 @@ Appove registrant? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -126,7 +126,7 @@ Appove registrant? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -161,7 +161,7 @@ Appove registrant? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -196,7 +196,7 @@ Appove registrant? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -231,7 +231,7 @@ Appove registrant? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -266,7 +266,7 @@ Appove registrant? (Y/Else):
 | Registration Fee Payment: Unpaid                |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -301,7 +301,7 @@ Appove registrant? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -336,7 +336,7 @@ Appove registrant? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -371,7 +371,7 @@ Appove registrant? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -406,7 +406,7 @@ Appove registrant? (Y/Else):
 | Registration Fee Payment: Unpaid                |
 \=================================================|
 
-Appove registrant? (Y/Else): 
+Approve registrant? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -499,7 +499,7 @@ Enter student ID:
 | High School Result      : 3.7                   |
 | Registration Fee Payment: Paid                  |
 | Student ID              : S000002               |
-| Tuition Fee             : $2299.70              |
+| Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 
@@ -737,7 +737,7 @@ Enter student ID:
 | High School Result      : 3.5                   |
 | Registration Fee Payment: Paid                  |
 | Student ID              : S000004               |
-| Tuition Fee             : $1499.98              |
+| Tuition Fee             : $1857.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 
@@ -760,6 +760,7 @@ Enter your option:
 
 =========================================================================
 | Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
 | Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================
@@ -820,7 +821,7 @@ Male Admission      => 14 (63%)         Male Rejection      => 0 (0%)
 Female Admission    => 8 (36%)          Female Rejection    => 0 (0%)
 
 Registrant Highschool CGPA: Average = 3.75
-Avg Admission CGPA  => 3.75             Avg Rejection CGPA  => NaN
+Avg Admission CGPA  => 3.75             Avg Rejection CGPA  => 0.00
 
 Programme Summary:
 --------------------------------------
@@ -878,7 +879,7 @@ Average Tuition Fee per Student => $4491.00
   Amount of Paid         : $0.00
   Amount of Unpaid       : $8982.00
 ----------------------------------------------
-  Total Registration Fee : $8982.00
+  Total Tuition Fee      : $8982.00
 
 [============================= END of Report =============================]
 

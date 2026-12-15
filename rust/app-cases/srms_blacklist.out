@@ -79,7 +79,7 @@ Enter student ID:
 | High School Result      : 4.0                   |
 | Registration Fee Payment: Unpaid                |
 | Student ID              : S000001               |
-| Tuition Fee             : $2299.70              |
+| Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 
@@ -184,7 +184,7 @@ Enter student ID:
 | High School Result      : 3.7                   |
 | Registration Fee Payment: Paid                  |
 | Student ID              : S000003               |
-| Tuition Fee             : $1499.98              |
+| Tuition Fee             : $1857.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 
@@ -238,6 +238,7 @@ Enter your option:
 
 =========================================================================
 | Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
 | Sarah Lee            | S000011    | RDS        | 2024-03-06           |
 =========================================================================
@@ -298,7 +299,7 @@ Enter your option: Enter student ID:
 | High School Result      : 4.0                   |
 | Registration Fee Payment: Unpaid                |
 | Student ID              : S000001               |
-| Tuition Fee             : $2299.70              |
+| Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 

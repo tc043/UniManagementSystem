@@ -69,7 +69,7 @@ Enter Student ID (eg. S000001):
 | High School Result      : 4.0                   |
 | Registration Fee Payment: Unpaid                |
 | Student ID              : S000001               |
-| Tuition Fee             : $2299.70              |
+| Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 Emily Wong will be assigned as group representative of G0001
@@ -174,7 +174,7 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :
 | High School Result      : 4.0                   |
 | Registration Fee Payment: Unpaid                |
 | Student ID              : S000001               |
-| Tuition Fee             : $2299.70              |
+| Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 
@@ -227,7 +227,7 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :
 | High School Result      : 4.0                   |
 | Registration Fee Payment: Unpaid                |
 | Student ID              : S000001               |
-| Tuition Fee             : $2299.70              |
+| Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 
@@ -261,7 +261,7 @@ Enter Student ID (eg. S000001):
 | High School Result      : 3.7                   |
 | Registration Fee Payment: Paid                  |
 | Student ID              : S000002               |
-| Tuition Fee             : $2299.70              |
+| Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 Chan Wei Xin will be assigned as new group representative of G0001
@@ -315,7 +315,7 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :
 | High School Result      : 3.7                   |
 | Registration Fee Payment: Paid                  |
 | Student ID              : S000002               |
-| Tuition Fee             : $2299.70              |
+| Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
  will be removed as group representative of G0001
@@ -351,7 +351,7 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :
 | High School Result      : 3.7                   |
 | Registration Fee Payment: Paid                  |
 | Student ID              : S000002               |
-| Tuition Fee             : $2299.70              |
+| Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
  will be removed as group representative of G0001

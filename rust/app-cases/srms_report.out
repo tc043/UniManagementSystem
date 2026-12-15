@@ -43,7 +43,7 @@ Male Admission      => 9 (75%)          Male Rejection      => 0 (0%)
 Female Admission    => 3 (25%)          Female Rejection    => 0 (0%)
 
 Registrant Highschool CGPA: Average = 3.71
-Avg Admission CGPA  => 3.71             Avg Rejection CGPA  => NaN
+Avg Admission CGPA  => 3.71             Avg Rejection CGPA  => 0.00
 
 Programme Summary:
 --------------------------------------
@@ -101,7 +101,7 @@ Average Tuition Fee per Student => $2245.50
   Amount of Paid         : $0.00
   Amount of Unpaid       : $8982.00
 ----------------------------------------------
-  Total Registration Fee : $8982.00
+  Total Tuition Fee      : $8982.00
 
 [============================= END of Report =============================]
 

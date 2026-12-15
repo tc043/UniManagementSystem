@@ -493,6 +493,11 @@ impl<T: JObj> AList<T> {
         self.0.borrow_mut().reverse();
     }
 
+    /// `size()`.
+    pub fn size(&self) -> i32 {
+        i32::try_from(self.0.borrow().len()).unwrap_or(i32::MAX)
+    }
+
     /// `for (T e : list)`.
     pub fn items(&self) -> Vec<Option<T>> {
         self.0.borrow().clone()

@@ -82,7 +82,7 @@ Enter Programme ID (eg. RDS) :                [Student Information]
 | High School Result      : 4.0                   |
 | Registration Fee Payment: Unpaid                |
 | Student ID              : S000001               |
-| Tuition Fee             : $2299.70              |
+| Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 Emily Wong will be added to waiting list queue.
@@ -98,7 +98,7 @@ Continue? (Y/Else):                [Student Information]
 | High School Result      : 3.7                   |
 | Registration Fee Payment: Paid                  |
 | Student ID              : S000002               |
-| Tuition Fee             : $2299.70              |
+| Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 Chan Wei Xin will be added to waiting list queue.
@@ -197,7 +197,7 @@ Enter Programme ID (eg. RDS) :                [Student Information]
 | High School Result      : 3.5                   |
 | Registration Fee Payment: Paid                  |
 | Student ID              : S000004               |
-| Tuition Fee             : $1499.98              |
+| Tuition Fee             : $1857.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 Michael Tan will be added to waiting list queue.
@@ -298,7 +298,7 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :                [Stud
 | High School Result      : 4.0                   |
 | Registration Fee Payment: Unpaid                |
 | Student ID              : S000001               |
-| Tuition Fee             : $2299.70              |
+| Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 Emily Wong will be added to tutorial group G0001
@@ -430,7 +430,7 @@ Enter Student ID (eg. S000001):                [Student Information]
 | High School Result      : 3.7                   |
 | Registration Fee Payment: Paid                  |
 | Student ID              : S000002               |
-| Tuition Fee             : $2299.70              |
+| Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 Chan Wei Xin will be removed from tutorial group G0001
@@ -532,7 +532,7 @@ Enter Group ID (eg. G0001) :                [Student Information]
 | High School Result      : 4.0                   |
 | Registration Fee Payment: Unpaid                |
 | Student ID              : S000001               |
-| Tuition Fee             : $2299.70              |
+| Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 Emily Wong will be changed from tutorial group G0001 to G0001

@@ -32,18 +32,15 @@ public class StudentRegistrationManagementReportUI {
         System.out.println("[========================= Student Roster Report =========================]\n");
 
         // Number of Admission and Rejection
-        String admissionStr = padString("Number of Admission =>", 23) + numAdmission + " (" + (numAdmission * 100 / (numAdmission + numRejection)) + "%)";
-        String rejectionStr = padString("Number of Rejection =>", 23) + numRejection + " (" + (numRejection * 100 / (numAdmission + numRejection)) + "%)";
+        String admissionStr = padString("Number of Admission =>", 23) + numAdmission + " (" + percent(numAdmission, numAdmission + numRejection) + "%)";
+        String rejectionStr = padString("Number of Rejection =>", 23) + numRejection + " (" + percent(numRejection, numAdmission + numRejection) + "%)";
         System.out.println(admissionStr + padString("", 40 - admissionStr.length()) + rejectionStr);
 
         // Gender Distribution  
-        if (numRejection == 0) {
-            numRejection = 1;
-        }
-        String maleADistStr = padString("Male Admission      =>", 23) + maleAdmission + " (" + (maleAdmission * 100 / numAdmission) + "%)";
-        String maleRDistStr = padString("Male Rejection      =>", 23) + maleRejection + " (" + (maleRejection * 100 / numRejection) + "%)";
-        String femaleADistStr = padString("Female Admission    =>", 23) + femaleAdmission + " (" + (femaleAdmission * 100 / numAdmission) + "%)";
-        String femaleRDistStr = padString("Female Rejection    =>", 23) + femaleRejection + " (" + (femaleRejection * 100 / numRejection) + "%)";
+        String maleADistStr = padString("Male Admission      =>", 23) + maleAdmission + " (" + percent(maleAdmission, numAdmission) + "%)";
+        String maleRDistStr = padString("Male Rejection      =>", 23) + maleRejection + " (" + percent(maleRejection, numRejection) + "%)";
+        String femaleADistStr = padString("Female Admission    =>", 23) + femaleAdmission + " (" + percent(femaleAdmission, numAdmission) + "%)";
+        String femaleRDistStr = padString("Female Rejection    =>", 23) + femaleRejection + " (" + percent(femaleRejection, numRejection) + "%)";
         System.out.println("\nGender Distribution:");
         System.out.println(maleADistStr + padString("", 40 - maleADistStr.length()) + maleRDistStr);
         System.out.println(femaleADistStr + padString("", 40 - femaleADistStr.length()) + femaleRDistStr);
@@ -58,7 +55,7 @@ public class StudentRegistrationManagementReportUI {
         System.out.println("\nProgramme Summary:");
         System.out.println("--------------------------------------");
         for (int i = 0; i < programCodes.size(); i++) {
-            System.out.println("  " + padString(programCodes.get(i), 10) + " | " + programApplications.get(i) + " (" + (programApplications.get(i) * 100 / totalNumberOfRegistrant) + "%)");
+            System.out.println("  " + padString(programCodes.get(i), 10) + " | " + programApplications.get(i) + " (" + percent(programApplications.get(i), totalNumberOfRegistrant) + "%)");
         }
         System.out.println("--------------------------------------");
 
@@ -82,14 +79,15 @@ public class StudentRegistrationManagementReportUI {
             totalTuitionFee += numRegistrations.get(i) * coursePrices.get(i);
         }
 
-        double averageTuitionFeePerStudent = totalTuitionFee / numRegisteredStudents;
+        double averageTuitionFeePerStudent = numRegisteredStudents == 0
+                ? 0 : totalTuitionFee / numRegisteredStudents;
 
         // Print report header
         System.out.println("[===================== Courses Registration Report =====================]\n");
         System.out.println("Number of Courses               => " + numCourses);
         System.out.println("Number of Student               => " + numStudents);
-        System.out.println("Number of Student Registered    => " + numRegisteredStudents + " (" + (numRegisteredStudents * 100 / numStudents) + "%)");
-        System.out.println("Number of Student No Registered => " + numUnregisteredStudents + " (" + (numUnregisteredStudents * 100 / numStudents) + "%)");
+        System.out.println("Number of Student Registered    => " + numRegisteredStudents + " (" + percent(numRegisteredStudents, numStudents) + "%)");
+        System.out.println("Number of Student No Registered => " + numUnregisteredStudents + " (" + percent(numUnregisteredStudents, numStudents) + "%)");
         System.out.println();
 
         // Print course apply summary
@@ -115,11 +113,15 @@ public class StudentRegistrationManagementReportUI {
         System.out.println("  Amount of Paid         : $" + String.format("%.2f", paidAmount));
         System.out.println("  Amount of Unpaid       : $" + String.format("%.2f", (totalTuitionFee - paidAmount)));
         System.out.println("----------------------------------------------");
-        System.out.println("  Total Registration Fee : $" + String.format("%.2f", totalTuitionFee));
+        System.out.println("  Total Tuition Fee      : $" + String.format("%.2f", totalTuitionFee));
         System.out.println();
 
         // Print end of report
         System.out.println("[============================= END of Report =============================]");
+    }
+
+    private static int percent(int part, int whole) {
+        return whole == 0 ? 0 : part * 100 / whole;
     }
 
     private String padString(String input, int length) {

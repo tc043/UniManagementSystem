@@ -111,9 +111,9 @@ public class StudentRegistrationManagementReport {
             }
         }
 
-        double avgCGPA = totalCGPA / (studentList.size() + rejectedList.size());
-        double avgAdmissionCGPA = totalAdmissionCGPA / studentList.size();
-        double avgRejectionCGPA = totalRejectionCGPA / rejectedList.size();
+        double avgCGPA = average(totalCGPA, studentList.size() + rejectedList.size());
+        double avgAdmissionCGPA = average(totalAdmissionCGPA, studentList.size());
+        double avgRejectionCGPA = average(totalRejectionCGPA, rejectedList.size());
 
         ui.studentRosterReport(numAdmission, numRejection, maleAdmission, maleRejection, 
                 femaleAdmission, femaleRejection, totalPaid, totalUnpaid, totalRegistrationFee, 
@@ -154,6 +154,10 @@ public class StudentRegistrationManagementReport {
 
         ui.generateRegistrationReport(numCourses, numStudents, numRegisteredStudents, numUnregisteredStudents, 
                 courseCodes, numRegistrations, coursePrices, paidAmount);
+    }
+
+    private static double average(double total, int count) {
+        return count == 0 ? 0 : total / count;
     }
 
 }

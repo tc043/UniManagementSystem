@@ -27,12 +27,23 @@ fn valid_name(name: &str) -> bool {
     !name.is_empty() && name.chars().all(|c| c.is_ascii_alphabetic() || c == ' ') && jlen(name) < 25
 }
 
-/// Java `int` division, which throws on a zero divisor.
-pub fn idiv(a: i32, b: i32) -> i32 {
-    if b == 0 {
-        crash("java.lang.ArithmeticException: / by zero");
+/// `percent(part, whole)`: `part * 100 / whole` in `int`, or 0 for an
+/// empty whole.
+fn percent(part: i32, whole: i32) -> i32 {
+    if whole == 0 {
+        0
+    } else {
+        part.wrapping_mul(100).wrapping_div(whole)
     }
-    a.wrapping_div(b)
+}
+
+/// `average(total, count)`: 0 for an empty count.
+fn average(total: f64, count: i32) -> f64 {
+    if count == 0 {
+        0.0
+    } else {
+        total / f64::from(count)
+    }
 }
 
 // ======================================================= StudentManagementUI
@@ -179,7 +190,7 @@ impl StudentManagementUi {
     fn approve_registrant(&mut self, registrant: &R<Registrant>) -> Option<R<Student>> {
         ui::next_slide();
         println(&registrant.borrow().details());
-        print("Appove registrant? (Y/Else): ");
+        print("Approve registrant? (Y/Else): ");
         let confirm = upper(&trim(&self.scanner.next_line()));
         ui::next_slide();
         if confirm == "Y" {
@@ -230,7 +241,7 @@ impl StudentManagementUi {
                     ui::next_slide();
                     sorted.reverse();
                     let top: DList<Option<R<Student>>> = DList::new();
-                    for i in 0..10 {
+                    for i in 0..sorted.size().min(10) {
                         top.add(sorted.get(i));
                     }
                     Self::print_table("Recent Ten Students:", &top.to_jstring());
@@ -239,7 +250,7 @@ impl StudentManagementUi {
                     ui::next_slide();
                     sorted.sort();
                     let bottom: DList<Option<R<Student>>> = DList::new();
-                    for i in 0..10 {
+                    for i in 0..sorted.size().min(10) {
                         bottom.add(sorted.get(i));
                     }
                     Self::print_table("Oldest Ten Students:", &bottom.to_jstring());
@@ -248,7 +259,7 @@ impl StudentManagementUi {
                     ui::next_slide();
                     sorted.sort();
                     let unpaid: DList<R<Student>> = DList::new();
-                    for e in student_list.iter() {
+                    for e in sorted.items().into_iter().flatten() {
                         if !e.borrow().reg.regis_fee_status {
                             unpaid.add(e);
                         }
@@ -437,6 +448,7 @@ impl StudentManagementUi {
         black_list.sort();
         println("=========================================================================");
         println(&student_header());
+        println("=========================================================================");
         print(&black_list.to_jstring());
         println("=========================================================================");
         ui::press_to_cont();
@@ -468,13 +480,8 @@ impl StudentManagementUi {
                 let s = e.borrow();
                 (s.tuition_fee_status, s.tuition_fee_due_date)
             };
-            if !paid {
-                let Some(due) = due else {
-                    npe("Cannot invoke \"java.time.LocalDate.isBefore(java.time.chrono.ChronoLocalDate)\" because the return value of \"entity.Student.getTuitionFeeDueDate()\" is null");
-                };
-                if due.is_before(LocalDate::now()) {
-                    list2.add(e);
-                }
+            if !paid && due.is_some_and(|d| d.is_before(LocalDate::now())) {
+                list2.add(e);
             }
         }
         if list2.is_empty() {
@@ -1253,8 +1260,13 @@ impl StudentCoursesManagement {
                 }
             }
         }
+        let has_courses = self
+            .student_course_list
+            .iter()
+            .any(|e| e.borrow().student_id == id);
         let mut s = student.borrow_mut();
-        if s.tuition_fee == 0.0 {
+        if !has_courses {
+            fee = 0.0;
             due_date = None;
             s.tuition_fee_status = true;
         }
@@ -1313,7 +1325,7 @@ impl StudentCoursesManagement {
         } else {
             for p in programme_filter.iter() {
                 for s in self.student_list.iter() {
-                    if s.borrow().reg.chosen_programme == p {
+                    if s.borrow().reg.chosen_programme == p && !list.contains(&s) {
                         list.add(s);
                     }
                 }
@@ -1323,55 +1335,27 @@ impl StudentCoursesManagement {
     }
 
     fn pass_tuition_fee_filter(list: DList<R<Student>>, min: f64, max: f64) -> DList<R<Student>> {
-        if max > 0.0 {
-            let mut i = 0;
-            while i < list.size() {
-                for s in list.iter() {
-                    if s.borrow().tuition_fee < min {
-                        list.remove(list.position_of(&s));
-                    }
-                }
-                i += 1;
+        let result = DList::new();
+        for s in list.iter() {
+            let fee = s.borrow().tuition_fee;
+            if (min > 0.0 && fee < min) || (max > 0.0 && fee > max) {
+                continue;
             }
+            result.add(s);
         }
-        if max > 0.0 {
-            let mut i = 0;
-            while i < list.size() {
-                for s in list.iter() {
-                    if s.borrow().tuition_fee > max {
-                        list.remove(list.position_of(&s));
-                    }
-                }
-                i += 1;
-            }
-        }
-        list
+        result
     }
 
     fn pass_payment_status_filter(list: DList<R<Student>>, status: &str) -> DList<R<Student>> {
-        if status == "1" {
-            let mut i = 0;
-            while i < list.size() {
-                for s in list.iter() {
-                    if !s.borrow().tuition_fee_status {
-                        list.remove(list.position_of(&s));
-                        break;
-                    }
-                }
-                i += 1;
+        let result = DList::new();
+        for s in list.iter() {
+            let paid = s.borrow().tuition_fee_status;
+            if (status == "1" && !paid) || (status == "2" && paid) {
+                continue;
             }
-        } else if status == "2" {
-            let mut i = 0;
-            while i < list.size() {
-                for s in list.iter() {
-                    if s.borrow().tuition_fee_status {
-                        list.remove(list.position_of(&s));
-                    }
-                }
-                i += 1;
-            }
+            result.add(s);
         }
-        list
+        result
     }
 
     fn pass_course_filter(&self, course_filter: Option<&DList<String>>) -> DList<String> {
@@ -1381,7 +1365,7 @@ impl StudentCoursesManagement {
                 for f in filter.iter() {
                     for c in self.course_list.iter() {
                         let code = c.borrow().course_code.clone();
-                        if upper(&f) == upper(&code) {
+                        if upper(&f) == upper(&code) && !list.contains(&code) {
                             list.add(code);
                         }
                     }
@@ -1463,7 +1447,7 @@ impl Report {
 
     fn student_roster_report(&self) {
         let num_admission = self.student_list.size();
-        let mut num_rejection = self.rejected_list.size();
+        let num_rejection = self.rejected_list.size();
         let (mut male_a, mut female_a, mut male_r, mut female_r) = (0, 0, 0, 0);
         let (mut total_paid, mut total_unpaid, mut total_regis) = (0.0, 0.0, 0.0);
         let (mut total_cgpa, mut total_a_cgpa, mut total_r_cgpa) = (0.0, 0.0, 0.0);
@@ -1507,9 +1491,12 @@ impl Report {
             }
             count_programme(e.chosen_programme.clone());
         }
-        let avg_cgpa = total_cgpa / f64::from(self.student_list.size() + self.rejected_list.size());
-        let avg_a = total_a_cgpa / f64::from(self.student_list.size());
-        let avg_r = total_r_cgpa / f64::from(self.rejected_list.size());
+        let avg_cgpa = average(
+            total_cgpa,
+            self.student_list.size() + self.rejected_list.size(),
+        );
+        let avg_a = average(total_a_cgpa, self.student_list.size());
+        let avg_r = average(total_r_cgpa, self.rejected_list.size());
 
         // StudentRegistrationManagementReportUI.studentRosterReport
         ui::next_slide();
@@ -1518,45 +1505,36 @@ impl Report {
         let admission = format!(
             "{}{num_admission} ({}%)",
             pad_string("Number of Admission =>", 23),
-            idiv(
-                num_admission.wrapping_mul(100),
-                num_admission + num_rejection
-            )
+            percent(num_admission, num_admission + num_rejection)
         );
         let rejection = format!(
             "{}{num_rejection} ({}%)",
             pad_string("Number of Rejection =>", 23),
-            idiv(
-                num_rejection.wrapping_mul(100),
-                num_admission + num_rejection
-            )
+            percent(num_rejection, num_admission + num_rejection)
         );
         println(&format!(
             "{admission}{}{rejection}",
             pad_string("", 40 - jlen_i(&admission))
         ));
-        if num_rejection == 0 {
-            num_rejection = 1;
-        }
         let male_a_s = format!(
             "{}{male_a} ({}%)",
             pad_string("Male Admission      =>", 23),
-            idiv(male_a * 100, num_admission)
+            percent(male_a, num_admission)
         );
         let male_r_s = format!(
             "{}{male_r} ({}%)",
             pad_string("Male Rejection      =>", 23),
-            idiv(male_r * 100, num_rejection)
+            percent(male_r, num_rejection)
         );
         let female_a_s = format!(
             "{}{female_a} ({}%)",
             pad_string("Female Admission    =>", 23),
-            idiv(female_a * 100, num_admission)
+            percent(female_a, num_admission)
         );
         let female_r_s = format!(
             "{}{female_r} ({}%)",
             pad_string("Female Rejection    =>", 23),
-            idiv(female_r * 100, num_rejection)
+            percent(female_r, num_rejection)
         );
         println("\nGender Distribution:");
         println(&format!(
@@ -1584,7 +1562,7 @@ impl Report {
             println(&format!(
                 "  {} | {n} ({}%)",
                 pad_string(&code, 10),
-                idiv(n.wrapping_mul(100), total)
+                percent(n, total)
             ));
         }
         println("--------------------------------------");
@@ -1652,7 +1630,7 @@ impl Report {
         for i in 0..codes.size() {
             total_tuition += f64::from(regs.get(i).unwrap_or(0)) * prices.get(i).unwrap_or(0.0);
         }
-        let average = total_tuition / f64::from(num_registered);
+        let average = average(total_tuition, num_registered);
         let dash = "-------------------------------------------------------------------------";
         println("[===================== Courses Registration Report =====================]\n");
         println(&format!("Number of Courses               => {num_courses}"));
@@ -1661,11 +1639,11 @@ impl Report {
         ));
         println(&format!(
             "Number of Student Registered    => {num_registered} ({}%)",
-            idiv(num_registered.wrapping_mul(100), num_students)
+            percent(num_registered, num_students)
         ));
         println(&format!(
             "Number of Student No Registered => {num_unregistered} ({}%)",
-            idiv(num_unregistered.wrapping_mul(100), num_students)
+            percent(num_unregistered, num_students)
         ));
         println("");
         println("Course Apply Summary:");
@@ -1712,7 +1690,7 @@ impl Report {
         ));
         println("----------------------------------------------");
         println(&format!(
-            "  Total Registration Fee : ${}",
+            "  Total Tuition Fee      : ${}",
             fixed(total_tuition, 2)
         ));
         println("");

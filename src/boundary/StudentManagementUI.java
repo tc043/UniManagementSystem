@@ -181,7 +181,7 @@ public class StudentManagementUI {
         Student newStudent = null;
         UI.nextSlide();
         System.out.println(commingRegistrant.details());
-        System.out.print("Appove registrant? (Y/Else): ");
+        System.out.print("Approve registrant? (Y/Else): ");
         String confirm = scanner.nextLine().trim().toUpperCase();
         UI.nextSlide();
         if (confirm.equals("Y")) {
@@ -229,7 +229,7 @@ public class StudentManagementUI {
                     UI.nextSlide();
                     sortedStudentList.reverse();
                     DoublyLinkedList<Student> topTenStudentList = new DoublyLinkedList<>();
-                    for (int i = 0; i < 10; i++) {
+                    for (int i = 0; i < Math.min(10, sortedStudentList.size()); i++) {
                         topTenStudentList.add(sortedStudentList.get(i));
                     }
                     System.out.println("Recent Ten Students:");
@@ -243,7 +243,7 @@ public class StudentManagementUI {
                     UI.nextSlide();
                     sortedStudentList.sort();
                     DoublyLinkedList<Student> bottomTenStudentList = new DoublyLinkedList<>();
-                    for (int i = 0; i < 10; i++) {
+                    for (int i = 0; i < Math.min(10, sortedStudentList.size()); i++) {
                         bottomTenStudentList.add(sortedStudentList.get(i));
                     }
                     System.out.println("Oldest Ten Students:");
@@ -257,7 +257,7 @@ public class StudentManagementUI {
                     UI.nextSlide();
                     sortedStudentList.sort();
                     DoublyLinkedList<Student> unPaidStudentList = new DoublyLinkedList<>();
-                    for (Student e : studentList) {
+                    for (Student e : sortedStudentList) {
                         if (!(e.getRegisFeeStatus())) {
                             unPaidStudentList.add(e);
                         }
@@ -478,6 +478,7 @@ public class StudentManagementUI {
         blackList.sort();
         System.out.println("=========================================================================");
         System.out.println(String.format("| %-20s | %-10s | %-10s | %-20s |", "Student Name", "Student ID", "Programme", "Registration Date"));
+        System.out.println("=========================================================================");
         System.out.print(blackList);
         System.out.println("=========================================================================");
         UI.pressToCont();
@@ -509,7 +510,8 @@ public class StudentManagementUI {
         DoublyLinkedList<Student> failToPayStudentList2 = new DoublyLinkedList<>();
         for (Student e : studentList) {
             if (!e.getTuitionFeeStatus()) {
-                if (e.getTuitionFeeDueDate().isBefore(LocalDate.now())) {
+                if (e.getTuitionFeeDueDate() != null
+                        && e.getTuitionFeeDueDate().isBefore(LocalDate.now())) {
                     failToPayStudentList2.add(e);
                 }
             }

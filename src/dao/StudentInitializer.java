@@ -32,16 +32,16 @@ public class StudentInitializer {
         studentList.add(new Student(registrantQueue.dequeue()));
         studentList.add(new Student(registrantQueue.dequeue()));
         
-        studentList.get(0).setTuitionFee(2299.7);
+        studentList.get(0).setTuitionFee(2634);
         studentList.get(0).setTuitionFeeStatus(false);
         studentList.get(0).setTuitionFeeDueDate(LocalDate.parse("31-03-2024", DateTimeFormatter.ofPattern("dd-MM-yyyy")));
-        studentList.get(1).setTuitionFee(2299.7);
+        studentList.get(1).setTuitionFee(2634);
         studentList.get(1).setTuitionFeeStatus(false);
         studentList.get(1).setTuitionFeeDueDate(LocalDate.parse("28-04-2024", DateTimeFormatter.ofPattern("dd-MM-yyyy")));
-        studentList.get(2).setTuitionFee(1499.98);
+        studentList.get(2).setTuitionFee(1857);
         studentList.get(2).setTuitionFeeStatus(false);
         studentList.get(2).setTuitionFeeDueDate(LocalDate.parse("12-05-2024", DateTimeFormatter.ofPattern("dd-MM-yyyy")));
-        studentList.get(3).setTuitionFee(1499.98);
+        studentList.get(3).setTuitionFee(1857);
         studentList.get(3).setTuitionFeeStatus(false);
         studentList.get(3).setTuitionFeeDueDate(LocalDate.parse("23-05-2024", DateTimeFormatter.ofPattern("dd-MM-yyyy")));
         return studentList;
