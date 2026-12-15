@@ -1,0 +1,115 @@
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Set Filters or Criteria: 
+Enter programme code (or 0 to finish): Enter minimum fee (or 0/- for no minimum): Enter maximum fee (or 0/- for no maximum): Enter payment status ([1]paid, [2]unpaid, [Else]no filter): Enter course codes (separated by commas, no spaces) to filter: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Course BACS1111($777.00) :
+=============================================================================
+| Student ID | Name                      | Programme | Tuition Fee | Status |
+=============================================================================
+| S000001    | Emily Wong                | RDS       | 2299.70     | Unpaid |
+| S000002    | Chan Wei Xin              | RDS       | 2299.70     | Unpaid |
+=============================================================================
+Course BACS2222($777.00) :
+=============================================================================
+| Student ID | Name                      | Programme | Tuition Fee | Status |
+=============================================================================
+| S000001    | Emily Wong                | RDS       | 2299.70     | Unpaid |
+| S000002    | Chan Wei Xin              | RDS       | 2299.70     | Unpaid |
+=============================================================================
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Set Filters or Criteria: 
+Enter programme code (or 0 to finish): Enter minimum fee (or 0/- for no minimum): Enter maximum fee (or 0/- for no maximum): Enter payment status ([1]paid, [2]unpaid, [Else]no filter): Enter course codes (separated by commas, no spaces) to filter: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Nothing filter out.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m

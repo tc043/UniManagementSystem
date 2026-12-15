@@ -25,3 +25,13 @@ Tong Chun Mun
 Chan Wei Xin
 
 Thank you for choosing the University Management System. We hope it enhances the efficiency and effectiveness of administrative processes within your educational institution.
+
+Rust Port:
+A Rust port of the same program is in the rust folder. It behaves exactly like the Java version, including its menus, output and known bugs.
+To run it, install Rust (1.87 or later) and run, from the project folder:
+    cd rust/app
+    cargo run --release
+To test it against recordings of the Java version:
+    cd rust/app
+    cargo test
+See rust/README.md for details.
