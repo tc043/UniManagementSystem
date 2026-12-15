@@ -20,6 +20,7 @@ public class CourseManagement {
     private final DoublyLinkedList<String> courseMaterialList;
     private final Faculty faculty;
     private static final Scanner scanner = new Scanner(System.in);
+    private static final String[] MATERIAL_OPTIONS = {"Lecture Notes", "Lecture Slides", "Tutorial Slides", "Tutorial Questions", "Practical Notes", "Practical Questions"};
 
     public CourseManagement(Faculty faculty) {
         this.faculty = faculty;
@@ -93,25 +94,21 @@ public class CourseManagement {
         double price;
         while (true) {
             System.out.println("Enter Price(RM): ");
-            String priceInput = scanner.nextLine();
-            try {
-                price = Integer.parseInt(priceInput);
+            price = parsePrice(scanner.nextLine());
+            if (price >= 0) {
                 break;
-            } catch (NumberFormatException e) {
-                UI.message("Price must be a valid number.");
             }
+            UI.message("Price must be a number, 0 or more.");
         }
 
         int creditHour;
         while (true) {
             System.out.println("Enter Credit Hour(s): ");
-            String creditHourInput = scanner.nextLine();
-            try {
-                creditHour = Integer.parseInt(creditHourInput);
+            creditHour = parseCreditHour(scanner.nextLine());
+            if (creditHour > 0) {
                 break;
-            } catch (NumberFormatException e) {
-                UI.message("Credit Hours must be a valid number.");
             }
+            UI.message("Credit Hours must be a whole number, 1 or more.");
         }
 
         Course newCourse = new Course(courseCode, courseName, courseType, price, creditHour);
@@ -162,6 +159,12 @@ public class CourseManagement {
                 ProgrammeCourseAssociation association = faculty.getProgrammeCourseList().get(i);
                 if (association.getCourseCode().equals(courseIdToRemove)) {
                     faculty.getProgrammeCourseList().remove(i);
+                    i--;
+                }
+            }
+            for (int i = 0; i < courseMaterialList.size(); i++) {
+                if (courseMaterialList.get(i).startsWith(courseIdToRemove + ":")) {
+                    courseMaterialList.remove(i);
                     i--;
                 }
             }
@@ -221,9 +224,9 @@ public class CourseManagement {
             }
         } while (!validCourseIdFormat);
 
-        System.out.print("Enter new course name (current: " + courseToEdit.getCourseName() + "): ");
         String newCourseName;
         do {
+            System.out.print("Enter new course name (current: " + courseToEdit.getCourseName() + "): ");
             newCourseName = scanner.nextLine().toUpperCase();
             if (newCourseName.isEmpty()) {
                 UI.message("Course Name cannot be empty.\n");
@@ -242,25 +245,21 @@ public class CourseManagement {
         double newPrice;
         while (true) {
             System.out.print("Enter new fee (current: " + courseToEdit.getPrice() + "): ");
-            String newPriceInput = scanner.nextLine();
-            try {
-                newPrice = Double.parseDouble(newPriceInput);
+            newPrice = parsePrice(scanner.nextLine());
+            if (newPrice >= 0) {
                 break;
-            } catch (NumberFormatException e) {
-                UI.message("Price must be a valid number.\n");
             }
+            UI.message("Price must be a number, 0 or more.\n");
         }
 
         int newCreditHour;
         while (true) {
             System.out.print("Enter new credit hour (current: " + courseToEdit.getCreditHour() + "): ");
-            String newCreditHourInput = scanner.nextLine();
-            try {
-                newCreditHour = Integer.parseInt(newCreditHourInput);
+            newCreditHour = parseCreditHour(scanner.nextLine());
+            if (newCreditHour > 0) {
                 break;
-            } catch (NumberFormatException e) {
-                UI.message("Credit Hours must be a valid number.\n");
             }
+            UI.message("Credit Hours must be a whole number, 1 or more.\n");
         }
 
         UI.nextSlide();
@@ -278,6 +277,12 @@ public class CourseManagement {
                     association.setCourseType(newCourseType);
                 }
             }
+            for (int i = 0; i < courseMaterialList.size(); i++) {
+                String material = courseMaterialList.get(i);
+                if (material.startsWith(courseCodeToEdit + ":")) {
+                    courseMaterialList.set(i, newCourseCode + material.substring(courseCodeToEdit.length()));
+                }
+            }
 
             UI.message("Course details updated successfully.");
         } else {
@@ -285,19 +290,39 @@ public class CourseManagement {
         }
     }
 
+    /** A finite price of 0 or more, or -1 for anything else. */
+    private static double parsePrice(String input) {
+        try {
+            double price = Double.parseDouble(input);
+            // abs turns -0.0 into 0.0.
+            return Double.isFinite(price) && price >= 0 ? Math.abs(price) : -1;
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
+    /** A credit hour count of 1 or more, or -1 for anything else. */
+    private static int parseCreditHour(String input) {
+        try {
+            int creditHour = Integer.parseInt(input);
+            return creditHour > 0 ? creditHour : -1;
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
     public void courseMaterial() {
         boolean exit = false;
-        int[] materialCounts = new int[6];
         while (!exit) {
             switch (ui.courseMaterialMenu()) {
                 case 1 ->
-                    addCourseMaterial(materialCounts);
+                    addCourseMaterial();
                 case 2 ->
-                    removeCourseMaterial(materialCounts);
+                    removeCourseMaterial();
                 case 3 ->
                     displayCourseListMaterial();
                 case 4 ->
-                    courseMaterialSummaryReport(materialCounts);
+                    courseMaterialSummaryReport();
 
                 case 5 ->
                     exit = true;
@@ -306,7 +331,7 @@ public class CourseManagement {
         UI.exit();
     }
 
-    public void addCourseMaterial(int[] materialCounts) {
+    public void addCourseMaterial() {
         if (courseList.isEmpty()) {
             displayCourseList();
             return;
@@ -330,15 +355,11 @@ public class CourseManagement {
             return;
         }
 
-        String[] materialOptions = {"Lecture Notes", "Lecture Slides", "Tutorial Slides", "Tutorial Questions", "Practical Notes", "Practical Questions"};
         UI.nextSlide();
         System.out.println("Choose materials to add ('done' to finish):");
-        for (int i = 0; i < materialOptions.length; i++) {
-            System.out.println((i + 1) + ". " + materialOptions[i]);
+        for (int i = 0; i < MATERIAL_OPTIONS.length; i++) {
+            System.out.println((i + 1) + ". " + MATERIAL_OPTIONS[i]);
         }
-        DoublyLinkedList<String> addedMaterials = new DoublyLinkedList<>();
-
-        int materialCount = 0;
 
         while (true) {
             System.out.println("Enter the number of the material to add:");
@@ -355,47 +376,26 @@ public class CourseManagement {
                 continue;
             }
 
-            if (materialIndex < 1 || materialIndex > materialOptions.length) {
+            if (materialIndex < 1 || materialIndex > MATERIAL_OPTIONS.length) {
                 UI.message("Invalid input. Please enter a valid number.\n");
                 continue;
             }
 
-            String material = materialOptions[materialIndex - 1];
+            String material = MATERIAL_OPTIONS[materialIndex - 1];
 
-            if (addedMaterials.contains(material)) {
+            if (courseMaterialList.contains(selectedCourse.getCourseCode() + ":" + material)) {
                 UI.message("Material '" + material + "' has already been added to the course.\n");
                 continue;
             }
 
-            if (materialCount > 6) {
-                UI.message("You have reached the maximum limit of materials (6) for this course.\n");
-                break;
-            }
-            addedMaterials.add(material);
-            materialCount++;
             courseMaterialList.add(selectedCourse.getCourseCode() + ":" + material);
             UI.message("Material '" + material + "' added to course '" + selectedCourse.getCourseCode() + "'.\n");
             UI.nextSlide();
-
-            switch (material) {
-                case "Lecture Notes" ->
-                    materialCounts[0]++;
-                case "Lecture Slides" ->
-                    materialCounts[1]++;
-                case "Tutorial Slides" ->
-                    materialCounts[2]++;
-                case "Tutorial Questions" ->
-                    materialCounts[3]++;
-                case "Practical Notes" ->
-                    materialCounts[4]++;
-                case "Practical Questions" ->
-                    materialCounts[5]++;
-            }
         }
         UI.message("Materials added successfully.");
     }
 
-    public void removeCourseMaterial(int[] materialCounts) {
+    public void removeCourseMaterial() {
         if (courseMaterialList.isEmpty()) {
             UI.nextSlide();
             UI.message("No material added to any course yet.");
@@ -414,8 +414,8 @@ public class CourseManagement {
         for (int i = 0; i < courseMaterialList.size(); i++) {
             String material = courseMaterialList.get(i);
             if (material.startsWith(courseId + ":")) {
-                System.out.println((i + 1) + ". " + material.substring(material.indexOf(":") + 1));
                 toRemoveIndices.add(i);
+                System.out.println(toRemoveIndices.size() + ". " + material.substring(material.indexOf(":") + 1));
                 found = true;
             }
         }
@@ -444,25 +444,7 @@ public class CourseManagement {
             return;
         }
 
-        int materialToRemoveIndex = toRemoveIndices.get(materialIndex - 1);
-        String materialToRemove = courseMaterialList.get(materialToRemoveIndex);
-
-        courseMaterialList.remove(materialToRemoveIndex);
-
-        switch (materialToRemove.substring(materialToRemove.indexOf(":") + 1)) {
-            case "LECTURE NOTES" ->
-                materialCounts[0]--;
-            case "LECTURE SLIDES" ->
-                materialCounts[1]--;
-            case "TUTORIAL SLIDES" ->
-                materialCounts[2]--;
-            case "TUTORIAL QUESTIONS" ->
-                materialCounts[3]--;
-            case "PRACTICAL NOTES" ->
-                materialCounts[4]--;
-            case "PRACTICAL QUESTIONS" ->
-                materialCounts[5]--;
-        }
+        courseMaterialList.remove((int) toRemoveIndices.get(materialIndex - 1));
 
         UI.message("Material removed successfully.");
     }
@@ -498,7 +480,7 @@ public class CourseManagement {
     private void displayCourseListDetails() {
         if (courseList.isEmpty()) {
             UI.nextSlide();
-            UI.message("No course added course material.");
+            UI.message("No courses added.");
             UI.exit();
             return;
         }
@@ -584,7 +566,17 @@ public class CourseManagement {
         UI.nextSlide();
     }
 
-    public void courseMaterialSummaryReport(int[] materialCounts) {
+    private int countMaterial(String material) {
+        int count = 0;
+        for (String entry : courseMaterialList) {
+            if (entry.endsWith(":" + material)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    public void courseMaterialSummaryReport() {
         UI.nextSlide();
         UI.title("Course Material Summary Report");
 
@@ -593,12 +585,12 @@ public class CourseManagement {
         System.out.println("-------------------------------------------------");
 
         UI.title("Course Material Details");
-        System.out.println("- Lecture Notes       : " + materialCounts[0]);
-        System.out.println("- Lecture Slides      : " + materialCounts[1]);
-        System.out.println("- Tutorial Slides     : " + materialCounts[2]);
-        System.out.println("- Tutorial Questions  : " + materialCounts[3]);
-        System.out.println("- Practical Notes     : " + materialCounts[4]);
-        System.out.println("- Practical Questions : " + materialCounts[5]);
+        System.out.println("- Lecture Notes       : " + countMaterial("Lecture Notes"));
+        System.out.println("- Lecture Slides      : " + countMaterial("Lecture Slides"));
+        System.out.println("- Tutorial Slides     : " + countMaterial("Tutorial Slides"));
+        System.out.println("- Tutorial Questions  : " + countMaterial("Tutorial Questions"));
+        System.out.println("- Practical Notes     : " + countMaterial("Practical Notes"));
+        System.out.println("- Practical Questions : " + countMaterial("Practical Questions"));
         System.out.println("\n");
 
         int totalCourses = courseList.size();
@@ -611,7 +603,7 @@ public class CourseManagement {
                 DoublyLinkedList<String> courseMaterials = new DoublyLinkedList<>();
 
                 for (String material : courseMaterialList) {
-                    if (material.contains(course.getCourseCode())) {
+                    if (material.startsWith(course.getCourseCode() + ":")) {
                         courseMaterials.add(material.substring(material.indexOf(":") + 1));
                     }
                 }
@@ -634,7 +626,7 @@ public class CourseManagement {
             DoublyLinkedList<String> courseMaterials = new DoublyLinkedList<>();
 
             for (String material : courseMaterialList) {
-                if (material.contains(course.getCourseCode())) {
+                if (material.startsWith(course.getCourseCode() + ":")) {
                     courseMaterials.add(material.substring(material.indexOf(":") + 1));
                 }
             }

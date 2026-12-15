@@ -14,7 +14,7 @@ public class ProgrammeCourseSubsystemUI {
         menu.add("FOCS");
         menu.add("FOET");
         menu.add("Course Taken By Each Faculty");
-        menu.add("Serach for Course Details");
+        menu.add("Search for Course Details");
         menu.add("Faculty Overall Report");
         menu.add("Exit");
     }

@@ -70,6 +70,9 @@ public class ProgrammeManagement {
         } while (!validProgrammeIDFormat);
 
         for (Faculty otherFaculty : facultyList) {
+            if (otherFaculty == faculty) {
+                continue;
+            }
             for (Programme programme : otherFaculty.getProgrammeList()) {
                 if (programme.getProgrammeId().equals(programmeID)) {
                     UI.message("A programme with this ID '" + programmeID + "' already exists in another faculty.\n");
@@ -80,7 +83,7 @@ public class ProgrammeManagement {
 
         for (Programme programme : faculty.getProgrammeList()) {
             if (programme.getProgrammeId().equals(programmeID)) {
-                UI.message(" A programme with this ID '" + programmeID + "' already exists.\n");
+                UI.message("A programme with this ID '" + programmeID + "' already exists.\n");
                 return;
             }
         }
@@ -132,24 +135,24 @@ public class ProgrammeManagement {
             return;
         }
 
-        ArrayList<ProgrammeCourseAssociation> associationsToRemove = new ArrayList<>();
-        for (ProgrammeCourseAssociation association : faculty.getProgrammeCourseList()) {
-            if (association.getProgrammeId().equals(idToRemove)) {
-                associationsToRemove.add(association);
-            }
-        }
-
-        for (ProgrammeCourseAssociation association : associationsToRemove) {
-            int index = faculty.getProgrammeCourseList().positionOf(association);
-            if (index != -1) {
-                faculty.getProgrammeCourseList().remove(index);
-            }
-        }
-
         UI.nextSlide();
         System.out.println("Are you sure you want to remove this programme? (Yes/No)");
         String confirm = scanner.nextLine();
         if (confirm.equalsIgnoreCase("yes")) {
+            ArrayList<ProgrammeCourseAssociation> associationsToRemove = new ArrayList<>();
+            for (ProgrammeCourseAssociation association : faculty.getProgrammeCourseList()) {
+                if (association.getProgrammeId().equals(idToRemove)) {
+                    associationsToRemove.add(association);
+                }
+            }
+
+            for (ProgrammeCourseAssociation association : associationsToRemove) {
+                int index = faculty.getProgrammeCourseList().positionOf(association);
+                if (index != -1) {
+                    faculty.getProgrammeCourseList().remove(index);
+                }
+            }
+
             faculty.getProgrammeList().remove(indexToRemove);
             UI.message("Programme removed successfully.");
         } else {
@@ -189,6 +192,9 @@ public class ProgrammeManagement {
             validProgrammeIDFormat = newProgrammeID.matches("[A-Z]{3}");
             if (!validProgrammeIDFormat) {
                 UI.message("Programme ID must be in the format of 3 letters without spaces.\n");
+            } else if (!newProgrammeID.equals(oldProgrammeID) && programmeIdExists(newProgrammeID)) {
+                UI.message("A programme with this ID '" + newProgrammeID + "' already exists.\n");
+                validProgrammeIDFormat = false;
             }
         } while (!validProgrammeIDFormat);
 
@@ -303,9 +309,20 @@ public class ProgrammeManagement {
         UI.exit();
     }
 
+    private boolean programmeIdExists(String programmeID) {
+        for (Faculty f : facultyList) {
+            for (Programme programme : f.getProgrammeList()) {
+                if (programme.getProgrammeId().equals(programmeID)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     private void removeCourseFromProgramme() {
         if (faculty.getProgrammeList().isEmpty()) {
-            UI.message("Course List is Empty.");
+            UI.message("Programme List is Empty.");
             UI.exit();
             return;
         }

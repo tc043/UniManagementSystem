@@ -98,7 +98,7 @@ public class ProgrammeCourseSubsystem {
         }
 
         System.out.println("Enter the Course ID to view details:");
-        String searchCourseID = scanner.nextLine().toUpperCase();
+        String searchCourseID = scanner.nextLine().trim().toUpperCase();
 
         Faculty courseFaculty = null;
         Course course = null;

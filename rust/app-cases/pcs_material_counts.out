@@ -17,7 +17,7 @@ Enter your option:
 :: Faculty's Programme and Course Management | Faculty Option selection ::
 
  1. FOCS                                           2. FOET
- 3. Course Taken By Each Faculty                   4. Serach for Course Details
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
  5. Faculty Overall Report                         6. Exit
 
 Enter your option: 
@@ -234,7 +234,7 @@ Total number of course materials assigned: 1
 -------------------------------------------------
 :: Course Material Details ::
 
-- Lecture Notes       : 1
+- Lecture Notes       : 0
 - Lecture Slides      : 1
 - Tutorial Slides     : 0
 - Tutorial Questions  : 0
@@ -385,7 +385,7 @@ Enter your option: [34mMessage: Exit...
 :: Faculty's Programme and Course Management | Faculty Option selection ::
 
  1. FOCS                                           2. FOET
- 3. Course Taken By Each Faculty                   4. Serach for Course Details
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
  5. Faculty Overall Report                         6. Exit
 
 Enter your option: [34mMessage: Exit...

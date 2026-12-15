@@ -17,7 +17,7 @@ Enter your option:
 :: Faculty's Programme and Course Management | Faculty Option selection ::
 
  1. FOCS                                           2. FOET
- 3. Course Taken By Each Faculty                   4. Serach for Course Details
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
  5. Faculty Overall Report                         6. Exit
 
 Enter your option: 
@@ -167,7 +167,7 @@ Enter Programme ID (Format: XXX): [34mMessage: Programme ID must be in the form
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Enter Programme ID (Format: XXX): [34mMessage: A programme with this ID 'RDS' already exists in another faculty.
+Enter Programme ID (Format: XXX): [34mMessage: A programme with this ID 'RDS' already exists.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -516,6 +516,9 @@ Enter your option:
 
 Programme ID        Course ID          Course Type
 ------------------------------------------------------------
+RDS                 BACS1111           MAIN
+RDS                 BACS2222           ELECTIVE
+RDS                 BACS4444           MAIN
 RSW                 BACS3333           ELECTIVE
 RSW                 BACS5555           REPEAT
 RSW                 BACS6666           MAIN
@@ -547,7 +550,7 @@ Enter your option:
 Total number of programmes: 3
 Programme ID   : RDS
 Programme Name : Data Science
-Number of courses associated with this programme: 0
+Number of courses associated with this programme: 3
 
 ------------------------------------------------------------
 
@@ -566,9 +569,15 @@ Number of courses associated with this programme: 1
 :: List of associations with programme Details ::
 
 ------------------------------------------------------------
-    Total number of associations: 4                       
+    Total number of associations: 7                       
 ------------------------------------------------------------
     Programme ID    |    Course Code    |    Course Type    
+--------------------|-------------------|-------------------
+    RDS             |    BACS1111       |    MAIN
+--------------------|-------------------|-------------------
+    RDS             |    BACS2222       |    ELECTIVE
+--------------------|-------------------|-------------------
+    RDS             |    BACS4444       |    MAIN
 --------------------|-------------------|-------------------
     RSW             |    BACS3333       |    ELECTIVE
 --------------------|-------------------|-------------------
@@ -647,7 +656,7 @@ Enter your option: [34mMessage: Exit...
 :: Faculty's Programme and Course Management | Faculty Option selection ::
 
  1. FOCS                                           2. FOET
- 3. Course Taken By Each Faculty                   4. Serach for Course Details
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
  5. Faculty Overall Report                         6. Exit
 
 Enter your option: [34mMessage: Exit...

@@ -13,6 +13,7 @@ use crate::java::text::{eq_ignore_case, is_course_code, is_upper_letters, trim, 
 use crate::java::{print, println, AList, DList, Scanner};
 use crate::ui::{self, Menu};
 use std::cell::RefCell;
+use std::rc::Rc;
 
 thread_local! {
     static PCS_SCANNER: RefCell<Scanner> = RefCell::new(Scanner::new());
@@ -37,6 +38,19 @@ fn cm_line() -> String {
 
 /// `material.substring(material.indexOf(":") + 1)`: everything after the
 /// first colon, or the whole string when there is none (`indexOf` is -1).
+/// A finite price of 0 or more (`-0.0` becomes `0.0`).
+fn parse_price(input: &str) -> Option<f64> {
+    parse_double(input)
+        .ok()
+        .filter(|v| v.is_finite() && *v >= 0.0)
+        .map(f64::abs)
+}
+
+/// A credit hour count of 1 or more.
+fn parse_credit_hour(input: &str) -> Option<i32> {
+    parse_int(input).ok().filter(|v| *v > 0)
+}
+
 fn after_colon(material: &str) -> String {
     match material.find(':') {
         Some(i) => material[i + 1..].to_string(),
@@ -67,7 +81,7 @@ impl ProgrammeCourseSubsystem {
                     "FOCS",
                     "FOET",
                     "Course Taken By Each Faculty",
-                    "Serach for Course Details",
+                    "Search for Course Details",
                     "Faculty Overall Report",
                     "Exit",
                 ],
@@ -157,7 +171,7 @@ impl ProgrammeCourseSubsystem {
             }
         }
         println("Enter the Course ID to view details:");
-        let search_course_id = upper(&pcs_line());
+        let search_course_id = upper(&trim(&pcs_line()));
         let mut found: Option<(R<Faculty>, R<Course>)> = None;
         for fm in &self.fm_list {
             let course_list = fm.faculty.borrow().course_list.clone();
@@ -343,6 +357,9 @@ impl ProgrammeManagement {
             }
         }
         for other_faculty in self.faculty_list.iter() {
+            if Rc::ptr_eq(&other_faculty, &self.faculty) {
+                continue;
+            }
             let list = other_faculty.borrow().programme_list.clone();
             for programme in list.iter() {
                 if programme.borrow().programme_id == programme_id {
@@ -356,7 +373,7 @@ impl ProgrammeManagement {
         for programme in self.programmes().iter() {
             if programme.borrow().programme_id == programme_id {
                 ui::message(&format!(
-                    " A programme with this ID '{programme_id}' already exists.\n"
+                    "A programme with this ID '{programme_id}' already exists.\n"
                 ));
                 return;
             }
@@ -404,23 +421,22 @@ impl ProgrammeManagement {
             ui::next_slide();
             return;
         }
-        // The associations go before the confirmation is even asked.
-        let associations_to_remove: AList<R<ProgrammeCourseAssociation>> = AList::new();
-        for association in self.associations().iter() {
-            if association.borrow().programme_id == id_to_remove {
-                associations_to_remove.add(association);
-            }
-        }
-        for association in associations_to_remove.items().into_iter().flatten() {
-            let index = self.associations().position_of(&association);
-            if index != -1 {
-                self.associations().remove(index);
-            }
-        }
         ui::next_slide();
         println("Are you sure you want to remove this programme? (Yes/No)");
         let confirm = pm_line();
         if eq_ignore_case(&confirm, "yes") {
+            let associations_to_remove: AList<R<ProgrammeCourseAssociation>> = AList::new();
+            for association in self.associations().iter() {
+                if association.borrow().programme_id == id_to_remove {
+                    associations_to_remove.add(association);
+                }
+            }
+            for association in associations_to_remove.items().into_iter().flatten() {
+                let index = self.associations().position_of(&association);
+                if index != -1 {
+                    self.associations().remove(index);
+                }
+            }
             programmes.remove(index_to_remove);
             ui::message("Programme removed successfully.");
         } else {
@@ -456,10 +472,17 @@ impl ProgrammeManagement {
                 programme_to_edit.borrow().programme_id
             ));
             new_programme_id = upper(&pm_line());
-            if is_upper_letters(&new_programme_id, 3) {
+            if !is_upper_letters(&new_programme_id, 3) {
+                ui::message("Programme ID must be in the format of 3 letters without spaces.\n");
+            } else if new_programme_id != old_programme_id
+                && self.programme_id_exists(&new_programme_id)
+            {
+                ui::message(&format!(
+                    "A programme with this ID '{new_programme_id}' already exists.\n"
+                ));
+            } else {
                 break;
             }
-            ui::message("Programme ID must be in the format of 3 letters without spaces.\n");
         }
         print(&format!(
             "Enter new Programme Name (Current: {}): ",
@@ -565,9 +588,18 @@ impl ProgrammeManagement {
         ui::exit();
     }
 
+    fn programme_id_exists(&self, programme_id: &str) -> bool {
+        self.faculty_list.iter().any(|f| {
+            f.borrow()
+                .programme_list
+                .iter()
+                .any(|p| p.borrow().programme_id == programme_id)
+        })
+    }
+
     fn remove_course_from_programme(&self) {
         if self.programmes().is_empty() {
-            ui::message("Course List is Empty.");
+            ui::message("Programme List is Empty.");
             ui::exit();
             return;
         }
@@ -865,30 +897,20 @@ impl CourseManagement {
             }
             ui::message("Course Type must be either 'Main' or 'Elective'or 'Repeat'.");
         }
-        let price: f64;
-        loop {
+        let price = loop {
             println("Enter Price(RM): ");
-            let price_input = cm_line();
-            match parse_int(&price_input) {
-                Ok(v) => {
-                    price = f64::from(v);
-                    break;
-                }
-                Err(_) => ui::message("Price must be a valid number."),
+            if let Some(v) = parse_price(&cm_line()) {
+                break v;
             }
-        }
-        let credit_hour: i32;
-        loop {
+            ui::message("Price must be a number, 0 or more.");
+        };
+        let credit_hour = loop {
             println("Enter Credit Hour(s): ");
-            let credit_hour_input = cm_line();
-            match parse_int(&credit_hour_input) {
-                Ok(v) => {
-                    credit_hour = v;
-                    break;
-                }
-                Err(_) => ui::message("Credit Hours must be a valid number."),
+            if let Some(v) = parse_credit_hour(&cm_line()) {
+                break v;
             }
-        }
+            ui::message("Credit Hours must be a whole number, 1 or more.");
+        };
         let new_course = Course::new(&course_code, &course_name, &course_type, price, credit_hour);
         ui::next_slide();
         println("Are you sure you want to save this course? (Yes/No)");
@@ -945,6 +967,17 @@ impl CourseManagement {
                 if let Some(association) = associations.get(i) {
                     if association.borrow().course_code == course_id_to_remove {
                         associations.remove(i);
+                        i -= 1;
+                    }
+                }
+                i += 1;
+            }
+            let prefix = format!("{course_id_to_remove}:");
+            let mut i: i32 = 0;
+            while i < self.course_material_list.size() {
+                if let Some(material) = self.course_material_list.get(i) {
+                    if material.starts_with(&prefix) {
+                        self.course_material_list.remove(i);
                         i -= 1;
                     }
                 }
@@ -1017,12 +1050,12 @@ impl CourseManagement {
                 break;
             }
         }
-        print(&format!(
-            "Enter new course name (current: {}): ",
-            course_to_edit.borrow().course_name
-        ));
         let mut new_course_name;
         loop {
+            print(&format!(
+                "Enter new course name (current: {}): ",
+                course_to_edit.borrow().course_name
+            ));
             new_course_name = upper(&cm_line());
             if !new_course_name.is_empty() {
                 break;
@@ -1041,36 +1074,26 @@ impl CourseManagement {
             }
             ui::message("Course Type must be either 'Main' or 'Elective' or 'Repeat'.\n");
         }
-        let new_price: f64;
-        loop {
+        let new_price = loop {
             print(&format!(
                 "Enter new fee (current: {}): ",
                 double_to_string(course_to_edit.borrow().price)
             ));
-            let new_price_input = cm_line();
-            match parse_double(&new_price_input) {
-                Ok(v) => {
-                    new_price = v;
-                    break;
-                }
-                Err(_) => ui::message("Price must be a valid number.\n"),
+            if let Some(v) = parse_price(&cm_line()) {
+                break v;
             }
-        }
-        let new_credit_hour: i32;
-        loop {
+            ui::message("Price must be a number, 0 or more.\n");
+        };
+        let new_credit_hour = loop {
             print(&format!(
                 "Enter new credit hour (current: {}): ",
                 course_to_edit.borrow().credit_hour
             ));
-            let input = cm_line();
-            match parse_int(&input) {
-                Ok(v) => {
-                    new_credit_hour = v;
-                    break;
-                }
-                Err(_) => ui::message("Credit Hours must be a valid number.\n"),
+            if let Some(v) = parse_credit_hour(&cm_line()) {
+                break v;
             }
-        }
+            ui::message("Credit Hours must be a whole number, 1 or more.\n");
+        };
         ui::next_slide();
         println("Are you sure you want to save changes? (Yes/No)");
         let confirm = cm_line();
@@ -1091,6 +1114,16 @@ impl CourseManagement {
                     a.course_type = new_course_type.clone();
                 }
             }
+            let prefix = format!("{course_code_to_edit}:");
+            for i in 0..self.course_material_list.size() {
+                if let Some(material) = self.course_material_list.get(i) {
+                    if material.starts_with(&prefix) {
+                        let rest = &material[course_code_to_edit.len()..];
+                        self.course_material_list
+                            .set(i, format!("{new_course_code}{rest}"));
+                    }
+                }
+            }
             ui::message("Course details updated successfully.");
         } else {
             ui::message("Changes discarded.");
@@ -1099,13 +1132,12 @@ impl CourseManagement {
 
     fn course_material(&self) {
         let mut exit = false;
-        let mut material_counts = [0i32; 6];
         while !exit {
             match COURSE_MENUS.with(|m| m.1.display_and_get_choice()) {
-                1 => self.add_course_material(&mut material_counts),
-                2 => self.remove_course_material(&mut material_counts),
+                1 => self.add_course_material(),
+                2 => self.remove_course_material(),
                 3 => self.display_course_list_material(),
-                4 => self.course_material_summary_report(&material_counts),
+                4 => self.course_material_summary_report(),
                 5 => exit = true,
                 _ => {}
             }
@@ -1113,7 +1145,7 @@ impl CourseManagement {
         ui::exit();
     }
 
-    fn add_course_material(&self, material_counts: &mut [i32; 6]) {
+    fn add_course_material(&self) {
         if self.course_list.is_empty() {
             self.display_course_list();
             return;
@@ -1137,8 +1169,7 @@ impl CourseManagement {
         for (i, option) in MATERIAL_OPTIONS.iter().enumerate() {
             println(&format!("{}. {option}", i + 1));
         }
-        let added_materials: DList<String> = DList::new();
-        let mut material_count = 0;
+        let code = selected_course.borrow().course_code.clone();
         loop {
             println("Enter the number of the material to add:");
             let input = upper(&cm_line());
@@ -1156,33 +1187,24 @@ impl CourseManagement {
                 ui::message("Invalid input. Please enter a valid number.\n");
                 continue;
             };
-            let material = MATERIAL_OPTIONS[index - 1].to_string();
-            if added_materials.contains(&material) {
+            let material = MATERIAL_OPTIONS[index - 1];
+            let entry = format!("{code}:{material}");
+            if self.course_material_list.contains(&entry) {
                 ui::message(&format!(
                     "Material '{material}' has already been added to the course.\n"
                 ));
                 continue;
             }
-            if material_count > 6 {
-                ui::message(
-                    "You have reached the maximum limit of materials (6) for this course.\n",
-                );
-                break;
-            }
-            added_materials.add(material.clone());
-            material_count += 1;
-            let code = selected_course.borrow().course_code.clone();
-            self.course_material_list.add(format!("{code}:{material}"));
+            self.course_material_list.add(entry);
             ui::message(&format!(
                 "Material '{material}' added to course '{code}'.\n"
             ));
             ui::next_slide();
-            material_counts[index - 1] = material_counts[index - 1].wrapping_add(1);
         }
         ui::message("Materials added successfully.");
     }
 
-    fn remove_course_material(&self, material_counts: &mut [i32; 6]) {
+    fn remove_course_material(&self) {
         if self.course_material_list.is_empty() {
             ui::next_slide();
             ui::message("No material added to any course yet.");
@@ -1198,8 +1220,12 @@ impl CourseManagement {
         for i in 0..self.course_material_list.size() {
             if let Some(material) = self.course_material_list.get(i) {
                 if material.starts_with(&prefix) {
-                    println(&format!("{}. {}", i + 1, after_colon(&material)));
                     to_remove_indices.add(i);
+                    println(&format!(
+                        "{}. {}",
+                        to_remove_indices.size(),
+                        after_colon(&material)
+                    ));
                     found = true;
                 }
             }
@@ -1225,22 +1251,7 @@ impl CourseManagement {
         let Some(material_to_remove_index) = to_remove_indices.get(material_index - 1) else {
             return;
         };
-        let material_to_remove = self
-            .course_material_list
-            .get(material_to_remove_index)
-            .unwrap_or_default();
         self.course_material_list.remove(material_to_remove_index);
-        // The stored names are in title case, so none of these upper-case
-        // labels ever matches and the counts never go down.
-        match after_colon(&material_to_remove).as_str() {
-            "LECTURE NOTES" => material_counts[0] -= 1,
-            "LECTURE SLIDES" => material_counts[1] -= 1,
-            "TUTORIAL SLIDES" => material_counts[2] -= 1,
-            "TUTORIAL QUESTIONS" => material_counts[3] -= 1,
-            "PRACTICAL NOTES" => material_counts[4] -= 1,
-            "PRACTICAL QUESTIONS" => material_counts[5] -= 1,
-            _ => {}
-        }
         ui::message("Material removed successfully.");
     }
 
@@ -1276,7 +1287,7 @@ impl CourseManagement {
     fn display_course_list_details(&self) {
         if self.course_list.is_empty() {
             ui::next_slide();
-            ui::message("No course added course material.");
+            ui::message("No courses added.");
             ui::exit();
             return;
         }
@@ -1375,7 +1386,18 @@ impl CourseManagement {
         ui::next_slide();
     }
 
-    fn course_material_summary_report(&self, material_counts: &[i32; 6]) {
+    fn count_material(&self, material: &str) -> i32 {
+        let suffix = format!(":{material}");
+        let mut count = 0;
+        for entry in self.course_material_list.iter() {
+            if entry.ends_with(&suffix) {
+                count += 1;
+            }
+        }
+        count
+    }
+
+    fn course_material_summary_report(&self) {
         ui::next_slide();
         ui::title("Course Material Summary Report");
         let total_materials = self.course_material_list.size();
@@ -1384,12 +1406,30 @@ impl CourseManagement {
         ));
         println("-------------------------------------------------");
         ui::title("Course Material Details");
-        println(&format!("- Lecture Notes       : {}", material_counts[0]));
-        println(&format!("- Lecture Slides      : {}", material_counts[1]));
-        println(&format!("- Tutorial Slides     : {}", material_counts[2]));
-        println(&format!("- Tutorial Questions  : {}", material_counts[3]));
-        println(&format!("- Practical Notes     : {}", material_counts[4]));
-        println(&format!("- Practical Questions : {}", material_counts[5]));
+        println(&format!(
+            "- Lecture Notes       : {}",
+            self.count_material("Lecture Notes")
+        ));
+        println(&format!(
+            "- Lecture Slides      : {}",
+            self.count_material("Lecture Slides")
+        ));
+        println(&format!(
+            "- Tutorial Slides     : {}",
+            self.count_material("Tutorial Slides")
+        ));
+        println(&format!(
+            "- Tutorial Questions  : {}",
+            self.count_material("Tutorial Questions")
+        ));
+        println(&format!(
+            "- Practical Notes     : {}",
+            self.count_material("Practical Notes")
+        ));
+        println(&format!(
+            "- Practical Questions : {}",
+            self.count_material("Practical Questions")
+        ));
         println("\n");
         let total_courses = self.course_list.size();
         let mut courses_with_materials: i32 = 0;
@@ -1430,12 +1470,12 @@ impl CourseManagement {
         ui::press_to_cont();
     }
 
-    /// The materials whose entry merely *contains* the course code.
+    /// The materials stored under the course's code.
     fn materials_of(&self, course: &R<Course>) -> Vec<String> {
-        let code = course.borrow().course_code.clone();
+        let prefix = format!("{}:", course.borrow().course_code);
         self.course_material_list
             .iter()
-            .filter(|m| m.contains(&code))
+            .filter(|m| m.starts_with(&prefix))
             .map(|m| after_colon(&m))
             .collect()
     }
