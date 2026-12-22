@@ -20,6 +20,7 @@ status: draft
 - Cases went from 32 to 37. Renamed: `srms_sort_bug` to `srms_sort`, `srms_tuition_npe` to `srms_blacklist_no_due_date`, `tgms_capacity_crash` to `tgms_big_numbers`, `tas_age_crash` to `tas_age_invalid`; `tas_age_overflow` merged into the last one. New: `srms_course_filters`, `srms_student_list_short`, `pcs_programme_course_fixes`, `tgms_group_fixes`, `pcs_changes_in_srms`, `pcs_changes_in_tgms_tas`.
 - `record.py` now pipes the input in and runs the cases in parallel; it no longer needs Linux.
 - Refreshed the results in [port-status.md](port-status.md).
+- Fixed a Rust-only crash on long emails with emoji, found in review of the pull request: `substring` counted code points where Java counts UTF-16 units. New case `srms_emoji_email`, so 38 cases.
 
 ## 2026-12-15
 

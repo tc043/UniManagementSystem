@@ -34,8 +34,8 @@ Every Java class in `src/` is ported ([rust/MAP.md](../../../rust/MAP.md)). All 
 |---|---|---|
 | Format | `cargo fmt --check` | clean |
 | Lint | `cargo clippy --all-targets -- -D warnings` | clean |
-| Unit tests, including the oracle | `cargo test` (unit) | 14 passed |
-| Recorded cases | `cargo test --test app_cases` | 37 of 37 match (stdout bytes, exit status, first stderr line) |
+| Unit tests, including the oracle | `cargo test` (unit) | 15 passed |
+| Recorded cases | `cargo test --test app_cases` | 38 of 38 match (stdout bytes, exit status, first stderr line) |
 | Recordings are reproducible | `python3 rust/tools/record.py` from the repo root, then `git status rust/app-cases` | no file changed |
 | Oracle is reproducible | `rust/tools/oracle/regen.sh`, then `git status` | no file changed |
 
@@ -43,10 +43,10 @@ Toolchain: cargo 1.97.0 (the crate needs 1.87 or later), OpenJDK 21.0.13 for rec
 
 ## Coverage
 
-- **Cases:** 37 in [`rust/app-cases/`](../../../rust/app-cases/). All end with exit status 0; four of them by running out of input. Per-subsystem lists are in [subsystems.md](subsystems.md).
+- **Cases:** 38 in [`rust/app-cases/`](../../../rust/app-cases/). All end with exit status 0; four of them by running out of input. Per-subsystem lists are in [subsystems.md](subsystems.md).
 - **Oracle:** about 18,400 lines from Java 21. They cover `Integer.parseInt`, `Double.parseDouble`, `Double.toString`, `%.2f`/`%.1f`/`%.0f`, `toUpperCase`/`toLowerCase` for every code point and sample strings, `equalsIgnoreCase`, and the digit value of every code point.
 - **Fixed bugs:** see [subsystems.md](subsystems.md#fixed-bugs) for the case that guards each one.
-- **Random sessions:** on 2026-12-22, 680 random sessions gave the same bytes in both programs, and 14,400 more in the Rust alone did not crash. The generator is not in the repo.
+- **Random sessions:** on 2026-12-22, 680 random sessions gave the same bytes in both programs, and 14,400 more in the Rust alone did not crash. Another 520 sessions full of emoji, combining marks and other non-ASCII text also matched. The generators are not in the repo.
 
 ## Known gaps
 

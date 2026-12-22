@@ -82,6 +82,7 @@ The Rust `Scanner` reads one line per `read` call (`java::io::read_chunk`), whic
 - `String.format("%.Nf")`: Java rounds the shortest round-trip digits (the ones `Double.toString` would print) half up, not the exact binary value. So `0.125` gives `0.13` and `1.005` gives `1.01`.
 - `Integer.parseInt`: optional sign, then digits where any BMP Unicode decimal digit counts (`Character.digit`). Supplementary-plane digits are surrogate pairs in Java and fail.
 - `Double.parseDouble`: Java's decimal syntax, including `NaN`, `Infinity`, the `fFdD` suffixes and hex floats (`0x1.8p1`, the binary exponent is required). Hex floats are rounded half-even, including subnormals, with overflow to infinity.
+- `String.length`, `%-Ns` padding and `substring` count UTF-16 units. A surrogate pair that `substring` cuts in half prints as `?`. Checked by a unit test and the case `srms_emoji_email`, not by the table.
 - Which code points are digits (`\p{javaDigit}`), for all 1,114,112 code points.
 - `toUpperCase`/`toLowerCase`: Java 21 uses Unicode 15 and Rust uses a newer version. 138 code points differ; `text.rs` keeps them in a generated exception table and uses Rust's mapping for the rest, so context rules such as the final sigma still apply.
 - `equalsIgnoreCase`: same UTF-16 length, and each pair of code points is equal, or equal after simple upper-casing, or equal after simple lower-casing of the upper-cased forms. So `ſ` equals `s`, the Kelvin sign equals `k`, and `İ` equals `i`.

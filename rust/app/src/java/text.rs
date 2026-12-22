@@ -984,15 +984,19 @@ pub fn jlen(s: &str) -> usize {
     s.chars().map(char::len_utf16).sum()
 }
 
-/// `String.substring(begin, end)`.
+/// `String.substring(begin, end)`, indexed in UTF-16 code units. A surrogate
+/// pair cut in half becomes `?`, which is what Java prints for the lone half.
 pub fn substring(s: &str, begin: usize, end: usize) -> String {
-    let len = s.chars().count();
-    if begin > end || end > len {
+    let units: Vec<u16> = s.encode_utf16().collect();
+    let Some(part) = units.get(begin..end) else {
         super::crash(&format!(
-            "java.lang.StringIndexOutOfBoundsException: begin {begin}, end {end}, length {len}"
+            "java.lang.StringIndexOutOfBoundsException: begin {begin}, end {end}, length {}",
+            units.len()
         ));
-    }
-    s.chars().skip(begin).take(end - begin).collect()
+    };
+    char::decode_utf16(part.iter().copied())
+        .map(|c| c.unwrap_or('?'))
+        .collect()
 }
 
 /// `String.format("%-Ns", s)`: left-justify in a field of `width`.
@@ -1065,6 +1069,17 @@ mod tests {
         assert_eq!(split("a  ", " "), vec!["a"]);
         assert!(split(" ", " ").is_empty());
         assert_eq!(split("", " "), vec![""]);
+    }
+
+    #[test]
+    fn substring_counts_utf16_units() {
+        assert_eq!(substring("abcdef", 1, 4), "bcd");
+        assert_eq!(
+            substring("\u{1f600}\u{1f600}ab", 0, 4),
+            "\u{1f600}\u{1f600}"
+        );
+        assert_eq!(substring("\u{1f600}\u{1f600}ab", 0, 3), "\u{1f600}?");
+        assert_eq!(substring("\u{1f600}ab", 1, 3), "?a");
     }
 
     #[test]
