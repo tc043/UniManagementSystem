@@ -73,7 +73,7 @@ Enter your option:
 
 :: Create Tutorial Group ::
 
-Enter Programme ID (eg. RDS) : Number of group to add : [34mMessage: invalid new group(s).[0m
+Enter Programme ID (eg. RDS) : Number of group to add : [34mMessage: Number of groups must be from 1 to 100.[0m
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -97,7 +97,7 @@ Enter Programme ID (eg. RDS) : Number of group to add :
 
 
 1 new tutorial group(s) will be created.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Programme not found.[0m
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Group creation cancelled.[0m
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -255,7 +255,7 @@ Group List :
 | G0001    | 24         | No Group Representative        | 2                    | RDS        |
 | G0006    | 24         | No Group Representative        | 0                    | RDS        |
 ==============================================================================================
-Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Mergeed Group : Tutorial Groups G0001 and G0006 will be merged. 
+Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : Tutorial Groups G0001 and G0006 will be merged. 
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 [0m[34mMessage:  Merge successful.[0m
 
@@ -280,103 +280,9 @@ Group List :
 ==============================================================================================
 | Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
 ==============================================================================================
-| G0008    | 100        | No Group Representative        | 2                    | RDS        |
+| G0007    | 100        | No Group Representative        | 2                    | RDS        |
 ==============================================================================================
-Enter Group ID (eg. G0001) : [34mMessage: Group not found.[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
-
- 1. Add New Tutorial Group                         2. Remove Tutorial Group
- 3. Merge Tutorial Groups                          4. Set Group Capacity
- 5. Exit                                          
-
-Enter your option: [34mMessage: Invalid input, please enter a number.[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
-
- 1. Add New Tutorial Group                         2. Remove Tutorial Group
- 3. Merge Tutorial Groups                          4. Set Group Capacity
- 5. Exit                                          
-
-Enter your option: 
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Tutorial Group Merger ::
-
-Enter Programme ID (eg. RDS) : 
-Group List : 
-==============================================================================================
-| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
-==============================================================================================
-| G0008    | 100        | No Group Representative        | 2                    | RDS        |
-==============================================================================================
-Enter Group ID (eg. G0001) : [34mMessage: Group not found.[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
-
- 1. Add New Tutorial Group                         2. Remove Tutorial Group
- 3. Merge Tutorial Groups                          4. Set Group Capacity
- 5. Exit                                          
-
-Enter your option: [34mMessage: Invalid input, please enter a number.[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
-
- 1. Add New Tutorial Group                         2. Remove Tutorial Group
- 3. Merge Tutorial Groups                          4. Set Group Capacity
- 5. Exit                                          
-
-Enter your option: [34mMessage: Invalid option, please enter a number between 1 and 5.[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
-
- 1. Add New Tutorial Group                         2. Remove Tutorial Group
- 3. Merge Tutorial Groups                          4. Set Group Capacity
- 5. Exit                                          
-
-Enter your option: 
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Tutorial Group Merger ::
-
-Enter Programme ID (eg. RDS) : 
-Group List : 
-==============================================================================================
-| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
-==============================================================================================
-| G0008    | 100        | No Group Representative        | 2                    | RDS        |
-==============================================================================================
-Enter Group ID (eg. G0001) : [34mMessage: Group not found.[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
-
- 1. Add New Tutorial Group                         2. Remove Tutorial Group
- 3. Merge Tutorial Groups                          4. Set Group Capacity
- 5. Exit                                          
-
-Enter your option: [34mMessage: Invalid input, please enter a number.[0m
+Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : [34mMessage: Group not found or duplicate group.[0m
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -394,7 +300,15 @@ Enter your option:
 
 :: Create Tutorial Group ::
 
-Enter Programme ID (eg. RDS) : [34mMessage: Programme not found.[0m
+Enter Programme ID (eg. RDS) : Number of group to add : 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+1 new tutorial group(s) will be created.
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m1 Tutorial group(s) created successfully.
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -417,9 +331,10 @@ Group List :
 ==============================================================================================
 | Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
 ==============================================================================================
-| G0008    | 100        | No Group Representative        | 2                    | RDS        |
+| G0007    | 100        | No Group Representative        | 2                    | RDS        |
+| G0008    | 24         | No Group Representative        | 0                    | RDS        |
 ==============================================================================================
-Enter Group ID (eg. G0001) : [34mMessage: Group not found.[0m
+Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : [34mMessage: Invalid capacity.[0m
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -428,134 +343,6 @@ Enter Group ID (eg. G0001) : [34mMessage: Group not found.[0m
 
  1. Add New Tutorial Group                         2. Remove Tutorial Group
  3. Merge Tutorial Groups                          4. Set Group Capacity
- 5. Exit                                          
-
-Enter your option: [34mMessage: Invalid input, please enter a number.[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
-
- 1. Add New Tutorial Group                         2. Remove Tutorial Group
- 3. Merge Tutorial Groups                          4. Set Group Capacity
- 5. Exit                                          
-
-Enter your option: [34mMessage: Exit...
-[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Tutorial Group Management | Tutorial Group Administration ::
-
- 1. Creation And Modification                      2. Assign Representative
- 3. Group Information                              4. Exit
-
-Enter your option: [34mMessage: Invalid input, please enter a number.[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Tutorial Group Management | Tutorial Group Administration ::
-
- 1. Creation And Modification                      2. Assign Representative
- 3. Group Information                              4. Exit
-
-Enter your option: [34mMessage: Exit...
-[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Tutorial Group Management ::
-
- 1. Tutorial Group Management                      2. Tutorial Group Student Management
- 3. Report                                         4. Exit
-
-Enter your option: [34mMessage: Invalid input, please enter a number.[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Tutorial Group Management ::
-
- 1. Tutorial Group Management                      2. Tutorial Group Student Management
- 3. Report                                         4. Exit
-
-Enter your option: [34mMessage: Invalid input, please enter a number.[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Tutorial Group Management ::
-
- 1. Tutorial Group Management                      2. Tutorial Group Student Management
- 3. Report                                         4. Exit
-
-Enter your option: [34mMessage: Invalid option, please enter a number between 1 and 4.[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Tutorial Group Management ::
-
- 1. Tutorial Group Management                      2. Tutorial Group Student Management
- 3. Report                                         4. Exit
-
-Enter your option: [34mMessage: Invalid input, please enter a number.[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Tutorial Group Management ::
-
- 1. Tutorial Group Management                      2. Tutorial Group Student Management
- 3. Report                                         4. Exit
-
-Enter your option: [34mMessage: Exit...
-[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: University Management System ::
-
- 1. Student Registration Management Subsystem      2. Course Management Subsystem
- 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
- 5. Exit                                          
-
-Enter your option: [34mMessage: Invalid input, please enter a number.[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: University Management System ::
-
- 1. Student Registration Management Subsystem      2. Course Management Subsystem
- 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
- 5. Exit                                          
-
-Enter your option: [34mMessage: Invalid input, please enter a number.[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: University Management System ::
-
- 1. Student Registration Management Subsystem      2. Course Management Subsystem
- 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
- 5. Exit                                          
-
-Enter your option: [34mMessage: Invalid input, please enter a number.[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: University Management System ::
-
- 1. Student Registration Management Subsystem      2. Course Management Subsystem
- 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
  5. Exit                                          
 
 Enter your option: 
@@ -563,50 +350,204 @@ Enter your option:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-:: Teaching Assignment Management ::
+:: Tutorial Group Merger ::
 
- 1. Tutor Management                               2. Course Tutor Management
- 3. Report                                         4. Exit
-
-Enter your option: [34mMessage: Invalid input, please enter a number.[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Teaching Assignment Management ::
-
- 1. Tutor Management                               2. Course Tutor Management
- 3. Report                                         4. Exit
-
-Enter your option: [34mMessage: Invalid input, please enter a number.[0m
+Enter Programme ID (eg. RDS) : 
+Group List : 
+==============================================================================================
+| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
+==============================================================================================
+| G0007    | 100        | No Group Representative        | 2                    | RDS        |
+| G0008    | 24         | No Group Representative        | 0                    | RDS        |
+==============================================================================================
+Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : Tutorial Groups G0007 and G0008 will be merged. 
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m[34mMessage: Merge failed: Total enrolled students exceed capacity.[0m
 
 ----------------------------------------------------------------------------------------------------------------------
 
 
-:: Teaching Assignment Management ::
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
 
- 1. Tutor Management                               2. Course Tutor Management
- 3. Report                                         4. Exit
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
 
-Enter your option: [34mMessage: Invalid option, please enter a number between 1 and 4.[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Teaching Assignment Management ::
-
- 1. Tutor Management                               2. Course Tutor Management
- 3. Report                                         4. Exit
-
-Enter your option: [34mMessage: Invalid input, please enter a number.[0m
+Enter your option: 
 
 ----------------------------------------------------------------------------------------------------------------------
 
 
-:: Teaching Assignment Management ::
+:: Tutorial Group Merger ::
 
- 1. Tutor Management                               2. Course Tutor Management
- 3. Report                                         4. Exit
+Enter Programme ID (eg. RDS) : 
+Group List : 
+==============================================================================================
+| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
+==============================================================================================
+| G0007    | 100        | No Group Representative        | 2                    | RDS        |
+| G0008    | 24         | No Group Representative        | 0                    | RDS        |
+==============================================================================================
+Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : Tutorial Groups G0007 and G0008 will be merged. 
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Merge cancelled. [0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Set New Capacity ::
+
+Enter Programme ID (eg. RDS) : 
+Group List : 
+==============================================================================================
+| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
+==============================================================================================
+| G0007    | 100        | No Group Representative        | 2                    | RDS        |
+| G0008    | 24         | No Group Representative        | 0                    | RDS        |
+==============================================================================================
+Enter Group ID (eg. G0001) : Enter new capacity: [34mMessage: Capacity cannot be below the 2 enrolled student(s).[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Set New Capacity ::
+
+Enter Programme ID (eg. RDS) : 
+Group List : 
+==============================================================================================
+| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
+==============================================================================================
+| G0002    | 24         | No Group Representative        | 1                    | RSW        |
+==============================================================================================
+Enter Group ID (eg. G0001) : Enter new capacity: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+             Tutorial Group Information
+/----------------------------------------------------\
+| Group ID                : G0002                    |
+| Capacity                : 24                       |
+| Group Representative    : No Group Representative  |
+| Students Enrolled       : 1                        |
+| Program                 : RSW                      |
+\----------------------------------------------------/
+The capacity of tutorial Group G0002 will be customized.
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0mThe capacity of tutorial Group G0002 has been customized to 30.
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Set New Capacity ::
+
+Enter Programme ID (eg. RDS) : 
+Group List : 
+==============================================================================================
+| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
+==============================================================================================
+| G0002    | 30         | No Group Representative        | 1                    | RSW        |
+==============================================================================================
+Enter Group ID (eg. G0001) : Enter new capacity: [34mMessage: Invalid capacity.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Set New Capacity ::
+
+Enter Programme ID (eg. RDS) : 
+Group List : 
+==============================================================================================
+| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
+==============================================================================================
+| G0004    | 24         | No Group Representative        | 0                    | RME        |
+==============================================================================================
+Enter Group ID (eg. G0001) : Enter new capacity: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+             Tutorial Group Information
+/----------------------------------------------------\
+| Group ID                : G0004                    |
+| Capacity                : 24                       |
+| Group Representative    : No Group Representative  |
+| Students Enrolled       : 0                        |
+| Program                 : RME                      |
+\----------------------------------------------------/
+The capacity of tutorial Group G0004 will be customized.
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Customization cancelled.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Set New Capacity ::
+
+Enter Programme ID (eg. RDS) : [34mMessage: Programme not found.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
 
 Enter your option: [34mMessage: Exit...
 [0m
@@ -614,13 +555,118 @@ Enter your option: [34mMessage: Exit...
 ----------------------------------------------------------------------------------------------------------------------
 
 
-:: University Management System ::
+:: Tutorial Group Management | Tutorial Group Administration ::
 
- 1. Student Registration Management Subsystem      2. Course Management Subsystem
- 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
- 5. Exit                                          
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
 
-Enter your option: [34mMessage: Invalid input, please enter a number.[0m
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Show Tutorial Group List ::
+
+*Sorted by registered date*
+[1]List all groups
+[2]List groups by programme
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: All Tutorial Group ::
+
+==============================================================================================
+| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
+==============================================================================================
+| G0002    | 30         | No Group Representative        | 1                    | RSW        |
+| G0003    | 24         | No Group Representative        | 0                    | REE        |
+| G0004    | 24         | No Group Representative        | 0                    | RME        |
+| G0007    | 100        | No Group Representative        | 2                    | RDS        |
+| G0008    | 24         | No Group Representative        | 0                    | RDS        |
+==============================================================================================
+[34mMessage: Press any key to continue...[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Show Tutorial Group List ::
+
+*Sorted by registered date*
+[1]List all groups
+[2]List groups by programme
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter Programme ID (eg. RDS) : 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Groups For Programme RDS ::
+
+==============================================================================================
+| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
+==============================================================================================
+| G0007    | 100        | No Group Representative        | 2                    | RDS        |
+| G0008    | 24         | No Group Representative        | 0                    | RDS        |
+==============================================================================================
+[34mMessage: Press any key to continue...[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Show Tutorial Group List ::
+
+*Sorted by registered date*
+[1]List all groups
+[2]List groups by programme
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter Programme ID (eg. RDS) : [34mMessage: Programme not found.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Show Tutorial Group List ::
+
+*Sorted by registered date*
+[1]List all groups
+[2]List groups by programme
+[Else]Exit
+Enter your selection: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
 
 ----------------------------------------------------------------------------------------------------------------------
 

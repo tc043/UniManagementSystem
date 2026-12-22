@@ -66,12 +66,17 @@ public class TutorialGroupAdministrationUI {
         Scanner scanner = new Scanner(System.in);
 
         System.out.print("Number of group to add : ");
-        String input = scanner.nextLine();
+        return parseCount(scanner.nextLine());
+    }
 
-        if (input.matches("^\\d+$")) {
-            int totalGroupToAdd = Integer.parseInt(input);
-            return totalGroupToAdd;
-        } else {
+    /** A whole number of digits only, or 0 for anything else, too big included. */
+    private static int parseCount(String input) {
+        if (!input.matches("^\\d+$")) {
+            return 0;
+        }
+        try {
+            return Integer.parseInt(input);
+        } catch (NumberFormatException e) {
             return 0;
         }
     }
@@ -123,26 +128,14 @@ public class TutorialGroupAdministrationUI {
 
     public Integer enterNewCapacityForMergedGroup() {
         Scanner scanner = new Scanner(System.in);
-        System.out.print("Enter New Capacity For Mergeed Group : ");
-        String input = scanner.nextLine();
-        if (input.matches("^\\d+$")) {
-            int newCapacity = Integer.parseInt(input);
-            return newCapacity;
-        } else {
-            return 0;
-        }
+        System.out.print("Enter New Capacity For Merged Group : ");
+        return parseCount(scanner.nextLine());
     }
 
     public Integer enterNewCapacity() {
         Scanner scanner = new Scanner(System.in);
         System.out.print("Enter new capacity: ");
-        String input = scanner.nextLine();
-        if (input.matches("^\\d+$")) {
-            int newCapacity = Integer.parseInt(input);
-            return newCapacity;
-        } else {
-            return 0;
-        }
+        return parseCount(scanner.nextLine());
     }
 
     public void showGroupList(DoublyLinkedList<TutorialGroup> tutorialGroupList, DoublyLinkedList<Programme> programmeList) {

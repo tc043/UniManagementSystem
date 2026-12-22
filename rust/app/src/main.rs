@@ -35,6 +35,12 @@ fn main() {
     }
     let tutorial_group_list = dao::initialize_tut_group(&programme_list, &student_list);
     let waiting_list_history: DList<R<entity::Student>> = DList::new();
+    // The seeded group members are placed already, so they cannot be queued again.
+    for group in tutorial_group_list.iter() {
+        for student in group.borrow().enrolled_students.iter() {
+            waiting_list_history.add(student);
+        }
+    }
     let tutor_list = dao::initialize_tutor();
     let tutor_course_list = dao::initialize_tutor_course();
     let tutorial_grp_course_list = dao::initialize_tut_grp_course();

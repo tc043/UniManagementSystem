@@ -1,0 +1,1134 @@
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Create Tutorial Group ::
+
+Enter Programme ID (eg. RDS) : Number of group to add : 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+1 new tutorial group(s) will be created.
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m1 Tutorial group(s) created successfully.
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Set New Capacity ::
+
+Enter Programme ID (eg. RDS) : 
+Group List : 
+==============================================================================================
+| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
+==============================================================================================
+| G0001    | 24         | No Group Representative        | 2                    | RDS        |
+| G0005    | 24         | No Group Representative        | 0                    | RDS        |
+==============================================================================================
+Enter Group ID (eg. G0001) : Enter new capacity: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+             Tutorial Group Information
+/----------------------------------------------------\
+| Group ID                : G0005                    |
+| Capacity                : 24                       |
+| Group Representative    : No Group Representative  |
+| Students Enrolled       : 0                        |
+| Program                 : RDS                      |
+\----------------------------------------------------/
+The capacity of tutorial Group G0005 will be customized.
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0mThe capacity of tutorial Group G0005 has been customized to 1.
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Waiting List Queue Management ::
+
+ 1. Add Students to Waiting List Queue             2. View Waiting List Queue
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Add Students To Waiting List Queue ::
+
+Enter Programme ID (eg. RDS) :                [Student Information]
+|=================================================\
+| Name                    : Kong Jia Le           |
+| Email                   : kongjl123@gmail.com   |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.5                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000007               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+Kong Jia Le will be added to waiting list queue.
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0mStudent added to waiting list.
+Continue? (Y/Else):                [Student Information]
+|=================================================\
+| Name                    : Sarah Lee             |
+| Email                   : sarahlee123@gmail...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 3.9                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000011               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+Sarah Lee will be added to waiting list queue.
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0mStudent added to waiting list.
+Continue? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Waiting List Queue Management ::
+
+ 1. Add Students to Waiting List Queue             2. View Waiting List Queue
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Add Student To Tutorial Group ::
+
+Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :                [Student Information]
+|=================================================\
+| Name                    : Kong Jia Le           |
+| Email                   : kongjl123@gmail.com   |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.5                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000007               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+Kong Jia Le will be added to tutorial group G0005
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0mStudent added successfully to tutorial group G0005 Of Programme RDS
+Continue? (Y/Else): [34mMessage: Out of capacity. [0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Add Student To Tutorial Group ::
+
+Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :                [Student Information]
+|=================================================\
+| Name                    : Sarah Lee             |
+| Email                   : sarahlee123@gmail...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 3.9                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000011               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+Sarah Lee will be added to tutorial group G0001
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0mStudent added successfully to tutorial group G0001 Of Programme RDS
+Continue? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Representative ::
+
+ 1. Add Representative                             2. Change Representative
+ 3. Remove Representative                          4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Assign Group Representative ::
+
+Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : 
+Student List : 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registered at        |
+=========================================================================
+| Kong Jia Le          | S000007    | RDS        | 2024-03-06           |
+=========================================================================
+Enter Student ID (eg. S000001): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Kong Jia Le           |
+| Email                   : kongjl123@gmail.com   |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.5                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000007               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+Kong Jia Le will be assigned as group representative of G0005
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m[34mMessage: 
+Group representative of G0005 is assigned successfully. [0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Representative ::
+
+ 1. Add Representative                             2. Change Representative
+ 3. Remove Representative                          4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Change Tutorial Group For Student ::
+
+Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Enter Student ID (eg. S000001): Change to : 
+Enter Group ID (eg. G0001) : [34mMessage: Out of capacity. [0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Change Tutorial Group For Student ::
+
+Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Enter Student ID (eg. S000001): Change to : 
+Enter Group ID (eg. G0001) :                [Student Information]
+|=================================================\
+| Name                    : Kong Jia Le           |
+| Email                   : kongjl123@gmail.com   |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.5                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000007               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+Kong Jia Le will be changed from tutorial group G0005 to G0001
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Changing tutorial groups for student is cancelled.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Change Tutorial Group For Student ::
+
+Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Enter Student ID (eg. S000001): Change to : 
+Enter Group ID (eg. G0001) :                [Student Information]
+|=================================================\
+| Name                    : Kong Jia Le           |
+| Email                   : kongjl123@gmail.com   |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.5                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000007               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+Kong Jia Le will be changed from tutorial group G0005 to G0001
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0mStudent is changed successfully to tutorial group G0001 Of Programme RDS
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Change Tutorial Group For Student ::
+
+Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Enter Student ID (eg. S000001): Change to : 
+Enter Group ID (eg. G0001) : [34mMessage: Student is already in tutorial group G0001.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Change Tutorial Group For Student ::
+
+Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : [34mMessage: Tutorial Group not found.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Set New Capacity ::
+
+Enter Programme ID (eg. RDS) : 
+Group List : 
+==============================================================================================
+| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
+==============================================================================================
+| G0001    | 24         | No Group Representative        | 4                    | RDS        |
+| G0005    | 1          | No Group Representative        | 0                    | RDS        |
+==============================================================================================
+Enter Group ID (eg. G0001) : Enter new capacity: [34mMessage: Capacity cannot be below the 4 enrolled student(s).[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Show Tutorial Group List ::
+
+*Sorted by registered date*
+[1]List all groups
+[2]List groups by programme
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: All Tutorial Group ::
+
+==============================================================================================
+| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
+==============================================================================================
+| G0001    | 24         | No Group Representative        | 4                    | RDS        |
+| G0002    | 24         | No Group Representative        | 1                    | RSW        |
+| G0003    | 24         | No Group Representative        | 0                    | REE        |
+| G0004    | 24         | No Group Representative        | 0                    | RME        |
+| G0005    | 1          | No Group Representative        | 0                    | RDS        |
+==============================================================================================
+[34mMessage: Press any key to continue...[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Show Tutorial Group List ::
+
+*Sorted by registered date*
+[1]List all groups
+[2]List groups by programme
+[Else]Exit
+Enter your selection: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Representative ::
+
+ 1. Add Representative                             2. Change Representative
+ 3. Remove Representative                          4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Assign Group Representative ::
+
+Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : 
+Student List : 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registered at        |
+=========================================================================
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
+| Kong Jia Le          | S000007    | RDS        | 2024-03-06           |
+=========================================================================
+Enter Student ID (eg. S000001): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Sarah Lee             |
+| Email                   : sarahlee123@gmail...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 3.9                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000011               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+Sarah Lee will be assigned as group representative of G0001
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m[34mMessage: 
+Group representative of G0001 is assigned successfully. [0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Representative ::
+
+ 1. Add Representative                             2. Change Representative
+ 3. Remove Representative                          4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Remove Student From Tutorial Group ::
+
+Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Student List : 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registered at        |
+=========================================================================
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
+| Kong Jia Le          | S000007    | RDS        | 2024-03-06           |
+=========================================================================
+Enter Student ID (eg. S000001):                [Student Information]
+|=================================================\
+| Name                    : Sarah Lee             |
+| Email                   : sarahlee123@gmail...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 3.9                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000011               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+Sarah Lee will be removed from tutorial group G0001
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0mStudent is removed successfully from tutorial group G0001 Of Programme RDS
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Waiting List Queue Management ::
+
+ 1. Add Students to Waiting List Queue             2. View Waiting List Queue
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Add Students To Waiting List Queue ::
+
+Enter Programme ID (eg. RDS) :                [Student Information]
+|=================================================\
+| Name                    : Sarah Lee             |
+| Email                   : sarahlee123@gmail...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 3.9                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000011               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+Sarah Lee will be added to waiting list queue.
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0mStudent added to waiting list.
+Continue? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Waiting List Queue Management ::
+
+ 1. Add Students to Waiting List Queue             2. View Waiting List Queue
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Remove Tutorial Group ::
+
+Enter Programme ID (eg. RDS) : 
+Group List : 
+==============================================================================================
+| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
+==============================================================================================
+| G0001    | 24         | No Group Representative        | 3                    | RDS        |
+| G0005    | 1          | No Group Representative        | 0                    | RDS        |
+==============================================================================================
+Enter Group ID (eg. G0001) : 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+             Tutorial Group Information
+/----------------------------------------------------\
+| Group ID                : G0001                    |
+| Capacity                : 24                       |
+| Group Representative    : No Group Representative  |
+| Students Enrolled       : 3                        |
+| Program                 : RDS                      |
+\----------------------------------------------------/
+Tutorial Group G0001 will be removed
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0mTutorial Group G0001 is removed successfully. 
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Show Tutorial Group List ::
+
+*Sorted by registered date*
+[1]List all groups
+[2]List groups by programme
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: All Tutorial Group ::
+
+==============================================================================================
+| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
+==============================================================================================
+| G0002    | 24         | No Group Representative        | 1                    | RSW        |
+| G0003    | 24         | No Group Representative        | 0                    | REE        |
+| G0004    | 24         | No Group Representative        | 0                    | RME        |
+| G0005    | 1          | No Group Representative        | 0                    | RDS        |
+==============================================================================================
+[34mMessage: Press any key to continue...[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Show Tutorial Group List ::
+
+*Sorted by registered date*
+[1]List all groups
+[2]List groups by programme
+[Else]Exit
+Enter your selection: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Waiting List Queue Management ::
+
+ 1. Add Students to Waiting List Queue             2. View Waiting List Queue
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Add Students To Waiting List Queue ::
+
+Enter Programme ID (eg. RDS) :                [Student Information]
+|=================================================\
+| Name                    : Emily Wong            |
+| Email                   : emilywong123@gmai...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000001               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+Emily Wong will be added to waiting list queue.
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0mStudent added to waiting list.
+Continue? (Y/Else):                [Student Information]
+|=================================================\
+| Name                    : Chan Wei Xin          |
+| Email                   : chanwx123@gmail.com   |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.7                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000002               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+Chan Wei Xin will be added to waiting list queue.
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0mStudent added to waiting list.
+Continue? (Y/Else):                [Student Information]
+|=================================================\
+| Name                    : Kong Jia Le           |
+| Email                   : kongjl123@gmail.com   |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.5                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000007               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+Kong Jia Le will be added to waiting list queue.
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0mStudent added to waiting list.
+Continue? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Waiting List Queue Management ::
+
+ 1. Add Students to Waiting List Queue             2. View Waiting List Queue
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: View Waiting List Queue ::
+
+Enter Programme ID (eg. RDS) : Waiting list queue: 4
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Waiting List Queue Management ::
+
+ 1. Add Students to Waiting List Queue             2. View Waiting List Queue
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m

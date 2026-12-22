@@ -6,11 +6,15 @@ g0001
 6
 1
 rds
-y
-y
 n
 y
 n
+1
+rds
+y
+y
+1
+rds
 2
 rds
 2
@@ -25,8 +29,7 @@ y
 y
 y
 y
-1
-rds
+n
 3
 1
 rds
@@ -64,7 +67,6 @@ rds
 g0001
 s000001
 g0001
-y
 3
 rds
 g0001

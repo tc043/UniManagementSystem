@@ -77,7 +77,12 @@ public class TutorialGroupStudentManagement {
                                 = selectedProgramme.getWaitingListQueue()
                                         .peek();
                         
-                        if (studentToAdd != null) {
+                        if (studentToAdd != null
+                                && selectedGroup.getEnrolledStudents().size()
+                                >= selectedGroup.getCapacity()) {
+                            UI.message("Out of capacity. ");
+                            break;
+                        } else if (studentToAdd != null) {
                             
                             if (UI.confirmUI(studentToAdd.details()
                                     + studentToAdd.getName()
@@ -97,7 +102,7 @@ public class TutorialGroupStudentManagement {
                                         + "is cancelled.");
                             }
                         } else {
-                            System.out.println("Student not found.");
+                            UI.message("Waiting list queue is empty.");
                             break;
                         }
                     } while (ui.nextStudent());
@@ -137,6 +142,14 @@ public class TutorialGroupStudentManagement {
                         selectedGroup.getEnrolledStudents()
                                 .remove(selectedStudentList
                                         .positionOf(studentToRemove));
+                        if (studentToRemove.equals(
+                                selectedGroup.getGroupRep())) {
+                            selectedGroup.setGroupRep(null);
+                        }
+                        // The student can be queued again.
+                        waitingListHistory.remove(
+                                waitingListHistory.positionOf(
+                                        studentToRemove));
                         System.out.println("Student is removed successfully "
                                 + "from tutorial group "
                                 + selectedGroup.getGroupId()
@@ -179,7 +192,10 @@ public class TutorialGroupStudentManagement {
                                     selectedProgramme.getProgrammeId(),
                                     selectedProgramme
                                             .getTutorialGroupList());
-                    if (selectedGroup2 != null) {
+                    if (selectedGroup2 == selectedGroup1) {
+                        UI.message("Student is already in tutorial group "
+                                + selectedGroup1.getGroupId() + ".");
+                    } else if (selectedGroup2 != null) {
                         if (selectedGroup2.getEnrolledStudents().size()
                                 < selectedGroup2.getCapacity()) {
                             
@@ -194,6 +210,15 @@ public class TutorialGroupStudentManagement {
                                         .remove(selectedStudentList
                                                 .positionOf(
                                                         studentToChange));
+                                if (studentToChange.equals(
+                                        selectedGroup1.getGroupRep())) {
+                                    selectedGroup1.setGroupRep(null);
+                                }
+                                System.out.println("Student is changed "
+                                        + "successfully to tutorial group "
+                                        + selectedGroup2.getGroupId()
+                                        + " Of Programme "
+                                        + selectedProgramme.getProgrammeId());
                             } else {
                                 UI.message("Changing tutorial groups for "
                                         + "student is cancelled.");
@@ -208,6 +233,7 @@ public class TutorialGroupStudentManagement {
                     UI.message("Student not found.");
                 }
             } else {
+                UI.message("Tutorial Group not found.");
             }
         } else {
             UI.message("Programme not found.");
@@ -338,7 +364,7 @@ public class TutorialGroupStudentManagement {
                             UI.message(" No Students are in the queue.");
                         }
                     } else {
-                        UI.message("Programme Not Found.F");
+                        UI.message("Programme not found.");
                     }
                     
                 }

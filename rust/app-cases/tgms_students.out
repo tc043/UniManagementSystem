@@ -74,35 +74,52 @@ Enter your option:
 
 Enter Programme ID (eg. RDS) :                [Student Information]
 |=================================================\
-| Name                    : Emily Wong            |
-| Email                   : emilywong123@gmai...  |
+| Name                    : Kong Jia Le           |
+| Email                   : kongjl123@gmail.com   |
 | Chosen Program          : RDS                   |
-| Registration Date       : 03-03-2024            |
-| Gender                  : F                     |
-| High School Result      : 4.0                   |
-| Registration Fee Payment: Unpaid                |
-| Student ID              : S000001               |
-| Tuition Fee             : $2634.00              |
-| Tuition Fee Payment     : Unpaid                |
+| Registration Date       : 06-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.5                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000007               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
 \=================================================|
-Emily Wong will be added to waiting list queue.
+Kong Jia Le will be added to waiting list queue.
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action cancelled.[0m               [Student Information]
+|=================================================\
+| Name                    : Sarah Lee             |
+| Email                   : sarahlee123@gmail...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 3.9                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000011               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+Sarah Lee will be added to waiting list queue.
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 [0mStudent added to waiting list.
-Continue? (Y/Else):                [Student Information]
-|=================================================\
-| Name                    : Chan Wei Xin          |
-| Email                   : chanwx123@gmail.com   |
-| Chosen Program          : RDS                   |
-| Registration Date       : 03-03-2024            |
-| Gender                  : M                     |
-| High School Result      : 3.7                   |
-| Registration Fee Payment: Paid                  |
-| Student ID              : S000002               |
-| Tuition Fee             : $2634.00              |
-| Tuition Fee Payment     : Unpaid                |
-\=================================================|
-Chan Wei Xin will be added to waiting list queue.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action cancelled.[0m               [Student Information]
+Continue? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Waiting List Queue Management ::
+
+ 1. Add Students to Waiting List Queue             2. View Waiting List Queue
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Add Students To Waiting List Queue ::
+
+Enter Programme ID (eg. RDS) :                [Student Information]
 |=================================================\
 | Name                    : Kong Jia Le           |
 | Email                   : kongjl123@gmail.com   |
@@ -119,6 +136,23 @@ Kong Jia Le will be added to waiting list queue.
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 [0mStudent added to waiting list.
 Continue? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Waiting List Queue Management ::
+
+ 1. Add Students to Waiting List Queue             2. View Waiting List Queue
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Add Students To Waiting List Queue ::
+
+Enter Programme ID (eg. RDS) : [34mMessage: Student Not found.[0m
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -170,7 +204,7 @@ Enter your option:
 
 :: View Waiting List Queue ::
 
-Enter Programme ID (eg. RDS) : [34mMessage: Programme Not Found.F[0m
+Enter Programme ID (eg. RDS) : [34mMessage: Programme not found.[0m
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -259,16 +293,6 @@ Please confirm your action. Proceed? (Y/Else): [34mMessage: Action cancelled.[
  1. Add Students to Waiting List Queue             2. View Waiting List Queue
  3. Exit                                          
 
-Enter your option: [34mMessage: Invalid input, please enter a number.[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Waiting List Queue Management ::
-
- 1. Add Students to Waiting List Queue             2. View Waiting List Queue
- 3. Exit                                          
-
 Enter your option: 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -290,18 +314,18 @@ Enter your option:
 
 Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :                [Student Information]
 |=================================================\
-| Name                    : Emily Wong            |
-| Email                   : emilywong123@gmai...  |
+| Name                    : Sarah Lee             |
+| Email                   : sarahlee123@gmail...  |
 | Chosen Program          : RDS                   |
-| Registration Date       : 03-03-2024            |
+| Registration Date       : 06-03-2024            |
 | Gender                  : F                     |
-| High School Result      : 4.0                   |
+| High School Result      : 3.9                   |
 | Registration Fee Payment: Unpaid                |
-| Student ID              : S000001               |
-| Tuition Fee             : $2634.00              |
-| Tuition Fee Payment     : Unpaid                |
+| Student ID              : S000011               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
 \=================================================|
-Emily Wong will be added to tutorial group G0001
+Sarah Lee will be added to tutorial group G0001
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 [0mStudent added successfully to tutorial group G0001 Of Programme RDS
 Continue? (Y/Else):                [Student Information]
@@ -334,8 +358,7 @@ Please confirm your action. Proceed? (Y/Else): [34mMessage: Adding student to t
 Kong Jia Le will be added to tutorial group G0001
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 [0mStudent added successfully to tutorial group G0001 Of Programme RDS
-Continue? (Y/Else): Student not found.
-
+Continue? (Y/Else): [34mMessage: Waiting list queue is empty.[0m
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -417,7 +440,7 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Student List :
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
 | Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
-| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
 | Kong Jia Le          | S000007    | RDS        | 2024-03-06           |
 =========================================================================
 Enter Student ID (eg. S000001):                [Student Information]
@@ -460,22 +483,24 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Student List :
 | Student Name         | Student ID | Programme  | Registered at        |
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
-| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
 | Kong Jia Le          | S000007    | RDS        | 2024-03-06           |
 =========================================================================
-Enter Student ID (eg. S000001): [34mMessage: Student not found.[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Tutorial Group Student Management ::
-
- 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
- 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
- 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
- 7. Exit                                          
-
-Enter your option: [34mMessage: Invalid input, please enter a number.[0m
+Enter Student ID (eg. S000001):                [Student Information]
+|=================================================\
+| Name                    : Sarah Lee             |
+| Email                   : sarahlee123@gmail...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 3.9                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000011               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+Sarah Lee will be removed from tutorial group G0001
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Removing Student from tutorial group is cancelled.[0m
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -499,7 +524,7 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Student List :
 | Student Name         | Student ID | Programme  | Registered at        |
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
-| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
 | Kong Jia Le          | S000007    | RDS        | 2024-03-06           |
 =========================================================================
 Enter Student ID (eg. S000001): [34mMessage: Student not found.[0m
@@ -522,22 +547,7 @@ Enter your option:
 :: Change Tutorial Group For Student ::
 
 Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Enter Student ID (eg. S000001): Change to : 
-Enter Group ID (eg. G0001) :                [Student Information]
-|=================================================\
-| Name                    : Emily Wong            |
-| Email                   : emilywong123@gmai...  |
-| Chosen Program          : RDS                   |
-| Registration Date       : 03-03-2024            |
-| Gender                  : F                     |
-| High School Result      : 4.0                   |
-| Registration Fee Payment: Unpaid                |
-| Student ID              : S000001               |
-| Tuition Fee             : $2634.00              |
-| Tuition Fee Payment     : Unpaid                |
-\=================================================|
-Emily Wong will be changed from tutorial group G0001 to G0001
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
-[0m
+Enter Group ID (eg. G0001) : [34mMessage: Student is already in tutorial group G0001.[0m
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -576,7 +586,7 @@ Enter your option:
 
 :: Change Tutorial Group For Student ::
 
-Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : 
+Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : [34mMessage: Tutorial Group not found.[0m
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -619,8 +629,8 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Student List :
 | Student Name         | Student ID | Programme  | Registered at        |
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
 | Kong Jia Le          | S000007    | RDS        | 2024-03-06           |
-| Emily Wong           | S000001    | RDS        | 2024-03-03           |
 =========================================================================
 [34mMessage: Press any key to continue...[0m
 
@@ -791,7 +801,7 @@ Enter your option:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-+------------------------- Tutorial Group Summary Report -------------------------+
++-------------------------- Student Waiting List Report --------------------------+
 
 Total Of Students In Waiting List Queue :
 

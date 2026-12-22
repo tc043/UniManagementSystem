@@ -395,7 +395,7 @@ Enter your option:
 
 :: Remove Group Representative ::
 
-Enter Programme ID (eg. RDS) : 
+Enter Programme ID (eg. RDS) : [34mMessage: Programme not found.[0m
 
 ----------------------------------------------------------------------------------------------------------------------
 

@@ -22,12 +22,16 @@ public class TutorialGroupAdministration {
             = new TutorialGroupAdministrationUI();
     private final DoublyLinkedList<TutorialGroup> tutorialGroupList;
     private final DoublyLinkedList<Programme> programmeList;
+    private final DoublyLinkedList<Student> waitingListHistory;
+    private static final int MAX_GROUPS_TO_ADD = 100;
 
     public TutorialGroupAdministration(
             DoublyLinkedList<TutorialGroup> tutorialGroupList,
-            DoublyLinkedList<Programme> programmeList) {
+            DoublyLinkedList<Programme> programmeList,
+            DoublyLinkedList<Student> waitingListHistory) {
         this.tutorialGroupList = tutorialGroupList;
         this.programmeList = programmeList;
+        this.waitingListHistory = waitingListHistory;
     }
 
     public void run() {
@@ -73,28 +77,25 @@ public class TutorialGroupAdministration {
 
         if (programme != null) {
             int noOfGroupToAdd = ui.inputGroupToAdd();
-            DoublyLinkedList<TutorialGroup> newGroups
-                    = new DoublyLinkedList<>();
-            for (int i = 0; i < noOfGroupToAdd; i++) {
-                TutorialGroup group
-                        = new TutorialGroup(
-                                programme.getProgrammeId());
-                newGroups.add(group);
-            }
-            if (newGroups.isEmpty()) {
-                UI.message("invalid new group(s).");
+            if (noOfGroupToAdd < 1 || noOfGroupToAdd > MAX_GROUPS_TO_ADD) {
+                UI.message("Number of groups must be from 1 to "
+                        + MAX_GROUPS_TO_ADD + ".");
             } else {
                 UI.nextSlide();
-                if (UI.confirmUI(newGroups.size()
+                if (UI.confirmUI(noOfGroupToAdd
                         + " new tutorial group(s) will be created.")) {
-                    for (TutorialGroup newGroup : newGroups) {
+                    // Groups are made only now, so a cancel uses up no IDs.
+                    for (int i = 0; i < noOfGroupToAdd; i++) {
+                        TutorialGroup newGroup
+                                = new TutorialGroup(
+                                        programme.getProgrammeId());
                         programme.getTutorialGroupList().add(newGroup);
                         tutorialGroupList.add(newGroup);
                     }
-                    System.out.println(newGroups.size()
+                    System.out.println(noOfGroupToAdd
                             + " Tutorial group(s) created successfully.");
                 } else {
-                    UI.message("Programme not found.");
+                    UI.message("Group creation cancelled.");
                     UI.nextSlide();
                 }
 
@@ -127,6 +128,12 @@ public class TutorialGroupAdministration {
                         tutorialGroupList.remove(
                                 tutorialGroupList.positionOf(
                                         groupToRemove));
+                        // Its students can be queued again.
+                        for (Student student
+                                : groupToRemove.getEnrolledStudents()) {
+                            waitingListHistory.remove(
+                                    waitingListHistory.positionOf(student));
+                        }
                         System.out.println("Tutorial Group "
                                 + groupToRemove.getGroupId()
                                 + " is removed successfully. ");
@@ -139,6 +146,8 @@ public class TutorialGroupAdministration {
             } else {
                 UI.message("No group in the List.");
             }
+        } else {
+            UI.message("Programme not found.");
         }
     }
 
@@ -242,7 +251,12 @@ public class TutorialGroupAdministration {
                                 groupList);
                 if (groupToCustomize != null) {
                     int newCapacity = ui.enterNewCapacity();
-                    if (newCapacity != 0) {
+                    int enrolledCount
+                            = groupToCustomize.getEnrolledStudents().size();
+                    if (newCapacity != 0 && newCapacity < enrolledCount) {
+                        UI.message("Capacity cannot be below the "
+                                + enrolledCount + " enrolled student(s).");
+                    } else if (newCapacity != 0) {
                         UI.nextSlide();
                         if (UI.confirmUI(groupToCustomize.details()
                                 + "The capacity of tutorial Group "
@@ -265,6 +279,8 @@ public class TutorialGroupAdministration {
             } else {
                 UI.message("No group in the List.");
             }
+        } else {
+            UI.message("Programme not found.");
         }
     }
 
@@ -325,6 +341,8 @@ public class TutorialGroupAdministration {
             } else {
                 UI.message("No group in the List.");
             }
+        } else {
+            UI.message("Programme not found.");
         }
     }
 
@@ -365,6 +383,8 @@ public class TutorialGroupAdministration {
             } else {
                 UI.message("No group in the List.");
             }
+        } else {
+            UI.message("Programme not found.");
         }
     }
 
@@ -423,6 +443,8 @@ public class TutorialGroupAdministration {
             } else {
                 UI.message("No group in the List.");
             }
+        } else {
+            UI.message("Programme not found.");
         }
     }
 

@@ -49,6 +49,12 @@ public class Tester {
         TutGroupInitializer initialTutGroup = new TutGroupInitializer();
         DoublyLinkedList<TutorialGroup> tutorialGroupList = initialTutGroup.initializeTutGroup(programmeList, studentList);
         DoublyLinkedList<Student> waitingListHistory = new DoublyLinkedList<>();
+        // The seeded group members are placed already, so they cannot be queued again.
+        for (TutorialGroup group : tutorialGroupList) {
+            for (Student student : group.getEnrolledStudents()) {
+                waitingListHistory.add(student);
+            }
+        }
 
         // Chan Wei Xin
         TutorInitializer initialTutor = new TutorInitializer();
