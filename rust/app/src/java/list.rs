@@ -314,6 +314,15 @@ impl<T: JObj> DList<T> {
         }
     }
 
+    /// `clear()`.
+    pub fn clear(&self) {
+        let mut l = self.0.borrow_mut();
+        l.nodes.clear();
+        l.head = None;
+        l.tail = None;
+        l.size = 0;
+    }
+
     /// `size()`.
     pub fn size(&self) -> i32 {
         self.0.borrow().size

@@ -560,7 +560,7 @@ Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else):
 | Name                    : ZED KOH               |
 | Email                   : zed@k.com             |
 | Chosen Program          : RDS                   |
-| Registration Date       : 15-12-2026            |
+| Registration Date       : 22-12-2026            |
 | Gender                  : M                     |
 | High School Result      : 3.1                   |
 | Registration Fee Payment: Paid                  |
@@ -577,7 +577,7 @@ Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 | Name                    : ZED KOH               |
 | Email                   : zed@k.com             |
 | Chosen Program          : RDS                   |
-| Registration Date       : 15-12-2026            |
+| Registration Date       : 22-12-2026            |
 | Gender                  : M                     |
 | High School Result      : 3.1                   |
 | Registration Fee Payment: Paid                  |
@@ -655,7 +655,7 @@ All Students:
 | Mary Ng              | S000016    | RDS        | 2024-03-09           |
 | John Tay             | S000017    | REE        | 2024-03-10           |
 | Steven Chew          | S000018    | RSW        | 2024-03-10           |
-| ZED KOH              | S000024    | RDS        | 2026-12-15           |
+| ZED KOH              | S000024    | RDS        | 2026-12-22           |
 =========================================================================
 *Sorted by registered date*
 [1]All

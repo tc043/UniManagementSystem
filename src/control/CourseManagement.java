@@ -6,7 +6,7 @@ import entity.Course;
 import entity.Faculty;
 import entity.Programme;
 import entity.ProgrammeCourseAssociation;
-import java.util.Scanner;
+import utility.Input;
 import utility.UI;
 
 /**
@@ -19,10 +19,11 @@ public class CourseManagement {
     private final DoublyLinkedList<Course> courseList;
     private final DoublyLinkedList<String> courseMaterialList;
     private final Faculty faculty;
-    private static final Scanner scanner = new Scanner(System.in);
     private static final String[] MATERIAL_OPTIONS = {"Lecture Notes", "Lecture Slides", "Tutorial Slides", "Tutorial Questions", "Practical Notes", "Practical Questions"};
+    private final CodeReferences references;
 
-    public CourseManagement(Faculty faculty) {
+    public CourseManagement(Faculty faculty, CodeReferences references) {
+        this.references = references;
         this.faculty = faculty;
         this.courseList = faculty.getCourseList();
         this.courseMaterialList = faculty.getCourseMaterialList();
@@ -59,7 +60,7 @@ public class CourseManagement {
         do {
             UI.nextSlide();
             System.out.println("Enter Course Code (Format: XXXX1234): ");
-            courseCode = scanner.nextLine().toUpperCase();
+            courseCode = Input.nextLine().toUpperCase();
             validCourseCodeFormat = courseCode.matches("[A-Z]{4}\\d{4}");
             if (!validCourseCodeFormat) {
                 UI.message("Course Code must be in the format of 4 letters with 4 digits without spaces.");
@@ -76,7 +77,7 @@ public class CourseManagement {
         String courseName;
         do {
             System.out.println("Enter Course Name: ");
-            courseName = scanner.nextLine().toUpperCase();
+            courseName = Input.nextLine().toUpperCase();
             if (courseName.isEmpty()) {
                 UI.message("Course Name cannot be empty.");
             }
@@ -85,7 +86,7 @@ public class CourseManagement {
         String courseType;
         do {
             System.out.println("Enter Course Type (Main, Elective, Repeat): ");
-            courseType = scanner.nextLine().toUpperCase();
+            courseType = Input.nextLine().toUpperCase();
             if (!courseType.equals("MAIN") && !courseType.equals("ELECTIVE") && !courseType.equals("REPEAT")) {
                 UI.message("Course Type must be either 'Main' or 'Elective'or 'Repeat'.");
             }
@@ -94,7 +95,7 @@ public class CourseManagement {
         double price;
         while (true) {
             System.out.println("Enter Price(RM): ");
-            price = parsePrice(scanner.nextLine());
+            price = parsePrice(Input.nextLine());
             if (price >= 0) {
                 break;
             }
@@ -104,7 +105,7 @@ public class CourseManagement {
         int creditHour;
         while (true) {
             System.out.println("Enter Credit Hour(s): ");
-            creditHour = parseCreditHour(scanner.nextLine());
+            creditHour = parseCreditHour(Input.nextLine());
             if (creditHour > 0) {
                 break;
             }
@@ -115,7 +116,7 @@ public class CourseManagement {
 
         UI.nextSlide();
         System.out.println("Are you sure you want to save this course? (Yes/No)");
-        String confirm = scanner.nextLine();
+        String confirm = Input.nextLine();
         if (confirm.equalsIgnoreCase("yes")) {
             courseList.add(newCourse);
             UI.message("Course added to list.");
@@ -134,7 +135,7 @@ public class CourseManagement {
         displayCourseList();
 
         System.out.println("Enter the Course Code to remove:");
-        String courseIdToRemove = scanner.nextLine().toUpperCase();
+        String courseIdToRemove = Input.nextLine().toUpperCase();
 
         int courseIndexToRemove = -1;
         for (int i = 0; i < courseList.size(); i++) {
@@ -152,7 +153,7 @@ public class CourseManagement {
         Course courseToRemove = courseList.get(courseIndexToRemove);
         UI.nextSlide();
         System.out.println("Are you sure you want to remove the course " + courseToRemove.getCourseCode() + " - " + courseToRemove.getCourseName() + "? (Yes/No)");
-        String confirm = scanner.nextLine();
+        String confirm = Input.nextLine();
         if (confirm.equalsIgnoreCase("yes")) {
             courseList.remove(courseIndexToRemove);
             for (int i = 0; i < faculty.getProgrammeCourseList().size(); i++) {
@@ -184,7 +185,7 @@ public class CourseManagement {
         displayCourseList();
 
         System.out.print("Enter the Course Code of the course to edit: ");
-        String courseCodeToEdit = scanner.nextLine().toUpperCase();
+        String courseCodeToEdit = Input.nextLine().toUpperCase();
 
         Course courseToEdit = null;
         for (int i = 0; i < courseList.size(); i++) {
@@ -205,7 +206,7 @@ public class CourseManagement {
         boolean validCourseIdFormat;
         do {
             System.out.print("Enter new course code (current: " + courseToEdit.getCourseCode() + "): ");
-            newCourseCode = scanner.nextLine().trim().toUpperCase();
+            newCourseCode = Input.nextLine().trim().toUpperCase();
             validCourseIdFormat = newCourseCode.matches("[A-Z]{4}\\d{4}");
             if (!validCourseIdFormat) {
                 UI.message("Course Code must be in the format of 4 letters followed by 4 digits without spaces. \n");
@@ -227,7 +228,7 @@ public class CourseManagement {
         String newCourseName;
         do {
             System.out.print("Enter new course name (current: " + courseToEdit.getCourseName() + "): ");
-            newCourseName = scanner.nextLine().toUpperCase();
+            newCourseName = Input.nextLine().toUpperCase();
             if (newCourseName.isEmpty()) {
                 UI.message("Course Name cannot be empty.\n");
             }
@@ -236,7 +237,7 @@ public class CourseManagement {
         String newCourseType;
         do {
             System.out.print("Enter new course type (current: " + courseToEdit.getCourseType() + "): ");
-            newCourseType = scanner.nextLine().toUpperCase();
+            newCourseType = Input.nextLine().toUpperCase();
             if (!newCourseType.equals("MAIN") && !newCourseType.equals("ELECTIVE") && !newCourseType.equals("REPEAT")) {
                 UI.message("Course Type must be either 'Main' or 'Elective' or 'Repeat'.\n");
             }
@@ -245,7 +246,7 @@ public class CourseManagement {
         double newPrice;
         while (true) {
             System.out.print("Enter new fee (current: " + courseToEdit.getPrice() + "): ");
-            newPrice = parsePrice(scanner.nextLine());
+            newPrice = parsePrice(Input.nextLine());
             if (newPrice >= 0) {
                 break;
             }
@@ -255,7 +256,7 @@ public class CourseManagement {
         int newCreditHour;
         while (true) {
             System.out.print("Enter new credit hour (current: " + courseToEdit.getCreditHour() + "): ");
-            newCreditHour = parseCreditHour(scanner.nextLine());
+            newCreditHour = parseCreditHour(Input.nextLine());
             if (newCreditHour > 0) {
                 break;
             }
@@ -264,7 +265,7 @@ public class CourseManagement {
 
         UI.nextSlide();
         System.out.println("Are you sure you want to save changes? (Yes/No)");
-        String confirm = scanner.nextLine();
+        String confirm = Input.nextLine();
         if (confirm.equalsIgnoreCase("yes")) {
             courseToEdit.setCourseCode(newCourseCode);
             courseToEdit.setCourseName(newCourseName);
@@ -283,6 +284,7 @@ public class CourseManagement {
                     courseMaterialList.set(i, newCourseCode + material.substring(courseCodeToEdit.length()));
                 }
             }
+            references.renameCourse(courseCodeToEdit, newCourseCode);
 
             UI.message("Course details updated successfully.");
         } else {
@@ -340,7 +342,7 @@ public class CourseManagement {
         displayCourseList();
 
         System.out.println("Enter the Course Code to add materials:");
-        String courseId = scanner.nextLine().toUpperCase();
+        String courseId = Input.nextLine().toUpperCase();
 
         Course selectedCourse = null;
         for (Course course : courseList) {
@@ -363,7 +365,7 @@ public class CourseManagement {
 
         while (true) {
             System.out.println("Enter the number of the material to add:");
-            String input = scanner.nextLine().toUpperCase();
+            String input = Input.nextLine().toUpperCase();
             if ("DONE".equalsIgnoreCase(input)) {
                 break;
             }
@@ -406,7 +408,7 @@ public class CourseManagement {
         displayCourseList();
 
         System.out.println("Enter the Course ID to remove materials from:");
-        String courseId = scanner.nextLine().toUpperCase();
+        String courseId = Input.nextLine().toUpperCase();
         boolean found = false;
 
         DoublyLinkedList<Integer> toRemoveIndices = new DoublyLinkedList<>();
@@ -425,7 +427,7 @@ public class CourseManagement {
         }
 
         System.out.println("Enter the number of the material to remove (or type 'cancel' to exit):");
-        String input = scanner.nextLine().toUpperCase();
+        String input = Input.nextLine().toUpperCase();
         if ("CANCEL".equalsIgnoreCase(input)) {
             UI.message("Removal cancelled.");
             return;

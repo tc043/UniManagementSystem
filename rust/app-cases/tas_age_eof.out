@@ -60,3 +60,16 @@ Enter your option: Enter tutor age:
  7. Exit                                          
 
 Enter your option: [34mMessage: Invalid input, please enter a number.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management | Filter Tutor ::
+
+ 1. Display all tutor details                      2. Filter by tutor id
+ 3. Filter by tutor name                           4. Filter by tutor age
+ 5. Filter by tutor gender                         6. Filter by tutor education level
+ 7. Exit                                          
+
+Enter your option: 
+End of input.

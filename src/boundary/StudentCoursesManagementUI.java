@@ -8,7 +8,7 @@ import adt.DoublyLinkedList;
 import entity.Filter;
 import entity.Student;
 import entity.StudentCourseAssociation;
-import java.util.Scanner;
+import utility.Input;
 import utility.Menu;
 import utility.UI;
 
@@ -19,10 +19,8 @@ import utility.UI;
 public class StudentCoursesManagementUI {
 
     private final Menu menu = new Menu("Student Registration Management | Student Courses Management");
-    Scanner scanner;
 
     public StudentCoursesManagementUI() {
-        scanner = new Scanner(System.in);
         menu.add("Course(s) Application"); // select student show course list under thier programme and 
         menu.add("Remove Student Course(s)");
         menu.add("Search Student Registered Course(s)");
@@ -32,11 +30,10 @@ public class StudentCoursesManagementUI {
     }
 
     public Student getStudent(DoublyLinkedList<Student> studentList) {
-        scanner = new Scanner(System.in);
         Student s = null;
         // search student by id
         System.out.print("Enter student ID: ");
-        String studentId = scanner.nextLine().trim().toUpperCase();
+        String studentId = Input.nextLine().trim().toUpperCase();
         if (!studentList.isEmpty()) {
             for (Student e : studentList) {
                 if (e.getStudentId().equals(studentId)) {
@@ -74,11 +71,15 @@ public class StudentCoursesManagementUI {
 
     public int getNumberOfECourses(DoublyLinkedList<String> electiveCourses) {
         System.out.print("Enter the number of elective courses you want to select: ");
-        while (!scanner.hasNextInt()) {
-            UI.message("Please enter a valid number.");
-            scanner.next();
+        int numCourses;
+        while (true) {
+            try {
+                numCourses = Integer.parseInt(Input.nextLine().trim());
+                break;
+            } catch (NumberFormatException e) {
+                UI.message("Please enter a valid number.");
+            }
         }
-        int numCourses = scanner.nextInt();
         if (numCourses <= 0 || numCourses > electiveCourses.size()) {
             System.out.println("Please enter a number between 1 and " + electiveCourses.size() + ".");
         }
@@ -87,7 +88,7 @@ public class StudentCoursesManagementUI {
 
     public void selectECourses(DoublyLinkedList<String> electiveCourses, DoublyLinkedList<String> selectedCourses) {
         System.out.print("Enter course code: ");
-        String courseCode = scanner.next().trim().toUpperCase();
+        String courseCode = Input.nextLine().trim().toUpperCase();
         while (!electiveCourses.contains(courseCode) || selectedCourses.contains(courseCode + " elective")) {
             if (!electiveCourses.contains(courseCode)) {
                 System.out.println("Invalid course code. Please select from the available elective courses.");
@@ -95,7 +96,7 @@ public class StudentCoursesManagementUI {
                 System.out.println("You have already selected this course. Please select another one.");
             }
             System.out.print("Enter course code: ");
-            courseCode = scanner.next().trim().toUpperCase();
+            courseCode = Input.nextLine().trim().toUpperCase();
         }
         selectedCourses.add(courseCode + " elective");
     }
@@ -139,7 +140,7 @@ public class StudentCoursesManagementUI {
 
     public String selectCoursesToRemove(DoublyLinkedList<StudentCourseAssociation> enrolledCourses) {
         System.out.print("Enter the course code to remove (0 to remove all): ");
-        String option = scanner.nextLine().trim().toUpperCase();
+        String option = Input.nextLine().trim().toUpperCase();
         for (StudentCourseAssociation e : enrolledCourses) {
             if (e.getCourseCode().equals(option)) {
                 return option;
@@ -159,7 +160,7 @@ public class StudentCoursesManagementUI {
 
     public boolean confirmRemoval() {
         System.out.print("Confirm removal? (Y/Else): ");
-        String input = scanner.next().trim().toUpperCase();
+        String input = Input.nextLine().trim().toUpperCase();
         return input.equals("Y");
     }
 
@@ -171,18 +172,30 @@ public class StudentCoursesManagementUI {
         }
     }
 
+    /** A fee of 0 or more, 0 for "-", or -1 for anything else. */
+    private static double parseFee(String input) {
+        if (input.equals("-")) {
+            return 0;
+        }
+        try {
+            double fee = Double.parseDouble(input);
+            return Double.isFinite(fee) && fee >= 0 ? fee : -1;
+        } catch (NumberFormatException e) {
+            return -1;
+        }
+    }
+
     public Filter getFilter() {
         DoublyLinkedList<String> programmeFilter = new DoublyLinkedList<>();
         double minFeeFilter;
         double maxFeeFilter;
         String paymentStatusFilter;
         DoublyLinkedList<String> courseFilter = new DoublyLinkedList<>();
-        scanner = new Scanner(System.in);
 
         System.out.println("Set Filters or Criteria: ");
         while (true) {
             System.out.print("Enter programme code (or 0 to finish): ");
-            String programmeCode = scanner.next().trim().toUpperCase();
+            String programmeCode = Input.nextLine().trim().toUpperCase();
             if (programmeCode.equals("0")) {
                 break;
             }
@@ -191,34 +204,29 @@ public class StudentCoursesManagementUI {
 
         while (true) {
             System.out.print("Enter minimum fee (or 0/- for no minimum): ");
-            if (scanner.hasNextDouble()) {
-                minFeeFilter = scanner.nextDouble();
+            minFeeFilter = parseFee(Input.nextLine().trim());
+            if (minFeeFilter >= 0) {
                 break;
-            } else {
-                UI.message("Invalid input, please enter a valid number for minimum fee.");
-                scanner.next();
             }
+            UI.message("Invalid input, please enter a valid number for minimum fee.");
         }
 
         while (true) {
             System.out.print("Enter maximum fee (or 0/- for no maximum): ");
-            if (scanner.hasNextDouble()) {
-                maxFeeFilter = scanner.nextDouble();
+            maxFeeFilter = parseFee(Input.nextLine().trim());
+            if (maxFeeFilter >= 0) {
                 break;
-            } else {
-                UI.message("Invalid input, please enter a valid number for maximum fee.");
-                scanner.next();
             }
+            UI.message("Invalid input, please enter a valid number for maximum fee.");
         }
-        
-        scanner = new Scanner(System.in);
-        System.out.print("Enter payment status ([1]paid, [2]unpaid, [Else]no filter): ");
-        paymentStatusFilter = scanner.next().toLowerCase().trim();
 
-        System.out.print("Enter course codes (separated by commas, no spaces) to filter: ");
-        String[] courses = scanner.next().trim().toUpperCase().split(",");
+        System.out.print("Enter payment status ([1]paid, [2]unpaid, [Else]no filter): ");
+        paymentStatusFilter = Input.nextLine().toLowerCase().trim();
+
+        System.out.print("Enter course codes (separated by commas) to filter: ");
+        String[] courses = Input.nextLine().trim().toUpperCase().split(",");
         for (String s : courses) {
-            courseFilter.add(s);
+            courseFilter.add(s.trim());
         }
 
         return new Filter(programmeFilter, minFeeFilter, maxFeeFilter, paymentStatusFilter, courseFilter);

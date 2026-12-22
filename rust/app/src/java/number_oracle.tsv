@@ -1,27 +1,15 @@
 parseInt	0	0
 parseDouble	0	0.0
-nextInt	0	int 0
-nextDouble	0	double 0.0
 parseInt	7	7
 parseDouble	7	7.0
-nextInt	7	int 7
-nextDouble	7	double 7.0
 parseInt	+5	5
 parseDouble	+5	5.0
-nextInt	+5	int 5
-nextDouble	+5	double 5.0
 parseInt	-0	0
 parseDouble	-0	-0.0
-nextInt	-0	int 0
-nextDouble	-0	double -0.0
 parseInt	007	7
 parseDouble	007	7.0
-nextInt	007	int 7
-nextDouble	007	double 7.0
 parseInt	-12	-12
 parseDouble	-12	-12.0
-nextInt	-12	int -12
-nextDouble	-12	double -12.0
 parseInt	 5	java.lang.NumberFormatException: For input string: " 5"
 parseDouble	 5	5.0
 parseInt	5 	java.lang.NumberFormatException: For input string: "5 "
@@ -30,462 +18,234 @@ parseInt		java.lang.NumberFormatException: For input string: ""
 parseDouble		java.lang.NumberFormatException: empty String
 parseInt	-	java.lang.NumberFormatException: For input string: "-"
 parseDouble	-	java.lang.NumberFormatException: For input string: "-"
-nextInt	-	no java.util.InputMismatchException
-nextDouble	-	no java.util.InputMismatchException
 parseInt	+	java.lang.NumberFormatException: For input string: "+"
 parseDouble	+	java.lang.NumberFormatException: For input string: "+"
-nextInt	+	no java.util.InputMismatchException
-nextDouble	+	no java.util.InputMismatchException
 parseInt	2147483647	2147483647
 parseDouble	2147483647	2.147483647E9
-nextInt	2147483647	int 2147483647
-nextDouble	2147483647	double 2.147483647E9
 parseInt	2147483648	java.lang.NumberFormatException: For input string: "2147483648"
 parseDouble	2147483648	2.147483648E9
-nextInt	2147483648	no java.util.InputMismatchException: For input string: "2147483648"
-nextDouble	2147483648	double 2.147483648E9
 parseInt	-2147483648	-2147483648
 parseDouble	-2147483648	-2.147483648E9
-nextInt	-2147483648	int -2147483648
-nextDouble	-2147483648	double -2.147483648E9
 parseInt	-2147483649	java.lang.NumberFormatException: For input string: "-2147483649"
 parseDouble	-2147483649	-2.147483649E9
-nextInt	-2147483649	no java.util.InputMismatchException: For input string: "-2147483649"
-nextDouble	-2147483649	double -2.147483649E9
 parseInt	99999999999	java.lang.NumberFormatException: For input string: "99999999999"
 parseDouble	99999999999	9.9999999999E10
-nextInt	99999999999	no java.util.InputMismatchException: For input string: "99999999999"
-nextDouble	99999999999	double 9.9999999999E10
 parseInt	1,000	java.lang.NumberFormatException: For input string: "1,000"
 parseDouble	1,000	java.lang.NumberFormatException: For input string: "1,000"
-nextInt	1,000	int 1000
-nextDouble	1,000	double 1000.0
 parseInt	1,000,000	java.lang.NumberFormatException: For input string: "1,000,000"
 parseDouble	1,000,000	java.lang.NumberFormatException: For input string: "1,000,000"
-nextInt	1,000,000	int 1000000
-nextDouble	1,000,000	double 1000000.0
 parseInt	0,000	java.lang.NumberFormatException: For input string: "0,000"
 parseDouble	0,000	java.lang.NumberFormatException: For input string: "0,000"
-nextInt	0,000	no java.util.InputMismatchException
-nextDouble	0,000	no java.util.InputMismatchException
 parseInt	1,00	java.lang.NumberFormatException: For input string: "1,00"
 parseDouble	1,00	java.lang.NumberFormatException: For input string: "1,00"
-nextInt	1,00	no java.util.InputMismatchException
-nextDouble	1,00	no java.util.InputMismatchException
 parseInt	12,345	java.lang.NumberFormatException: For input string: "12,345"
 parseDouble	12,345	java.lang.NumberFormatException: For input string: "12,345"
-nextInt	12,345	int 12345
-nextDouble	12,345	double 12345.0
 parseInt	1234,567	java.lang.NumberFormatException: For input string: "1234,567"
 parseDouble	1234,567	java.lang.NumberFormatException: For input string: "1234,567"
-nextInt	1234,567	no java.util.InputMismatchException
-nextDouble	1234,567	no java.util.InputMismatchException
 parseInt	-1,000	java.lang.NumberFormatException: For input string: "-1,000"
 parseDouble	-1,000	java.lang.NumberFormatException: For input string: "-1,000"
-nextInt	-1,000	int -1000
-nextDouble	-1,000	double -1000.0
 parseInt	+1,000	java.lang.NumberFormatException: For input string: "+1,000"
 parseDouble	+1,000	java.lang.NumberFormatException: For input string: "+1,000"
-nextInt	+1,000	int 1000
-nextDouble	+1,000	double 1000.0
 parseInt	,100	java.lang.NumberFormatException: For input string: ",100"
 parseDouble	,100	java.lang.NumberFormatException: For input string: ",100"
-nextInt	,100	no java.util.InputMismatchException
-nextDouble	,100	no java.util.InputMismatchException
 parseInt	1.0	java.lang.NumberFormatException: For input string: "1.0"
 parseDouble	1.0	1.0
-nextInt	1.0	no java.util.InputMismatchException
-nextDouble	1.0	double 1.0
 parseInt	1.	java.lang.NumberFormatException: For input string: "1."
 parseDouble	1.	1.0
-nextInt	1.	no java.util.InputMismatchException
-nextDouble	1.	double 1.0
 parseInt	.5	java.lang.NumberFormatException: For input string: ".5"
 parseDouble	.5	0.5
-nextInt	.5	no java.util.InputMismatchException
-nextDouble	.5	double 0.5
 parseInt	+.5	java.lang.NumberFormatException: For input string: "+.5"
 parseDouble	+.5	0.5
-nextInt	+.5	no java.util.InputMismatchException
-nextDouble	+.5	double 0.5
 parseInt	-.5	java.lang.NumberFormatException: For input string: "-.5"
 parseDouble	-.5	-0.5
-nextInt	-.5	no java.util.InputMismatchException
-nextDouble	-.5	double -0.5
 parseInt	.	java.lang.NumberFormatException: For input string: "."
 parseDouble	.	java.lang.NumberFormatException: For input string: "."
-nextInt	.	no java.util.InputMismatchException
-nextDouble	.	no java.util.InputMismatchException
 parseInt	1e3	java.lang.NumberFormatException: For input string: "1e3"
 parseDouble	1e3	1000.0
-nextInt	1e3	no java.util.InputMismatchException
-nextDouble	1e3	double 1000.0
 parseInt	1E3	java.lang.NumberFormatException: For input string: "1E3"
 parseDouble	1E3	1000.0
-nextInt	1E3	no java.util.InputMismatchException
-nextDouble	1E3	double 1000.0
 parseInt	1e+3	java.lang.NumberFormatException: For input string: "1e+3"
 parseDouble	1e+3	1000.0
-nextInt	1e+3	no java.util.InputMismatchException
-nextDouble	1e+3	double 1000.0
 parseInt	1e-3	java.lang.NumberFormatException: For input string: "1e-3"
 parseDouble	1e-3	0.001
-nextInt	1e-3	no java.util.InputMismatchException
-nextDouble	1e-3	double 0.001
 parseInt	1e	java.lang.NumberFormatException: For input string: "1e"
 parseDouble	1e	java.lang.NumberFormatException: For input string: "1e"
-nextInt	1e	no java.util.InputMismatchException
-nextDouble	1e	no java.util.InputMismatchException
 parseInt	e3	java.lang.NumberFormatException: For input string: "e3"
 parseDouble	e3	java.lang.NumberFormatException: For input string: "e3"
-nextInt	e3	no java.util.InputMismatchException
-nextDouble	e3	no java.util.InputMismatchException
 parseInt	1.5e2	java.lang.NumberFormatException: For input string: "1.5e2"
 parseDouble	1.5e2	150.0
-nextInt	1.5e2	no java.util.InputMismatchException
-nextDouble	1.5e2	double 150.0
 parseInt	1,000.5	java.lang.NumberFormatException: For input string: "1,000.5"
 parseDouble	1,000.5	java.lang.NumberFormatException: For input string: "1,000.5"
-nextInt	1,000.5	no java.util.InputMismatchException
-nextDouble	1,000.5	double 1000.5
 parseInt	1,000e2	java.lang.NumberFormatException: For input string: "1,000e2"
 parseDouble	1,000e2	java.lang.NumberFormatException: For input string: "1,000e2"
-nextInt	1,000e2	no java.util.InputMismatchException
-nextDouble	1,000e2	double 100000.0
 parseInt	NaN	java.lang.NumberFormatException: For input string: "NaN"
 parseDouble	NaN	NaN
-nextInt	NaN	no java.util.InputMismatchException
-nextDouble	NaN	double NaN
 parseInt	-NaN	java.lang.NumberFormatException: For input string: "-NaN"
 parseDouble	-NaN	NaN
-nextInt	-NaN	no java.util.InputMismatchException
-nextDouble	-NaN	double NaN
 parseInt	+NaN	java.lang.NumberFormatException: For input string: "+NaN"
 parseDouble	+NaN	NaN
-nextInt	+NaN	no java.util.InputMismatchException
-nextDouble	+NaN	double NaN
 parseInt	Infinity	java.lang.NumberFormatException: For input string: "Infinity"
 parseDouble	Infinity	Infinity
-nextInt	Infinity	no java.util.InputMismatchException
-nextDouble	Infinity	double Infinity
 parseInt	-Infinity	java.lang.NumberFormatException: For input string: "-Infinity"
 parseDouble	-Infinity	-Infinity
-nextInt	-Infinity	no java.util.InputMismatchException
-nextDouble	-Infinity	double -Infinity
 parseInt	+Infinity	java.lang.NumberFormatException: For input string: "+Infinity"
 parseDouble	+Infinity	Infinity
-nextInt	+Infinity	no java.util.InputMismatchException
-nextDouble	+Infinity	double Infinity
 parseInt	infinity	java.lang.NumberFormatException: For input string: "infinity"
 parseDouble	infinity	java.lang.NumberFormatException: For input string: "infinity"
-nextInt	infinity	no java.util.InputMismatchException
-nextDouble	infinity	no java.util.InputMismatchException
 parseInt	inf	java.lang.NumberFormatException: For input string: "inf"
 parseDouble	inf	java.lang.NumberFormatException: For input string: "inf"
-nextInt	inf	no java.util.InputMismatchException
-nextDouble	inf	no java.util.InputMismatchException
 parseInt	\u221e	java.lang.NumberFormatException: For input string: "\u221e"
 parseDouble	\u221e	java.lang.NumberFormatException: For input string: "\u221e"
-nextInt	\u221e	no java.util.InputMismatchException
-nextDouble	\u221e	no java.util.InputMismatchException: For input string: "\u221e"
 parseInt	-\u221e	java.lang.NumberFormatException: For input string: "-\u221e"
 parseDouble	-\u221e	java.lang.NumberFormatException: For input string: "-\u221e"
-nextInt	-\u221e	no java.util.InputMismatchException
-nextDouble	-\u221e	no java.util.InputMismatchException: For input string: "-\u221e"
 parseInt	1d	java.lang.NumberFormatException: For input string: "1d"
 parseDouble	1d	1.0
-nextInt	1d	no java.util.InputMismatchException
-nextDouble	1d	no java.util.InputMismatchException
 parseInt	1D	java.lang.NumberFormatException: For input string: "1D"
 parseDouble	1D	1.0
-nextInt	1D	no java.util.InputMismatchException
-nextDouble	1D	no java.util.InputMismatchException
 parseInt	1f	java.lang.NumberFormatException: For input string: "1f"
 parseDouble	1f	1.0
-nextInt	1f	no java.util.InputMismatchException
-nextDouble	1f	no java.util.InputMismatchException
 parseInt	1F	java.lang.NumberFormatException: For input string: "1F"
 parseDouble	1F	1.0
-nextInt	1F	no java.util.InputMismatchException
-nextDouble	1F	no java.util.InputMismatchException
 parseInt	1.5d	java.lang.NumberFormatException: For input string: "1.5d"
 parseDouble	1.5d	1.5
-nextInt	1.5d	no java.util.InputMismatchException
-nextDouble	1.5d	no java.util.InputMismatchException
 parseInt	0x1p3	java.lang.NumberFormatException: For input string: "0x1p3"
 parseDouble	0x1p3	8.0
-nextInt	0x1p3	no java.util.InputMismatchException
-nextDouble	0x1p3	no java.util.InputMismatchException
 parseInt	0X1P3	java.lang.NumberFormatException: For input string: "0X1P3"
 parseDouble	0X1P3	8.0
-nextInt	0X1P3	no java.util.InputMismatchException
-nextDouble	0X1P3	no java.util.InputMismatchException
 parseInt	0x1.8p1	java.lang.NumberFormatException: For input string: "0x1.8p1"
 parseDouble	0x1.8p1	3.0
-nextInt	0x1.8p1	no java.util.InputMismatchException
-nextDouble	0x1.8p1	double 3.0
 parseInt	-0x1p-2	java.lang.NumberFormatException: For input string: "-0x1p-2"
 parseDouble	-0x1p-2	-0.25
-nextInt	-0x1p-2	no java.util.InputMismatchException
-nextDouble	-0x1p-2	no java.util.InputMismatchException
 parseInt	0x1p3d	java.lang.NumberFormatException: For input string: "0x1p3d"
 parseDouble	0x1p3d	8.0
-nextInt	0x1p3d	no java.util.InputMismatchException
-nextDouble	0x1p3d	no java.util.InputMismatchException
 parseInt	0x.8p1	java.lang.NumberFormatException: For input string: "0x.8p1"
 parseDouble	0x.8p1	1.0
-nextInt	0x.8p1	no java.util.InputMismatchException
-nextDouble	0x.8p1	double 1.0
 parseInt	0x1	java.lang.NumberFormatException: For input string: "0x1"
 parseDouble	0x1	java.lang.NumberFormatException: For input string: "0x1"
-nextInt	0x1	no java.util.InputMismatchException
-nextDouble	0x1	no java.util.InputMismatchException
 parseInt	0xp1	java.lang.NumberFormatException: For input string: "0xp1"
 parseDouble	0xp1	java.lang.NumberFormatException: For input string: "0xp1"
-nextInt	0xp1	no java.util.InputMismatchException
-nextDouble	0xp1	no java.util.InputMismatchException
 parseInt	0x1.fffffffffffff8p0	java.lang.NumberFormatException: For input string: "0x1.fffffffffffff8p0"
 parseDouble	0x1.fffffffffffff8p0	2.0
-nextInt	0x1.fffffffffffff8p0	no java.util.InputMismatchException
-nextDouble	0x1.fffffffffffff8p0	double 2.0
 parseInt	0x1.fffffffffffff7p0	java.lang.NumberFormatException: For input string: "0x1.fffffffffffff7p0"
 parseDouble	0x1.fffffffffffff7p0	1.9999999999999998
-nextInt	0x1.fffffffffffff7p0	no java.util.InputMismatchException
-nextDouble	0x1.fffffffffffff7p0	double 1.9999999999999998
 parseInt	0x1p-1074	java.lang.NumberFormatException: For input string: "0x1p-1074"
 parseDouble	0x1p-1074	4.9E-324
-nextInt	0x1p-1074	no java.util.InputMismatchException
-nextDouble	0x1p-1074	no java.util.InputMismatchException
 parseInt	0x1p-1075	java.lang.NumberFormatException: For input string: "0x1p-1075"
 parseDouble	0x1p-1075	0.0
-nextInt	0x1p-1075	no java.util.InputMismatchException
-nextDouble	0x1p-1075	no java.util.InputMismatchException
 parseInt	0x1.8p-1075	java.lang.NumberFormatException: For input string: "0x1.8p-1075"
 parseDouble	0x1.8p-1075	4.9E-324
-nextInt	0x1.8p-1075	no java.util.InputMismatchException
-nextDouble	0x1.8p-1075	double 4.9E-324
 parseInt	0x1p1024	java.lang.NumberFormatException: For input string: "0x1p1024"
 parseDouble	0x1p1024	Infinity
-nextInt	0x1p1024	no java.util.InputMismatchException
-nextDouble	0x1p1024	no java.util.InputMismatchException
 parseInt	0x1.fffffffffffffp1023	java.lang.NumberFormatException: For input string: "0x1.fffffffffffffp1023"
 parseDouble	0x1.fffffffffffffp1023	1.7976931348623157E308
-nextInt	0x1.fffffffffffffp1023	no java.util.InputMismatchException
-nextDouble	0x1.fffffffffffffp1023	double 1.7976931348623157E308
 parseInt	0x0.0000000000001p-1022	java.lang.NumberFormatException: For input string: "0x0.0000000000001p-1022"
 parseDouble	0x0.0000000000001p-1022	4.9E-324
-nextInt	0x0.0000000000001p-1022	no java.util.InputMismatchException
-nextDouble	0x0.0000000000001p-1022	double 4.9E-324
 parseInt	0x123456789abcdef123p0	java.lang.NumberFormatException: For input string: "0x123456789abcdef123p0"
 parseDouble	0x123456789abcdef123p0	3.358127276707303E20
-nextInt	0x123456789abcdef123p0	no java.util.InputMismatchException
-nextDouble	0x123456789abcdef123p0	no java.util.InputMismatchException
 parseInt	1_000	java.lang.NumberFormatException: For input string: "1_000"
 parseDouble	1_000	java.lang.NumberFormatException: For input string: "1_000"
-nextInt	1_000	no java.util.InputMismatchException
-nextDouble	1_000	no java.util.InputMismatchException
 parseInt	abc	java.lang.NumberFormatException: For input string: "abc"
 parseDouble	abc	java.lang.NumberFormatException: For input string: "abc"
-nextInt	abc	no java.util.InputMismatchException
-nextDouble	abc	no java.util.InputMismatchException
 parseInt	12abc	java.lang.NumberFormatException: For input string: "12abc"
 parseDouble	12abc	java.lang.NumberFormatException: For input string: "12abc"
-nextInt	12abc	no java.util.InputMismatchException
-nextDouble	12abc	no java.util.InputMismatchException
 parseInt	3.75	java.lang.NumberFormatException: For input string: "3.75"
 parseDouble	3.75	3.75
-nextInt	3.75	no java.util.InputMismatchException
-nextDouble	3.75	double 3.75
 parseInt	4.5	java.lang.NumberFormatException: For input string: "4.5"
 parseDouble	4.5	4.5
-nextInt	4.5	no java.util.InputMismatchException
-nextDouble	4.5	double 4.5
 parseInt	2.5	java.lang.NumberFormatException: For input string: "2.5"
 parseDouble	2.5	2.5
-nextInt	2.5	no java.util.InputMismatchException
-nextDouble	2.5	double 2.5
 parseInt	777	777
 parseDouble	777	777.0
-nextInt	777	int 777
-nextDouble	777	double 777.0
 parseInt	1080.50	java.lang.NumberFormatException: For input string: "1080.50"
 parseDouble	1080.50	1080.5
-nextInt	1080.50	no java.util.InputMismatchException
-nextDouble	1080.50	double 1080.5
 parseInt	\u0661\u0662	12
 parseDouble	\u0661\u0662	java.lang.NumberFormatException: For input string: "\u0661\u0662"
-nextInt	\u0661\u0662	int 12
-nextDouble	\u0661\u0662	double 12.0
 parseInt	\uff11\uff12	12
 parseDouble	\uff11\uff12	java.lang.NumberFormatException: For input string: "\uff11\uff12"
-nextInt	\uff11\uff12	int 12
-nextDouble	\uff11\uff12	double 12.0
 parseInt	\u0967	1
 parseDouble	\u0967	java.lang.NumberFormatException: For input string: "\u0967"
-nextInt	\u0967	int 1
-nextDouble	\u0967	double 1.0
 parseInt	-\u0661	-1
 parseDouble	-\u0661	java.lang.NumberFormatException: For input string: "-\u0661"
-nextInt	-\u0661	int -1
-nextDouble	-\u0661	double -1.0
 parseInt	\u0661,\u0662\u0663\u0664	java.lang.NumberFormatException: For input string: "\u0661,\u0662\u0663\u0664"
 parseDouble	\u0661,\u0662\u0663\u0664	java.lang.NumberFormatException: For input string: "\u0661,\u0662\u0663\u0664"
-nextInt	\u0661,\u0662\u0663\u0664	int 1234
-nextDouble	\u0661,\u0662\u0663\u0664	double 1234.0
 parseInt	\u0661.\u0662	java.lang.NumberFormatException: For input string: "\u0661.\u0662"
 parseDouble	\u0661.\u0662	java.lang.NumberFormatException: For input string: "\u0661.\u0662"
-nextInt	\u0661.\u0662	no java.util.InputMismatchException
-nextDouble	\u0661.\u0662	double 1.2
 parseInt	1\u00a0	java.lang.NumberFormatException: For input string: "1\u00a0"
 parseDouble	1\u00a0	java.lang.NumberFormatException: For input string: "1\u00a0"
-nextInt	1\u00a0	no java.util.InputMismatchException
-nextDouble	1\u00a0	no java.util.InputMismatchException
 parseInt	\u00a01	java.lang.NumberFormatException: For input string: "\u00a01"
 parseDouble	\u00a01	java.lang.NumberFormatException: For input string: "\u00a01"
-nextInt	\u00a01	no java.util.InputMismatchException
-nextDouble	\u00a01	no java.util.InputMismatchException
 parseInt	\u00092.5\u0009	java.lang.NumberFormatException: For input string: "\u00092.5\u0009"
 parseDouble	\u00092.5\u0009	2.5
 parseInt	4.9e-324	java.lang.NumberFormatException: For input string: "4.9e-324"
 parseDouble	4.9e-324	4.9E-324
-nextInt	4.9e-324	no java.util.InputMismatchException
-nextDouble	4.9e-324	double 4.9E-324
 parseInt	1e400	java.lang.NumberFormatException: For input string: "1e400"
 parseDouble	1e400	Infinity
-nextInt	1e400	no java.util.InputMismatchException
-nextDouble	1e400	double Infinity
 parseInt	-1e400	java.lang.NumberFormatException: For input string: "-1e400"
 parseDouble	-1e400	-Infinity
-nextInt	-1e400	no java.util.InputMismatchException
-nextDouble	-1e400	double -Infinity
 parseInt	1e-400	java.lang.NumberFormatException: For input string: "1e-400"
 parseDouble	1e-400	0.0
-nextInt	1e-400	no java.util.InputMismatchException
-nextDouble	1e-400	double 0.0
 parseInt	2.2250738585072014E-308	java.lang.NumberFormatException: For input string: "2.2250738585072014E-308"
 parseDouble	2.2250738585072014E-308	2.2250738585072014E-308
-nextInt	2.2250738585072014E-308	no java.util.InputMismatchException
-nextDouble	2.2250738585072014E-308	double 2.2250738585072014E-308
 parseInt	0.1	java.lang.NumberFormatException: For input string: "0.1"
 parseDouble	0.1	0.1
-nextInt	0.1	no java.util.InputMismatchException
-nextDouble	0.1	double 0.1
 parseInt	0.30000000000000004	java.lang.NumberFormatException: For input string: "0.30000000000000004"
 parseDouble	0.30000000000000004	0.30000000000000004
-nextInt	0.30000000000000004	no java.util.InputMismatchException
-nextDouble	0.30000000000000004	double 0.30000000000000004
 parseInt	123456789012345678901234567890	java.lang.NumberFormatException: For input string: "123456789012345678901234567890"
 parseDouble	123456789012345678901234567890	1.2345678901234568E29
-nextInt	123456789012345678901234567890	no java.util.InputMismatchException: For input string: "123456789012345678901234567890"
-nextDouble	123456789012345678901234567890	double 1.2345678901234568E29
 parseInt	\ud835\udfcf\ud835\udfd0	java.lang.NumberFormatException: For input string: "\ud835\udfcf\ud835\udfd0"
 parseDouble	\ud835\udfcf\ud835\udfd0	java.lang.NumberFormatException: For input string: "\ud835\udfcf\ud835\udfd0"
-nextInt	\ud835\udfcf\ud835\udfd0	no java.util.InputMismatchException: For input string: "\ud835\udfcf\ud835\udfd0"
-nextDouble	\ud835\udfcf\ud835\udfd0	no java.util.InputMismatchException: For input string: "\ud835\udfcf\ud835\udfd0"
 parseInt	-\ud835\udfcf	java.lang.NumberFormatException: For input string: "-\ud835\udfcf"
 parseDouble	-\ud835\udfcf	java.lang.NumberFormatException: For input string: "-\ud835\udfcf"
-nextInt	-\ud835\udfcf	no java.util.InputMismatchException: For input string: "-\ud835\udfcf"
-nextDouble	-\ud835\udfcf	no java.util.InputMismatchException: For input string: "-\ud835\udfcf"
 parseInt	0x1.0000001p0f	java.lang.NumberFormatException: For input string: "0x1.0000001p0f"
 parseDouble	0x1.0000001p0f	1.0000000037252903
-nextInt	0x1.0000001p0f	no java.util.InputMismatchException
-nextDouble	0x1.0000001p0f	no java.util.InputMismatchException
 parseInt	0x1.8	java.lang.NumberFormatException: For input string: "0x1.8"
 parseDouble	0x1.8	java.lang.NumberFormatException: For input string: "0x1.8"
-nextInt	0x1.8	no java.util.InputMismatchException
-nextDouble	0x1.8	no java.util.InputMismatchException: For input string: "0x1.8"
 parseInt	0x.8	java.lang.NumberFormatException: For input string: "0x.8"
 parseDouble	0x.8	java.lang.NumberFormatException: For input string: "0x.8"
-nextInt	0x.8	no java.util.InputMismatchException
-nextDouble	0x.8	no java.util.InputMismatchException: For input string: "0x.8"
 parseInt	1,000.	java.lang.NumberFormatException: For input string: "1,000."
 parseDouble	1,000.	java.lang.NumberFormatException: For input string: "1,000."
-nextInt	1,000.	no java.util.InputMismatchException
-nextDouble	1,000.	double 1000.0
 parseInt	\u0660,\u0661\u0662\u0663	java.lang.NumberFormatException: For input string: "\u0660,\u0661\u0662\u0663"
 parseDouble	\u0660,\u0661\u0662\u0663	java.lang.NumberFormatException: For input string: "\u0660,\u0661\u0662\u0663"
-nextInt	\u0660,\u0661\u0662\u0663	int 123
-nextDouble	\u0660,\u0661\u0662\u0663	double 123.0
 parseInt	0,123	java.lang.NumberFormatException: For input string: "0,123"
 parseDouble	0,123	java.lang.NumberFormatException: For input string: "0,123"
-nextInt	0,123	no java.util.InputMismatchException
-nextDouble	0,123	no java.util.InputMismatchException
 parseInt	1e\u0663	java.lang.NumberFormatException: For input string: "1e\u0663"
 parseDouble	1e\u0663	java.lang.NumberFormatException: For input string: "1e\u0663"
-nextInt	1e\u0663	no java.util.InputMismatchException
-nextDouble	1e\u0663	double 1000.0
 parseInt	\u0661e3	java.lang.NumberFormatException: For input string: "\u0661e3"
 parseDouble	\u0661e3	java.lang.NumberFormatException: For input string: "\u0661e3"
-nextInt	\u0661e3	no java.util.InputMismatchException
-nextDouble	\u0661e3	double 1000.0
 parseInt	\u0661.5	java.lang.NumberFormatException: For input string: "\u0661.5"
 parseDouble	\u0661.5	java.lang.NumberFormatException: For input string: "\u0661.5"
-nextInt	\u0661.5	no java.util.InputMismatchException
-nextDouble	\u0661.5	double 1.5
 parseInt	0x1.8P+1	java.lang.NumberFormatException: For input string: "0x1.8P+1"
 parseDouble	0x1.8P+1	3.0
-nextInt	0x1.8P+1	no java.util.InputMismatchException
-nextDouble	0x1.8P+1	double 3.0
 parseInt	0x1.8p1x	java.lang.NumberFormatException: For input string: "0x1.8p1x"
 parseDouble	0x1.8p1x	java.lang.NumberFormatException: For input string: "0x1.8p1x"
-nextInt	0x1.8p1x	no java.util.InputMismatchException
-nextDouble	0x1.8p1x	no java.util.InputMismatchException
 parseInt	1e99999999999	java.lang.NumberFormatException: For input string: "1e99999999999"
 parseDouble	1e99999999999	Infinity
-nextInt	1e99999999999	no java.util.InputMismatchException
-nextDouble	1e99999999999	double Infinity
 parseInt	-1e-99999999999	java.lang.NumberFormatException: For input string: "-1e-99999999999"
 parseDouble	-1e-99999999999	-0.0
-nextInt	-1e-99999999999	no java.util.InputMismatchException
-nextDouble	-1e-99999999999	double -0.0
 parseInt	0x1p99999999999	java.lang.NumberFormatException: For input string: "0x1p99999999999"
 parseDouble	0x1p99999999999	Infinity
-nextInt	0x1p99999999999	no java.util.InputMismatchException
-nextDouble	0x1p99999999999	no java.util.InputMismatchException
 parseInt	0x0p0	java.lang.NumberFormatException: For input string: "0x0p0"
 parseDouble	0x0p0	0.0
-nextInt	0x0p0	no java.util.InputMismatchException
-nextDouble	0x0p0	no java.util.InputMismatchException
 parseInt	-0x0.0p0	java.lang.NumberFormatException: For input string: "-0x0.0p0"
 parseDouble	-0x0.0p0	-0.0
-nextInt	-0x0.0p0	no java.util.InputMismatchException
-nextDouble	-0x0.0p0	double -0.0
 parseInt	1.5E	java.lang.NumberFormatException: For input string: "1.5E"
 parseDouble	1.5E	java.lang.NumberFormatException: For input string: "1.5E"
-nextInt	1.5E	no java.util.InputMismatchException
-nextDouble	1.5E	no java.util.InputMismatchException
 parseInt	1.5e+	java.lang.NumberFormatException: For input string: "1.5e+"
 parseDouble	1.5e+	java.lang.NumberFormatException: For input string: "1.5e+"
-nextInt	1.5e+	no java.util.InputMismatchException
-nextDouble	1.5e+	no java.util.InputMismatchException
 parseInt	1,0000	java.lang.NumberFormatException: For input string: "1,0000"
 parseDouble	1,0000	java.lang.NumberFormatException: For input string: "1,0000"
-nextInt	1,0000	no java.util.InputMismatchException
-nextDouble	1,0000	no java.util.InputMismatchException
 parseInt	12,34,567	java.lang.NumberFormatException: For input string: "12,34,567"
 parseDouble	12,34,567	java.lang.NumberFormatException: For input string: "12,34,567"
-nextInt	12,34,567	no java.util.InputMismatchException
-nextDouble	12,34,567	no java.util.InputMismatchException
 parseInt	+-1	java.lang.NumberFormatException: For input string: "+-1"
 parseDouble	+-1	java.lang.NumberFormatException: For input string: "+-1"
-nextInt	+-1	no java.util.InputMismatchException
-nextDouble	+-1	no java.util.InputMismatchException
 parseInt	--1	java.lang.NumberFormatException: For input string: "--1"
 parseDouble	--1	java.lang.NumberFormatException: For input string: "--1"
-nextInt	--1	no java.util.InputMismatchException
-nextDouble	--1	no java.util.InputMismatchException
 parseInt	\u22121	java.lang.NumberFormatException: For input string: "\u22121"
 parseDouble	\u22121	java.lang.NumberFormatException: For input string: "\u22121"
-nextInt	\u22121	no java.util.InputMismatchException
-nextDouble	\u22121	no java.util.InputMismatchException
 parseInt	\uff0d1	java.lang.NumberFormatException: For input string: "\uff0d1"
 parseDouble	\uff0d1	java.lang.NumberFormatException: For input string: "\uff0d1"
-nextInt	\uff0d1	no java.util.InputMismatchException
-nextDouble	\uff0d1	no java.util.InputMismatchException
 parseInt	1,000,00	java.lang.NumberFormatException: For input string: "1,000,00"
 parseDouble	1,000,00	java.lang.NumberFormatException: For input string: "1,000,00"
-nextInt	1,000,00	no java.util.InputMismatchException
-nextDouble	1,000,00	no java.util.InputMismatchException
 toString	0x0	0.0
 format2	0x0	0.00
 format1	0x0	0.0

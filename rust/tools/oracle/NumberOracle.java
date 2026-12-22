@@ -54,22 +54,6 @@ public class NumberOracle {
             out("parseInt", s, r);
             try { r = Double.toString(Double.parseDouble(s)); } catch (Exception e) { r = e.toString(); }
             out("parseDouble", s, r);
-            if (!s.isEmpty() && s.trim().equals(s) && !s.contains(" ")) {
-                Scanner sc = new Scanner(s);
-                if (sc.hasNextInt()) {
-                    r = "int " + sc.nextInt();
-                } else {
-                    try { sc.nextInt(); r = "no"; } catch (Exception e) { r = "no " + e; }
-                }
-                out("nextInt", s, r);
-                sc = new Scanner(s);
-                if (sc.hasNextDouble()) {
-                    r = "double " + Double.toString(sc.nextDouble());
-                } else {
-                    try { sc.nextDouble(); r = "no"; } catch (Exception e) { r = "no " + e; }
-                }
-                out("nextDouble", s, r);
-            }
         }
         List<Double> doubles = new ArrayList<>();
         double[] fixed = {

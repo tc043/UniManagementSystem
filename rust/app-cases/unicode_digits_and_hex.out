@@ -63,7 +63,7 @@ Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else):
 | Name                    : UNI CODE              |
 | Email                   : u@c.com               |
 | Chosen Program          : RDS                   |
-| Registration Date       : 15-12-2026            |
+| Registration Date       : 22-12-2026            |
 | Gender                  : M                     |
 | High School Result      : 1.5                   |
 | Registration Fee Payment: Paid                  |
@@ -120,7 +120,7 @@ Enter your option:
 
 
 Set Filters or Criteria: 
-Enter programme code (or 0 to finish): Enter minimum fee (or 0/- for no minimum): Enter maximum fee (or 0/- for no maximum): [34mMessage: Invalid input, please enter a valid number for maximum fee.[0mEnter maximum fee (or 0/- for no maximum): Enter payment status ([1]paid, [2]unpaid, [Else]no filter): Enter course codes (separated by commas, no spaces) to filter: 
+Enter programme code (or 0 to finish): Enter minimum fee (or 0/- for no minimum): [34mMessage: Invalid input, please enter a valid number for minimum fee.[0mEnter minimum fee (or 0/- for no minimum): [34mMessage: Invalid input, please enter a valid number for minimum fee.[0mEnter minimum fee (or 0/- for no minimum): Enter maximum fee (or 0/- for no maximum): [34mMessage: Invalid input, please enter a valid number for maximum fee.[0mEnter maximum fee (or 0/- for no maximum): Enter payment status ([1]paid, [2]unpaid, [Else]no filter): Enter course codes (separated by commas) to filter: 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -317,14 +317,63 @@ BACS6666            NATURAL LANGUAGE PROCESSING
 
 Enter the Course Code of the course to edit: Editing course: BACS1111 - X
 Enter new course code (current: BACS1111): Enter new course name (current: X): Enter new course type (current: MAIN): Enter new fee (current: 192.0): [34mMessage: Price must be a number, 0 or more.
-[0mEnter new fee (current: 192.0): Enter new credit hour (current: 3): [34mMessage: Credit Hours must be a whole number, 1 or more.
-[0mEnter new credit hour (current: 3): 
+[0mEnter new fee (current: 192.0): Enter new credit hour (current: 3): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
 
 Are you sure you want to save changes? (Yes/No)
-[34mMessage: Changes discarded.[0m
+[34mMessage: Course details updated successfully.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: :: Current semester available courses ::
+
+Course Code  : BACS1111
+Name         : X
+Course Type  : MAIN
+Course Fee   : RM1.0
+Credit Hours : 3
+
+Course Code  : BACS2222
+Name         : ARTIFICIAL INTELLIGENCE
+Course Type  : ELECTIVE
+Course Fee   : RM777.0
+Credit Hours : 4
+
+Course Code  : BACS3333
+Name         : STATISTICS FOR DATA SCIENCE
+Course Type  : REPEAT
+Course Fee   : RM777.0
+Credit Hours : 3
+
+Course Code  : BACS4444
+Name         : DATABASE MANAGEMENT
+Course Type  : MAIN
+Course Fee   : RM1080.0
+Credit Hours : 3
+
+Course Code  : BACS5555
+Name         : CYBER SECURITY
+Course Type  : ELECTIVE
+Course Fee   : RM777.0
+Credit Hours : 4
+
+Course Code  : BACS6666
+Name         : NATURAL LANGUAGE PROCESSING
+Course Type  : MAIN
+Course Fee   : RM7777.0
+Credit Hours : 3
+
+[34mMessage: Press any key to continue...[0m
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -425,4 +474,40 @@ Enter your option: Enter tutor age:
  5. Filter by tutor gender                         6. Filter by tutor education level
  7. Exit                                          
 
-Enter your option: [34mMessage: Invalid input, please enter a number.[0m
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management ::
+
+ 1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
+ 3. Search/List Courses by tutor Id                4. Filter Tutor
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management ::
+
+ 1. Tutor Management                               2. Course Tutor Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m

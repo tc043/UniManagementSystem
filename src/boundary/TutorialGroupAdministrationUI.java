@@ -8,7 +8,7 @@ import adt.DoublyLinkedList;
 import entity.Programme;
 import entity.Student;
 import entity.TutorialGroup;
-import java.util.Scanner;
+import utility.Input;
 import utility.Menu;
 import utility.UI;
 
@@ -63,10 +63,9 @@ public class TutorialGroupAdministrationUI {
     }
 
     public Integer inputGroupToAdd() {
-        Scanner scanner = new Scanner(System.in);
 
         System.out.print("Number of group to add : ");
-        return parseCount(scanner.nextLine());
+        return parseCount(Input.nextLine());
     }
 
     /** A whole number of digits only, or 0 for anything else, too big included. */
@@ -82,10 +81,9 @@ public class TutorialGroupAdministrationUI {
     }
 
     public Programme getProgramme(DoublyLinkedList<Programme> programmeList) {
-        Scanner scanner = new Scanner(System.in);
         Programme s = null;
         System.out.print("Enter Programme ID (eg. RDS) : ");
-        String programmeId = scanner.nextLine().trim().toUpperCase();
+        String programmeId = Input.nextLine().trim().toUpperCase();
         if (!programmeList.isEmpty()) {
             for (Programme e : programmeList) {
                 if (e.getProgrammeId().equals(programmeId)) {
@@ -97,10 +95,9 @@ public class TutorialGroupAdministrationUI {
     }
 
     public TutorialGroup getTutorialGroup(String programmeId, DoublyLinkedList<TutorialGroup> tutorialGroupList) {
-        Scanner scanner = new Scanner(System.in);
         TutorialGroup s = null;
         System.out.print("Enter Group ID (eg. G0001) : ");
-        String groupId = scanner.nextLine().trim().toUpperCase();
+        String groupId = Input.nextLine().trim().toUpperCase();
         if (!tutorialGroupList.isEmpty()) {
             for (TutorialGroup e : tutorialGroupList) {
                 if (e.getGroupId().equals(groupId)) {
@@ -112,10 +109,9 @@ public class TutorialGroupAdministrationUI {
     }
 
     public Student getStudent(DoublyLinkedList<Student> studentList) {
-        Scanner scanner = new Scanner(System.in);
         Student s = null;
         System.out.print("Enter Student ID (eg. S000001): ");
-        String studentId = scanner.nextLine().trim().toUpperCase();
+        String studentId = Input.nextLine().trim().toUpperCase();
         if (!studentList.isEmpty()) {
             for (Student e : studentList) {
                 if (e.getStudentId().equals(studentId)) {
@@ -127,19 +123,16 @@ public class TutorialGroupAdministrationUI {
     }
 
     public Integer enterNewCapacityForMergedGroup() {
-        Scanner scanner = new Scanner(System.in);
         System.out.print("Enter New Capacity For Merged Group : ");
-        return parseCount(scanner.nextLine());
+        return parseCount(Input.nextLine());
     }
 
     public Integer enterNewCapacity() {
-        Scanner scanner = new Scanner(System.in);
         System.out.print("Enter new capacity: ");
-        return parseCount(scanner.nextLine());
+        return parseCount(Input.nextLine());
     }
 
     public void showGroupList(DoublyLinkedList<TutorialGroup> tutorialGroupList, DoublyLinkedList<Programme> programmeList) {
-        Scanner scanner = new Scanner(System.in);
         boolean exit = false;
         while (!exit) {
             tutorialGroupList.sort();
@@ -148,7 +141,7 @@ public class TutorialGroupAdministrationUI {
             System.out.println("*Sorted by registered date*");
             System.out.println("[1]List all groups\n[2]List groups by programme\n[Else]Exit");
             System.out.print("Enter your selection: ");
-            String select = scanner.nextLine();
+            String select = Input.nextLine();
             switch (select) {
                 case "1" -> {
                     UI.nextSlide();

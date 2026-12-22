@@ -13,7 +13,7 @@ mod oracle;
 pub mod text;
 
 pub use date::LocalDate;
-pub use io::{print, println, Scanner};
+pub use io::{next_line, print, println};
 pub use list::{AList, DList, JObj, Queue};
 
 /// Ends the program the way an uncaught Java exception ends `main`:

@@ -1,7 +1,8 @@
 //! The original `utility` package: `UI` helpers and `Menu`.
 
+use crate::java::num::parse_int;
 use crate::java::text::{left, trim, upper};
-use crate::java::{print, println, Scanner};
+use crate::java::{next_line, print, println};
 
 /// `UI.title(title)`.
 pub fn title(title: &str) {
@@ -34,8 +35,7 @@ pub fn truncate_string(s: &str, max_length: usize) -> String {
 pub fn confirm_ui(s: &str) -> bool {
     println(s);
     print("Please confirm your action. Proceed? (Y/Else): ");
-    let mut scanner = Scanner::new();
-    let confirm = upper(&trim(&scanner.next_line()));
+    let confirm = upper(&trim(&next_line()));
     if confirm == "Y" {
         message("Action Confirmed.\n");
         true
@@ -52,8 +52,7 @@ pub fn message(s: &str) {
 /// `UI.pressToCont()`.
 pub fn press_to_cont() {
     message("Press any key to continue...");
-    let mut scanner = Scanner::new();
-    scanner.next_line();
+    next_line();
 }
 
 /// `utility.Menu`.
@@ -85,7 +84,6 @@ impl Menu {
 
     /// `displayAndGetChoice()`.
     pub fn display_and_get_choice(&self) -> i32 {
-        let mut scanner = Scanner::new();
         let n = i32::try_from(self.options.len()).unwrap_or(i32::MAX);
         loop {
             next_slide();
@@ -110,8 +108,7 @@ impl Menu {
                 print(&format!("{}{r}\n", left(l, 50)));
             }
             print("\nEnter your option: ");
-            if scanner.has_next_int() {
-                let choice = scanner.next_int();
+            if let Ok(choice) = parse_int(&trim(&next_line())) {
                 if (1..=n).contains(&choice) {
                     return choice;
                 }
@@ -120,7 +117,6 @@ impl Menu {
                 ));
             } else {
                 message("Invalid input, please enter a number.");
-                scanner.next();
             }
         }
     }

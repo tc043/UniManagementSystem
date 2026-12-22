@@ -4,8 +4,8 @@ import adt.DoublyLinkedList;
 import boundary.ProgrammeCourseSubsystemUI;
 import entity.Course;
 import entity.Faculty;
-import java.util.Scanner;
 
+import utility.Input;
 import utility.UI;
 
 /**
@@ -17,13 +17,12 @@ public class ProgrammeCourseSubsystem {
     private static final ProgrammeCourseSubsystemUI ui = new ProgrammeCourseSubsystemUI();
     private final DoublyLinkedList<Faculty> facultyList;
     private final DoublyLinkedList<FacultyManagement> fmList;
-    private static final Scanner scanner = new Scanner(System.in);
 
-    public ProgrammeCourseSubsystem(DoublyLinkedList<Faculty> facultyList) {
+    public ProgrammeCourseSubsystem(DoublyLinkedList<Faculty> facultyList, CodeReferences references) {
         this.facultyList = facultyList;
         this.fmList = new DoublyLinkedList<>();
         for (int i = 0; i < facultyList.size(); i++) {
-            fmList.add(new FacultyManagement(facultyList.get(i), facultyList));
+            fmList.add(new FacultyManagement(facultyList.get(i), facultyList, references));
         }
     }
 
@@ -98,7 +97,7 @@ public class ProgrammeCourseSubsystem {
         }
 
         System.out.println("Enter the Course ID to view details:");
-        String searchCourseID = scanner.nextLine().trim().toUpperCase();
+        String searchCourseID = Input.nextLine().trim().toUpperCase();
 
         Faculty courseFaculty = null;
         Course course = null;

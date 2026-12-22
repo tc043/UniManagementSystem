@@ -7,7 +7,7 @@ import entity.Course;
 import entity.Faculty;
 import entity.Programme;
 import entity.ProgrammeCourseAssociation;
-import java.util.Scanner;
+import utility.Input;
 import utility.UI;
 
 /**
@@ -19,10 +19,11 @@ public class ProgrammeManagement {
     private final ProgrammeManagementUI ui = new ProgrammeManagementUI();
     private final Faculty faculty;
     private final DoublyLinkedList<Faculty> facultyList;
-    private static final Scanner scanner = new Scanner(System.in);
+    private final CodeReferences references;
 
     public ProgrammeManagement(Faculty faculty,
-            DoublyLinkedList<Faculty> facultyList) {
+            DoublyLinkedList<Faculty> facultyList, CodeReferences references) {
+        this.references = references;
         this.faculty = faculty;
         this.facultyList = facultyList;
     }
@@ -62,7 +63,7 @@ public class ProgrammeManagement {
         do {
             UI.nextSlide();
             System.out.print("Enter Programme ID (Format: XXX): ");
-            programmeID = scanner.nextLine().toUpperCase();
+            programmeID = Input.nextLine().toUpperCase();
             validProgrammeIDFormat = programmeID.matches("[A-Z]{3}");
             if (!validProgrammeIDFormat) {
                 UI.message("Programme ID must be in the format " + "of 3 letters without spaces.\n");
@@ -89,7 +90,7 @@ public class ProgrammeManagement {
         }
 
         System.out.print("Enter Programme Name: ");
-        String name = scanner.nextLine().toUpperCase();
+        String name = Input.nextLine().toUpperCase();
         if (name.isEmpty()) {
             UI.message("Programme Name cannot be empty.");
             return;
@@ -98,7 +99,7 @@ public class ProgrammeManagement {
 
         UI.nextSlide();
         System.out.println("Are you sure you want to add this programme? (Yes/No)");
-        String confirm = scanner.nextLine();
+        String confirm = Input.nextLine();
         if (confirm.equalsIgnoreCase("yes")) {
             faculty.getProgrammeList().add(newProgramme);
             UI.message("Programme added successfully.");
@@ -116,7 +117,7 @@ public class ProgrammeManagement {
         displayProgrammeList();
 
         System.out.print("Enter Programme ID to remove: ");
-        String idToRemove = scanner.nextLine().toUpperCase();
+        String idToRemove = Input.nextLine().toUpperCase();
 
         boolean programmeFound = false;
         int indexToRemove = -1;
@@ -137,7 +138,7 @@ public class ProgrammeManagement {
 
         UI.nextSlide();
         System.out.println("Are you sure you want to remove this programme? (Yes/No)");
-        String confirm = scanner.nextLine();
+        String confirm = Input.nextLine();
         if (confirm.equalsIgnoreCase("yes")) {
             ArrayList<ProgrammeCourseAssociation> associationsToRemove = new ArrayList<>();
             for (ProgrammeCourseAssociation association : faculty.getProgrammeCourseList()) {
@@ -169,7 +170,7 @@ public class ProgrammeManagement {
         displayProgrammeList();
 
         System.out.print("Enter Programme ID to edit: ");
-        String oldProgrammeID = scanner.nextLine().toUpperCase();
+        String oldProgrammeID = Input.nextLine().toUpperCase();
 
         Programme programmeToEdit = null;
         for (Programme programme : faculty.getProgrammeList()) {
@@ -188,7 +189,7 @@ public class ProgrammeManagement {
         boolean validProgrammeIDFormat;
         do {
             System.out.print("Enter new Programme ID (Format: XXX, Current: " + programmeToEdit.getProgrammeId() + "): ");
-            newProgrammeID = scanner.nextLine().toUpperCase();
+            newProgrammeID = Input.nextLine().toUpperCase();
             validProgrammeIDFormat = newProgrammeID.matches("[A-Z]{3}");
             if (!validProgrammeIDFormat) {
                 UI.message("Programme ID must be in the format of 3 letters without spaces.\n");
@@ -199,7 +200,7 @@ public class ProgrammeManagement {
         } while (!validProgrammeIDFormat);
 
         System.out.print("Enter new Programme Name (Current: " + programmeToEdit.getProgrammeName() + "): ");
-        String newProgrammeName = scanner.nextLine().toUpperCase();
+        String newProgrammeName = Input.nextLine().toUpperCase();
         if (newProgrammeName.isEmpty()) {
             UI.message("Programme Name cannot be empty.\n");
             return;
@@ -207,7 +208,7 @@ public class ProgrammeManagement {
 
         UI.nextSlide();
         System.out.print("Are you sure you want to update the programme details? (Yes/No): ");
-        String confirmUpdate = scanner.nextLine();
+        String confirmUpdate = Input.nextLine();
         if (confirmUpdate.equalsIgnoreCase("yes")) {
             programmeToEdit.setProgrammeId(newProgrammeID);
             programmeToEdit.setProgrammeName(newProgrammeName);
@@ -217,6 +218,7 @@ public class ProgrammeManagement {
                     association.setProgrammeId(newProgrammeID);
                 }
             }
+            references.renameProgramme(oldProgrammeID, newProgrammeID);
 
             UI.message("Programme details updated successfully.");
         } else {
@@ -237,7 +239,7 @@ public class ProgrammeManagement {
         displayProgrammeList();
 
         System.out.print("Enter Programme ID to add course: ");
-        String programmeID = scanner.nextLine().toUpperCase();
+        String programmeID = Input.nextLine().toUpperCase();
 
         Programme selectedProgramme = null;
         for (Programme programme : faculty.getProgrammeList()) {
@@ -263,7 +265,7 @@ public class ProgrammeManagement {
 
         while (true) {
             System.out.print("Enter course code to add (or 'done' to finish): ");
-            String courseCode = scanner.nextLine().toUpperCase();
+            String courseCode = Input.nextLine().toUpperCase();
             if ("DONE".equalsIgnoreCase(courseCode)) {
                 break;
             }
@@ -330,7 +332,7 @@ public class ProgrammeManagement {
         displayProgrammeList();
 
         System.out.print("Enter Programme ID to remove course: ");
-        String programmeID = scanner.nextLine().toUpperCase();
+        String programmeID = Input.nextLine().toUpperCase();
 
         Programme selectedProgramme = null;
         for (Programme programme : faculty.getProgrammeList()) {
@@ -368,7 +370,7 @@ public class ProgrammeManagement {
         UI.nextSlide();
 
         System.out.print("Enter Course Code to remove: ");
-        String courseCode = scanner.nextLine().toUpperCase();
+        String courseCode = Input.nextLine().toUpperCase();
         ProgrammeCourseAssociation associationToRemove = null;
         for (ProgrammeCourseAssociation association : faculty.getProgrammeCourseList()) {
             if (association.getProgrammeId().equals(programmeID) && association.getCourseCode().equals(courseCode)) {
@@ -385,7 +387,7 @@ public class ProgrammeManagement {
         UI.nextSlide();
         System.out.print("Are you sure you want to "
                 + "remove this course from the programme? (Yes/No): ");
-        String confirmDelete = scanner.nextLine();
+        String confirmDelete = Input.nextLine();
         if (confirmDelete.equalsIgnoreCase("yes")) {
             int indexToRemove = -1;
             for (int i = 0; i < faculty.getProgrammeCourseList().size(); i++) {

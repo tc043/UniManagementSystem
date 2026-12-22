@@ -7,9 +7,9 @@ use crate::entity::{
     Course, Filter, Programme, ProgrammeCourseAssociation, Registrant, Student,
     StudentCourseAssociation, R,
 };
-use crate::java::num::{fixed, parse_double};
-use crate::java::text::{jlen, left, lower, right, split, trim, upper};
-use crate::java::{crash, npe, print, println, AList, DList, LocalDate, Queue, Scanner};
+use crate::java::num::{fixed, parse_double, parse_int};
+use crate::java::text::{eq_ignore_case, jlen, left, lower, right, split, trim, upper};
+use crate::java::{crash, next_line, npe, print, println, AList, DList, LocalDate, Queue};
 use crate::ui::{self, Menu};
 
 fn student_header() -> String {
@@ -50,7 +50,6 @@ fn average(total: f64, count: i32) -> f64 {
 
 struct StudentManagementUi {
     menu: Menu,
-    scanner: Scanner,
     sub_menu1: Menu,
     sub_menu2: Menu,
     sub_menu3: Menu,
@@ -63,7 +62,6 @@ impl StudentManagementUi {
                 "Student Registration Management | Student Management",
                 &["Registration", "About Student", "Blacklist", "Exit"],
             ),
-            scanner: Scanner::new(),
             sub_menu1: Menu::of(
                 "Student Registration Management | Student Management | Registration",
                 &[
@@ -95,7 +93,7 @@ impl StudentManagementUi {
     /// Prompt for "retry or quit"; returns `true` to retry.
     fn retry(&mut self) -> bool {
         print("Press 'R' to retry or ELSE to quit: ");
-        let decision = upper(&trim(&self.scanner.next_line()));
+        let decision = upper(&trim(&next_line()));
         decision == "R"
     }
 
@@ -103,11 +101,10 @@ impl StudentManagementUi {
         &mut self,
         programme_list: &DList<R<Programme>>,
     ) -> Option<Registrant> {
-        self.scanner = Scanner::new();
         println("= Registrant Details =");
         let name = loop {
             print("Registrant Name  : ");
-            let name = upper(&self.scanner.next_line());
+            let name = upper(&next_line());
             if valid_name(&name) {
                 break name;
             }
@@ -118,7 +115,7 @@ impl StudentManagementUi {
         };
         let email = loop {
             print("Registrant Email : ");
-            let email = trim(&self.scanner.next_line());
+            let email = trim(&next_line());
             if crate::java::text::is_email(&email) {
                 break email;
             }
@@ -134,7 +131,7 @@ impl StudentManagementUi {
         }
         let chosen_program = loop {
             print("Chosen Program ID: ");
-            let chosen = upper(&trim(&self.scanner.next_line()));
+            let chosen = upper(&trim(&next_line()));
             let valid = programme_list
                 .iter()
                 .any(|e| e.borrow().programme_id == chosen);
@@ -148,7 +145,7 @@ impl StudentManagementUi {
         };
         let gender = loop {
             print("\nGender (M/F)     : ");
-            let gender = upper(&trim(&self.scanner.next_line()));
+            let gender = upper(&trim(&next_line()));
             if gender == "M" || gender == "F" {
                 break gender;
             }
@@ -159,7 +156,7 @@ impl StudentManagementUi {
         };
         let high_school_result = loop {
             print("High School CGPA : ");
-            match parse_double(&self.scanner.next_line()) {
+            match parse_double(&next_line()) {
                 Ok(v) => {
                     if (0.0..=4.0).contains(&v) {
                         break v;
@@ -174,7 +171,7 @@ impl StudentManagementUi {
         };
         let registration_date = LocalDate::now();
         print("Registration Fee Paid  (Y/Else): ");
-        let yes = upper(&trim(&self.scanner.next_line()));
+        let yes = upper(&trim(&next_line()));
         let regis_fee_status = yes == "Y";
         Some(Registrant::new(
             &name,
@@ -191,7 +188,7 @@ impl StudentManagementUi {
         ui::next_slide();
         println(&registrant.borrow().details());
         print("Approve registrant? (Y/Else): ");
-        let confirm = upper(&trim(&self.scanner.next_line()));
+        let confirm = upper(&trim(&next_line()));
         ui::next_slide();
         if confirm == "Y" {
             let new_student = Student::from_registrant(&registrant.borrow());
@@ -206,8 +203,7 @@ impl StudentManagementUi {
 
     fn next_student(&mut self) -> bool {
         print("Continue? (Y/Else): ");
-        self.scanner = Scanner::new();
-        let confirm = upper(&trim(&self.scanner.next_line()));
+        let confirm = upper(&trim(&next_line()));
         confirm == "Y"
     }
 
@@ -230,7 +226,7 @@ impl StudentManagementUi {
             println("*Sorted by registered date*");
             println("[1]All\n[2]Recent Ten(10)\n[3]Oldest Ten(10)\n[4]Fail Registration Fee Payment\n[5]Fail Tuition Fee Payment\n[Else]Exit");
             print("Enter your selection: ");
-            let select = self.scanner.next_line();
+            let select = next_line();
             match select.as_str() {
                 "1" => {
                     ui::next_slide();
@@ -302,10 +298,9 @@ impl StudentManagementUi {
     }
 
     fn set_to_reject(&mut self, regis_status: bool) -> bool {
-        self.scanner = Scanner::new();
         Self::show_regis_status(regis_status);
         print("Switch registration status? (Y/Else): ");
-        let new_status = upper(&trim(&self.scanner.next_line()));
+        let new_status = upper(&trim(&next_line()));
         if new_status == "Y" {
             !regis_status
         } else {
@@ -324,7 +319,7 @@ impl StudentManagementUi {
     fn get_student(&mut self, student_list: &DList<R<Student>>) -> Option<R<Student>> {
         let mut s = None;
         print("Enter student ID: ");
-        let student_id = upper(&trim(&self.scanner.next_line()));
+        let student_id = upper(&trim(&next_line()));
         if !student_list.is_empty() {
             for e in student_list.iter() {
                 if e.borrow().student_id == student_id {
@@ -340,7 +335,7 @@ impl StudentManagementUi {
         println(&format!("Original: {original}"));
         println(&format!("New     : {new}"));
         print("Confirm modification? (Y/Else): ");
-        upper(&trim(&self.scanner.next_line())) == "Y"
+        upper(&trim(&next_line())) == "Y"
     }
 
     fn switch_status(&mut self, label: &str, paid: bool) -> bool {
@@ -348,7 +343,7 @@ impl StudentManagementUi {
         let paid = if paid { "Paid" } else { "Unpaid" };
         println(&format!("{label}: {paid}"));
         print("Switch this payment status? (Y/Else): ");
-        upper(&trim(&self.scanner.next_line())) == "Y"
+        upper(&trim(&next_line())) == "Y"
     }
 
     fn amend_student_details(&mut self, s: &R<Student>) -> bool {
@@ -360,20 +355,20 @@ impl StudentManagementUi {
             println("*Select edit section*");
             println("[1]Personal Information\n[2]Fee Payment Status\n[Else]Exit");
             print("Enter your selection: ");
-            let select1 = self.scanner.next_line();
+            let select1 = next_line();
             ui::next_slide();
             match select1.as_str() {
                 "1" => {
                     println("[1]Name\n[2]Email\n[Else]Back");
                     print("Enter your selection: ");
-                    let select2 = self.scanner.next_line();
+                    let select2 = next_line();
                     match select2.as_str() {
                         "1" => {
                             ui::next_slide();
                             println(&format!("Original Name: {}", s.borrow().reg.name));
                             let new_name = loop {
                                 print("Enter new name for student: ");
-                                let n = upper(&self.scanner.next_line());
+                                let n = upper(&next_line());
                                 if valid_name(&n) {
                                     break n;
                                 }
@@ -394,7 +389,7 @@ impl StudentManagementUi {
                             println(&format!("Original Email: {}", s.borrow().reg.email));
                             let new_email = loop {
                                 print("Enter new email for student: ");
-                                let e = trim(&self.scanner.next_line());
+                                let e = trim(&next_line());
                                 if crate::java::text::is_email(&e) {
                                     break e;
                                 }
@@ -416,7 +411,7 @@ impl StudentManagementUi {
                 "2" => {
                     println("[1]Registration Fee Payment Status\n[2]Tuition Fee Payment Status\n[Else]Back");
                     print("Enter your selection: ");
-                    let select2 = self.scanner.next_line();
+                    let select2 = next_line();
                     match select2.as_str() {
                         "1" => {
                             let paid = s.borrow().reg.regis_fee_status;
@@ -726,17 +721,25 @@ impl StudentManagement {
 
 // ======================================================= StudentCoursesManagementUI
 
+/// A fee of 0 or more, or 0 for `-`.
+fn parse_fee(input: &str) -> Option<f64> {
+    if input == "-" {
+        return Some(0.0);
+    }
+    parse_double(input)
+        .ok()
+        .filter(|v| v.is_finite() && *v >= 0.0)
+}
+
 struct StudentCoursesManagementUi {
     menu: Menu,
-    scanner: Scanner,
 }
 
 impl StudentCoursesManagementUi {
     fn get_student(&mut self, student_list: &DList<R<Student>>) -> Option<R<Student>> {
-        self.scanner = Scanner::new();
         let mut s = None;
         print("Enter student ID: ");
-        let student_id = upper(&trim(&self.scanner.next_line()));
+        let student_id = upper(&trim(&next_line()));
         if !student_list.is_empty() {
             for e in student_list.iter() {
                 if e.borrow().student_id == student_id {
@@ -780,11 +783,12 @@ impl StudentCoursesManagementUi {
 
     fn get_number_of_e_courses(&mut self, elective_courses: &DList<String>) -> i32 {
         print("Enter the number of elective courses you want to select: ");
-        while !self.scanner.has_next_int() {
+        let n = loop {
+            if let Ok(n) = parse_int(&trim(&next_line())) {
+                break n;
+            }
             ui::message("Please enter a valid number.");
-            self.scanner.next();
-        }
-        let n = self.scanner.next_int();
+        };
         if n <= 0 || n > elective_courses.size() {
             println(&format!(
                 "Please enter a number between 1 and {}.",
@@ -796,7 +800,7 @@ impl StudentCoursesManagementUi {
 
     fn select_e_courses(&mut self, elective: &DList<String>, selected: &DList<String>) {
         print("Enter course code: ");
-        let mut code = upper(&trim(&self.scanner.next()));
+        let mut code = upper(&trim(&next_line()));
         while !elective.contains(&code) || selected.contains(&format!("{code} elective")) {
             if elective.contains(&code) {
                 println("You have already selected this course. Please select another one.");
@@ -804,7 +808,7 @@ impl StudentCoursesManagementUi {
                 println("Invalid course code. Please select from the available elective courses.");
             }
             print("Enter course code: ");
-            code = upper(&trim(&self.scanner.next()));
+            code = upper(&trim(&next_line()));
         }
         selected.add(format!("{code} elective"));
     }
@@ -845,7 +849,7 @@ impl StudentCoursesManagementUi {
         enrolled: &DList<R<StudentCourseAssociation>>,
     ) -> Option<String> {
         print("Enter the course code to remove (0 to remove all): ");
-        let option = upper(&trim(&self.scanner.next_line()));
+        let option = upper(&trim(&next_line()));
         for e in enrolled.iter() {
             if e.borrow().course_code == option {
                 return Some(option);
@@ -865,7 +869,7 @@ impl StudentCoursesManagementUi {
 
     fn confirm_removal(&mut self) -> bool {
         print("Confirm removal? (Y/Else): ");
-        upper(&trim(&self.scanner.next())) == "Y"
+        upper(&trim(&next_line())) == "Y"
     }
 
     fn display_registered_courses(
@@ -886,11 +890,10 @@ impl StudentCoursesManagementUi {
     fn get_filter(&mut self) -> Filter {
         let programme_filter = DList::new();
         let course_filter = DList::new();
-        self.scanner = Scanner::new();
         println("Set Filters or Criteria: ");
         loop {
             print("Enter programme code (or 0 to finish): ");
-            let code = upper(&trim(&self.scanner.next()));
+            let code = upper(&trim(&next_line()));
             if code == "0" {
                 break;
             }
@@ -898,27 +901,24 @@ impl StudentCoursesManagementUi {
         }
         let min_fee = loop {
             print("Enter minimum fee (or 0/- for no minimum): ");
-            if self.scanner.has_next_double() {
-                break self.scanner.next_double();
+            if let Some(fee) = parse_fee(&trim(&next_line())) {
+                break fee;
             }
             ui::message("Invalid input, please enter a valid number for minimum fee.");
-            self.scanner.next();
         };
         let max_fee = loop {
             print("Enter maximum fee (or 0/- for no maximum): ");
-            if self.scanner.has_next_double() {
-                break self.scanner.next_double();
+            if let Some(fee) = parse_fee(&trim(&next_line())) {
+                break fee;
             }
             ui::message("Invalid input, please enter a valid number for maximum fee.");
-            self.scanner.next();
         };
-        self.scanner = Scanner::new();
         print("Enter payment status ([1]paid, [2]unpaid, [Else]no filter): ");
-        let payment = trim(&lower(&self.scanner.next()));
-        print("Enter course codes (separated by commas, no spaces) to filter: ");
-        let courses = split(&upper(&trim(&self.scanner.next())), ",");
+        let payment = trim(&lower(&next_line()));
+        print("Enter course codes (separated by commas) to filter: ");
+        let courses = split(&upper(&trim(&next_line())), ",");
         for c in courses {
-            course_filter.add(c);
+            course_filter.add(trim(&c));
         }
         Filter {
             programme_filter,
@@ -1369,6 +1369,13 @@ impl StudentCoursesManagement {
                             list.add(code);
                         }
                     }
+                    // A removed course can still have students enrolled in it.
+                    for e in self.student_course_list.iter() {
+                        let code = e.borrow().course_code.clone();
+                        if eq_ignore_case(&f, &code) && !list.contains(&code) {
+                            list.add(code);
+                        }
+                    }
                 }
             }
             None => {
@@ -1755,7 +1762,6 @@ impl StudentRegistrationManagementSubsystem {
                             "Exit",
                         ],
                     ),
-                    scanner: Scanner::new(),
                 },
                 student_list: d.student_list.clone(),
                 course_list: d.course_list.clone(),

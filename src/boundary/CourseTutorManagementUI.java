@@ -10,7 +10,7 @@ import entity.Tutor;
 import entity.TutorCourseAssociation;
 import entity.TutorialGroup;
 import entity.TutorialGrpCourseAssociation;
-import java.util.Scanner;
+import utility.Input;
 import utility.Menu;
 import utility.UI;
 
@@ -48,11 +48,10 @@ public class CourseTutorManagementUI {
     }
 
     public Tutor getTutorId(DoublyLinkedList<Tutor> tutorList) {
-        Scanner scanner = new Scanner(System.in);
         Tutor tg = null;
         //search tutor
         System.out.print("Enter tutor Id :");
-        String tutorId = scanner.nextLine().trim().toUpperCase();
+        String tutorId = Input.nextLine().trim().toUpperCase();
         if (!tutorList.isEmpty()) {
             for (Tutor e : tutorList) {
                 if (e.getTutorId().equals(tutorId)) {
@@ -65,11 +64,10 @@ public class CourseTutorManagementUI {
     }
 
     public Course getCourseId(DoublyLinkedList<Course> courseList) {
-        Scanner scanner = new Scanner(System.in);
         Course tg = null;
         //search course
         System.out.print("Enter course Id :");
-        String course = scanner.nextLine().trim().toUpperCase();
+        String course = Input.nextLine().trim().toUpperCase();
         if (!courseList.isEmpty()) {
             for (Course e : courseList) {
                 if (e.getCourseCode().equals(course)) {
@@ -83,11 +81,10 @@ public class CourseTutorManagementUI {
 
 
     public TutorCourseAssociation inputTutorCourse(String tutor, String courseId) {
-        Scanner scanner = new Scanner(System.in);
         String tutorType;
         while (true) {
             System.out.print("Enter Tutor Type (Lecture/Tutorial/Practical): ");
-            tutorType = scanner.nextLine().trim().toUpperCase();
+            tutorType = Input.nextLine().trim().toUpperCase();
             if (tutorType.equals("LECTURE") || tutorType.equals("TUTORIAL") || tutorType.equals("PRACTICAL")) {
                 break;
             } else {
@@ -103,11 +100,10 @@ public class CourseTutorManagementUI {
     }
 
     public TutorialGroup getTutorialGroup(DoublyLinkedList<TutorialGroup> tutorialList) {
-        Scanner scanner = new Scanner(System.in);
         TutorialGroup tg = null;
         //search tutorial group
         System.out.print("Enter Tutorial group No :");
-        String groupId = scanner.nextLine().trim().toUpperCase();
+        String groupId = Input.nextLine().trim().toUpperCase();
         if (!tutorialList.isEmpty()) {
             for (TutorialGroup e : tutorialList) {
                 if (e.getGroupId().equals(groupId)) {
@@ -133,11 +129,10 @@ public class CourseTutorManagementUI {
 
     public TutorialGrpCourseAssociation inputTutorsTutorialGrp(String tutorialGrp) {
 
-        Scanner scanner = new Scanner(System.in);
         System.out.print("Enter Course Code: ");
-        String courseCode = scanner.nextLine().trim().toUpperCase();
+        String courseCode = Input.nextLine().trim().toUpperCase();
         System.out.print("Enter Tutor Id: ");
-        String tutorId = scanner.nextLine().trim().toUpperCase();
+        String tutorId = Input.nextLine().trim().toUpperCase();
 
         return new TutorialGrpCourseAssociation(tutorialGrp, courseCode, tutorId);
     }
@@ -147,11 +142,10 @@ public class CourseTutorManagementUI {
     }
 
     public DoublyLinkedList<TutorCourseAssociation> getTutorsFromCourse(DoublyLinkedList<TutorCourseAssociation> tutorCourseList) {
-        Scanner scanner = new Scanner(System.in);
         DoublyLinkedList<TutorCourseAssociation> tutorCourse = new DoublyLinkedList<>();
 
         System.out.print("Enter Course Code: ");
-        String courseCode = scanner.nextLine().trim().toUpperCase();
+        String courseCode = Input.nextLine().trim().toUpperCase();
         if (!tutorCourseList.isEmpty()) {
             for (TutorCourseAssociation tutor : tutorCourseList) {
                 if (tutor.getCourseCode().equals(courseCode)) {

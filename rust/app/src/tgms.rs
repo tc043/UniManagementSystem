@@ -2,14 +2,11 @@
 //! `TutorialGroupManagementSubsystem`, `TutorialGroupAdministration`,
 //! `TutorialGroupStudentManagement`, `TutorialGroupManagementReport` and
 //! their boundary classes.
-//!
-//! Every input method of these boundary classes opens its own
-//! `new Scanner(System.in)`, so each one here does too.
 
 use crate::entity::{Programme, Student, TutorialGroup, R};
 use crate::java::num::parse_int;
 use crate::java::text::{is_ascii_digits, left, right, trim, upper};
-use crate::java::{print, println, DList, JObj, Scanner};
+use crate::java::{next_line, print, println, DList, JObj};
 use crate::ui::{self, Menu};
 use std::rc::Rc;
 
@@ -17,10 +14,9 @@ use std::rc::Rc;
 
 /// `getProgramme(programmeList)`: the last programme with the ID wins.
 fn get_programme(programme_list: &DList<R<Programme>>) -> Option<R<Programme>> {
-    let mut scanner = Scanner::new();
     let mut s = None;
     print("Enter Programme ID (eg. RDS) : ");
-    let programme_id = upper(&trim(&scanner.next_line()));
+    let programme_id = upper(&trim(&next_line()));
     if !programme_list.is_empty() {
         for e in programme_list.iter() {
             if e.borrow().programme_id == programme_id {
@@ -34,10 +30,9 @@ fn get_programme(programme_list: &DList<R<Programme>>) -> Option<R<Programme>> {
 /// `getTutorialGroup(programmeId, tutorialGroupList)`: the last group with
 /// the ID wins; the programme ID is unused.
 fn get_tutorial_group(group_list: &DList<R<TutorialGroup>>) -> Option<R<TutorialGroup>> {
-    let mut scanner = Scanner::new();
     let mut s = None;
     print("Enter Group ID (eg. G0001) : ");
-    let group_id = upper(&trim(&scanner.next_line()));
+    let group_id = upper(&trim(&next_line()));
     if !group_list.is_empty() {
         for e in group_list.iter() {
             if e.borrow().group_id == group_id {
@@ -50,10 +45,9 @@ fn get_tutorial_group(group_list: &DList<R<TutorialGroup>>) -> Option<R<Tutorial
 
 /// `getStudent(studentList)`: the last student with the ID wins.
 fn get_student(student_list: &DList<R<Student>>) -> Option<R<Student>> {
-    let mut scanner = Scanner::new();
     let mut s = None;
     print("Enter Student ID (eg. S000001): ");
-    let student_id = upper(&trim(&scanner.next_line()));
+    let student_id = upper(&trim(&next_line()));
     if !student_list.is_empty() {
         for e in student_list.iter() {
             if e.borrow().student_id == student_id {
@@ -87,9 +81,8 @@ fn show_student_list(student_list: &DList<R<Student>>, leading_newline: bool) {
 
 /// `parseCount`: digits only, else 0; a number too big for an `int` is 0.
 fn read_count(prompt: &str) -> i32 {
-    let mut scanner = Scanner::new();
     print(prompt);
-    let input = scanner.next_line();
+    let input = next_line();
     if is_ascii_digits(&input) {
         parse_int(&input).unwrap_or(0)
     } else {
@@ -646,7 +639,6 @@ impl TutorialGroupAdministration {
 
     /// `TutorialGroupAdministrationUI.showGroupList`.
     fn show_group_list(&self) {
-        let mut scanner = Scanner::new();
         let mut exit = false;
         while !exit {
             self.tutorial_group_list.sort();
@@ -655,7 +647,7 @@ impl TutorialGroupAdministration {
             println("*Sorted by registered date*");
             println("[1]List all groups\n[2]List groups by programme\n[Else]Exit");
             print("Enter your selection: ");
-            let select = scanner.next_line();
+            let select = next_line();
             match select.as_str() {
                 "1" => {
                     ui::next_slide();
@@ -698,8 +690,7 @@ struct TutorialGroupStudentManagement {
 /// `TutorialGroupStudentManagementUI.nextStudent()`.
 fn next_student() -> bool {
     print("Continue? (Y/Else): ");
-    let mut scanner = Scanner::new();
-    let confirm = upper(&trim(&scanner.next_line()));
+    let confirm = upper(&trim(&next_line()));
     confirm == "Y"
 }
 

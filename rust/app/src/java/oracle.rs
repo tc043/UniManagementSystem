@@ -3,7 +3,6 @@
 //! `rust/tools/oracle/regen.sh`). Each line is `kind TAB input TAB result`,
 //! with non-ASCII text written as `\uXXXX` UTF-16 escapes.
 
-use super::io::{scan_double, scan_int, DoubleScan, IntScan};
 use super::num::{double_to_string, fixed, java_digit, parse_double, parse_int};
 use std::collections::HashMap;
 
@@ -40,18 +39,6 @@ fn rust_result(kind: &str, input: &str) -> Option<String> {
     Some(match kind {
         "parseInt" => text(parse_int(input).map(|v| v.to_string())),
         "parseDouble" => text(parse_double(input).map(double_to_string)),
-        "nextInt" => match scan_int(input) {
-            IntScan::Value(v) => format!("int {v}"),
-            IntScan::NoMatch => "no java.util.InputMismatchException".to_string(),
-            IntScan::Overflow(p) => {
-                format!("no java.util.InputMismatchException: For input string: \"{p}\"")
-            }
-        },
-        "nextDouble" => match scan_double(input) {
-            DoubleScan::Value(v) => format!("double {}", double_to_string(v)),
-            DoubleScan::NoMatch => "no java.util.InputMismatchException".to_string(),
-            DoubleScan::Unparsable(m) => format!("no java.util.InputMismatchException: {m}"),
-        },
         "toString" => double_to_string(double_from(input)),
         "format2" => fixed(double_from(input), 2),
         "format1" => fixed(double_from(input), 1),

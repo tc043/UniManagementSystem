@@ -65,7 +65,7 @@ Press 'R' to retry or ELSE to quit: High School CGPA : Registration Fee Paid  (Y
 | Name                    : ALICE TAN             |
 | Email                   : alice@x.com           |
 | Chosen Program          : RDS                   |
-| Registration Date       : 15-12-2026            |
+| Registration Date       : 22-12-2026            |
 | Gender                  : F                     |
 | High School Result      : 3.8                   |
 | Registration Fee Payment: Paid                  |
@@ -124,7 +124,7 @@ Press 'R' to retry or ELSE to quit: High School CGPA : Registration Fee Paid  (Y
 | Name                    : CAROL LIM             |
 | Email                   : carol@y.com           |
 | Chosen Program          : RSW                   |
-| Registration Date       : 15-12-2026            |
+| Registration Date       : 22-12-2026            |
 | Gender                  : M                     |
 | High School Result      : 2.5                   |
 | Registration Fee Payment: Unpaid                |
@@ -519,7 +519,7 @@ Approve registrant? (Y/Else):
 | Name                    : ALICE TAN             |
 | Email                   : alice@x.com           |
 | Chosen Program          : RDS                   |
-| Registration Date       : 15-12-2026            |
+| Registration Date       : 22-12-2026            |
 | Gender                  : F                     |
 | High School Result      : 3.8                   |
 | Registration Fee Payment: Paid                  |
@@ -535,7 +535,7 @@ Approve registrant? (Y/Else):
 | Name                    : ALICE TAN             |
 | Email                   : alice@x.com           |
 | Chosen Program          : RDS                   |
-| Registration Date       : 15-12-2026            |
+| Registration Date       : 22-12-2026            |
 | Gender                  : F                     |
 | High School Result      : 3.8                   |
 | Registration Fee Payment: Paid                  |
@@ -600,7 +600,7 @@ Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else):
 | Name                    : DAN HO                |
 | Email                   : dan@z.com             |
 | Chosen Program          : REE                   |
-| Registration Date       : 15-12-2026            |
+| Registration Date       : 22-12-2026            |
 | Gender                  : M                     |
 | High School Result      : 3.0                   |
 | Registration Fee Payment: Paid                  |
@@ -617,7 +617,7 @@ Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 | Name                    : DAN HO                |
 | Email                   : dan@z.com             |
 | Chosen Program          : REE                   |
-| Registration Date       : 15-12-2026            |
+| Registration Date       : 22-12-2026            |
 | Gender                  : M                     |
 | High School Result      : 3.0                   |
 | Registration Fee Payment: Paid                  |
@@ -697,7 +697,7 @@ Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else):
 | Name                    : EVE LEE               |
 | Email                   : e@e.com               |
 | Chosen Program          : RME                   |
-| Registration Date       : 15-12-2026            |
+| Registration Date       : 22-12-2026            |
 | Gender                  : F                     |
 | High School Result      : 4.0                   |
 | Registration Fee Payment: Unpaid                |
@@ -725,7 +725,7 @@ Enter your option:
 | Name                    : EVE LEE               |
 | Email                   : e@e.com               |
 | Chosen Program          : RME                   |
-| Registration Date       : 15-12-2026            |
+| Registration Date       : 22-12-2026            |
 | Gender                  : F                     |
 | High School Result      : 4.0                   |
 | Registration Fee Payment: Unpaid                |
@@ -741,7 +741,7 @@ Approve registrant? (Y/Else):
 | Name                    : EVE LEE               |
 | Email                   : e@e.com               |
 | Chosen Program          : RME                   |
-| Registration Date       : 15-12-2026            |
+| Registration Date       : 22-12-2026            |
 | Gender                  : F                     |
 | High School Result      : 4.0                   |
 | Registration Fee Payment: Unpaid                |
@@ -819,9 +819,9 @@ All Students:
 | Max Low              | S000014    | RME        | 2024-03-09           |
 | Mary Ng              | S000015    | RDS        | 2024-03-09           |
 | John Tay             | S000016    | REE        | 2024-03-10           |
-| ALICE TAN            | S000022    | RDS        | 2026-12-15           |
-| DAN HO               | S000023    | REE        | 2026-12-15           |
-| EVE LEE              | S000024    | RME        | 2026-12-15           |
+| ALICE TAN            | S000022    | RDS        | 2026-12-22           |
+| DAN HO               | S000023    | REE        | 2026-12-22           |
+| EVE LEE              | S000024    | RME        | 2026-12-22           |
 =========================================================================
 *Sorted by registered date*
 [1]All
@@ -839,9 +839,9 @@ Recent Ten Students:
 =========================================================================
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
-| EVE LEE              | S000024    | RME        | 2026-12-15           |
-| DAN HO               | S000023    | REE        | 2026-12-15           |
-| ALICE TAN            | S000022    | RDS        | 2026-12-15           |
+| EVE LEE              | S000024    | RME        | 2026-12-22           |
+| DAN HO               | S000023    | REE        | 2026-12-22           |
+| ALICE TAN            | S000022    | RDS        | 2026-12-22           |
 | John Tay             | S000016    | REE        | 2024-03-10           |
 | Mary Ng              | S000015    | RDS        | 2024-03-09           |
 | Max Low              | S000014    | RME        | 2024-03-09           |
@@ -898,7 +898,7 @@ Students who Fail Registration Fee Payment:
 | Felicia Chin         | S000017    | REE        | 2024-03-06           |
 | Sarah Lee            | S000011    | RDS        | 2024-03-06           |
 | David Lim            | S000012    | RSW        | 2024-03-07           |
-| EVE LEE              | S000024    | RME        | 2026-12-15           |
+| EVE LEE              | S000024    | RME        | 2026-12-22           |
 =========================================================================
 *Sorted by registered date*
 [1]All

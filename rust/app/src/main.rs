@@ -2,6 +2,7 @@
 //! in `src/` (entry point `tester.Tester`). See `rust/MAP.md` for the
 //! file-by-file mapping and `rust/DECISIONS.md` for why it is built this way.
 
+mod code_references;
 mod dao;
 mod entity;
 mod java;
@@ -11,6 +12,7 @@ mod tas;
 mod tgms;
 mod ui;
 
+use code_references::CodeReferences;
 use entity::R;
 use java::DList;
 
@@ -18,9 +20,9 @@ use java::DList;
 fn main() {
     let registrant_queue = dao::initialize_registrant();
     let student_list = dao::initialize_student(&registrant_queue);
-    let rejected_list = DList::new();
-    let black_list = DList::new();
-    let removed_list = DList::new();
+    let rejected_list: DList<R<entity::Registrant>> = DList::new();
+    let black_list: DList<R<entity::Student>> = DList::new();
+    let removed_list: DList<R<entity::Student>> = DList::new();
     let student_course_list = dao::initialize_student_course();
     let student_course_history = DList::new();
     let faculty_list = dao::initialize_faculty();
@@ -47,6 +49,17 @@ fn main() {
     let tutorial_grps_tutor_list = dao::initialize_tutor_tut_group();
 
     // control.UniSystem
+    let references = CodeReferences {
+        registrant_queue: registrant_queue.clone(),
+        rejected_list: rejected_list.clone(),
+        student_list: student_list.clone(),
+        black_list: black_list.clone(),
+        removed_list: removed_list.clone(),
+        tutorial_group_list: tutorial_group_list.clone(),
+        student_course_list: student_course_list.clone(),
+        tutor_course_list: tutor_course_list.clone(),
+        tutorial_grp_course_list: tutorial_grp_course_list.clone(),
+    };
     let mut srms = srms::StudentRegistrationManagementSubsystem::new(srms::SrmsData {
         registrant_queue,
         student_list: student_list.clone(),
@@ -56,14 +69,14 @@ fn main() {
         removed_list,
         student_course_list,
         student_course_history,
-        programme_course_list,
+        programme_course_list: programme_course_list.clone(),
         programme_list: programme_list.clone(),
     });
-    let mut pcs = pcs::ProgrammeCourseSubsystem::new(faculty_list);
+    let mut pcs = pcs::ProgrammeCourseSubsystem::new(faculty_list.clone(), references);
     let mut tgms = tgms::TutorialGroupManagementSubsystem::new(
         student_list,
         tutorial_group_list.clone(),
-        programme_list,
+        programme_list.clone(),
         waiting_list_history,
     );
     let mut tas = tas::TeachingAssignmentSubsystem::new(tas::TasData {
@@ -72,7 +85,7 @@ fn main() {
         tutorial_grp_course_list,
         tutorial_grps_tutor_list,
         tutorial_group_list,
-        course_list,
+        course_list: course_list.clone(),
     });
     let menu = ui::Menu::of(
         "University Management System",
@@ -87,7 +100,26 @@ fn main() {
     loop {
         match menu.display_and_get_choice() {
             1 => srms.run(),
-            2 => pcs.run(),
+            2 => {
+                pcs.run();
+                // `refreshCombinedLists`: the other subsystems hold on to
+                // these very lists, so they are refilled in place.
+                course_list.clear();
+                programme_list.clear();
+                programme_course_list.clear();
+                for faculty in faculty_list.iter() {
+                    let f = faculty.borrow();
+                    for course in f.course_list.iter() {
+                        course_list.add(course);
+                    }
+                    for programme in f.programme_list.iter() {
+                        programme_list.add(programme);
+                    }
+                    for association in f.programme_course_list.iter() {
+                        programme_course_list.add(association);
+                    }
+                }
+            }
             3 => tgms.run(),
             4 => tas.run(),
             5 => break,

@@ -1,9 +1,6 @@
 //! Teaching Assignment Subsystem: the original `TeachingAssignmentSubsystem`,
 //! `TutorManagement`, `CourseTutorManagement`, `TeachingAssignmentReport`
 //! and their boundary classes.
-//!
-//! Every input method of these boundary classes opens its own
-//! `new Scanner(System.in)`, so each one here does too.
 
 use crate::entity::{
     Course, Tutor, TutorCourseAssociation, TutorTutorialGrpAssociation, TutorialGroup,
@@ -11,7 +8,7 @@ use crate::entity::{
 };
 use crate::java::num::parse_int;
 use crate::java::text::{left, trim, upper};
-use crate::java::{print, println, DList, Scanner};
+use crate::java::{next_line, print, println, DList};
 use crate::ui::{self, Menu};
 
 /// The lists `Tester.main` hands to `new TeachingAssignmentSubsystem(...)`.
@@ -24,11 +21,10 @@ pub struct TasData {
     pub course_list: DList<R<Course>>,
 }
 
-/// Reads one line from a fresh scanner, trimmed and upper-cased.
+/// Prompts for one line, trimmed and upper-cased.
 fn prompt_id(prompt: &str) -> String {
-    let mut scanner = Scanner::new();
     print(prompt);
-    upper(&trim(&scanner.next_line()))
+    upper(&trim(&next_line()))
 }
 
 /// `getTutor` / `getTutorId`: the first tutor with the ID.
@@ -340,33 +336,28 @@ impl TutorManagement {
             match self.sub_menu4.display_and_get_choice() {
                 1 => display_filter_tutor(&self.tutor_list),
                 2 => {
-                    let mut scanner = Scanner::new();
                     print("Enter tutor Id: ");
-                    let tutor_id = trim(&upper(&scanner.next_line()));
+                    let tutor_id = trim(&upper(&next_line()));
                     self.show_filtered(|t| t.tutor_id == tutor_id);
                 }
                 3 => {
-                    let mut scanner = Scanner::new();
                     print("Enter tutor Name (with space): ");
-                    let tutor_name = trim(&upper(&scanner.next_line()));
+                    let tutor_name = trim(&upper(&next_line()));
                     self.show_filtered(|t| t.tutor_name == tutor_name);
                 }
                 4 => {
-                    let mut scanner = Scanner::new();
                     print("Enter tutor age: ");
-                    let tutor_age = parse_int(&trim(&scanner.next_line())).ok();
+                    let tutor_age = parse_int(&trim(&next_line())).ok();
                     self.show_filtered(|t| Some(t.tutor_age) == tutor_age);
                 }
                 5 => {
-                    let mut scanner = Scanner::new();
                     print("Enter tutor gender: ");
-                    let gender = trim(&upper(&scanner.next_line()));
+                    let gender = trim(&upper(&next_line()));
                     self.show_filtered(|t| t.gender == gender);
                 }
                 6 => {
-                    let mut scanner = Scanner::new();
                     print("Enter tutor education background: ");
-                    let level = trim(&upper(&scanner.next_line()));
+                    let level = trim(&upper(&next_line()));
                     self.show_filtered(|t| t.education_level == level);
                 }
                 7 => exit = true,
@@ -482,10 +473,9 @@ impl CourseTutorManagement {
             ui::message("This tutor is already assigned to this course.");
             return;
         }
-        let mut scanner = Scanner::new();
         let tutor_type = loop {
             print("Enter Tutor Type (Lecture/Tutorial/Practical): ");
-            let tutor_type = upper(&trim(&scanner.next_line()));
+            let tutor_type = upper(&trim(&next_line()));
             if tutor_type == "LECTURE" || tutor_type == "TUTORIAL" || tutor_type == "PRACTICAL" {
                 break tutor_type;
             }
@@ -543,11 +533,10 @@ impl CourseTutorManagement {
             ui::message("Invalid tutor to tutorial group assignment.");
             return;
         }
-        let mut scanner = Scanner::new();
         print("Enter Course Code: ");
-        let course_code = upper(&trim(&scanner.next_line()));
+        let course_code = upper(&trim(&next_line()));
         print("Enter Tutor Id: ");
-        let tutor_id = upper(&trim(&scanner.next_line()));
+        let tutor_id = upper(&trim(&next_line()));
         let add_tutor_to_tut_grp =
             TutorialGrpCourseAssociation::new(&gid, &course_code, Some(&tutor_id));
         let valid_tutor = self.tutor_course_list.iter().any(|e| {

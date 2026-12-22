@@ -377,6 +377,13 @@ public class StudentCoursesManagement {
                         filterCourse.add(c.getCourseCode());
                     }
                 }
+                // A removed course can still have students enrolled in it.
+                for (StudentCourseAssociation e : studentCourseList) {
+                    if (f.equalsIgnoreCase(e.getCourseCode())
+                            && !filterCourse.contains(e.getCourseCode())) {
+                        filterCourse.add(e.getCourseCode());
+                    }
+                }
             }
         } else {
             for (Course c : courseList) {

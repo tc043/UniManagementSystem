@@ -29,24 +29,35 @@ Enter your option: [34mMessage: Invalid option, please enter a number between 1
  1. Tutorial Group Management                      2. Tutorial Group Student Management
  3. Report                                         4. Exit
 
-Enter your option: [34mMessage: Invalid option, please enter a number between 1 and 4.[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Tutorial Group Management ::
-
- 1. Tutorial Group Management                      2. Tutorial Group Student Management
- 3. Report                                         4. Exit
-
-Enter your option: [34mMessage: Invalid option, please enter a number between 1 and 4.[0m
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Tutorial Group Management ::
-
- 1. Tutorial Group Management                      2. Tutorial Group Student Management
- 3. Report                                         4. Exit
-
 Enter your option: [34mMessage: Invalid input, please enter a number.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Invalid option, please enter a number between 1 and 4.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Invalid option, please enter a number between 1 and 4.[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+End of input.
