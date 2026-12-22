@@ -52,17 +52,28 @@ The second compares how the port parses and prints numbers, and maps digits and 
 rattle/build/oracle rust/app/src/java/number_oracle.tsv
 ```
 
+The third checks the calendar and time zone code against Python and the C library. The recorded cases can't, since they pin the date with `UMS_TODAY`.
+
+```bash
+python3 rattle/tools/zones.py rattle/build/oracle
+```
+
+The fourth plays random sessions on two builds and stops if they differ. The second can be the Rust port or the Java program; the script's first lines show both.
+
+```bash
+python3 rattle/tools/random_sessions.py rattle/build/app rust/app/target/release/uni-management-system
+```
+
 ### Results
 
 | Check | Built by Rattle, `--unproved` | Built by plain `rustc`, 2026-12-22 |
 |---|---|---|
 | Recorded cases | TODO-RESULT | 38 of 38 match |
 | Number and text oracle | TODO-RESULT | 2,385,951 checks, 0 failed |
-| Time zone and calendar code against the C library and Python | not run | 499 zones, 599,985 queries, 0 differ |
+| Calendar and time zones | TODO-RESULT | 499 zones, 11 rules, 596,986 questions, 0 wrong |
+| Random sessions, against the Rust port | TODO-RESULT | 4,860 of 4,860 the same |
 
 The `rustc` column is the same sources without the two lines that only Rattle knows, `#![dialect(Rust)]` and `#![targets("x86_64-linux")]`. It checks the port's logic. It doesn't show that Rattle accepts the code or compiles it correctly.
-
-The cases pin the date with `UMS_TODAY`, so neither they nor the oracle reach the time zone code. The script for the third check isn't in the repository.
 
 ## Layout
 
@@ -72,8 +83,9 @@ The cases pin the date with `UMS_TODAY`, so neither they nor the oracle reach th
 | `ums/src/*.rt`, `ums/src/java/*.rt` | One file for each file in [`rust/app/src`](../rust/app/src), with the same name. [`rust/MAP.md`](../rust/MAP.md) says which Java class is where. `java.rt` is `java/mod.rs` in the Rust. |
 | `ums/src/java/zone.rt` | New: the system's time zone. |
 | `app/src/main.rt` | The program: calls `ums::run`. |
-| `oracle/src/main.rt` | The number and text check. It is `java/oracle.rs` in the Rust. |
-| `tools/build.sh`, `tools/check.py` | Build it, and replay the cases. |
+| `oracle/src/main.rt` | The number and text check, which is `java/oracle.rs` in the Rust. It also answers `zones.py`. |
+| `tools/build.sh` | Builds it. |
+| `tools/check.py`, `tools/zones.py`, `tools/random_sessions.py` | The checks above. |
 | `build/` | What `build.sh` writes. Not in git. |
 
 ## Where it differs from the Rust

@@ -56,16 +56,17 @@ The sources in [`rattle/`](../../../rattle/README.md) cover everything the Rust 
 | Compiles: `rattle/tools/build.sh PATH/TO/rattle/rattle` | TODO-RESULT | yes |
 | Recorded cases: `python3 rattle/tools/check.py rattle/build/app` | TODO-RESULT | 38 of 38 match |
 | Number and text oracle: `rattle/build/oracle rust/app/src/java/number_oracle.tsv` | TODO-RESULT | 2,385,951 checks, 0 failed |
-| Time zone and calendar code against the C library and Python | not run | 499 zones, 599,985 queries, 0 differ |
+| Calendar and time zones: `python3 rattle/tools/zones.py rattle/build/oracle` | TODO-RESULT | 499 zones, 11 rules, 596,986 questions, 0 wrong |
+| Random sessions: `python3 rattle/tools/random_sessions.py rattle/build/app RUST_BINARY` | TODO-RESULT | 4,860 of 4,860 the same as the Rust, and 348 of 348 as the Java |
 
-The `rustc` column is the same sources without the two lines that only Rattle knows. It checks the port's logic, not whether Rattle accepts the code or compiles it correctly. The script for the last row isn't in the repo, and no recorded case reaches the time zone code, since `UMS_TODAY` pins the date.
+The `rustc` column is the same sources without the two lines that only Rattle knows. It checks the port's logic, not whether Rattle accepts the code or compiles it correctly. No recorded case reaches the time zone code, since `UMS_TODAY` pins the date, so `zones.py` checks it.
 
 ## Coverage
 
 - **Cases:** 38 in [`rust/app-cases/`](../../../rust/app-cases/). All end with exit status 0; four of them by running out of input. Per-subsystem lists are in [subsystems.md](subsystems.md).
 - **Oracle:** about 18,400 lines from Java 21. They cover `Integer.parseInt`, `Double.parseDouble`, `Double.toString`, `%.2f`/`%.1f`/`%.0f`, `toUpperCase`/`toLowerCase` for every code point and sample strings, `equalsIgnoreCase`, and the digit value of every code point.
 - **Fixed bugs:** see [subsystems.md](subsystems.md#fixed-bugs) for the case that guards each one.
-- **Random sessions:** on 2026-12-22, 680 random sessions gave the same bytes in both programs, and 14,400 more in the Rust alone did not crash. Another 520 sessions full of emoji, combining marks and other non-ASCII text also matched. The generators are not in the repo.
+- **Random sessions:** on 2026-12-22, 680 random sessions gave the same bytes in both programs, and 14,400 more in the Rust alone did not crash. Another 520 sessions full of emoji, combining marks and other non-ASCII text also matched. Those generators are not in the repo; `rattle/tools/random_sessions.py` replaces them.
 
 ## Known gaps
 

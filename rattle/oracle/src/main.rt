@@ -8,10 +8,16 @@
 //!
 //! These checks matter more here than in Rust, since Rattle brings its own
 //! float formatting and its own Unicode tables.
+//!
+//! With `--zones` it answers `rattle/tools/zones.py` instead, a line for each
+//! line of its input.
 
 use std::collections::HashMap;
+use std::io::BufRead;
+use ums::java::date::{civil_from_days, days_from_civil};
 use ums::java::num::{double_to_string, fixed, java_digit, parse_double, parse_int};
 use ums::java::text::{eq_ignore_case, lower, simple_lower, simple_upper, upper};
+use ums::java::zone::Zone;
 
 const LAST_CODE_POINT: u32 = 0x10_FFFF;
 
@@ -91,8 +97,38 @@ fn decode(s: &str) -> String {
     text
 }
 
+/// Answers `day N` with the date N days after 1970-01-01, `zone TZ` with
+/// nothing, and `at SECONDS` with that zone's offset from UTC.
+fn answer_zones() {
+    let mut zone: Option<Zone> = None;
+    let stdin = std::io::stdin();
+    let mut lock = stdin.lock();
+    let mut line = String::new();
+    while lock.read_line(&mut line).is_ok_and(|n| n > 0) {
+        let (kind, value) = line.trim_end_matches('\n').split_once(' ').unwrap_or_default();
+        let number: i64 = value.parse().unwrap_or_default();
+        match kind {
+            "zone" => zone = Zone::named(value),
+            "at" => match &zone {
+                Some(zone) => println!("{}", zone.offset_at(number)),
+                None => println!("no such zone"),
+            },
+            _ => {
+                let (year, month, day) = civil_from_days(number);
+                let is_same = days_from_civil(year, month, day) == number;
+                println!("{year} {month} {day} {is_same}");
+            }
+        }
+        line.clear();
+    }
+}
+
 fn main() {
     let path = std::env::args().nth(1).unwrap_or_default();
+    if path == "--zones" {
+        answer_zones();
+        return;
+    }
     let Ok(oracle) = std::fs::read_to_string(&path) else {
         println!("cannot read {path:?}");
         std::process::exit(2);

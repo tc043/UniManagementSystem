@@ -79,6 +79,8 @@ Three crates in Rattle's Rust dialect: `ums` holds all the code, `app` and `orac
 | [`rattle/oracle/src/main.rt`](../../../rattle/oracle/src/main.rt) | `java/oracle.rs` in the Rust: checks the port against `number_oracle.tsv`, here as a program. |
 | [`rattle/tools/build.sh`](../../../rattle/tools/build.sh) | Compiles the port with a Rattle compiler that you built, and no proofs. |
 | [`rattle/tools/check.py`](../../../rattle/tools/check.py) | Replays every case in `rust/app-cases/` against a binary. |
+| [`rattle/tools/zones.py`](../../../rattle/tools/zones.py) | Checks the calendar and time zones against Python and the C library. |
+| [`rattle/tools/random_sessions.py`](../../../rattle/tools/random_sessions.py) | Plays random sessions on any two builds, the Java program included, and compares them. |
 | [`rattle/README.md`](../../../rattle/README.md) | How to build and test it, its results, and where it differs from the Rust. |
 | `rattle/build/` | Output of `build.sh`, gitignored. |
 
