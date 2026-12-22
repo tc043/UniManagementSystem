@@ -71,7 +71,7 @@ python3 rattle/tools/random_sessions.py rattle/build/app rust/app/target/release
 | Recorded cases | TODO-RESULT | 38 of 38 match |
 | Number and text oracle | TODO-RESULT | 2,385,951 checks, 0 failed |
 | Calendar and time zones | TODO-RESULT | 499 zones, 11 rules, 596,986 questions, 0 wrong |
-| Random sessions, against the Rust port | TODO-RESULT | 4,860 of 4,860 the same |
+| Random sessions, against the Rust port | TODO-RESULT | 3,636 of 3,636 the same |
 
 The `rustc` column is the same sources without the two lines that only Rattle knows, `#![dialect(Rust)]` and `#![targets("x86_64-linux")]`. It checks the port's logic. It doesn't show that Rattle accepts the code or compiles it correctly.
 

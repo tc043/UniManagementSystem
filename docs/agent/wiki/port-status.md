@@ -57,7 +57,7 @@ The sources in [`rattle/`](../../../rattle/README.md) cover everything the Rust 
 | Recorded cases: `python3 rattle/tools/check.py rattle/build/app` | TODO-RESULT | 38 of 38 match |
 | Number and text oracle: `rattle/build/oracle rust/app/src/java/number_oracle.tsv` | TODO-RESULT | 2,385,951 checks, 0 failed |
 | Calendar and time zones: `python3 rattle/tools/zones.py rattle/build/oracle` | TODO-RESULT | 499 zones, 11 rules, 596,986 questions, 0 wrong |
-| Random sessions: `python3 rattle/tools/random_sessions.py rattle/build/app RUST_BINARY` | TODO-RESULT | 4,860 of 4,860 the same as the Rust, and 348 of 348 as the Java |
+| Random sessions: `python3 rattle/tools/random_sessions.py rattle/build/app RUST_BINARY` | TODO-RESULT | 3,636 of 3,636 the same as the Rust, and 256 of 256 as the Java |
 
 The `rustc` column is the same sources without the two lines that only Rattle knows. It checks the port's logic, not whether Rattle accepts the code or compiles it correctly. No recorded case reaches the time zone code, since `UMS_TODAY` pins the date, so `zones.py` checks it.
 
