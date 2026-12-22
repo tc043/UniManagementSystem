@@ -3,18 +3,26 @@
 use std::cell::RefCell;
 use std::io::{BufRead, Write};
 
+/// How much text waits before it is written out.
+const OUT_BYTES: usize = 1 << 16;
+
 thread_local! {
-    static OUT: RefCell<std::io::BufWriter<std::io::Stdout>> =
-        RefCell::new(std::io::BufWriter::with_capacity(1 << 16, std::io::stdout()));
-    static INPUT: RefCell<Scanner> = const { RefCell::new(Scanner::new()) };
+    // Plain bytes, and not a `BufWriter`, which writes when the thread ends.
+    // A proof would need such a clean-up to always finish, and a write may not.
+    static OUT: RefCell<Vec<u8>> = RefCell::new(Vec::new());
+    static INPUT: RefCell<Scanner> = RefCell::new(Scanner::new());
 }
 
 /// `System.out.print(s)`.
 pub fn print(s: &str) {
-    OUT.with(|out| {
-        // A closed stdout is ignored, as PrintStream ignores write errors.
-        let _ = out.borrow_mut().write_all(s.as_bytes());
+    let is_full = OUT.with(|out| {
+        let mut out = out.borrow_mut();
+        out.extend_from_slice(s.as_bytes());
+        out.len() >= OUT_BYTES
     });
+    if is_full {
+        flush();
+    }
 }
 
 /// `System.out.println(s)`.
@@ -25,9 +33,11 @@ pub fn println(s: &str) {
 
 /// Flush `System.out` (before blocking on input, and at exit).
 pub fn flush() {
-    OUT.with(|out| {
-        let _ = out.borrow_mut().flush();
-    });
+    let bytes = OUT.with(|out| std::mem::take(&mut *out.borrow_mut()));
+    let mut stdout = std::io::stdout();
+    // A closed stdout is ignored, as PrintStream ignores write errors.
+    let _ = stdout.write_all(&bytes);
+    let _ = stdout.flush();
 }
 
 /// One read of the console: the next line including its terminator, or
@@ -65,7 +75,7 @@ struct Scanner {
 }
 
 impl Scanner {
-    const fn new() -> Self {
+    fn new() -> Self {
         Self {
             buf: Vec::new(),
             pos: 0,

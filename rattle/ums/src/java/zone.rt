@@ -348,7 +348,7 @@ impl Rule {
             };
             let (start, end) = if reader.peek().is_none() {
                 // The rule that the C library assumes, as in `EST5EDT`.
-                let at = |month, week| Moment {
+                let at = |month: i64, week: i64| Moment {
                     day: DayOfYear::Weekday(month, week, 0),
                     time: 2 * HOUR,
                 };

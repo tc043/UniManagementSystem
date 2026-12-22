@@ -1,7 +1,7 @@
 ---
 type: status
 title: Port status
-description: What the Rust port covers, the last results of its tests and lints, the toolchain they ran on, the known gaps, and how to refresh this page.
+description: What the Rust and Rattle ports cover, the last results of their checks, the toolchains they ran on, the known gaps, and how to refresh this page.
 sources:
   - resource: ../../../rust/README.md
   - resource: ../../../rust/DECISIONS.md
@@ -11,9 +11,13 @@ sources:
   - resource: "cargo fmt --check; cargo clippy --all-targets -- -D warnings; cargo test (run in rust/app, 2026-12-22)"
   - resource: "python3 rust/tools/record.py, full re-record then git status (run 2026-12-22)"
   - resource: "cargo 1.97.0; openjdk 21.0.13.1 (checked 2026-12-22)"
+  - resource: ../../../rattle/README.md
+  - resource: ../../../rattle/tools/check.py
+  - resource: ../../../rattle/oracle/src/main.rt
+  - resource: "rattle/tools/check.py and the oracle program on a plain rustc build of rattle/, less its two Rattle-only attribute lines (run 2026-12-22)"
 generated:
   by: "claude-code"
-  at: "2026-12-22T12:00:00+00:00"
+  at: "2026-12-22T18:00:00+00:00"
 verified: []
 status: draft
 stale_after: "2027-01-22T00:00:00+00:00"
@@ -22,13 +26,15 @@ tags: [status, tests, port]
 
 # Port status
 
-> **This wiki is not evidence.** The numbers below are from the runs named in `sources`. After `stale_after`, or after any change under `rust/`, rerun the checks in [How to refresh](#how-to-refresh) before trusting them.
+> **This wiki is not evidence.** The numbers below are from the runs named in `sources`. After `stale_after`, or after any change under `rust/` or `rattle/`, rerun the checks in [How to refresh](#how-to-refresh) before trusting them.
 
 ## Summary
 
-Every Java class in `src/` is ported ([rust/MAP.md](../../../rust/MAP.md)). All four subsystems and every menu are reachable in the Rust binary. The port matches the Java program on every recorded case and on every line of the number and text oracle.
+Every Java class in `src/` is ported to Rust ([rust/MAP.md](../../../rust/MAP.md)). All four subsystems and every menu are reachable in the Rust binary. The Rust port matches the Java program on every recorded case and on every line of the number and text oracle.
 
-## Checks, last run 2026-12-22
+The [Rattle port](#rattle-port) has the same code, file by file. It is built without proofs, so nothing is proved about it.
+
+## Rust checks, last run 2026-12-22
 
 | Check | Command (in `rust/app`) | Result |
 |---|---|---|
@@ -41,6 +47,19 @@ Every Java class in `src/` is ported ([rust/MAP.md](../../../rust/MAP.md)). All 
 
 Toolchain: cargo 1.97.0 (the crate needs 1.87 or later), OpenJDK 21.0.13 for recording, Linux x86_64. The cases were recorded on 2026-12-22; `UMS_TODAY` pins the replay to that date.
 
+## Rattle port
+
+The sources in [`rattle/`](../../../rattle/README.md) cover everything the Rust port does. They are written against Rattle commit `3237c1496`. The port is built with `--unproved`, so **nothing about it is proved**, not even memory safety. Its evidence is the same cases and oracle table.
+
+| Check | Built by Rattle | Built by plain `rustc`, 2026-12-22 |
+|---|---|---|
+| Compiles: `rattle/tools/build.sh PATH/TO/rattle/rattle` | TODO-RESULT | yes |
+| Recorded cases: `python3 rattle/tools/check.py rattle/build/app` | TODO-RESULT | 38 of 38 match |
+| Number and text oracle: `rattle/build/oracle rust/app/src/java/number_oracle.tsv` | TODO-RESULT | 2,385,951 checks, 0 failed |
+| Time zone and calendar code against the C library and Python | not run | 499 zones, 599,985 queries, 0 differ |
+
+The `rustc` column is the same sources without the two lines that only Rattle knows. It checks the port's logic, not whether Rattle accepts the code or compiles it correctly. The script for the last row isn't in the repo, and no recorded case reaches the time zone code, since `UMS_TODAY` pins the date.
+
 ## Coverage
 
 - **Cases:** 38 in [`rust/app-cases/`](../../../rust/app-cases/). All end with exit status 0; four of them by running out of input. Per-subsystem lists are in [subsystems.md](subsystems.md).
@@ -50,7 +69,7 @@ Toolchain: cargo 1.97.0 (the crate needs 1.87 or later), OpenJDK 21.0.13 for rec
 
 ## Known gaps
 
-Listed with reasons in [DECISIONS D-12](../../../rust/DECISIONS.md):
+For the Rust port, listed with reasons in [DECISIONS D-12](../../../rust/DECISIONS.md). They are expected in the Rattle port too:
 
 - final sigma next to a character Unicode 15 does not know
 - `equalsIgnoreCase` on strings with the same UTF-16 length and different code point counts
@@ -62,7 +81,7 @@ Listed with reasons in [DECISIONS D-12](../../../rust/DECISIONS.md):
 
 ## How to refresh
 
-From the repo root, with JDK 21 and Rust on the path:
+From the repo root, with JDK 21 and Rust on the path (the second needs only JDK 21, the third a Rattle compiler):
 
 ```bash
 cd rust/app && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
@@ -72,4 +91,8 @@ cd rust/app && cargo fmt --check && cargo clippy --all-targets -- -D warnings &&
 python3 rust/tools/record.py && rust/tools/oracle/regen.sh && git status --short rust/
 ```
 
-A re-record on a new date rewrites every `.today`, and the `.out` files wherever a date is printed. That is expected. Any other diff is a real change in the Java run or the recorder: investigate it, don't commit over it. Then update the table above, `generated.at`, `stale_after`, and add a line to [log.md](log.md).
+```bash
+rattle/tools/build.sh PATH/TO/rattle/rattle && python3 rattle/tools/check.py rattle/build/app && rattle/build/oracle rust/app/src/java/number_oracle.tsv
+```
+
+A re-record on a new date rewrites every `.today`, and the `.out` files wherever a date is printed. That is expected. Any other diff is a real change in the Java run or the recorder: investigate it, don't commit over it. Then update the tables above, `generated.at`, `stale_after`, and add a line to [log.md](log.md).

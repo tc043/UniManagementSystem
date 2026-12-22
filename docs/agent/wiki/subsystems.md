@@ -47,6 +47,8 @@ Cases: `main_exit`, `main_invalid_then_exit`, `main_grouping_number`, `main_eof_
 
 ## The register
 
+The Rattle port has the same four files, with the same text, in [`rattle/ums/src/`](../../../rattle/ums/src/).
+
 | Subsystem | Rust | Menus (below the subsystem menu) | Cases |
 |---|---|---|---|
 | **SRMS**, Student Registration Management | [`srms.rs`](../../../rust/app/src/srms.rs) | Student Management (Registration: add registrant, add student from queue, add student manually, rejected registrants, set registration status; About Student: list, amend; Blacklist: show, add, remove back, remove for good). Student Courses Management (apply, remove, search, list students for courses with a filter, history). Report (student roster, courses registration). | `srms_registration`, `srms_about`, `srms_blacklist`, `srms_courses`, `srms_report`, `srms_fee_filter_min`, `srms_sort`, `srms_blacklist_no_due_date`, `srms_course_filters`, `srms_student_list_short`, `srms_emoji_email` |

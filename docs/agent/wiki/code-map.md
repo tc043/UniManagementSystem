@@ -1,7 +1,7 @@
 ---
 type: map
 title: Code map
-description: Where the Java original and the Rust port live, how the Java packages map to Rust files, and which paths are generated.
+description: Where the Java original, the Rust port and the Rattle port live, how the Java packages map to Rust files and those to Rattle files, and which paths are generated.
 sources:
   - resource: ../../../ReadMe.txt
   - resource: ../../../src/
@@ -9,10 +9,13 @@ sources:
   - resource: ../../../rust/MAP.md
   - resource: ../../../rust/app/Cargo.toml
   - resource: ../../../rust/tools/record.py
+  - resource: ../../../rattle/README.md
+  - resource: ../../../rattle/ums/src/
+  - resource: ../../../rattle/tools/build.sh
   - resource: "git ls-files (run 2026-12-22)"
 generated:
   by: "claude-code"
-  at: "2026-12-22T12:00:00+00:00"
+  at: "2026-12-22T18:00:00+00:00"
 verified: []
 status: draft
 tags: [code, layout, port]
@@ -26,11 +29,12 @@ tags: [code, layout, port]
 
 | Path | What it is |
 |---|---|
-| [`src/`](../../../src/) | The Java original and the oracle for the port. Edit only together with the Rust. Packages below. |
-| [`ReadMe.txt`](../../../ReadMe.txt) | The authors' readme: how to run the Java in an IDE, and the Rust port. |
+| [`src/`](../../../src/) | The Java original and the oracle for the ports. Edit only together with them. Packages below. |
+| [`ReadMe.txt`](../../../ReadMe.txt) | The authors' readme: how to run the Java in an IDE, and the two ports. |
 | `build.xml`, `manifest.mf`, `nbproject/` | NetBeans/Ant project files for the Java. |
 | `build/` | Compiled Java classes committed by the authors. Not used by the recorder, which compiles `src/` itself. |
 | [`rust/`](../../../rust/) | The Rust port, its tests, recordings, tools and docs. |
+| [`rattle/`](../../../rattle/) | The Rattle port, its tools and its README. It uses the Rust port's recordings and oracle table. |
 | [`AGENTS.md`](../../../AGENTS.md) | Rules for agent sessions. |
 | [`docs/agent/wiki/`](index.md) | This wiki. |
 
@@ -62,10 +66,26 @@ tags: [code, layout, port]
 | [`rust/README.md`](../../../rust/README.md), [`RULES.md`](../../../rust/RULES.md), [`DECISIONS.md`](../../../rust/DECISIONS.md), [`MAP.md`](../../../rust/MAP.md), [`GLOSSARY.md`](../../../rust/GLOSSARY.md) | The port's own docs: how to run and test, rules, design decisions, the Java-to-Rust map, terms. |
 | `rust/app/target/` | Cargo build output, gitignored. |
 
-## Finding the Rust for a Java method
+## Rattle port in `rattle/`
 
-The Rust doc comments name the Java they port, for example ``/// `UI.confirmUI(s)`.`` So:
+Three crates in Rattle's Rust dialect: `ums` holds all the code, `app` and `oracle` are programs that use it.
+
+| Path | What it is |
+|---|---|
+| [`rattle/ums/src/`](../../../rattle/ums/src/) | One `.rt` file for each `.rs` file in `rust/app/src/`, with the same name, except as below. Seven are the same text in both. |
+| [`rattle/ums/src/lib.rt`](../../../rattle/ums/src/lib.rt), [`rattle/app/src/main.rt`](../../../rattle/app/src/main.rt) | `main.rs` in the Rust: `ums::run` does the work and `app` calls it. |
+| [`rattle/ums/src/java.rt`](../../../rattle/ums/src/java.rt) | `java/mod.rs` in the Rust. |
+| [`rattle/ums/src/java/zone.rt`](../../../rattle/ums/src/java/zone.rt), [`date.rt`](../../../rattle/ums/src/java/date.rt) | The time zone and the calendar, written for this port. The Rust uses `chrono`. |
+| [`rattle/oracle/src/main.rt`](../../../rattle/oracle/src/main.rt) | `java/oracle.rs` in the Rust: checks the port against `number_oracle.tsv`, here as a program. |
+| [`rattle/tools/build.sh`](../../../rattle/tools/build.sh) | Compiles the port with a Rattle compiler that you built, and no proofs. |
+| [`rattle/tools/check.py`](../../../rattle/tools/check.py) | Replays every case in `rust/app-cases/` against a binary. |
+| [`rattle/README.md`](../../../rattle/README.md) | How to build and test it, its results, and where it differs from the Rust. |
+| `rattle/build/` | Output of `build.sh`, gitignored. |
+
+## Finding the port of a Java method
+
+The doc comments in both ports name the Java they port, for example ``/// `UI.confirmUI(s)`.`` So:
 
 ```bash
-grep -rn 'confirmUI' rust/app/src
+grep -rn 'confirmUI' rust/app/src rattle/ums/src
 ```

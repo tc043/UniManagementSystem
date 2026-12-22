@@ -15,7 +15,7 @@ pub fn trim(s: &str) -> String {
 /// One row of `CASE_EXCEPTIONS`.
 type CaseRow = (char, &'static str, &'static str, char, char);
 
-const CASE_EXCEPTIONS: [CaseRow; 138] = [
+static CASE_EXCEPTIONS: [CaseRow; 138] = [
     ('\u{130}', "\u{130}", "i\u{307}", '\u{130}', 'i'),
     ('\u{19B}', "\u{19B}", "\u{19B}", '\u{19B}', '\u{19B}'),
     ('\u{264}', "\u{264}", "\u{264}", '\u{264}', '\u{264}'),

@@ -486,7 +486,7 @@ impl<T: JObj> AList<T> {
         let mut v = self.0.borrow_mut();
         let n = v.len();
         if n > 1 {
-            merge_sort(&mut v, 0, n - 1);
+            merge_sort(v.as_mut_slice(), 0, n - 1);
         }
     }
 
