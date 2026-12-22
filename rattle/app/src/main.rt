@@ -1,0 +1,8 @@
+#![dialect(Rust)]
+#![targets("x86_64-linux")]
+
+//! The program. Everything is in the crate `ums`.
+
+fn main() {
+    ums::run();
+}

@@ -1,0 +1,414 @@
+//! The system's time zone, which `LocalDate.now()` needs.
+//!
+//! Rattle's library tells the time in UTC only. So this reads the zone the
+//! way the C library does: the `TZ` variable (a zone's name, a path or a
+//! POSIX rule such as `EST5EDT,M3.2.0,M11.1.0`), else `/etc/localtime`, else
+//! UTC. Zone files are TZif, as RFC 8536 describes them.
+
+use super::date::{civil_from_days, days_from_civil, is_leap};
+use std::time::{SystemTime, UNIX_EPOCH};
+
+const HOUR: i64 = 3600;
+const DAY: i64 = 86_400;
+const LOCALTIME: &str = "/etc/localtime";
+const ZONES: &str = "/usr/share/zoneinfo/";
+
+/// Seconds since 1970-01-01 00:00 UTC.
+pub fn unix_seconds() -> i64 {
+    match SystemTime::now().duration_since(UNIX_EPOCH) {
+        Ok(since) => i64::try_from(since.as_secs()).unwrap_or(0),
+        Err(_) => 0,
+    }
+}
+
+/// Offsets from UTC are seconds to add to it, so they are positive in the east.
+#[derive(Clone)]
+pub struct Zone {
+    /// Each change's time, and the offset from then on, in order.
+    changes: Vec<(i64, i64)>,
+    /// The offset before the first change.
+    first: i64,
+    /// What holds after the last change.
+    rule: Option<Rule>,
+}
+
+/// A POSIX rule: a standard offset, and maybe summer time.
+#[derive(Clone)]
+pub struct Rule {
+    standard: i64,
+    summer: Option<Summer>,
+}
+
+#[derive(Clone)]
+struct Summer {
+    offset: i64,
+    start: Moment,
+    end: Moment,
+}
+
+/// A day of each year, and the local time on it in seconds.
+#[derive(Clone, Copy)]
+struct Moment {
+    day: DayOfYear,
+    time: i64,
+}
+
+#[derive(Clone, Copy)]
+enum DayOfYear {
+    /// `Jn`: 1 to 365, where February 29 is never counted.
+    NoLeap(i64),
+    /// `n`: 0 to 365, where it is.
+    Plain(i64),
+    /// `Mm.w.d`: weekday `d` (0 is Sunday) of week `w` of month `m`. Week 5 is the last.
+    Weekday(i64, i64, i64),
+}
+
+impl Zone {
+    fn fixed(offset: i64) -> Self {
+        Self {
+            changes: Vec::new(),
+            first: offset,
+            rule: None,
+        }
+    }
+
+    /// The zone of this machine and process.
+    pub fn system() -> Self {
+        let found = match std::env::var("TZ") {
+            Ok(name) => Self::named(&name),
+            Err(_) => Self::from_file(LOCALTIME),
+        };
+        found.unwrap_or_else(|| Self::fixed(0))
+    }
+
+    /// The zone that a `TZ` value names.
+    pub fn named(name: &str) -> Option<Self> {
+        if name.is_empty() {
+            return Some(Self::fixed(0));
+        }
+        let path = name.strip_prefix(':').unwrap_or(name);
+        if path == "localtime" {
+            return Self::from_file(LOCALTIME);
+        }
+        let from_file = if path.starts_with('/') {
+            Self::from_file(path)
+        } else {
+            Self::from_file(&format!("{ZONES}{path}"))
+        };
+        if from_file.is_some() {
+            return from_file;
+        }
+        let rule = Rule::parse(name)?;
+        Some(Self {
+            changes: Vec::new(),
+            first: rule.standard,
+            rule: Some(rule),
+        })
+    }
+
+    fn from_file(path: &str) -> Option<Self> {
+        let bytes = std::fs::read(path).ok()?;
+        Self::parse(&bytes)
+    }
+
+    /// Reads a TZif file. From version 2 on, a second block has 64-bit times
+    /// and a rule for what comes after them.
+    pub fn parse(bytes: &[u8]) -> Option<Self> {
+        let first = Header::parse(bytes, 0)?;
+        if first.version < 2 {
+            return first.read(bytes, 4);
+        }
+        let second = Header::parse(bytes, first.end(4))?;
+        let mut zone = second.read(bytes, 8)?;
+        let footer = bytes.get(second.end(8)..)?;
+        if footer.first() == Some(&b'\n') {
+            let mut text = String::new();
+            for &b in footer.iter().skip(1) {
+                if b == b'\n' {
+                    break;
+                }
+                text.push(char::from(b));
+            }
+            zone.rule = Rule::parse(&text);
+        }
+        Some(zone)
+    }
+
+    /// The offset from UTC at a time, in seconds.
+    pub fn offset_at(&self, now: i64) -> i64 {
+        let mut offset = self.first;
+        let mut is_last = true;
+        for &(time, next) in &self.changes {
+            if now < time {
+                is_last = false;
+                break;
+            }
+            offset = next;
+        }
+        match &self.rule {
+            Some(rule) if is_last => rule.offset_at(now),
+            _ => offset,
+        }
+    }
+}
+
+/// The sizes at the start of a TZif block.
+struct Header {
+    start: usize,
+    version: u8,
+    utc_flags: usize,
+    standard_flags: usize,
+    leaps: usize,
+    times: usize,
+    types: usize,
+    chars: usize,
+}
+
+const HEADER_BYTES: usize = 44;
+
+fn number(bytes: &[u8], at: usize, size: usize) -> Option<i64> {
+    let digits = bytes.get(at..at + size)?;
+    let mut value: u64 = 0;
+    for &b in digits {
+        value = (value << 8) | u64::from(b);
+    }
+    // Sign-extends from the field's own size.
+    let unused = 64 - 8 * u32::try_from(size).ok()?;
+    Some((value << unused).cast_signed() >> unused)
+}
+
+impl Header {
+    fn parse(bytes: &[u8], start: usize) -> Option<Self> {
+        if bytes.get(start..start + 4)? != b"TZif" {
+            return None;
+        }
+        let version = match *bytes.get(start + 4)? {
+            0 => 1,
+            digit => digit.saturating_sub(b'0'),
+        };
+        let count = |index: usize| -> Option<usize> {
+            usize::try_from(number(bytes, start + 20 + 4 * index, 4)?).ok()
+        };
+        Some(Self {
+            start,
+            version,
+            utc_flags: count(0)?,
+            standard_flags: count(1)?,
+            leaps: count(2)?,
+            times: count(3)?,
+            types: count(4)?,
+            chars: count(5)?,
+        })
+    }
+
+    /// Where the block ends, if its times have this many bytes.
+    fn end(&self, time_bytes: usize) -> usize {
+        self.start
+            + HEADER_BYTES
+            + self.times * (time_bytes + 1)
+            + self.types * 6
+            + self.chars
+            + self.leaps * (time_bytes + 4)
+            + self.standard_flags
+            + self.utc_flags
+    }
+
+    fn read(&self, bytes: &[u8], time_bytes: usize) -> Option<Zone> {
+        let times = self.start + HEADER_BYTES;
+        let indices = times + self.times * time_bytes;
+        let types = indices + self.times;
+        let offset_of = |index: usize| -> Option<i64> {
+            if index < self.types {
+                number(bytes, types + 6 * index, 4)
+            } else {
+                None
+            }
+        };
+        let mut changes = Vec::new();
+        for i in 0..self.times {
+            let time = number(bytes, times + i * time_bytes, time_bytes)?;
+            let index = usize::from(*bytes.get(indices + i)?);
+            changes.push((time, offset_of(index)?));
+        }
+        Some(Zone {
+            changes,
+            first: offset_of(0)?,
+            rule: None,
+        })
+    }
+}
+
+/// A place in a POSIX rule's text.
+struct Reader {
+    chars: Vec<char>,
+    at: usize,
+}
+
+impl Reader {
+    fn peek(&self) -> Option<char> {
+        self.chars.get(self.at).copied()
+    }
+
+    fn eat(&mut self, c: char) -> bool {
+        let found = self.peek() == Some(c);
+        if found {
+            self.at += 1;
+        }
+        found
+    }
+
+    /// `EST`, or `<+08>`.
+    fn name(&mut self) -> Option<()> {
+        let start = self.at;
+        if self.eat('<') {
+            while !self.eat('>') {
+                self.peek()?;
+                self.at += 1;
+            }
+            return Some(());
+        }
+        while self.peek().is_some_and(|c| c.is_ascii_alphabetic()) {
+            self.at += 1;
+        }
+        (self.at - start >= 3).then_some(())
+    }
+
+    fn digits(&mut self) -> Option<i64> {
+        let start = self.at;
+        let mut value: i64 = 0;
+        while let Some(d) = self.peek().and_then(|c| c.to_digit(10)) {
+            value = (value * 10 + i64::from(d)).min(1_000_000);
+            self.at += 1;
+        }
+        (self.at > start).then_some(value)
+    }
+
+    /// `[+-]hh[:mm[:ss]]`, in seconds.
+    fn time(&mut self) -> Option<i64> {
+        let is_negative = self.eat('-');
+        if !is_negative {
+            self.eat('+');
+        }
+        let mut seconds = self.digits()? * HOUR;
+        if self.eat(':') {
+            seconds += self.digits()? * 60;
+            if self.eat(':') {
+                seconds += self.digits()?;
+            }
+        }
+        Some(if is_negative { -seconds } else { seconds })
+    }
+
+    /// `,date[/time]`, at 02:00 by default.
+    fn moment(&mut self) -> Option<Moment> {
+        if !self.eat(',') {
+            return None;
+        }
+        let day = if self.eat('J') {
+            DayOfYear::NoLeap(self.digits()?)
+        } else if self.eat('M') {
+            let month = self.digits()?;
+            if !self.eat('.') {
+                return None;
+            }
+            let week = self.digits()?;
+            if !self.eat('.') {
+                return None;
+            }
+            let weekday = self.digits()?;
+            if !(1..=12).contains(&month) || !(1..=5).contains(&week) || weekday > 6 {
+                return None;
+            }
+            DayOfYear::Weekday(month, week, weekday)
+        } else {
+            DayOfYear::Plain(self.digits()?)
+        };
+        let time = if self.eat('/') { self.time()? } else { 2 * HOUR };
+        Some(Moment { day, time })
+    }
+}
+
+impl Rule {
+    /// `std offset [dst [offset] , start , end]`. The text's offsets count
+    /// west of UTC as positive.
+    pub fn parse(text: &str) -> Option<Self> {
+        let mut reader = Reader {
+            chars: text.chars().collect(),
+            at: 0,
+        };
+        reader.name()?;
+        let standard = -reader.time()?;
+        let summer = if reader.peek().is_none() {
+            None
+        } else {
+            reader.name()?;
+            let offset = match reader.peek() {
+                Some(',') | None => standard + HOUR,
+                Some(_) => -reader.time()?,
+            };
+            let (start, end) = if reader.peek().is_none() {
+                // The rule that the C library assumes, as in `EST5EDT`.
+                let at = |month, week| Moment {
+                    day: DayOfYear::Weekday(month, week, 0),
+                    time: 2 * HOUR,
+                };
+                (at(3, 2), at(11, 1))
+            } else {
+                (reader.moment()?, reader.moment()?)
+            };
+            Some(Summer { offset, start, end })
+        };
+        if reader.peek().is_some() {
+            return None;
+        }
+        Some(Self { standard, summer })
+    }
+
+    fn offset_at(&self, now: i64) -> i64 {
+        let Some(summer) = &self.summer else {
+            return self.standard;
+        };
+        let (year, _, _) = civil_from_days((now + self.standard).div_euclid(DAY));
+        // Each change is told in the time that holds before it.
+        let start = summer.start.in_year(year) - self.standard;
+        let end = summer.end.in_year(year) - summer.offset;
+        let is_summer = if start < end {
+            start <= now && now < end
+        } else {
+            // South of the equator, summer spans the new year.
+            now < end || start <= now
+        };
+        if is_summer {
+            summer.offset
+        } else {
+            self.standard
+        }
+    }
+}
+
+impl Moment {
+    /// Local seconds since 1970-01-01.
+    fn in_year(self, year: i64) -> i64 {
+        let january = days_from_civil(year, 1, 1);
+        let day = match self.day {
+            DayOfYear::NoLeap(n) => january + n - 1 + i64::from(is_leap(year) && n >= 60),
+            DayOfYear::Plain(n) => january + n,
+            DayOfYear::Weekday(month, week, weekday) => {
+                let first = days_from_civil(year, month, 1);
+                let next_month = if month == 12 {
+                    days_from_civil(year + 1, 1, 1)
+                } else {
+                    days_from_civil(year, month + 1, 1)
+                };
+                // 1970-01-01 was a Thursday, which is day 4.
+                let first_weekday = (first + 4).rem_euclid(7);
+                let mut day = first + (weekday - first_weekday).rem_euclid(7) + 7 * (week - 1);
+                while day >= next_month {
+                    day -= 7;
+                }
+                day
+            }
+        };
+        day * DAY + self.time
+    }
+}

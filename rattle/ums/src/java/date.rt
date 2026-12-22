@@ -1,0 +1,173 @@
+//! `java.time.LocalDate`, limited to what the program uses.
+//!
+//! Rattle has no date library, so this holds the calendar itself: the
+//! proleptic Gregorian one, as days since 1970-01-01.
+
+use super::zone;
+use std::fmt;
+
+/// Name of the environment variable that pins "today" (`yyyy-MM-dd`).
+///
+/// Test seam only: the golden cases were recorded on a known date, and the
+/// replay pins the port to that date. Unset, `now()` is the local date, as
+/// `LocalDate.now()` is in Java.
+pub const TODAY_ENV: &str = "UMS_TODAY";
+
+const SECONDS_PER_DAY: i64 = 86_400;
+
+/// Fields in this order, so that the derived order is the calendar's.
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
+pub struct LocalDate {
+    year: i32,
+    month: u32,
+    day: u32,
+}
+
+/// Days from 1970-01-01 to a date. Years run from March here, so that the
+/// leap day comes last, in eras of 400 years.
+pub fn days_from_civil(year: i64, month: i64, day: i64) -> i64 {
+    let y = if month <= 2 { year - 1 } else { year };
+    let era = y.div_euclid(400);
+    let year_of_era = y.rem_euclid(400);
+    let month_from_march = (month + 9) % 12;
+    let day_of_year = (153 * month_from_march + 2) / 5 + day - 1;
+    let day_of_era = year_of_era * 365 + year_of_era / 4 - year_of_era / 100 + day_of_year;
+    era * 146_097 + day_of_era - 719_468
+}
+
+/// The `(year, month, day)` that is `days` after 1970-01-01.
+pub fn civil_from_days(days: i64) -> (i64, i64, i64) {
+    let z = days + 719_468;
+    let era = z.div_euclid(146_097);
+    let day_of_era = z.rem_euclid(146_097);
+    let year_of_era =
+        (day_of_era - day_of_era / 1460 + day_of_era / 36_524 - day_of_era / 146_096) / 365;
+    let day_of_year = day_of_era - (365 * year_of_era + year_of_era / 4 - year_of_era / 100);
+    let month_from_march = (5 * day_of_year + 2) / 153;
+    let day = day_of_year - (153 * month_from_march + 2) / 5 + 1;
+    let month = if month_from_march < 10 {
+        month_from_march + 3
+    } else {
+        month_from_march - 9
+    };
+    let year = year_of_era + era * 400 + i64::from(month <= 2);
+    (year, month, day)
+}
+
+pub fn is_leap(year: i64) -> bool {
+    year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)
+}
+
+fn days_in_month(year: i64, month: u32) -> u32 {
+    match month {
+        4 | 6 | 9 | 11 => 30,
+        2 => {
+            if is_leap(year) {
+                29
+            } else {
+                28
+            }
+        }
+        _ => 31,
+    }
+}
+
+impl LocalDate {
+    fn from_days(days: i64) -> Self {
+        let (year, month, day) = civil_from_days(days);
+        Self {
+            year: i32::try_from(year).unwrap_or(0),
+            month: u32::try_from(month).unwrap_or(1),
+            day: u32::try_from(day).unwrap_or(1),
+        }
+    }
+
+    fn to_days(self) -> i64 {
+        days_from_civil(
+            i64::from(self.year),
+            i64::from(self.month),
+            i64::from(self.day),
+        )
+    }
+
+    /// A pinned date, `yyyy-MM-dd`. Anything else is ignored.
+    fn parse_iso(text: &str) -> Option<Self> {
+        let (year, rest) = text.split_once('-')?;
+        let (month, day) = rest.split_once('-')?;
+        let year: i32 = year.parse().ok()?;
+        let month: u32 = month.parse().ok()?;
+        let day: u32 = day.parse().ok()?;
+        let is_real = (1..=12).contains(&month)
+            && day >= 1
+            && day <= days_in_month(i64::from(year), month);
+        if is_real {
+            Some(Self { year, month, day })
+        } else {
+            None
+        }
+    }
+
+    /// `LocalDate.now()`.
+    pub fn now() -> Self {
+        if let Ok(pinned) = std::env::var(TODAY_ENV) {
+            if let Some(date) = Self::parse_iso(&pinned) {
+                return date;
+            }
+        }
+        let now = zone::unix_seconds();
+        let local = now + zone::Zone::system().offset_at(now);
+        Self::from_days(local.div_euclid(SECONDS_PER_DAY))
+    }
+
+    /// `LocalDate.parse(text, ofPattern("dd-MM-yyyy"))` for the program's
+    /// own constant seed dates.
+    pub fn dmy(day: u32, month: u32, year: i32) -> Self {
+        Self { year, month, day }
+    }
+
+    pub fn plus_days(self, days: i64) -> Self {
+        Self::from_days(self.to_days() + days)
+    }
+
+    pub fn plus_weeks(self, weeks: i64) -> Self {
+        self.plus_days(weeks * 7)
+    }
+
+    pub fn is_before(self, other: Self) -> bool {
+        self.to_days() < other.to_days()
+    }
+
+    /// `compareTo`: Java returns the year difference, else the month
+    /// difference, else the day difference.
+    pub fn compare_to(self, other: Self) -> i32 {
+        let dy = self.year - other.year;
+        if dy != 0 {
+            return dy;
+        }
+        let dm = i32::try_from(self.month).unwrap_or(0) - i32::try_from(other.month).unwrap_or(0);
+        if dm != 0 {
+            return dm;
+        }
+        i32::try_from(self.day).unwrap_or(0) - i32::try_from(other.day).unwrap_or(0)
+    }
+
+    /// `format(DateTimeFormatter.ofPattern("dd-MM-yyyy"))`.
+    pub fn format_dmy(self) -> String {
+        format!("{:02}-{:02}-{:04}", self.day, self.month, self.year)
+    }
+}
+
+impl fmt::Display for LocalDate {
+    /// `LocalDate.toString()`: ISO `yyyy-MM-dd`.
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(f, "{:04}-{:02}-{:02}", self.year, self.month, self.day)
+    }
+}
+
+/// `String.valueOf(date)` for a nullable date.
+pub fn opt_to_string(date: Option<LocalDate>) -> String {
+    match date {
+        Some(d) => d.to_string(),
+        None => "null".to_string(),
+    }
+}
