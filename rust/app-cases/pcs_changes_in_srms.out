@@ -60,6 +60,7 @@ Enter Credit Hour(s):
 Are you sure you want to save this course? (Yes/No)
 [34mMessage: Course added to list.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -99,6 +100,7 @@ Enter new course code (current: BACS1111): Enter new course name (current: DATA 
 
 Are you sure you want to save changes? (Yes/No)
 [34mMessage: Course details updated successfully.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -144,6 +146,7 @@ Enter the Course Code to remove:
 
 Are you sure you want to remove the course BACS2222 - ARTIFICIAL INTELLIGENCE? (Yes/No)
 [34mMessage: Course removed successfully.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -191,6 +194,7 @@ Enter Programme ID (Format: XXX): Enter Programme Name:
 
 Are you sure you want to add this programme? (Yes/No)
 [34mMessage: Programme added successfully.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -274,6 +278,7 @@ Enter Programme ID to edit: Enter new Programme ID (Format: XXX, Current: RDS): 
 
 Are you sure you want to update the programme details? (Yes/No): [34mMessage: Programme details updated successfully.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -304,6 +309,7 @@ Enter Programme ID to remove:
 
 Are you sure you want to remove this programme? (Yes/No)
 [34mMessage: Programme removed successfully.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -394,7 +400,8 @@ Programme List   :
 - ABC: APPLIED COMPUTING
 - REE: Electrical And Electronics Engineering
 - RME: Mechanical Engineering
-Chosen Program ID: [34mMessage: Invalid program.[0mPress 'R' to retry or ELSE to quit: Chosen Program ID: 
+Chosen Program ID: [34mMessage: Invalid program.[0m
+Press 'R' to retry or ELSE to quit: Chosen Program ID: 
 Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -555,7 +562,8 @@ Registered Courses for Student ID: S000001
   Course Type: elective
 - Course Code: BACS4444
   Course Type: main
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -628,6 +636,7 @@ No elective courses available.
 
 [34mMessage: Student course registration cancelled.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -654,6 +663,7 @@ Enter the course code to remove (0 to remove all):
 Removing Courses for Student ID: S000002
 - BACS2222
 Confirm removal? (Y/Else): [34mMessage: Removal cancelled. No courses removed.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 

@@ -46,12 +46,13 @@ pub fn confirm_ui(s: &str) -> bool {
 
 /// `UI.message(s)`.
 pub fn message(s: &str) {
-    print(&format!("\u{1b}[34mMessage: {s}\u{1b}[0m"));
+    let end = if s.ends_with('\n') { "" } else { "\n" };
+    print(&format!("\u{1b}[34mMessage: {s}\u{1b}[0m{end}"));
 }
 
 /// `UI.pressToCont()`.
 pub fn press_to_cont() {
-    message("Press any key to continue...");
+    message("Press Enter to continue...");
     next_line();
 }
 

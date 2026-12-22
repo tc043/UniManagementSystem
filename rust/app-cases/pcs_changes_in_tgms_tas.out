@@ -60,6 +60,7 @@ Enter Credit Hour(s):
 Are you sure you want to save this course? (Yes/No)
 [34mMessage: Course added to list.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -99,6 +100,7 @@ Enter new course code (current: BACS1111): Enter new course name (current: DATA 
 
 Are you sure you want to save changes? (Yes/No)
 [34mMessage: Course details updated successfully.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -144,6 +146,7 @@ Enter the Course Code to remove:
 
 Are you sure you want to remove the course BACS2222 - ARTIFICIAL INTELLIGENCE? (Yes/No)
 [34mMessage: Course removed successfully.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -191,6 +194,7 @@ Enter Programme ID (Format: XXX): Enter Programme Name:
 
 Are you sure you want to add this programme? (Yes/No)
 [34mMessage: Programme added successfully.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -274,6 +278,7 @@ Enter Programme ID to edit: Enter new Programme ID (Format: XXX, Current: RDS): 
 
 Are you sure you want to update the programme details? (Yes/No): [34mMessage: Programme details updated successfully.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -304,6 +309,7 @@ Enter Programme ID to remove:
 
 Are you sure you want to remove this programme? (Yes/No)
 [34mMessage: Programme removed successfully.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -391,6 +397,7 @@ Enter your option:
 
 Enter Programme ID (eg. RDS) : [34mMessage: Programme not found.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -435,6 +442,7 @@ Enter your option:
 
 Enter Programme ID (eg. RDS) : [34mMessage: Programme not found.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -452,6 +460,7 @@ Enter your option:
 :: Remove Tutorial Group ::
 
 Enter Programme ID (eg. RDS) : [34mMessage: Programme not found.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -542,7 +551,8 @@ Enter your selection:
 | G0005    | 24         | No Group Representative        | 0                    | ABC        |
 | G0006    | 24         | No Group Representative        | 0                    | ABC        |
 ==============================================================================================
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -571,7 +581,8 @@ Enter Programme ID (eg. RDS) :
 | G0005    | 24         | No Group Representative        | 0                    | ABC        |
 | G0006    | 24         | No Group Representative        | 0                    | ABC        |
 ==============================================================================================
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -625,6 +636,7 @@ Enter your option:
 
 Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : [34mMessage: Waiting list queue is empty.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -649,7 +661,8 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Student List :
 | Emily Wong           | S000001    | RDX        | 2024-03-03           |
 | Chan Wei Xin         | S000002    | RDX        | 2024-03-03           |
 =========================================================================
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -799,6 +812,7 @@ Enter course Id :
 
 
 [34mMessage: This course does not exist.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 

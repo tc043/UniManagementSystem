@@ -76,6 +76,7 @@ Enter the Course Code to remove:
 Are you sure you want to remove the course BACS1111 - DATA SCIENCE? (Yes/No)
 [34mMessage: Course removed successfully.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -119,6 +120,7 @@ Enter the Course Code to remove:
 Are you sure you want to remove the course BACS2222 - ARTIFICIAL INTELLIGENCE? (Yes/No)
 [34mMessage: Course removed successfully.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -161,6 +163,7 @@ Enter the Course Code to remove:
 Are you sure you want to remove the course BACS3333 - STATISTICS FOR DATA SCIENCE? (Yes/No)
 [34mMessage: Course removed successfully.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -202,6 +205,7 @@ Enter the Course Code to remove:
 Are you sure you want to remove the course BACS4444 - DATABASE MANAGEMENT? (Yes/No)
 [34mMessage: Course removed successfully.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -242,6 +246,7 @@ Enter the Course Code to remove:
 Are you sure you want to remove the course BACS5555 - CYBER SECURITY? (Yes/No)
 [34mMessage: Course removed successfully.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -281,6 +286,7 @@ Enter the Course Code to remove:
 Are you sure you want to remove the course BACS6666 - NATURAL LANGUAGE PROCESSING? (Yes/No)
 [34mMessage: Course removed successfully.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -296,7 +302,8 @@ Enter your option:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-[34mMessage: No courses added.[0m[34mMessage: Exit...
+[34mMessage: No courses added.[0m
+[34mMessage: Exit...
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -314,7 +321,8 @@ Enter your option:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-[34mMessage: No courses added.[0m[34mMessage: Exit...
+[34mMessage: No courses added.[0m
+[34mMessage: Exit...
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -343,7 +351,8 @@ Enter your option:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-[34mMessage: No courses added.[0m[34mMessage: Exit...
+[34mMessage: No courses added.[0m
+[34mMessage: Exit...
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -376,6 +385,7 @@ Total number of course materials assigned: 0
 
 [34mMessage: No course materials added.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -390,7 +400,8 @@ Enter your option:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-[34mMessage: No material added to any course yet.[0m[34mMessage: Exit...
+[34mMessage: No material added to any course yet.[0m
+[34mMessage: Exit...
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -407,7 +418,8 @@ Enter your option:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-[34mMessage: No material added to any course yet.[0m[34mMessage: Exit...
+[34mMessage: No material added to any course yet.[0m
+[34mMessage: Exit...
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -437,7 +449,8 @@ Enter your option:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-[34mMessage: No courses added.[0m[34mMessage: Exit...
+[34mMessage: No courses added.[0m
+[34mMessage: Exit...
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -498,7 +511,8 @@ Enter your option:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-[34mMessage: Course List is Empty.[0m[34mMessage: Exit...
+[34mMessage: Course List is Empty.[0m
+[34mMessage: Exit...
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -573,7 +587,8 @@ No courses available.
 
 
 Faculty: FACULTY OF ENGINEERING AND TECHNOLOGY
-[34mMessage: Available Courses[0mNo      Course Code         Course Name
+[34mMessage: Available Courses[0m
+No      Course Code         Course Name
 --------------------------------------------------------
 1.      BAET1111            BASIC ELECTRONIC
 2.      BAET2222            ELECTRIC CIRCUITS
@@ -582,7 +597,8 @@ Faculty: FACULTY OF ENGINEERING AND TECHNOLOGY
 5.      BAET5555            MICROPROCESSOR SYSTEM
 6.      BAET6666            ELECTRICAL TECHNOLOGY 
 
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -612,6 +628,7 @@ Enter the Course ID to view details:
 
 
 [34mMessage: Course with ID 5 not found.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 

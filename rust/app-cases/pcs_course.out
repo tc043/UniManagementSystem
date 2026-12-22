@@ -80,7 +80,8 @@ Course Type  : ELECTIVE
 Course Fee   : RM777.0
 Credit Hours : 3
 
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -135,7 +136,8 @@ Programme Name : Mechanical Engineering
 ----------------------------------------------------------------------------------------------------------------------
 
 
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -155,18 +157,23 @@ Enter your option:
 Enter Course Code (Format: XXXX1234): 
 [34mMessage: Course Code must be in the format of 4 letters with 4 digits without spaces.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
 Enter Course Code (Format: XXXX1234): 
 Enter Course Name: 
-[34mMessage: Course Name cannot be empty.[0mEnter Course Name: 
+[34mMessage: Course Name cannot be empty.[0m
+Enter Course Name: 
 Enter Course Type (Main, Elective, Repeat): 
-[34mMessage: Course Type must be either 'Main' or 'Elective'or 'Repeat'.[0mEnter Course Type (Main, Elective, Repeat): 
+[34mMessage: Course Type must be either 'Main' or 'Elective'or 'Repeat'.[0m
+Enter Course Type (Main, Elective, Repeat): 
 Enter Price(RM): 
-[34mMessage: Price must be a number, 0 or more.[0mEnter Price(RM): 
+[34mMessage: Price must be a number, 0 or more.[0m
+Enter Price(RM): 
 Enter Credit Hour(s): 
-[34mMessage: Credit Hours must be a whole number, 1 or more.[0mEnter Credit Hour(s): 
+[34mMessage: Credit Hours must be a whole number, 1 or more.[0m
+Enter Credit Hour(s): 
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -174,6 +181,7 @@ Enter Credit Hour(s):
 
 Are you sure you want to save this course? (Yes/No)
 [34mMessage: Course added to list.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -192,6 +200,7 @@ Enter your option:
 
 Enter Course Code (Format: XXXX1234): 
 [34mMessage: Course Code 'BAET1111' already exists.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -225,7 +234,8 @@ BAET7777            NAME X
 
 
 Enter the Course Code of the course to edit: Editing course: BAET7777 - NAME X
-Enter new course code (current: BAET7777): [34mMessage: Course ID 'BAET1111' already exists.[0mEnter new course code (current: BAET7777): Enter new course name (current: NAME X): [34mMessage: Course Name cannot be empty.
+Enter new course code (current: BAET7777): [34mMessage: Course ID 'BAET1111' already exists.[0m
+Enter new course code (current: BAET7777): Enter new course name (current: NAME X): [34mMessage: Course Name cannot be empty.
 [0mEnter new course name (current: NAME X): Enter new course type (current: MAIN): Enter new fee (current: 500.0): [34mMessage: Price must be a number, 0 or more.
 [0mEnter new fee (current: 500.0): Enter new credit hour (current: 3): [34mMessage: Credit Hours must be a whole number, 1 or more.
 [0mEnter new credit hour (current: 3): 
@@ -235,6 +245,7 @@ Enter new course code (current: BAET7777): [34mMessage: Course ID 'BAET1111' al
 
 Are you sure you want to save changes? (Yes/No)
 [34mMessage: Course details updated successfully.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -314,6 +325,7 @@ Enter the Course Code to remove:
 
 Are you sure you want to remove the course BAET8888 - NEW NAME? (Yes/No)
 [34mMessage: Course removed successfully.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -398,6 +410,7 @@ Enter the Course Code to remove:
 Are you sure you want to remove the course BAET4444 - DIGITAL LOGIC DESIGN? (Yes/No)
 [34mMessage: Removal cancelled.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -446,7 +459,8 @@ Course Type  : ELECTIVE
 Course Fee   : RM777.0
 Credit Hours : 3
 
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -525,6 +539,7 @@ Enter the number of the material to add:
 Enter the number of the material to add:
 [34mMessage: Materials added successfully.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -556,6 +571,7 @@ BAET6666            ELECTRICAL TECHNOLOGY
 
 Enter the Course Code to add materials:
 [34mMessage: Course not found.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -686,7 +702,8 @@ Courses registered with materials: 1/6
 ----------------------------------------------------------------------------------------------------------------------
 
 
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -723,6 +740,7 @@ Enter the Course ID to remove materials from:
 Enter the number of the material to remove (or type 'cancel' to exit):
 [34mMessage: Material removed successfully.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -756,6 +774,7 @@ Enter the Course ID to remove materials from:
 1. Lecture Slides
 Enter the number of the material to remove (or type 'cancel' to exit):
 [34mMessage: Removal cancelled.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -933,7 +952,8 @@ Courses registered with materials: 1/6
 ----------------------------------------------------------------------------------------------------------------------
 
 
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 

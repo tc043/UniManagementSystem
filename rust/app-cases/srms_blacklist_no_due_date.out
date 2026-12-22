@@ -75,7 +75,8 @@ Approve registrant? (Y/Else):
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 
-[34mMessage: Registrant Approved.[0mContinue? (Y/Else): 
+[34mMessage: Registrant Approved.[0m
+Continue? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -146,6 +147,7 @@ Enter your selection:
 Tuition Fee Payment Status: Paid
 Switch this payment status? (Y/Else): [34mMessage: Student amend successful.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -201,6 +203,7 @@ Fail to pay tuition fee:
 
 *Search for adding to blacklist*
 Enter student ID: [34mMessage: Student ID not found.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 

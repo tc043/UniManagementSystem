@@ -120,7 +120,10 @@ Enter your option:
 
 
 Set Filters or Criteria: 
-Enter programme code (or 0 to finish): Enter minimum fee (or 0/- for no minimum): [34mMessage: Invalid input, please enter a valid number for minimum fee.[0mEnter minimum fee (or 0/- for no minimum): [34mMessage: Invalid input, please enter a valid number for minimum fee.[0mEnter minimum fee (or 0/- for no minimum): Enter maximum fee (or 0/- for no maximum): [34mMessage: Invalid input, please enter a valid number for maximum fee.[0mEnter maximum fee (or 0/- for no maximum): Enter payment status ([1]paid, [2]unpaid, [Else]no filter): Enter course codes (separated by commas) to filter: 
+Enter programme code (or 0 to finish): Enter minimum fee (or 0/- for no minimum): [34mMessage: Invalid input, please enter a valid number for minimum fee.[0m
+Enter minimum fee (or 0/- for no minimum): [34mMessage: Invalid input, please enter a valid number for minimum fee.[0m
+Enter minimum fee (or 0/- for no minimum): Enter maximum fee (or 0/- for no maximum): [34mMessage: Invalid input, please enter a valid number for maximum fee.[0m
+Enter maximum fee (or 0/- for no maximum): Enter payment status ([1]paid, [2]unpaid, [Else]no filter): Enter course codes (separated by commas) to filter: 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -235,6 +238,7 @@ Enter new course code (current: BACS1111): Enter new course name (current: DATA 
 Are you sure you want to save changes? (Yes/No)
 [34mMessage: Course details updated successfully.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -283,7 +287,8 @@ Course Type  : MAIN
 Course Fee   : RM7777.0
 Credit Hours : 3
 
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -324,6 +329,7 @@ Enter new course code (current: BACS1111): Enter new course name (current: X): E
 
 Are you sure you want to save changes? (Yes/No)
 [34mMessage: Course details updated successfully.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -373,7 +379,8 @@ Course Type  : MAIN
 Course Fee   : RM7777.0
 Credit Hours : 3
 
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 

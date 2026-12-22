@@ -46,7 +46,8 @@ Tuition Fee : $888.00
 Elective Courses:
 - BAET2222
 - BAET6666
-Enter the number of elective courses you want to select: [34mMessage: Please enter a valid number.[0mPlease enter a number between 1 and 2.
+Enter the number of elective courses you want to select: [34mMessage: Please enter a valid number.[0m
+Please enter a number between 1 and 2.
 Enter the number of elective courses you want to select: Enter course code: Invalid course code. Please select from the available elective courses.
 Enter course code: Invalid course code. Please select from the available elective courses.
 Enter course code: Invalid course code. Please select from the available elective courses.
@@ -124,6 +125,7 @@ Enter your option: Enter student ID:
 
 [34mMessage: Student already registered for courses, any addition are not allowed.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -139,6 +141,7 @@ Enter your option: Enter student ID:
 
 
 [34mMessage: Student not found.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -180,6 +183,7 @@ Selected Courses :
 
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Student course registration cancelled.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -205,6 +209,7 @@ Enter the course code to remove (0 to remove all):
 Removing Courses for Student ID: S000005
 - BAET2222
 Confirm removal? (Y/Else): [34mMessage: Courses removed successfully.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -233,6 +238,7 @@ Removing Courses for Student ID: S000006
 - BACS5555
 Confirm removal? (Y/Else): [34mMessage: Removal cancelled. No courses removed.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -260,6 +266,7 @@ Removing Courses for Student ID: S000006
 - BACS5555
 Confirm removal? (Y/Else): [34mMessage: Courses removed successfully.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -285,6 +292,7 @@ Enter the course code to remove (0 to remove all):
 
 [34mMessage: Invalid option, no courses removed.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -300,6 +308,7 @@ Enter your option: Enter student ID:
 
 
 [34mMessage: Student not found.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -318,7 +327,8 @@ Enter your option: Enter student ID:
 Registered Courses for Student ID: S000005
 - Course Code: BAET4444
   Course Type: main
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -341,7 +351,8 @@ Registered Courses for Student ID: S000001
   Course Type: elective
 - Course Code: BACS4444
   Course Type: main
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -359,27 +370,6 @@ Enter your option: Enter student ID:
 
 [34mMessage: Student not found.[0m
 
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Student Registration Management | Student Courses Management ::
-
- 1. Course(s) Application                          2. Remove Student Course(s)
- 3. Search Student Registered Course(s)            4. List Student for Course(s)
- 5. Course Registration History                    6. Exit
-
-Enter your option: 
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-Set Filters or Criteria: 
-Enter programme code (or 0 to finish): Enter programme code (or 0 to finish): Enter programme code (or 0 to finish): Enter minimum fee (or 0/- for no minimum): [34mMessage: Invalid input, please enter a valid number for minimum fee.[0mEnter minimum fee (or 0/- for no minimum): Enter maximum fee (or 0/- for no maximum): Enter payment status ([1]paid, [2]unpaid, [Else]no filter): Enter course codes (separated by commas) to filter: 
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-[34mMessage: Nothing filter out.[0m
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -396,12 +386,41 @@ Enter your option:
 
 
 Set Filters or Criteria: 
-Enter programme code (or 0 to finish): Enter minimum fee (or 0/- for no minimum): [34mMessage: Invalid input, please enter a valid number for minimum fee.[0mEnter minimum fee (or 0/- for no minimum): [34mMessage: Invalid input, please enter a valid number for minimum fee.[0mEnter minimum fee (or 0/- for no minimum): Enter maximum fee (or 0/- for no maximum): [34mMessage: Invalid input, please enter a valid number for maximum fee.[0mEnter maximum fee (or 0/- for no maximum): [34mMessage: Invalid input, please enter a valid number for maximum fee.[0mEnter maximum fee (or 0/- for no maximum): Enter payment status ([1]paid, [2]unpaid, [Else]no filter): Enter course codes (separated by commas) to filter: 
+Enter programme code (or 0 to finish): Enter programme code (or 0 to finish): Enter programme code (or 0 to finish): Enter minimum fee (or 0/- for no minimum): [34mMessage: Invalid input, please enter a valid number for minimum fee.[0m
+Enter minimum fee (or 0/- for no minimum): Enter maximum fee (or 0/- for no maximum): Enter payment status ([1]paid, [2]unpaid, [Else]no filter): Enter course codes (separated by commas) to filter: 
 
 ----------------------------------------------------------------------------------------------------------------------
 
 
 [34mMessage: Nothing filter out.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Set Filters or Criteria: 
+Enter programme code (or 0 to finish): Enter minimum fee (or 0/- for no minimum): [34mMessage: Invalid input, please enter a valid number for minimum fee.[0m
+Enter minimum fee (or 0/- for no minimum): [34mMessage: Invalid input, please enter a valid number for minimum fee.[0m
+Enter minimum fee (or 0/- for no minimum): Enter maximum fee (or 0/- for no maximum): [34mMessage: Invalid input, please enter a valid number for maximum fee.[0m
+Enter maximum fee (or 0/- for no maximum): [34mMessage: Invalid input, please enter a valid number for maximum fee.[0m
+Enter maximum fee (or 0/- for no maximum): Enter payment status ([1]paid, [2]unpaid, [Else]no filter): Enter course codes (separated by commas) to filter: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Nothing filter out.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -502,7 +521,8 @@ Enter your option:
 | S000006    | BACS6666        | main       | 7777.0     | 2026-12-22      | 2026-12-22      |
 | S000006    | BACS5555        | elective   | 777.0      | 2026-12-22      | 2026-12-22      |
 ==============================================================================================
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 

@@ -72,6 +72,7 @@ Enter new course code (current: BACS1111): Enter new course name (current: DATA 
 Are you sure you want to save changes? (Yes/No)
 [34mMessage: Course details updated successfully.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -120,7 +121,8 @@ Course Type  : MAIN
 Course Fee   : RM7777.0
 Credit Hours : 3
 
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -160,6 +162,7 @@ Enter new course code (current: BACS1111): Enter new course name (current: X): E
 
 Are you sure you want to save changes? (Yes/No)
 [34mMessage: Course details updated successfully.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -209,7 +212,8 @@ Course Type  : MAIN
 Course Fee   : RM7777.0
 Credit Hours : 3
 
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -251,6 +255,7 @@ Enter new course code (current: BACS1111): Enter new course name (current: X): E
 
 Are you sure you want to save changes? (Yes/No)
 [34mMessage: Course details updated successfully.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -300,7 +305,8 @@ Course Type  : MAIN
 Course Fee   : RM7777.0
 Credit Hours : 3
 
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -343,6 +349,7 @@ Enter new course code (current: BACS1111): Enter new course name (current: X): E
 
 Are you sure you want to save changes? (Yes/No)
 [34mMessage: Course details updated successfully.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -392,7 +399,8 @@ Course Type  : MAIN
 Course Fee   : RM7777.0
 Credit Hours : 3
 
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -421,6 +429,7 @@ Enter Credit Hour(s):
 
 Are you sure you want to save this course? (Yes/No)
 [34mMessage: Course added to list.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -476,7 +485,8 @@ Course Type  : ELECTIVE
 Course Fee   : RM12.5
 Credit Hours : 3
 
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 

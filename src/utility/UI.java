@@ -57,11 +57,11 @@ public class UI {
     public static void message(String s) {
         final String ANSI_BLUE = "\u001B[34m";
         final String ANSI_RESET = "\u001B[0m";
-        System.out.print(ANSI_BLUE + "Message: " + s + ANSI_RESET);
+        System.out.print(ANSI_BLUE + "Message: " + s + ANSI_RESET + (s.endsWith("\n") ? "" : "\n"));
     }
 
     public static void pressToCont() {
-        message("Press any key to continue...");
+        message("Press Enter to continue...");
         Input.nextLine();
     }
 }

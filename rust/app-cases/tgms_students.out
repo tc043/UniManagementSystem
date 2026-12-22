@@ -40,6 +40,7 @@ Enter your option:
 
 Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : [34mMessage: Waiting list queue is empty.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -86,7 +87,8 @@ Enter Programme ID (eg. RDS) :                [Student Information]
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 Kong Jia Le will be added to waiting list queue.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action cancelled.[0m               [Student Information]
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action cancelled.[0m
+               [Student Information]
 |=================================================\
 | Name                    : Sarah Lee             |
 | Email                   : sarahlee123@gmail...  |
@@ -154,6 +156,7 @@ Enter your option:
 
 Enter Programme ID (eg. RDS) : [34mMessage: Student Not found.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -189,6 +192,7 @@ Enter your option:
 
 Enter Programme ID (eg. RDS) : [34mMessage:  No Students are in the queue.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -205,6 +209,7 @@ Enter your option:
 :: View Waiting List Queue ::
 
 Enter Programme ID (eg. RDS) : [34mMessage: Programme not found.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -285,6 +290,7 @@ Continue? (Y/Else):                [Student Information]
 David Lim will be added to waiting list queue.
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Action cancelled.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -342,7 +348,8 @@ Continue? (Y/Else):                [Student Information]
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 Kong Jia Le will be added to tutorial group G0001
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Adding student to tutorial group is cancelled.[0mContinue? (Y/Else):                [Student Information]
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Adding student to tutorial group is cancelled.[0m
+Continue? (Y/Else):                [Student Information]
 |=================================================\
 | Name                    : Kong Jia Le           |
 | Email                   : kongjl123@gmail.com   |
@@ -359,6 +366,7 @@ Kong Jia Le will be added to tutorial group G0001
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 [0mStudent added successfully to tutorial group G0001 Of Programme RDS
 Continue? (Y/Else): [34mMessage: Waiting list queue is empty.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -379,6 +387,7 @@ Enter your option:
 
 Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : [34mMessage: Waiting list queue is empty.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -398,6 +407,7 @@ Enter your option:
 
 Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : [34mMessage: Tutorial Group not found.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -416,6 +426,7 @@ Enter your option:
 :: Add Student To Tutorial Group ::
 
 Enter Programme ID (eg. RDS) : [34mMessage: Programme not found.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -502,6 +513,7 @@ Enter Student ID (eg. S000001):                [Student Information]
 Sarah Lee will be removed from tutorial group G0001
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Removing Student from tutorial group is cancelled.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -529,6 +541,7 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Student List :
 =========================================================================
 Enter Student ID (eg. S000001): [34mMessage: Student not found.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -548,6 +561,7 @@ Enter your option:
 
 Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Enter Student ID (eg. S000001): Change to : 
 Enter Group ID (eg. G0001) : [34mMessage: Student is already in tutorial group G0001.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -569,6 +583,7 @@ Enter your option:
 Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Enter Student ID (eg. S000001): Change to : 
 Enter Group ID (eg. G0001) : [34mMessage: Tutorial Group not found.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -588,6 +603,7 @@ Enter your option:
 
 Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : [34mMessage: Tutorial Group not found.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -606,6 +622,7 @@ Enter your option:
 :: Change Tutorial Group For Student ::
 
 Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Enter Student ID (eg. S000001): [34mMessage: Student not found.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -632,7 +649,8 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Student List :
 | Sarah Lee            | S000011    | RDS        | 2024-03-06           |
 | Kong Jia Le          | S000007    | RDS        | 2024-03-06           |
 =========================================================================
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -652,6 +670,7 @@ Enter your option:
 :: List All Students ::
 
 Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : [34mMessage: Student not found.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -684,7 +703,8 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Enter Student ID (eg
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -704,6 +724,7 @@ Enter your option:
 :: Search Student ::
 
 Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Enter Student ID (eg. S000001): [34mMessage: Student not found.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -786,7 +807,8 @@ Programme  RME
 ------------------------------------------------
 
 +--------------------------------- End Of Report ---------------------------------+
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -813,7 +835,8 @@ Programme  RME          0
 Overall                 3
 
 +--------------------------------- End Of Report ---------------------------------+
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 

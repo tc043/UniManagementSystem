@@ -50,6 +50,7 @@ Removing Courses for Student ID: S000001
 - BACS4444
 Confirm removal? (Y/Else): [34mMessage: Courses removed successfully.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -65,6 +66,7 @@ Enter your option: Enter student ID:
 
 
 [34mMessage: No registered courses found for student ID: S000001[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -121,6 +123,7 @@ Enter programme code (or 0 to finish): Enter minimum fee (or 0/- for no minimum)
 
 
 [34mMessage: Nothing filter out.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -186,7 +189,8 @@ Registered Courses for Student ID: S000001
   Course Type: main
 - Course Code: BACS2222
   Course Type: elective
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 

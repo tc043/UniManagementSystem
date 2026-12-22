@@ -190,6 +190,7 @@ Enter student ID:
 
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Add student to blacklist cancelled.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -222,6 +223,7 @@ Fail to pay tuition fee:
 *Search for adding to blacklist*
 Enter student ID: [34mMessage: Student ID not found.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -242,7 +244,39 @@ Enter your option:
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
 | Sarah Lee            | S000011    | RDS        | 2024-03-06           |
 =========================================================================
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Sarah Lee             |
+| Email                   : sarahlee123@gmail...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 3.9                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000011               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Student move cancelled.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -303,6 +337,37 @@ Enter your option: Enter student ID:
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Student remove cancelled.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Emily Wong            |
+| Email                   : emilywong123@gmai...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000001               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 [0m
 
@@ -317,16 +382,6 @@ Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 
 Enter your option: [34mMessage: No student in blacklist.[0m
 
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Student Registration Management | Student Management | Blacklist ::
-
- 1. Show Blacklist                                 2. Add Student to Blacklist
- 3. Remove Student from Blacklist                  4. Remove Student
- 5. Exit                                          
-
-Enter your option: [34mMessage: No student in blacklist.[0m
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -339,6 +394,7 @@ Enter your option: [34mMessage: No student in blacklist.[0m
 
 Enter your option: [34mMessage: No student in blacklist.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -349,6 +405,19 @@ Enter your option: [34mMessage: No student in blacklist.[0m
  5. Exit                                          
 
 Enter your option: [34mMessage: No student in blacklist.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: [34mMessage: No student in blacklist.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 

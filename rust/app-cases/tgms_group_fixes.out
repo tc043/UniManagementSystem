@@ -243,6 +243,7 @@ Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 [0mStudent added successfully to tutorial group G0005 Of Programme RDS
 Continue? (Y/Else): [34mMessage: Out of capacity. [0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -356,6 +357,7 @@ Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 [0m[34mMessage: 
 Group representative of G0005 is assigned successfully. [0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -408,6 +410,7 @@ Enter your option:
 Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Enter Student ID (eg. S000001): Change to : 
 Enter Group ID (eg. G0001) : [34mMessage: Out of capacity. [0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -441,6 +444,7 @@ Enter Group ID (eg. G0001) :                [Student Information]
 \=================================================|
 Kong Jia Le will be changed from tutorial group G0005 to G0001
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Changing tutorial groups for student is cancelled.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -498,6 +502,7 @@ Enter your option:
 Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Enter Student ID (eg. S000001): Change to : 
 Enter Group ID (eg. G0001) : [34mMessage: Student is already in tutorial group G0001.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -516,6 +521,7 @@ Enter your option:
 :: Change Tutorial Group For Student ::
 
 Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : [34mMessage: Tutorial Group not found.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -576,6 +582,7 @@ Group List :
 ==============================================================================================
 Enter Group ID (eg. G0001) : Enter new capacity: [34mMessage: Capacity cannot be below the 4 enrolled student(s).[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -623,7 +630,8 @@ Enter your selection:
 | G0004    | 24         | No Group Representative        | 0                    | RME        |
 | G0005    | 1          | No Group Representative        | 0                    | RDS        |
 ==============================================================================================
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -694,6 +702,7 @@ Sarah Lee will be assigned as group representative of G0001
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 [0m[34mMessage: 
 Group representative of G0001 is assigned successfully. [0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -952,7 +961,8 @@ Enter your selection:
 | G0004    | 24         | No Group Representative        | 0                    | RME        |
 | G0005    | 1          | No Group Representative        | 0                    | RDS        |
 ==============================================================================================
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 

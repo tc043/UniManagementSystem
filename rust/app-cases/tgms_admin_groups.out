@@ -75,6 +75,7 @@ Enter your option:
 
 Enter Programme ID (eg. RDS) : Number of group to add : [34mMessage: Number of groups must be from 1 to 100.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -99,6 +100,7 @@ Enter Programme ID (eg. RDS) : Number of group to add :
 1 new tutorial group(s) will be created.
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Group creation cancelled.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -121,6 +123,7 @@ Enter your option:
 :: Create Tutorial Group ::
 
 Enter Programme ID (eg. RDS) : [34mMessage: Programme not found.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -191,6 +194,7 @@ Group List :
 ==============================================================================================
 Enter Group ID (eg. G0001) : [34mMessage: Group not found.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -231,6 +235,7 @@ Enter Group ID (eg. G0001) :
 Tutorial Group G0006 will be removed
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Group removal cancelled.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -259,6 +264,7 @@ Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 [0m[34mMessage:  Merge successful.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -283,6 +289,7 @@ Group List :
 | G0007    | 100        | No Group Representative        | 2                    | RDS        |
 ==============================================================================================
 Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : [34mMessage: Group not found or duplicate group.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -336,6 +343,7 @@ Group List :
 ==============================================================================================
 Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : [34mMessage: Invalid capacity.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -364,6 +372,7 @@ Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 [0m[34mMessage: Merge failed: Total enrolled students exceed capacity.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -391,6 +400,7 @@ Group List :
 Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : Tutorial Groups G0007 and G0008 will be merged. 
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Merge cancelled. [0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -416,6 +426,7 @@ Group List :
 | G0008    | 24         | No Group Representative        | 0                    | RDS        |
 ==============================================================================================
 Enter Group ID (eg. G0001) : Enter new capacity: [34mMessage: Capacity cannot be below the 2 enrolled student(s).[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -483,6 +494,7 @@ Group List :
 ==============================================================================================
 Enter Group ID (eg. G0001) : Enter new capacity: [34mMessage: Invalid capacity.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -522,6 +534,7 @@ Enter Group ID (eg. G0001) : Enter new capacity:
 The capacity of tutorial Group G0004 will be customized.
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Customization cancelled.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -539,6 +552,7 @@ Enter your option:
 :: Set New Capacity ::
 
 Enter Programme ID (eg. RDS) : [34mMessage: Programme not found.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -587,7 +601,8 @@ Enter your selection:
 | G0007    | 100        | No Group Representative        | 2                    | RDS        |
 | G0008    | 24         | No Group Representative        | 0                    | RDS        |
 ==============================================================================================
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -616,7 +631,8 @@ Enter Programme ID (eg. RDS) :
 | G0007    | 100        | No Group Representative        | 2                    | RDS        |
 | G0008    | 24         | No Group Representative        | 0                    | RDS        |
 ==============================================================================================
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -633,6 +649,7 @@ Enter your selection:
 
 
 Enter Programme ID (eg. RDS) : [34mMessage: Programme not found.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 

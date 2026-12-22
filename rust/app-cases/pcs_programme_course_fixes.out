@@ -109,6 +109,7 @@ Enter Programme ID to edit: Enter new Programme ID (Format: XXX, Current: RDS): 
 
 Are you sure you want to update the programme details? (Yes/No): [34mMessage: Programme details updated successfully.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -138,6 +139,7 @@ Enter Programme ID to remove:
 
 Are you sure you want to remove this programme? (Yes/No)
 [34mMessage: Programme removal cancelled.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -262,6 +264,7 @@ Enter the number of the material to add:
 Enter the number of the material to add:
 [34mMessage: Materials added successfully.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -340,6 +343,7 @@ Enter the number of the material to add:
 Enter the number of the material to add:
 [34mMessage: Materials added successfully.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -392,6 +396,7 @@ Enter the number of the material to add:
 Enter the number of the material to add:
 [34mMessage: Materials added successfully.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -425,6 +430,7 @@ Enter the Course ID to remove materials from:
 1. Lecture Notes
 Enter the number of the material to remove (or type 'cancel' to exit):
 [34mMessage: Material removed successfully.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -501,7 +507,8 @@ Courses registered with materials: 1/6
 ----------------------------------------------------------------------------------------------------------------------
 
 
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -553,6 +560,7 @@ Enter new course code (current: BACS1111): Enter new course name (current: DATA 
 
 Are you sure you want to save changes? (Yes/No)
 [34mMessage: Course details updated successfully.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -678,6 +686,7 @@ Enter the Course Code to remove:
 Are you sure you want to remove the course BACS9999 - X? (Yes/No)
 [34mMessage: Course removed successfully.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -719,6 +728,7 @@ Total number of course materials assigned: 0
 
 
 [34mMessage: No course materials added.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 

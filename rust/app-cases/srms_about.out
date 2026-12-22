@@ -227,6 +227,7 @@ Original: Emily Wong
 New     : EMILY WONGG
 Confirm modification? (Y/Else): [34mMessage: Student amend successful.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -272,7 +273,8 @@ Enter your selection:
 
 
 Original Email: emilywong123@gmail.com
-Enter new email for student: [34mMessage: Invalid email format.[0mPress 'R' to retry or ELSE to quit: Enter new email for student: 
+Enter new email for student: [34mMessage: Invalid email format.[0m
+Press 'R' to retry or ELSE to quit: Enter new email for student: 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -280,6 +282,7 @@ Enter new email for student: [34mMessage: Invalid email format.[0mPress 'R' to
 Original: emilywong123@gmail.com
 New     : emily@new.com
 Confirm modification? (Y/Else): [34mMessage: Student amend successful.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -328,6 +331,7 @@ Enter your selection:
 Registration Fee Payment Status: Unpaid
 Switch this payment status? (Y/Else): [34mMessage: Student amend successful.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -375,6 +379,7 @@ Enter your selection:
 Tuition Fee Payment Status: Unpaid
 Switch this payment status? (Y/Else): [34mMessage: Student amend successful.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -413,6 +418,7 @@ Enter your selection:
 
 [34mMessage: Student amend cancelled.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -423,6 +429,7 @@ Enter your selection:
 
 Enter your option: Enter student ID: [34mMessage: Student ID not found.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -468,7 +475,8 @@ Enter your selection:
 
 
 Original Name: Chan Wei Xin
-Enter new name for student: [34mMessage: Invalid name format.[0mPress 'R' to retry or ELSE to quit: Enter new name for student: 
+Enter new name for student: [34mMessage: Invalid name format.[0m
+Press 'R' to retry or ELSE to quit: Enter new name for student: 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -477,6 +485,7 @@ Original: Chan Wei Xin
 New     : GOOD NAME
 Confirm modification? (Y/Else): [34mMessage: Student amend cancelled.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -522,7 +531,9 @@ Enter your selection:
 
 
 Original Name: Chan Wei Xin
-Enter new name for student: [34mMessage: Invalid name format.[0mPress 'R' to retry or ELSE to quit: [34mMessage: Student amend cancelled.[0m
+Enter new name for student: [34mMessage: Invalid name format.[0m
+Press 'R' to retry or ELSE to quit: [34mMessage: Student amend cancelled.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -624,6 +635,7 @@ Enter your selection:
 
 [34mMessage: Student amend cancelled.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -669,7 +681,9 @@ Enter your selection:
 
 
 Original Email: limjc123@gmail.com
-Enter new email for student: [34mMessage: Invalid email format.[0mPress 'R' to retry or ELSE to quit: [34mMessage: Student amend cancelled.[0m
+Enter new email for student: [34mMessage: Invalid email format.[0m
+Press 'R' to retry or ELSE to quit: [34mMessage: Student amend cancelled.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 

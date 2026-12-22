@@ -143,7 +143,8 @@ Number of courses associated with this programme: 3
 ----------------------------------------------------------------------------------------------------------------------
 
 
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -194,6 +195,7 @@ Enter Programme ID (Format: XXX): Enter Programme Name:
 Are you sure you want to add this programme? (Yes/No)
 [34mMessage: Programme added successfully.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -211,6 +213,7 @@ Enter your option:
 
 
 Enter Programme ID (Format: XXX): Enter Programme Name: [34mMessage: Programme Name cannot be empty.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -235,6 +238,7 @@ Enter Programme ID (Format: XXX): Enter Programme Name:
 
 Are you sure you want to add this programme? (Yes/No)
 [34mMessage: Programme addition cancelled.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -266,6 +270,7 @@ Enter Programme ID to edit: Enter new Programme ID (Format: XXX, Current: XYZ): 
 
 Are you sure you want to update the programme details? (Yes/No): [34mMessage: Programme details updated successfully.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -290,6 +295,7 @@ RDS                   Data Science
 RSW                   Software Engineering
 XYA                   NEW NAME
 Enter Programme ID to edit: [34mMessage: Programme with ID 'NOP' not found.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -387,6 +393,7 @@ Enter Course Code to remove:
 
 Are you sure you want to remove this course from the programme? (Yes/No): [34mMessage: Course removed successfully from the programme.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -465,6 +472,7 @@ Enter Course Code to remove:
 
 Are you sure you want to remove this course from the programme? (Yes/No): [34mMessage: Course removal cancelled.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -495,6 +503,7 @@ Enter Programme ID to remove:
 
 Are you sure you want to remove this programme? (Yes/No)
 [34mMessage: Programme removal cancelled.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -592,7 +601,8 @@ Number of courses associated with this programme: 1
 ----------------------------------------------------------------------------------------------------------------------
 
 
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 

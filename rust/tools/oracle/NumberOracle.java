@@ -1,7 +1,6 @@
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-import java.util.Scanner;
 
 /**
  * Prints how Java 21 handles the number conversions the port emulates, one
@@ -122,7 +121,7 @@ public class NumberOracle {
         }
 
         // Character.digit(cp, 10) for every code point where it is not -1.
-        // Integer.parseInt and the Scanner patterns accept any of these.
+        // Integer.parseInt accepts any of these.
         for (int cp = 0; cp <= Character.MAX_CODE_POINT; cp++) {
             int d = Character.digit(cp, 10);
             if (d != -1 || Character.isDigit(cp)) {

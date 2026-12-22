@@ -46,14 +46,18 @@ Enter your option:
 
 
 = Registrant Details =
-Registrant Name  : [34mMessage: Invalid name format.[0mPress 'R' to retry or ELSE to quit: Registrant Name  : Registrant Email : [34mMessage: Invalid email format.[0mPress 'R' to retry or ELSE to quit: Registrant Email : 
+Registrant Name  : [34mMessage: Invalid name format.[0m
+Press 'R' to retry or ELSE to quit: Registrant Name  : Registrant Email : [34mMessage: Invalid email format.[0m
+Press 'R' to retry or ELSE to quit: Registrant Email : 
 Programme List   :
 - RDS: Data Science
 - RSW: Software Engineering
 - REE: Electrical And Electronics Engineering
 - RME: Mechanical Engineering
-Chosen Program ID: [34mMessage: Invalid program.[0mPress 'R' to retry or ELSE to quit: Chosen Program ID: 
-Gender (M/F)     : [34mMessage: Invalid gender.[0mPress 'R' to retry or ELSE to quit: 
+Chosen Program ID: [34mMessage: Invalid program.[0m
+Press 'R' to retry or ELSE to quit: Chosen Program ID: 
+Gender (M/F)     : [34mMessage: Invalid gender.[0m
+Press 'R' to retry or ELSE to quit: 
 Gender (M/F)     : High School CGPA : Invalid input. Please enter a valid number.
 Press 'R' to retry or ELSE to quit: High School CGPA : Registration Fee Paid  (Y/Else): 
 
@@ -89,7 +93,9 @@ Enter your option:
 
 
 = Registrant Details =
-Registrant Name  : Registrant Email : [34mMessage: Invalid email format.[0mPress 'R' to retry or ELSE to quit: [34mMessage: Invalid new registrant.[0m
+Registrant Name  : Registrant Email : [34mMessage: Invalid email format.[0m
+Press 'R' to retry or ELSE to quit: [34mMessage: Invalid new registrant.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -132,6 +138,7 @@ Press 'R' to retry or ELSE to quit: High School CGPA : Registration Fee Paid  (Y
 
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Add new registrant cancelled.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -142,6 +149,7 @@ Please confirm your action. Proceed? (Y/Else): [34mMessage: Add new registrant 
  5. Set Registration Status                        6. Exit
 
 Enter your option: [34mMessage: No rejected registrant in the system.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -187,7 +195,8 @@ Approve registrant? (Y/Else):
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 
-[34mMessage: Registrant Approved.[0mContinue? (Y/Else): 
+[34mMessage: Registrant Approved.[0m
+Continue? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -208,7 +217,8 @@ Approve registrant? (Y/Else):
 ----------------------------------------------------------------------------------------------------------------------
 
 
-[34mMessage: Registrant Rejected.[0mContinue? (Y/Else): 
+[34mMessage: Registrant Rejected.[0m
+Continue? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -243,7 +253,8 @@ Approve registrant? (Y/Else):
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 
-[34mMessage: Registrant Approved.[0mContinue? (Y/Else): 
+[34mMessage: Registrant Approved.[0m
+Continue? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -278,7 +289,8 @@ Approve registrant? (Y/Else):
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 
-[34mMessage: Registrant Approved.[0mContinue? (Y/Else): 
+[34mMessage: Registrant Approved.[0m
+Continue? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -313,7 +325,8 @@ Approve registrant? (Y/Else):
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 
-[34mMessage: Registrant Approved.[0mContinue? (Y/Else): 
+[34mMessage: Registrant Approved.[0m
+Continue? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -334,7 +347,8 @@ Approve registrant? (Y/Else):
 ----------------------------------------------------------------------------------------------------------------------
 
 
-[34mMessage: Registrant Rejected.[0mContinue? (Y/Else): 
+[34mMessage: Registrant Rejected.[0m
+Continue? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -369,7 +383,8 @@ Approve registrant? (Y/Else):
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 
-[34mMessage: Registrant Approved.[0mContinue? (Y/Else): 
+[34mMessage: Registrant Approved.[0m
+Continue? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -404,7 +419,8 @@ Approve registrant? (Y/Else):
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 
-[34mMessage: Registrant Approved.[0mContinue? (Y/Else): 
+[34mMessage: Registrant Approved.[0m
+Continue? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -439,7 +455,8 @@ Approve registrant? (Y/Else):
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 
-[34mMessage: Registrant Approved.[0mContinue? (Y/Else): 
+[34mMessage: Registrant Approved.[0m
+Continue? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -474,7 +491,8 @@ Approve registrant? (Y/Else):
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 
-[34mMessage: Registrant Approved.[0mContinue? (Y/Else): 
+[34mMessage: Registrant Approved.[0m
+Continue? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -509,7 +527,8 @@ Approve registrant? (Y/Else):
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 
-[34mMessage: Registrant Approved.[0mContinue? (Y/Else): 
+[34mMessage: Registrant Approved.[0m
+Continue? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -544,7 +563,9 @@ Approve registrant? (Y/Else):
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 
-[34mMessage: Registrant Approved.[0mContinue? (Y/Else): [34mMessage: No registrant in the system.[0m
+[34mMessage: Registrant Approved.[0m
+Continue? (Y/Else): [34mMessage: No registrant in the system.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -566,7 +587,49 @@ Enter your option:
 | Linda Tan            | lindatan123@gmail... | RDS        | 2024-03-08           |
 | Steven Chew          | stevenchew123@gma... | RSW        | 2024-03-10           |
 ===================================================================================
-[34mMessage: Press any key to continue...[0m
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Registrant Details =
+Registrant Name  : Registrant Email : 
+Programme List   :
+- RDS: Data Science
+- RSW: Software Engineering
+- REE: Electrical And Electronics Engineering
+- RME: Mechanical Engineering
+Chosen Program ID: 
+Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : DAN HO                |
+| Email                   : dan@z.com             |
+| Chosen Program          : REE                   |
+| Registration Date       : 22-12-2026            |
+| Gender                  : M                     |
+| High School Result      : 3.0                   |
+| Registration Fee Payment: Paid                  |
+\=================================================|
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Add new student cancelled.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -636,7 +699,8 @@ Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
  3. Add New Student Manually                       4. Rejected Registrant
  5. Set Registration Status                        6. Exit
 
-Enter your option: [34mMessage: Registration now is open.[0mSwitch registration status? (Y/Else): 
+Enter your option: [34mMessage: Registration now is open.[0m
+Switch registration status? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -654,6 +718,7 @@ Enter your option:
 
 [34mMessage: Registration now is close.[0m
 
+
 ----------------------------------------------------------------------------------------------------------------------
 
 
@@ -663,7 +728,8 @@ Enter your option:
  3. Add New Student Manually                       4. Rejected Registrant
  5. Set Registration Status                        6. Exit
 
-Enter your option: [34mMessage: Registration now is close.[0mSwitch registration status? (Y/Else): 
+Enter your option: [34mMessage: Registration now is close.[0m
+Switch registration status? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -750,7 +816,8 @@ Approve registrant? (Y/Else):
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 
-[34mMessage: Registrant Approved.[0mContinue? (Y/Else): 
+[34mMessage: Registrant Approved.[0m
+Continue? (Y/Else): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
