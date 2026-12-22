@@ -9,7 +9,8 @@ use crate::entity::{
     Course, Tutor, TutorCourseAssociation, TutorTutorialGrpAssociation, TutorialGroup,
     TutorialGrpCourseAssociation, R,
 };
-use crate::java::text::{left, or_null, trim, upper};
+use crate::java::num::parse_int;
+use crate::java::text::{left, trim, upper};
 use crate::java::{print, println, DList, Scanner};
 use crate::ui::{self, Menu};
 
@@ -347,14 +348,14 @@ impl TutorManagement {
                 3 => {
                     let mut scanner = Scanner::new();
                     print("Enter tutor Name (with space): ");
-                    let tutor_name = upper(&scanner.next_line());
+                    let tutor_name = trim(&upper(&scanner.next_line()));
                     self.show_filtered(|t| t.tutor_name == tutor_name);
                 }
                 4 => {
                     let mut scanner = Scanner::new();
                     print("Enter tutor age: ");
-                    let tutor_age = scanner.next_int();
-                    self.show_filtered(|t| t.tutor_age == tutor_age);
+                    let tutor_age = parse_int(&trim(&scanner.next_line())).ok();
+                    self.show_filtered(|t| Some(t.tutor_age) == tutor_age);
                 }
                 5 => {
                     let mut scanner = Scanner::new();
@@ -544,9 +545,9 @@ impl CourseTutorManagement {
         }
         let mut scanner = Scanner::new();
         print("Enter Course Code: ");
-        let course_code = upper(&scanner.next_line());
+        let course_code = upper(&trim(&scanner.next_line()));
         print("Enter Tutor Id: ");
-        let tutor_id = upper(&scanner.next_line());
+        let tutor_id = upper(&trim(&scanner.next_line()));
         let add_tutor_to_tut_grp =
             TutorialGrpCourseAssociation::new(&gid, &course_code, Some(&tutor_id));
         let valid_tutor = self.tutor_course_list.iter().any(|e| {
@@ -611,7 +612,7 @@ impl CourseTutorManagement {
                         .collect();
                     ui::next_slide();
                     if tutor_course.is_empty() {
-                        println("No courses found for the specified tutor.");
+                        ui::message("No tutors found for the specified course.");
                     } else {
                         for tutor in tutor_course {
                             let t = tutor.borrow();
@@ -638,7 +639,7 @@ impl CourseTutorManagement {
             ui::message("No tutors added to courses.");
             return;
         }
-        ui::title("List of tutors added to tutorial group");
+        ui::title("List of tutors added to courses");
         println("Tutor ID    Course Codes");
         for i in 0..list.size() {
             let Some(current) = list.get(i) else {
@@ -674,7 +675,7 @@ impl CourseTutorManagement {
                 "{}             {}                   {}",
                 a.course_code,
                 a.group_id,
-                or_null(a.tutor_id.as_deref())
+                a.tutor_id.as_deref().unwrap_or("-")
             ));
         }
     }
@@ -726,7 +727,14 @@ impl TeachingAssignmentReport {
             println("");
         }
         let total_tutors = self.tutor_list.size();
-        let total_courses = self.tutor_course_list.size();
+        let course_codes: DList<String> = DList::new();
+        for e in self.tutor_course_list.iter() {
+            let code = e.borrow().course_code.clone();
+            if !course_codes.contains(&code) {
+                course_codes.add(code);
+            }
+        }
+        let total_courses = course_codes.size();
         println("\n======================================================");
         println("--- Tutor Statistics ---");
         println(&format!("Total Tutors: {total_tutors}"));

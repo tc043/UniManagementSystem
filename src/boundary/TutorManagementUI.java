@@ -208,7 +208,7 @@ public class TutorManagementUI {
 
         // input tutor name filter
         System.out.print("Enter tutor Name (with space): ");
-        tutorName = scanner.nextLine().toUpperCase();
+        tutorName = scanner.nextLine().toUpperCase().trim();
         for (Tutor tutor : tutorList) {
             if (tutor.getTutorName().equals(tutorName)) {
                 filteredTutors.add(tutor);
@@ -225,7 +225,12 @@ public class TutorManagementUI {
 
         // input tutor age filter
         System.out.print("Enter tutor age: ");
-        tutorAge = scanner.nextInt();
+        try {
+            tutorAge = Integer.parseInt(scanner.nextLine().trim());
+        } catch (NumberFormatException e) {
+            // Not a number, so no tutor matches.
+            return filteredTutors;
+        }
         for (Tutor tutor : tutorList) {
             if (tutor.getTutorAge() == tutorAge) {
                 filteredTutors.add(tutor);

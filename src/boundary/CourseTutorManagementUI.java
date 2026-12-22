@@ -135,9 +135,9 @@ public class CourseTutorManagementUI {
 
         Scanner scanner = new Scanner(System.in);
         System.out.print("Enter Course Code: ");
-        String courseCode = scanner.nextLine().toUpperCase();
+        String courseCode = scanner.nextLine().trim().toUpperCase();
         System.out.print("Enter Tutor Id: ");
-        String tutorId = scanner.nextLine().toUpperCase();
+        String tutorId = scanner.nextLine().trim().toUpperCase();
 
         return new TutorialGrpCourseAssociation(tutorialGrp, courseCode, tutorId);
     }
@@ -164,7 +164,7 @@ public class CourseTutorManagementUI {
 
     public void displayTutorCourseList(DoublyLinkedList<TutorCourseAssociation> tutorCourseList) {
         if (!tutorCourseList.isEmpty()) {
-            UI.title("List of tutors added to tutorial group");
+            UI.title("List of tutors added to courses");
             System.out.println("Tutor ID    Course Codes");
 
             // Iterate through the list of tutor-course associations
@@ -211,7 +211,8 @@ public class CourseTutorManagementUI {
             UI.title("List of tutor added in courses");
             System.out.println("Course          Tutorial Group       Tutor Id");
             for (TutorialGrpCourseAssociation TutorTutGrp : tutorialGrpCourseList) {
-                System.out.println(TutorTutGrp.getCourseCode() + "             " + TutorTutGrp.getGroupId() + "                   " + TutorTutGrp.getTutorid());
+                String tutorId = TutorTutGrp.getTutorid() == null ? "-" : TutorTutGrp.getTutorid();
+                System.out.println(TutorTutGrp.getCourseCode() + "             " + TutorTutGrp.getGroupId() + "                   " + tutorId);
             }
         } else {
             UI.message("No tutor added in a courses.");
