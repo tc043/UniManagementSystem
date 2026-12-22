@@ -9,7 +9,7 @@ import entity.Tutor;
 import entity.TutorCourseAssociation;
 import entity.TutorTutorialGrpAssociation;
 import entity.TutorialGroup;
-import java.util.Scanner;
+import utility.Input;
 import utility.Menu;
 import utility.UI;
 
@@ -55,11 +55,10 @@ public class TutorManagementUI {
     }
 
     public Tutor getTutor(DoublyLinkedList<Tutor> tutorList) {
-        Scanner scanner = new Scanner(System.in);
         Tutor t = null;
         //search tutor
         System.out.print("Enter Tutor Id :");
-        String tutorId = scanner.nextLine().trim().toUpperCase();
+        String tutorId = Input.nextLine().trim().toUpperCase();
         if (!tutorList.isEmpty()) {
             for (Tutor e : tutorList) {
                 if (e.getTutorId().equals(tutorId)) {
@@ -72,11 +71,10 @@ public class TutorManagementUI {
     }
 
     public TutorialGroup getTutorialGroup(DoublyLinkedList<TutorialGroup> tutorialGroupList) {
-        Scanner scanner = new Scanner(System.in);
         TutorialGroup tg = null;
         //search tutorial group
         System.out.print("Enter Tutorial group No :");
-        String groupId = scanner.nextLine().trim().toUpperCase();
+        String groupId = Input.nextLine().trim().toUpperCase();
         if (!tutorialGroupList.isEmpty()) {
             for (TutorialGroup e : tutorialGroupList) {
                 if (e.getGroupId().equals(groupId)) {
@@ -134,11 +132,10 @@ public class TutorManagementUI {
     }
 
     public DoublyLinkedList<TutorCourseAssociation> getCourses(DoublyLinkedList<TutorCourseAssociation> tutorCourseList) {
-        Scanner scanner = new Scanner(System.in);
         DoublyLinkedList<TutorCourseAssociation> courses = new DoublyLinkedList<>();
 
         System.out.print("Enter Tutor Id: ");
-        String tutorId = scanner.nextLine().trim().toUpperCase();
+        String tutorId = Input.nextLine().trim().toUpperCase();
 
         for (TutorCourseAssociation course : tutorCourseList) {
             if (course.getTutorId().equals(tutorId)) {
@@ -186,13 +183,12 @@ public class TutorManagementUI {
     }
 
     public DoublyLinkedList<Tutor> getFilterTutorId(DoublyLinkedList<Tutor> tutorList) {
-        Scanner scanner = new Scanner(System.in);
         String tutorId;
         DoublyLinkedList<Tutor> filteredTutors = new DoublyLinkedList<>();
 
         // input tutor id filter
         System.out.print("Enter tutor Id: ");
-        tutorId = scanner.nextLine().toUpperCase().trim();
+        tutorId = Input.nextLine().toUpperCase().trim();
         for (Tutor tutor : tutorList) {
             if (tutor.getTutorId().equals(tutorId)) {
                 filteredTutors.add(tutor);
@@ -202,13 +198,12 @@ public class TutorManagementUI {
     }
 
     public DoublyLinkedList<Tutor> getFilterTutorName(DoublyLinkedList<Tutor> tutorList) {
-        Scanner scanner = new Scanner(System.in);
         String tutorName;
         DoublyLinkedList<Tutor> filteredTutors = new DoublyLinkedList<>();
 
         // input tutor name filter
         System.out.print("Enter tutor Name (with space): ");
-        tutorName = scanner.nextLine().toUpperCase();
+        tutorName = Input.nextLine().toUpperCase().trim();
         for (Tutor tutor : tutorList) {
             if (tutor.getTutorName().equals(tutorName)) {
                 filteredTutors.add(tutor);
@@ -219,13 +214,17 @@ public class TutorManagementUI {
     }
 
     public DoublyLinkedList<Tutor> getFilterTutorAge(DoublyLinkedList<Tutor> tutorList) {
-        Scanner scanner = new Scanner(System.in);
         int tutorAge;
         DoublyLinkedList<Tutor> filteredTutors = new DoublyLinkedList<>();
 
         // input tutor age filter
         System.out.print("Enter tutor age: ");
-        tutorAge = scanner.nextInt();
+        try {
+            tutorAge = Integer.parseInt(Input.nextLine().trim());
+        } catch (NumberFormatException e) {
+            // Not a number, so no tutor matches.
+            return filteredTutors;
+        }
         for (Tutor tutor : tutorList) {
             if (tutor.getTutorAge() == tutorAge) {
                 filteredTutors.add(tutor);
@@ -235,13 +234,12 @@ public class TutorManagementUI {
     }
 
     public DoublyLinkedList<Tutor> getFilterTutorGender(DoublyLinkedList<Tutor> tutorList) {
-        Scanner scanner = new Scanner(System.in);
         String gender;
         DoublyLinkedList<Tutor> filteredTutors = new DoublyLinkedList<>();
 
         // input tutor gender filter
         System.out.print("Enter tutor gender: ");
-        gender = scanner.nextLine().toUpperCase().trim();
+        gender = Input.nextLine().toUpperCase().trim();
         for (Tutor tutor : tutorList) {
             if (tutor.getGender().equals(gender)) {
                 filteredTutors.add(tutor);
@@ -252,13 +250,12 @@ public class TutorManagementUI {
     }
 
     public DoublyLinkedList<Tutor> getFilterTutorEducationLevel(DoublyLinkedList<Tutor> tutorList) {
-        Scanner scanner = new Scanner(System.in);
         String educationLevel;
         DoublyLinkedList<Tutor> filteredTutors = new DoublyLinkedList<>();
 
         // input tutor gender filter
         System.out.print("Enter tutor education background: ");
-        educationLevel = scanner.nextLine().toUpperCase().trim();
+        educationLevel = Input.nextLine().toUpperCase().trim();
         for (Tutor tutor : tutorList) {
             if (tutor.getEducationLevel().equals(educationLevel)) {
                 filteredTutors.add(tutor);

@@ -75,6 +75,10 @@ public class TutorialGroup implements Comparable<TutorialGroup> {
         this.enrolledStudents = enrolledStudents;
     }
 
+    public String getProgrammeId() {
+        return programmeId;
+    }
+
     public void setProgrammeId(String programmeId) {
         this.programmeId = programmeId;
     }

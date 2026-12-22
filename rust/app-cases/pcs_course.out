@@ -1,0 +1,1016 @@
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: :: Current semester available courses ::
+
+Course Code  : BAET1111
+Name         : BASIC ELECTRONIC
+Course Type  : MAIN
+Course Fee   : RM777.0
+Credit Hours : 3
+
+Course Code  : BAET2222
+Name         : ELECTRIC CIRCUITS
+Course Type  : ELECTIVE
+Course Fee   : RM1080.0
+Credit Hours : 4
+
+Course Code  : BAET3333
+Name         : ENGINEERING MATHEMATICS
+Course Type  : MAIN
+Course Fee   : RM777.0
+Credit Hours : 3
+
+Course Code  : BAET4444
+Name         : DIGITAL LOGIC DESIGN
+Course Type  : MAIN
+Course Fee   : RM888.0
+Credit Hours : 3
+
+Course Code  : BAET5555
+Name         : MICROPROCESSOR SYSTEM
+Course Type  : REPEAT
+Course Fee   : RM1080.0
+Credit Hours : 3
+
+Course Code  : BAET6666
+Name         : ELECTRICAL TECHNOLOGY 
+Course Type  : ELECTIVE
+Course Fee   : RM777.0
+Credit Hours : 3
+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: ------------------------------------------------------------------
+Faculty: FACULTY OF ENGINEERING AND TECHNOLOGY
+------------------------------------------------------------------
+Programme ID   : REE
+Programme Name : Electrical And Electronics Engineering
+ == Courses for this Programme == 
+
+    - Course Code : BAET1111
+    - Name        : BASIC ELECTRONIC
+    - Course Type : MAIN
+
+    - Course Code : BAET3333
+    - Name        : ENGINEERING MATHEMATICS
+    - Course Type : MAIN
+
+    - Course Code : BAET5555
+    - Name        : MICROPROCESSOR SYSTEM
+    - Course Type : REPEAT
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Programme ID   : RME
+Programme Name : Mechanical Engineering
+ == Courses for this Programme == 
+
+    - Course Code : BAET2222
+    - Name        : ELECTRIC CIRCUITS
+    - Course Type : ELECTIVE
+
+    - Course Code : BAET4444
+    - Name        : DIGITAL LOGIC DESIGN
+    - Course Type : MAIN
+
+    - Course Code : BAET6666
+    - Name        : ELECTRICAL TECHNOLOGY 
+    - Course Type : ELECTIVE
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter Course Code (Format: XXXX1234): 
+[34mMessage: Course Code must be in the format of 4 letters with 4 digits without spaces.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter Course Code (Format: XXXX1234): 
+Enter Course Name: 
+[34mMessage: Course Name cannot be empty.[0m
+Enter Course Name: 
+Enter Course Type (Main, Elective, Repeat): 
+[34mMessage: Course Type must be either 'Main' or 'Elective'or 'Repeat'.[0m
+Enter Course Type (Main, Elective, Repeat): 
+Enter Price(RM): 
+[34mMessage: Price must be a number, 0 or more.[0m
+Enter Price(RM): 
+Enter Credit Hour(s): 
+[34mMessage: Credit Hours must be a whole number, 1 or more.[0m
+Enter Credit Hour(s): 
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to save this course? (Yes/No)
+[34mMessage: Course added to list.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter Course Code (Format: XXXX1234): 
+[34mMessage: Course Code 'BAET1111' already exists.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BAET1111            BASIC ELECTRONIC
+BAET2222            ELECTRIC CIRCUITS
+BAET3333            ENGINEERING MATHEMATICS
+BAET4444            DIGITAL LOGIC DESIGN
+BAET5555            MICROPROCESSOR SYSTEM
+BAET6666            ELECTRICAL TECHNOLOGY 
+BAET7777            NAME X
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code of the course to edit: Editing course: BAET7777 - NAME X
+Enter new course code (current: BAET7777): [34mMessage: Course ID 'BAET1111' already exists.[0m
+Enter new course code (current: BAET7777): Enter new course name (current: NAME X): [34mMessage: Course Name cannot be empty.
+[0mEnter new course name (current: NAME X): Enter new course type (current: MAIN): Enter new fee (current: 500.0): [34mMessage: Price must be a number, 0 or more.
+[0mEnter new fee (current: 500.0): Enter new credit hour (current: 3): [34mMessage: Credit Hours must be a whole number, 1 or more.
+[0mEnter new credit hour (current: 3): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to save changes? (Yes/No)
+[34mMessage: Course details updated successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BAET1111            BASIC ELECTRONIC
+BAET2222            ELECTRIC CIRCUITS
+BAET3333            ENGINEERING MATHEMATICS
+BAET4444            DIGITAL LOGIC DESIGN
+BAET5555            MICROPROCESSOR SYSTEM
+BAET6666            ELECTRICAL TECHNOLOGY 
+BAET8888            NEW NAME
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code of the course to edit: Message: Course Code with BAET0000 not found!
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BAET1111            BASIC ELECTRONIC
+BAET2222            ELECTRIC CIRCUITS
+BAET3333            ENGINEERING MATHEMATICS
+BAET4444            DIGITAL LOGIC DESIGN
+BAET5555            MICROPROCESSOR SYSTEM
+BAET6666            ELECTRICAL TECHNOLOGY 
+BAET8888            NEW NAME
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code to remove:
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to remove the course BAET8888 - NEW NAME? (Yes/No)
+[34mMessage: Course removed successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BAET1111            BASIC ELECTRONIC
+BAET2222            ELECTRIC CIRCUITS
+BAET3333            ENGINEERING MATHEMATICS
+BAET4444            DIGITAL LOGIC DESIGN
+BAET5555            MICROPROCESSOR SYSTEM
+BAET6666            ELECTRICAL TECHNOLOGY 
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code to remove:
+Message: Course with Code NOPE not found!
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BAET1111            BASIC ELECTRONIC
+BAET2222            ELECTRIC CIRCUITS
+BAET3333            ENGINEERING MATHEMATICS
+BAET4444            DIGITAL LOGIC DESIGN
+BAET5555            MICROPROCESSOR SYSTEM
+BAET6666            ELECTRICAL TECHNOLOGY 
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code to remove:
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to remove the course BAET4444 - DIGITAL LOGIC DESIGN? (Yes/No)
+[34mMessage: Removal cancelled.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: :: Current semester available courses ::
+
+Course Code  : BAET1111
+Name         : BASIC ELECTRONIC
+Course Type  : MAIN
+Course Fee   : RM777.0
+Credit Hours : 3
+
+Course Code  : BAET2222
+Name         : ELECTRIC CIRCUITS
+Course Type  : ELECTIVE
+Course Fee   : RM1080.0
+Credit Hours : 4
+
+Course Code  : BAET3333
+Name         : ENGINEERING MATHEMATICS
+Course Type  : MAIN
+Course Fee   : RM777.0
+Credit Hours : 3
+
+Course Code  : BAET4444
+Name         : DIGITAL LOGIC DESIGN
+Course Type  : MAIN
+Course Fee   : RM888.0
+Credit Hours : 3
+
+Course Code  : BAET5555
+Name         : MICROPROCESSOR SYSTEM
+Course Type  : REPEAT
+Course Fee   : RM1080.0
+Credit Hours : 3
+
+Course Code  : BAET6666
+Name         : ELECTRICAL TECHNOLOGY 
+Course Type  : ELECTIVE
+Course Fee   : RM777.0
+Credit Hours : 3
+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BAET1111            BASIC ELECTRONIC
+BAET2222            ELECTRIC CIRCUITS
+BAET3333            ENGINEERING MATHEMATICS
+BAET4444            DIGITAL LOGIC DESIGN
+BAET5555            MICROPROCESSOR SYSTEM
+BAET6666            ELECTRICAL TECHNOLOGY 
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code to add materials:
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Choose materials to add ('done' to finish):
+1. Lecture Notes
+2. Lecture Slides
+3. Tutorial Slides
+4. Tutorial Questions
+5. Practical Notes
+6. Practical Questions
+Enter the number of the material to add:
+[34mMessage: Material 'Lecture Notes' added to course 'BAET1111'.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the number of the material to add:
+[34mMessage: Material 'Lecture Notes' has already been added to the course.
+[0mEnter the number of the material to add:
+[34mMessage: Invalid input. Please enter a valid number.
+[0mEnter the number of the material to add:
+[34mMessage: Invalid input. Please enter a number or 'done' to finish.
+[0mEnter the number of the material to add:
+[34mMessage: Material 'Lecture Slides' added to course 'BAET1111'.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the number of the material to add:
+[34mMessage: Materials added successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BAET1111            BASIC ELECTRONIC
+BAET2222            ELECTRIC CIRCUITS
+BAET3333            ENGINEERING MATHEMATICS
+BAET4444            DIGITAL LOGIC DESIGN
+BAET5555            MICROPROCESSOR SYSTEM
+BAET6666            ELECTRICAL TECHNOLOGY 
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code to add materials:
+[34mMessage: Course not found.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List with Materials ::
+
+Course ID        : BAET1111
+Course Name      : BASIC ELECTRONIC
+Course Materials
+- Lecture Notes
+- Lecture Slides
+-------------------------------------------------
+
+Course ID        : BAET2222
+Course Name      : ELECTRIC CIRCUITS
+Course Materials
+- No materials found for this course 
+-------------------------------------------------
+
+Course ID        : BAET3333
+Course Name      : ENGINEERING MATHEMATICS
+Course Materials
+- No materials found for this course 
+-------------------------------------------------
+
+Course ID        : BAET4444
+Course Name      : DIGITAL LOGIC DESIGN
+Course Materials
+- No materials found for this course 
+-------------------------------------------------
+
+Course ID        : BAET5555
+Course Name      : MICROPROCESSOR SYSTEM
+Course Materials
+- No materials found for this course 
+-------------------------------------------------
+
+Course ID        : BAET6666
+Course Name      : ELECTRICAL TECHNOLOGY 
+Course Materials
+- No materials found for this course 
+-------------------------------------------------
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Summary Report ::
+
+Total number of course materials assigned: 2
+-------------------------------------------------
+:: Course Material Details ::
+
+- Lecture Notes       : 1
+- Lecture Slides      : 1
+- Tutorial Slides     : 0
+- Tutorial Questions  : 0
+- Practical Notes     : 0
+- Practical Questions : 0
+
+
+:: Course's Course Material Details ::
+
+Course ID: BAET1111
+Course Name: BASIC ELECTRONIC
+Materials:
+- Lecture Notes
+- Lecture Slides
+-------------------------------------------------
+
+Course ID: BAET2222
+Course Name: ELECTRIC CIRCUITS
+Materials:
+- No materials have been added to this course yet!
+-------------------------------------------------
+
+Course ID: BAET3333
+Course Name: ENGINEERING MATHEMATICS
+Materials:
+- No materials have been added to this course yet!
+-------------------------------------------------
+
+Course ID: BAET4444
+Course Name: DIGITAL LOGIC DESIGN
+Materials:
+- No materials have been added to this course yet!
+-------------------------------------------------
+
+Course ID: BAET5555
+Course Name: MICROPROCESSOR SYSTEM
+Materials:
+- No materials have been added to this course yet!
+-------------------------------------------------
+
+Course ID: BAET6666
+Course Name: ELECTRICAL TECHNOLOGY 
+Materials:
+- No materials have been added to this course yet!
+-------------------------------------------------
+
+
+Courses registered with materials: 1/6
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BAET1111            BASIC ELECTRONIC
+BAET2222            ELECTRIC CIRCUITS
+BAET3333            ENGINEERING MATHEMATICS
+BAET4444            DIGITAL LOGIC DESIGN
+BAET5555            MICROPROCESSOR SYSTEM
+BAET6666            ELECTRICAL TECHNOLOGY 
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course ID to remove materials from:
+1. Lecture Notes
+2. Lecture Slides
+Enter the number of the material to remove (or type 'cancel' to exit):
+[34mMessage: Material removed successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BAET1111            BASIC ELECTRONIC
+BAET2222            ELECTRIC CIRCUITS
+BAET3333            ENGINEERING MATHEMATICS
+BAET4444            DIGITAL LOGIC DESIGN
+BAET5555            MICROPROCESSOR SYSTEM
+BAET6666            ELECTRICAL TECHNOLOGY 
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course ID to remove materials from:
+1. Lecture Slides
+Enter the number of the material to remove (or type 'cancel' to exit):
+[34mMessage: Removal cancelled.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BAET1111            BASIC ELECTRONIC
+BAET2222            ELECTRIC CIRCUITS
+BAET3333            ENGINEERING MATHEMATICS
+BAET4444            DIGITAL LOGIC DESIGN
+BAET5555            MICROPROCESSOR SYSTEM
+BAET6666            ELECTRICAL TECHNOLOGY 
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course ID to remove materials from:
+1. Lecture Slides
+Enter the number of the material to remove (or type 'cancel' to exit):
+[34mMessage: Invalid input. Please enter a number or 'cancel' to exit.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BAET1111            BASIC ELECTRONIC
+BAET2222            ELECTRIC CIRCUITS
+BAET3333            ENGINEERING MATHEMATICS
+BAET4444            DIGITAL LOGIC DESIGN
+BAET5555            MICROPROCESSOR SYSTEM
+BAET6666            ELECTRICAL TECHNOLOGY 
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course ID to remove materials from:
+1. Lecture Slides
+Enter the number of the material to remove (or type 'cancel' to exit):
+[34mMessage: Invalid input. Please enter a valid number.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BAET1111            BASIC ELECTRONIC
+BAET2222            ELECTRIC CIRCUITS
+BAET3333            ENGINEERING MATHEMATICS
+BAET4444            DIGITAL LOGIC DESIGN
+BAET5555            MICROPROCESSOR SYSTEM
+BAET6666            ELECTRICAL TECHNOLOGY 
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course ID to remove materials from:
+[34mMessage: No materials found for the given course ID.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Summary Report ::
+
+Total number of course materials assigned: 1
+-------------------------------------------------
+:: Course Material Details ::
+
+- Lecture Notes       : 0
+- Lecture Slides      : 1
+- Tutorial Slides     : 0
+- Tutorial Questions  : 0
+- Practical Notes     : 0
+- Practical Questions : 0
+
+
+:: Course's Course Material Details ::
+
+Course ID: BAET1111
+Course Name: BASIC ELECTRONIC
+Materials:
+- Lecture Slides
+-------------------------------------------------
+
+Course ID: BAET2222
+Course Name: ELECTRIC CIRCUITS
+Materials:
+- No materials have been added to this course yet!
+-------------------------------------------------
+
+Course ID: BAET3333
+Course Name: ENGINEERING MATHEMATICS
+Materials:
+- No materials have been added to this course yet!
+-------------------------------------------------
+
+Course ID: BAET4444
+Course Name: DIGITAL LOGIC DESIGN
+Materials:
+- No materials have been added to this course yet!
+-------------------------------------------------
+
+Course ID: BAET5555
+Course Name: MICROPROCESSOR SYSTEM
+Materials:
+- No materials have been added to this course yet!
+-------------------------------------------------
+
+Course ID: BAET6666
+Course Name: ELECTRICAL TECHNOLOGY 
+Materials:
+- No materials have been added to this course yet!
+-------------------------------------------------
+
+
+Courses registered with materials: 1/6
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m

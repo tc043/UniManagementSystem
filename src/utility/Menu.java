@@ -5,7 +5,6 @@
 package utility;
 
 import adt.ArrayList;
-import java.util.Scanner;
 
 /**
  *
@@ -25,7 +24,6 @@ public class Menu {
     }
 
     public int displayAndGetChoice() {
-        Scanner scanner = new Scanner(System.in);
         int choice = 0;
         boolean validInput = false;
 
@@ -57,16 +55,15 @@ public class Menu {
 
             System.out.print("\nEnter your option: ");
 
-            if (scanner.hasNextInt()) {
-                choice = scanner.nextInt();
+            try {
+                choice = Integer.parseInt(Input.nextLine().trim());
                 if (choice >= 1 && choice <= options.size()) {
                     validInput = true;
                 } else {
                     UI.message("Invalid option, please enter a number between 1 and " + options.size() + ".");
                 }
-            } else {
+            } catch (NumberFormatException e) {
                 UI.message("Invalid input, please enter a number.");
-                scanner.next();
             }
         }
 

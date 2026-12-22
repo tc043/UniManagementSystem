@@ -10,8 +10,8 @@ import entity.Programme;
 import entity.Registrant;
 import entity.Student;
 import java.time.LocalDate;
-import java.util.Scanner;
 import java.util.regex.*;
+import utility.Input;
 import utility.Menu;
 import utility.UI;
 
@@ -22,13 +22,11 @@ import utility.UI;
 public class StudentManagementUI {
 
     private final Menu menu = new Menu("Student Registration Management | Student Management");
-    Scanner scanner;
     private final Menu subMenu1 = new Menu("Student Registration Management | Student Management | Registration");
     private final Menu subMenu2 = new Menu("Student Registration Management | Student Management | About Student");
     private final Menu subMenu3 = new Menu("Student Registration Management | Student Management | Blacklist");
 
     public StudentManagementUI() {
-        this.scanner = new Scanner(System.in);
         menu.add("Registration");
         menu.add("About Student");
         menu.add("Blacklist");
@@ -61,20 +59,19 @@ public class StudentManagementUI {
     }
 
     public Registrant inputRegistrantDetails(DoublyLinkedList<Programme> programmeList) {
-        this.scanner = new Scanner(System.in);
         String name, email, chosenProgram, gender;
         double highSchoolResult;
         
         System.out.println("= Registrant Details =");
         while (true) {
             System.out.print("Registrant Name  : ");
-            name = scanner.nextLine().toUpperCase();
+            name = Input.nextLine().toUpperCase();
             if (name.matches("^[a-zA-Z ]+$") && name.length() < 25) {
                 break;
             } else {
                 UI.message("Invalid name format.");
                 System.out.print("Press 'R' to retry or ELSE to quit: ");
-                String decision = scanner.nextLine().trim().toUpperCase();
+                String decision = Input.nextLine().trim().toUpperCase();
                 if (!decision.equals("R")) {
                     return null;
                 }
@@ -83,13 +80,13 @@ public class StudentManagementUI {
 
         while (true) {
             System.out.print("Registrant Email : ");
-            email = scanner.nextLine().trim();
+            email = Input.nextLine().trim();
             if (isValidEmail(email)) {
                 break;
             } else {
                 UI.message("Invalid email format.");
                 System.out.print("Press 'R' to retry or ELSE to quit: ");
-                String decision = scanner.nextLine().trim().toUpperCase();
+                String decision = Input.nextLine().trim().toUpperCase();
                 if (!decision.equals("R")) {
                     return null;
                 }
@@ -102,7 +99,7 @@ public class StudentManagementUI {
         }
         while (true) {
             System.out.print("Chosen Program ID: ");
-            chosenProgram = scanner.nextLine().trim().toUpperCase();
+            chosenProgram = Input.nextLine().trim().toUpperCase();
             boolean validProgramme = false;
             for (Programme e : programmeList) {
                 if (e.getProgrammeId().equals(chosenProgram)) {
@@ -115,7 +112,7 @@ public class StudentManagementUI {
             } else {
                 UI.message("Invalid program.");
                 System.out.print("Press 'R' to retry or ELSE to quit: ");
-                String decision = scanner.nextLine().trim().toUpperCase();
+                String decision = Input.nextLine().trim().toUpperCase();
                 if (!decision.equals("R")) {
                     return null;
                 }
@@ -124,13 +121,13 @@ public class StudentManagementUI {
 
         while (true) {
             System.out.print("\nGender (M/F)     : ");
-            gender = scanner.nextLine().trim().toUpperCase();
+            gender = Input.nextLine().trim().toUpperCase();
             if (gender.equals("M") || gender.equals("F")) {
                 break;
             } else {
                 UI.message("Invalid gender.");
                 System.out.print("Press 'R' to retry or ELSE to quit: ");
-                String decision = scanner.nextLine().trim().toUpperCase();
+                String decision = Input.nextLine().trim().toUpperCase();
                 if (!decision.equals("R")) {
                     return null;
                 }
@@ -140,13 +137,13 @@ public class StudentManagementUI {
         while (true) {
             System.out.print("High School CGPA : ");
             try {
-                highSchoolResult = Double.parseDouble(scanner.nextLine());
+                highSchoolResult = Double.parseDouble(Input.nextLine());
                 if (highSchoolResult >= 0 && highSchoolResult <= 4.0) {
                     break;
                 } else {
                     System.out.println("Invalid CGPA.");
                     System.out.print("Press 'R' to retry or ELSE to quit: ");
-                    String decision = scanner.nextLine().trim().toUpperCase();
+                    String decision = Input.nextLine().trim().toUpperCase();
                     if (!decision.equals("R")) {
                         return null;
                     }
@@ -154,7 +151,7 @@ public class StudentManagementUI {
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input. Please enter a valid number.");
                 System.out.print("Press 'R' to retry or ELSE to quit: ");
-                String decision = scanner.nextLine().trim().toUpperCase();
+                String decision = Input.nextLine().trim().toUpperCase();
                 if (!decision.equals("R")) {
                     return null;
                 }
@@ -164,7 +161,7 @@ public class StudentManagementUI {
         LocalDate registrationDate = LocalDate.now();
 
         System.out.print("Registration Fee Paid  (Y/Else): ");
-        String yes = scanner.nextLine().trim().toUpperCase();
+        String yes = Input.nextLine().trim().toUpperCase();
         boolean regisFeeStatus = yes.equals("Y");
 
         return new Registrant(name, email, chosenProgram, registrationDate, gender, highSchoolResult, regisFeeStatus);
@@ -181,8 +178,8 @@ public class StudentManagementUI {
         Student newStudent = null;
         UI.nextSlide();
         System.out.println(commingRegistrant.details());
-        System.out.print("Appove registrant? (Y/Else): ");
-        String confirm = scanner.nextLine().trim().toUpperCase();
+        System.out.print("Approve registrant? (Y/Else): ");
+        String confirm = Input.nextLine().trim().toUpperCase();
         UI.nextSlide();
         if (confirm.equals("Y")) {
             newStudent = new Student(commingRegistrant);
@@ -197,8 +194,7 @@ public class StudentManagementUI {
 
     public boolean nextStudent() {
         System.out.print("Continue? (Y/Else): ");
-        scanner = new Scanner(System.in);
-        String confirm = scanner.nextLine().trim().toUpperCase();
+        String confirm = Input.nextLine().trim().toUpperCase();
         return confirm.equals("Y");
     }
 
@@ -213,7 +209,7 @@ public class StudentManagementUI {
             System.out.println("*Sorted by registered date*");
             System.out.println("[1]All\n[2]Recent Ten(10)\n[3]Oldest Ten(10)\n[4]Fail Registration Fee Payment\n[5]Fail Tuition Fee Payment\n[Else]Exit");
             System.out.print("Enter your selection: ");
-            String select = scanner.nextLine();
+            String select = Input.nextLine();
             switch (select) {
                 case "1" -> {
                     UI.nextSlide();
@@ -229,7 +225,7 @@ public class StudentManagementUI {
                     UI.nextSlide();
                     sortedStudentList.reverse();
                     DoublyLinkedList<Student> topTenStudentList = new DoublyLinkedList<>();
-                    for (int i = 0; i < 10; i++) {
+                    for (int i = 0; i < Math.min(10, sortedStudentList.size()); i++) {
                         topTenStudentList.add(sortedStudentList.get(i));
                     }
                     System.out.println("Recent Ten Students:");
@@ -243,7 +239,7 @@ public class StudentManagementUI {
                     UI.nextSlide();
                     sortedStudentList.sort();
                     DoublyLinkedList<Student> bottomTenStudentList = new DoublyLinkedList<>();
-                    for (int i = 0; i < 10; i++) {
+                    for (int i = 0; i < Math.min(10, sortedStudentList.size()); i++) {
                         bottomTenStudentList.add(sortedStudentList.get(i));
                     }
                     System.out.println("Oldest Ten Students:");
@@ -257,7 +253,7 @@ public class StudentManagementUI {
                     UI.nextSlide();
                     sortedStudentList.sort();
                     DoublyLinkedList<Student> unPaidStudentList = new DoublyLinkedList<>();
-                    for (Student e : studentList) {
+                    for (Student e : sortedStudentList) {
                         if (!(e.getRegisFeeStatus())) {
                             unPaidStudentList.add(e);
                         }
@@ -303,10 +299,9 @@ public class StudentManagementUI {
     }
 
     public boolean setToReject(boolean regisStatus) {
-        scanner = new Scanner(System.in);
         showRegisStatus(regisStatus);
         System.out.print("Switch registration status? (Y/Else): ");
-        String newStatus = scanner.nextLine().trim().toUpperCase();
+        String newStatus = Input.nextLine().trim().toUpperCase();
         if (newStatus.equals("Y")) {
             return !regisStatus;
         } else {
@@ -330,7 +325,7 @@ public class StudentManagementUI {
         Student s = null;
         // search student by id
         System.out.print("Enter student ID: ");
-        String studentId = scanner.nextLine().trim().toUpperCase();
+        String studentId = Input.nextLine().trim().toUpperCase();
         if (!studentList.isEmpty()) {
             for (Student e : studentList) {
                 if (e.getStudentId().equals(studentId)) {
@@ -350,13 +345,13 @@ public class StudentManagementUI {
             System.out.println("*Select edit section*");
             System.out.println("[1]Personal Information\n[2]Fee Payment Status\n[Else]Exit");
             System.out.print("Enter your selection: ");
-            String select1 = scanner.nextLine();
+            String select1 = Input.nextLine();
             UI.nextSlide();
             switch (select1) {
                 case "1" -> {
                     System.out.println("[1]Name\n[2]Email\n[Else]Back");
                     System.out.print("Enter your selection: ");
-                    String select2 = scanner.nextLine();
+                    String select2 = Input.nextLine();
                     switch (select2) {
                         case "1" -> {
                             UI.nextSlide();
@@ -364,13 +359,13 @@ public class StudentManagementUI {
                             String newName;
                             while (true) {
                                 System.out.print("Enter new name for student: ");
-                                newName = scanner.nextLine().toUpperCase();
+                                newName = Input.nextLine().toUpperCase();
                                 if (newName.matches("^[a-zA-Z ]+$") && newName.length() < 25) {
                                     break;
                                 } else {
                                     UI.message("Invalid name format.");
                                     System.out.print("Press 'R' to retry or ELSE to quit: ");
-                                    String decision = scanner.nextLine().trim().toUpperCase();
+                                    String decision = Input.nextLine().trim().toUpperCase();
                                     if (!decision.equals("R")) {
                                         return false;
                                     }
@@ -380,7 +375,7 @@ public class StudentManagementUI {
                             System.out.println("Original: " + s.getName());
                             System.out.println("New     : " + newName);
                             System.out.print("Confirm modification? (Y/Else): ");
-                            String confirm = scanner.nextLine().trim().toUpperCase();
+                            String confirm = Input.nextLine().trim().toUpperCase();
                             if (confirm.equals("Y")) {
                                 s.setName(newName);
                                 edited = true;
@@ -393,13 +388,13 @@ public class StudentManagementUI {
                             String newEmail;
                             while (true) {
                                 System.out.print("Enter new email for student: ");
-                                newEmail = scanner.nextLine().trim();
+                                newEmail = Input.nextLine().trim();
                                 if (isValidEmail(newEmail)) {
                                     break;
                                 } else {
                                     UI.message("Invalid email format.");
                                     System.out.print("Press 'R' to retry or ELSE to quit: ");
-                                    String decision = scanner.nextLine().trim().toUpperCase();
+                                    String decision = Input.nextLine().trim().toUpperCase();
                                     if (!decision.equals("R")) {
                                         return false;
                                     }
@@ -409,7 +404,7 @@ public class StudentManagementUI {
                             System.out.println("Original: " + s.getEmail());
                             System.out.println("New     : " + newEmail);
                             System.out.print("Confirm modification? (Y/Else): ");
-                            String confirm = scanner.nextLine().trim().toUpperCase();
+                            String confirm = Input.nextLine().trim().toUpperCase();
                             if (confirm.equals("Y")) {
                                 s.setEmail(newEmail);
                                 edited = true;
@@ -423,7 +418,7 @@ public class StudentManagementUI {
                     String paid;
                     System.out.println("[1]Registration Fee Payment Status\n[2]Tuition Fee Payment Status\n[Else]Back");
                     System.out.print("Enter your selection: ");
-                    String select2 = scanner.nextLine();
+                    String select2 = Input.nextLine();
                     switch (select2) {
                         case "1" -> {
                             UI.nextSlide();
@@ -434,7 +429,7 @@ public class StudentManagementUI {
                             }
                             System.out.println("Registration Fee Payment Status: " + paid);
                             System.out.print("Switch this payment status? (Y/Else): ");
-                            String yes = scanner.nextLine().trim().toUpperCase();
+                            String yes = Input.nextLine().trim().toUpperCase();
                             if (yes.equals("Y")) {
                                 s.setRegisFeeStatus(!s.getRegisFeeStatus());
                                 edited = true;
@@ -450,7 +445,7 @@ public class StudentManagementUI {
                             }
                             System.out.println("Tuition Fee Payment Status: " + paid);
                             System.out.print("Switch this payment status? (Y/Else): ");
-                            String yes = scanner.nextLine().trim().toUpperCase();
+                            String yes = Input.nextLine().trim().toUpperCase();
                             if (yes.equals("Y")) {
                                 s.setTuitionFeeStatus(!s.getTuitionFeeStatus());
                                 edited = true;
@@ -478,6 +473,7 @@ public class StudentManagementUI {
         blackList.sort();
         System.out.println("=========================================================================");
         System.out.println(String.format("| %-20s | %-10s | %-10s | %-20s |", "Student Name", "Student ID", "Programme", "Registration Date"));
+        System.out.println("=========================================================================");
         System.out.print(blackList);
         System.out.println("=========================================================================");
         UI.pressToCont();
@@ -509,7 +505,8 @@ public class StudentManagementUI {
         DoublyLinkedList<Student> failToPayStudentList2 = new DoublyLinkedList<>();
         for (Student e : studentList) {
             if (!e.getTuitionFeeStatus()) {
-                if (e.getTuitionFeeDueDate().isBefore(LocalDate.now())) {
+                if (e.getTuitionFeeDueDate() != null
+                        && e.getTuitionFeeDueDate().isBefore(LocalDate.now())) {
                     failToPayStudentList2.add(e);
                 }
             }

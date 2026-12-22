@@ -1,0 +1,520 @@
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Registrant Details =
+Registrant Name  : Registrant Email : 
+Programme List   :
+- RDS: Data Science
+- RSW: Software Engineering
+- REE: Electrical And Electronics Engineering
+- RME: Mechanical Engineering
+Chosen Program ID: 
+Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : UNI CODE              |
+| Email                   : u@c.com               |
+| Chosen Program          : RDS                   |
+| Registration Date       : 22-12-2026            |
+| Gender                  : M                     |
+| High School Result      : 1.5                   |
+| Registration Fee Payment: Paid                  |
+\=================================================|
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Set Filters or Criteria: 
+Enter programme code (or 0 to finish): Enter minimum fee (or 0/- for no minimum): [34mMessage: Invalid input, please enter a valid number for minimum fee.[0m
+Enter minimum fee (or 0/- for no minimum): [34mMessage: Invalid input, please enter a valid number for minimum fee.[0m
+Enter minimum fee (or 0/- for no minimum): Enter maximum fee (or 0/- for no maximum): [34mMessage: Invalid input, please enter a valid number for maximum fee.[0m
+Enter maximum fee (or 0/- for no maximum): Enter payment status ([1]paid, [2]unpaid, [Else]no filter): Enter course codes (separated by commas) to filter: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Course BACS1111($777.00) :
+=============================================================================
+| Student ID | Name                      | Programme | Tuition Fee | Status |
+=============================================================================
+| S000001    | Emily Wong                | RDS       | 2634.00     | Unpaid |
+| S000002    | Chan Wei Xin              | RDS       | 2634.00     | Unpaid |
+=============================================================================
+Course BACS2222($777.00) :
+=============================================================================
+| Student ID | Name                      | Programme | Tuition Fee | Status |
+=============================================================================
+| S000001    | Emily Wong                | RDS       | 2634.00     | Unpaid |
+| S000002    | Chan Wei Xin              | RDS       | 2634.00     | Unpaid |
+=============================================================================
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS1111            DATA SCIENCE
+BACS2222            ARTIFICIAL INTELLIGENCE
+BACS3333            STATISTICS FOR DATA SCIENCE
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code of the course to edit: Editing course: BACS1111 - DATA SCIENCE
+Enter new course code (current: BACS1111): Enter new course name (current: DATA SCIENCE): Enter new course type (current: MAIN): Enter new fee (current: 777.0): Enter new credit hour (current: 3): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to save changes? (Yes/No)
+[34mMessage: Course details updated successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: :: Current semester available courses ::
+
+Course Code  : BACS1111
+Name         : X
+Course Type  : MAIN
+Course Fee   : RM192.0
+Credit Hours : 3
+
+Course Code  : BACS2222
+Name         : ARTIFICIAL INTELLIGENCE
+Course Type  : ELECTIVE
+Course Fee   : RM777.0
+Credit Hours : 4
+
+Course Code  : BACS3333
+Name         : STATISTICS FOR DATA SCIENCE
+Course Type  : REPEAT
+Course Fee   : RM777.0
+Credit Hours : 3
+
+Course Code  : BACS4444
+Name         : DATABASE MANAGEMENT
+Course Type  : MAIN
+Course Fee   : RM1080.0
+Credit Hours : 3
+
+Course Code  : BACS5555
+Name         : CYBER SECURITY
+Course Type  : ELECTIVE
+Course Fee   : RM777.0
+Credit Hours : 4
+
+Course Code  : BACS6666
+Name         : NATURAL LANGUAGE PROCESSING
+Course Type  : MAIN
+Course Fee   : RM7777.0
+Credit Hours : 3
+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS1111            X
+BACS2222            ARTIFICIAL INTELLIGENCE
+BACS3333            STATISTICS FOR DATA SCIENCE
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code of the course to edit: Editing course: BACS1111 - X
+Enter new course code (current: BACS1111): Enter new course name (current: X): Enter new course type (current: MAIN): Enter new fee (current: 192.0): [34mMessage: Price must be a number, 0 or more.
+[0mEnter new fee (current: 192.0): Enter new credit hour (current: 3): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to save changes? (Yes/No)
+[34mMessage: Course details updated successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: :: Current semester available courses ::
+
+Course Code  : BACS1111
+Name         : X
+Course Type  : MAIN
+Course Fee   : RM1.0
+Credit Hours : 3
+
+Course Code  : BACS2222
+Name         : ARTIFICIAL INTELLIGENCE
+Course Type  : ELECTIVE
+Course Fee   : RM777.0
+Credit Hours : 4
+
+Course Code  : BACS3333
+Name         : STATISTICS FOR DATA SCIENCE
+Course Type  : REPEAT
+Course Fee   : RM777.0
+Credit Hours : 3
+
+Course Code  : BACS4444
+Name         : DATABASE MANAGEMENT
+Course Type  : MAIN
+Course Fee   : RM1080.0
+Credit Hours : 3
+
+Course Code  : BACS5555
+Name         : CYBER SECURITY
+Course Type  : ELECTIVE
+Course Fee   : RM777.0
+Credit Hours : 4
+
+Course Code  : BACS6666
+Name         : NATURAL LANGUAGE PROCESSING
+Course Type  : MAIN
+Course Fee   : RM7777.0
+Credit Hours : 3
+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management ::
+
+ 1. Tutor Management                               2. Course Tutor Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management ::
+
+ 1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
+ 3. Search/List Courses by tutor Id                4. Filter Tutor
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management | Filter Tutor ::
+
+ 1. Display all tutor details                      2. Filter by tutor id
+ 3. Filter by tutor name                           4. Filter by tutor age
+ 5. Filter by tutor gender                         6. Filter by tutor education level
+ 7. Exit                                          
+
+Enter your option: Enter tutor age: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+| Tutor ID | Name                      | Age | Gender | Education Level |
+ -----------------------------------------------------------------------
+| T0001    | CHAN WEI KIEN             | 30  | M      | DEGREE          |
+| T0005    | YAP JIE YING              | 30  | F      | DOCTORATE       |
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management | Filter Tutor ::
+
+ 1. Display all tutor details                      2. Filter by tutor id
+ 3. Filter by tutor name                           4. Filter by tutor age
+ 5. Filter by tutor gender                         6. Filter by tutor education level
+ 7. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management ::
+
+ 1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
+ 3. Search/List Courses by tutor Id                4. Filter Tutor
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management ::
+
+ 1. Tutor Management                               2. Course Tutor Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m

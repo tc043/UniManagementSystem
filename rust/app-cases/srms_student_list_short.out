@@ -1,0 +1,441 @@
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Fail to pay registration fee: 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
+| David Lim            | S000012    | RSW        | 2024-03-07           |
+=========================================================================
+Fail to pay tuition fee: 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Michael Tan          | S000004    | RSW        | 2024-03-04           |
+=========================================================================
+
+*Search for adding to blacklist*
+Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Emily Wong            |
+| Email                   : emilywong123@gmai...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000001               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Emily Wong            |
+| Email                   : emilywong123@gmai...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000001               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Fail to pay registration fee: 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
+| David Lim            | S000012    | RSW        | 2024-03-07           |
+=========================================================================
+Fail to pay tuition fee: 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Michael Tan          | S000004    | RSW        | 2024-03-04           |
+=========================================================================
+
+*Search for adding to blacklist*
+Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Chan Wei Xin          |
+| Email                   : chanwx123@gmail.com   |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.7                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000002               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Chan Wei Xin          |
+| Email                   : chanwx123@gmail.com   |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.7                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000002               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Fail to pay registration fee: 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
+| David Lim            | S000012    | RSW        | 2024-03-07           |
+=========================================================================
+Fail to pay tuition fee: 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Michael Tan          | S000004    | RSW        | 2024-03-04           |
+=========================================================================
+
+*Search for adding to blacklist*
+Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Lim Jia Cheng         |
+| Email                   : limjc123@gmail.com    |
+| Chosen Program          : REE                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.7                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000003               |
+| Tuition Fee             : $1857.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Lim Jia Cheng         |
+| Email                   : limjc123@gmail.com    |
+| Chosen Program          : REE                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.7                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000003               |
+| Tuition Fee             : $1857.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | About Student ::
+
+ 1. Show Student List                              2. Amend Student Details
+ 3. Exit                                          
+
+Enter your option: *Sorted by registered date*
+[1]All
+[2]Recent Ten(10)
+[3]Oldest Ten(10)
+[4]Fail Registration Fee Payment
+[5]Fail Tuition Fee Payment
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Recent Ten Students:
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| David Lim            | S000012    | RSW        | 2024-03-07           |
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
+| Johnny Pang          | S000010    | REE        | 2024-03-06           |
+| Tong Chun Mun        | S000009    | RSW        | 2024-03-06           |
+| Wong Shi Lu          | S000008    | REE        | 2024-03-06           |
+| Kong Jia Le          | S000007    | RDS        | 2024-03-06           |
+| Jerry Tay Kien Hui   | S000006    | RSW        | 2024-03-06           |
+| Lewis Milton         | S000005    | RME        | 2024-03-04           |
+| Michael Tan          | S000004    | RSW        | 2024-03-04           |
+=========================================================================
+*Sorted by registered date*
+[1]All
+[2]Recent Ten(10)
+[3]Oldest Ten(10)
+[4]Fail Registration Fee Payment
+[5]Fail Tuition Fee Payment
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Oldest Ten Students:
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Lewis Milton         | S000005    | RME        | 2024-03-04           |
+| Michael Tan          | S000004    | RSW        | 2024-03-04           |
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
+| Johnny Pang          | S000010    | REE        | 2024-03-06           |
+| Tong Chun Mun        | S000009    | RSW        | 2024-03-06           |
+| Wong Shi Lu          | S000008    | REE        | 2024-03-06           |
+| Kong Jia Le          | S000007    | RDS        | 2024-03-06           |
+| Jerry Tay Kien Hui   | S000006    | RSW        | 2024-03-06           |
+| David Lim            | S000012    | RSW        | 2024-03-07           |
+=========================================================================
+*Sorted by registered date*
+[1]All
+[2]Recent Ten(10)
+[3]Oldest Ten(10)
+[4]Fail Registration Fee Payment
+[5]Fail Tuition Fee Payment
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Students who Fail Registration Fee Payment:
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
+| David Lim            | S000012    | RSW        | 2024-03-07           |
+=========================================================================
+*Sorted by registered date*
+[1]All
+[2]Recent Ten(10)
+[3]Oldest Ten(10)
+[4]Fail Registration Fee Payment
+[5]Fail Tuition Fee Payment
+[Else]Exit
+Enter your selection: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | About Student ::
+
+ 1. Show Student List                              2. Amend Student Details
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m

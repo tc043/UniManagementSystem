@@ -46,7 +46,7 @@ public class TeachingAssignmentReportUI {
         }
 
         int totalTutors = tutorList.size();
-        int totalCourses = tutorCourseList.size();
+        int totalCourses = countDistinctCourses(tutorCourseList);
         System.out.println("\n======================================================");
         System.out.println("--- Tutor Statistics ---");
         System.out.println("Total Tutors: " + totalTutors);
@@ -73,6 +73,16 @@ public class TeachingAssignmentReportUI {
             }
         }
         System.out.println("=======================================================");
+    }
+
+    private int countDistinctCourses(DoublyLinkedList<TutorCourseAssociation> tutorCourseList) {
+        DoublyLinkedList<String> courseCodes = new DoublyLinkedList<>();
+        for (TutorCourseAssociation e : tutorCourseList) {
+            if (!courseCodes.contains(e.getCourseCode())) {
+                courseCodes.add(e.getCourseCode());
+            }
+        }
+        return courseCodes.size();
     }
 
     private int countCourseCoverage(DoublyLinkedList<TutorCourseAssociation> tutorCourseList, String courseCode) {

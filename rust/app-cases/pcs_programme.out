@@ -1,0 +1,685 @@
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of Programmes ::
+
+Programme ID          Programme Name
+-----------------------------------------------
+RDS                   Data Science
+RSW                   Software Engineering
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Programme Course List ::
+
+Programme ID        Course ID          Course Type
+------------------------------------------------------------
+RDS                 BACS1111           MAIN
+RDS                 BACS2222           ELECTIVE
+RDS                 BACS4444           MAIN
+RSW                 BACS3333           ELECTIVE
+RSW                 BACS5555           REPEAT
+RSW                 BACS6666           MAIN
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Programme-Course Association Summary Report ::
+
+--  List of programmes Details  --
+
+------------------------------------------------------------
+
+Total number of programmes: 2
+Programme ID   : RDS
+Programme Name : Data Science
+Number of courses associated with this programme: 3
+
+------------------------------------------------------------
+
+Programme ID   : RSW
+Programme Name : Software Engineering
+Number of courses associated with this programme: 3
+
+------------------------------------------------------------
+
+:: List of associations with programme Details ::
+
+------------------------------------------------------------
+    Total number of associations: 6                       
+------------------------------------------------------------
+    Programme ID    |    Course Code    |    Course Type    
+--------------------|-------------------|-------------------
+    RDS             |    BACS1111       |    MAIN
+--------------------|-------------------|-------------------
+    RDS             |    BACS2222       |    ELECTIVE
+--------------------|-------------------|-------------------
+    RDS             |    BACS4444       |    MAIN
+--------------------|-------------------|-------------------
+    RSW             |    BACS3333       |    ELECTIVE
+--------------------|-------------------|-------------------
+    RSW             |    BACS5555       |    REPEAT
+--------------------|-------------------|-------------------
+    RSW             |    BACS6666       |    MAIN
+--------------------|-------------------|-------------------
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter Programme ID (Format: XXX): [34mMessage: Programme ID must be in the format of 3 letters without spaces.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter Programme ID (Format: XXX): [34mMessage: A programme with this ID 'RDS' already exists.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter Programme ID (Format: XXX): Enter Programme Name: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to add this programme? (Yes/No)
+[34mMessage: Programme added successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter Programme ID (Format: XXX): Enter Programme Name: [34mMessage: Programme Name cannot be empty.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter Programme ID (Format: XXX): Enter Programme Name: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to add this programme? (Yes/No)
+[34mMessage: Programme addition cancelled.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of Programmes ::
+
+Programme ID          Programme Name
+-----------------------------------------------
+RDS                   Data Science
+RSW                   Software Engineering
+XYZ                   TEST PROG
+Enter Programme ID to edit: Enter new Programme ID (Format: XXX, Current: XYZ): Enter new Programme Name (Current: TEST PROG): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to update the programme details? (Yes/No): [34mMessage: Programme details updated successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of Programmes ::
+
+Programme ID          Programme Name
+-----------------------------------------------
+RDS                   Data Science
+RSW                   Software Engineering
+XYA                   NEW NAME
+Enter Programme ID to edit: [34mMessage: Programme with ID 'NOP' not found.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of Programmes ::
+
+Programme ID          Programme Name
+-----------------------------------------------
+RDS                   Data Science
+RSW                   Software Engineering
+XYA                   NEW NAME
+Enter Programme ID to add course: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of Courses ::
+
+Course Code          Course Type     
+-----------------------------------------------
+BACS1111              MAIN
+BACS2222              ELECTIVE
+BACS3333              REPEAT
+BACS4444              MAIN
+BACS5555              ELECTIVE
+BACS6666              MAIN
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter course code to add (or 'done' to finish): [34mMessage: Course 'BACS1111' added to programme successfully.
+[0mEnter course code to add (or 'done' to finish): [34mMessage: Course with Code 'BACS1111' is already existed in the Programme.
+[0mEnter course code to add (or 'done' to finish): [34mMessage: Course with code 'ZZZZ0000' not found.
+[0mEnter course code to add (or 'done' to finish): [34mMessage: Course 'BACS6666' added to programme successfully.
+[0mEnter course code to add (or 'done' to finish): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of Programmes ::
+
+Programme ID          Programme Name
+-----------------------------------------------
+RDS                   Data Science
+RSW                   Software Engineering
+XYA                   NEW NAME
+Enter Programme ID to remove course: :: Programme - NEW NAME ::
+
+Course Code          Course Type
+-----------------------------------------------
+BACS1111             MAIN
+BACS6666             MAIN
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter Course Code to remove: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to remove this course from the programme? (Yes/No): [34mMessage: Course removed successfully from the programme.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of Programmes ::
+
+Programme ID          Programme Name
+-----------------------------------------------
+RDS                   Data Science
+RSW                   Software Engineering
+XYA                   NEW NAME
+Enter Programme ID to remove course: :: Programme - NEW NAME ::
+
+Course Code          Course Type
+-----------------------------------------------
+BACS6666             MAIN
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter Course Code to remove: [34mMessage: Course with code 'BACS9999' not found in programme with ID 'XYA'.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of Programmes ::
+
+Programme ID          Programme Name
+-----------------------------------------------
+RDS                   Data Science
+RSW                   Software Engineering
+XYA                   NEW NAME
+Enter Programme ID to remove course: :: Programme - Software Engineering ::
+
+Course Code          Course Type
+-----------------------------------------------
+BACS3333             ELECTIVE
+BACS5555             REPEAT
+BACS6666             MAIN
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter Course Code to remove: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to remove this course from the programme? (Yes/No): [34mMessage: Course removal cancelled.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of Programmes ::
+
+Programme ID          Programme Name
+-----------------------------------------------
+RDS                   Data Science
+RSW                   Software Engineering
+XYA                   NEW NAME
+Enter Programme ID to remove: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to remove this programme? (Yes/No)
+[34mMessage: Programme removal cancelled.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Programme Course List ::
+
+Programme ID        Course ID          Course Type
+------------------------------------------------------------
+RDS                 BACS1111           MAIN
+RDS                 BACS2222           ELECTIVE
+RDS                 BACS4444           MAIN
+RSW                 BACS3333           ELECTIVE
+RSW                 BACS5555           REPEAT
+RSW                 BACS6666           MAIN
+XYA                 BACS6666           MAIN
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Programme-Course Association Summary Report ::
+
+--  List of programmes Details  --
+
+------------------------------------------------------------
+
+Total number of programmes: 3
+Programme ID   : RDS
+Programme Name : Data Science
+Number of courses associated with this programme: 3
+
+------------------------------------------------------------
+
+Programme ID   : RSW
+Programme Name : Software Engineering
+Number of courses associated with this programme: 3
+
+------------------------------------------------------------
+
+Programme ID   : XYA
+Programme Name : NEW NAME
+Number of courses associated with this programme: 1
+
+------------------------------------------------------------
+
+:: List of associations with programme Details ::
+
+------------------------------------------------------------
+    Total number of associations: 7                       
+------------------------------------------------------------
+    Programme ID    |    Course Code    |    Course Type    
+--------------------|-------------------|-------------------
+    RDS             |    BACS1111       |    MAIN
+--------------------|-------------------|-------------------
+    RDS             |    BACS2222       |    ELECTIVE
+--------------------|-------------------|-------------------
+    RDS             |    BACS4444       |    MAIN
+--------------------|-------------------|-------------------
+    RSW             |    BACS3333       |    ELECTIVE
+--------------------|-------------------|-------------------
+    RSW             |    BACS5555       |    REPEAT
+--------------------|-------------------|-------------------
+    RSW             |    BACS6666       |    MAIN
+--------------------|-------------------|-------------------
+    XYA             |    BACS6666       |    MAIN
+--------------------|-------------------|-------------------
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of Programmes ::
+
+Programme ID          Programme Name
+-----------------------------------------------
+RDS                   Data Science
+RSW                   Software Engineering
+XYA                   NEW NAME
+Enter Programme ID to remove: [34mMessage: Programme with ID 'QQQ' not found.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m

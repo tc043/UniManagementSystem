@@ -1,0 +1,655 @@
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS1111            DATA SCIENCE
+BACS2222            ARTIFICIAL INTELLIGENCE
+BACS3333            STATISTICS FOR DATA SCIENCE
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code to remove:
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to remove the course BACS1111 - DATA SCIENCE? (Yes/No)
+[34mMessage: Course removed successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS2222            ARTIFICIAL INTELLIGENCE
+BACS3333            STATISTICS FOR DATA SCIENCE
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code to remove:
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to remove the course BACS2222 - ARTIFICIAL INTELLIGENCE? (Yes/No)
+[34mMessage: Course removed successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS3333            STATISTICS FOR DATA SCIENCE
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code to remove:
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to remove the course BACS3333 - STATISTICS FOR DATA SCIENCE? (Yes/No)
+[34mMessage: Course removed successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code to remove:
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to remove the course BACS4444 - DATABASE MANAGEMENT? (Yes/No)
+[34mMessage: Course removed successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code to remove:
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to remove the course BACS5555 - CYBER SECURITY? (Yes/No)
+[34mMessage: Course removed successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code to remove:
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to remove the course BACS6666 - NATURAL LANGUAGE PROCESSING? (Yes/No)
+[34mMessage: Course removed successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: No courses added.[0m
+[34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: No courses added.[0m
+[34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: No courses added.[0m
+[34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Summary Report ::
+
+Total number of course materials assigned: 0
+-------------------------------------------------
+:: Course Material Details ::
+
+- Lecture Notes       : 0
+- Lecture Slides      : 0
+- Tutorial Slides     : 0
+- Tutorial Questions  : 0
+- Practical Notes     : 0
+- Practical Questions : 0
+
+
+[34mMessage: No course materials added.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: No material added to any course yet.[0m
+[34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: No material added to any course yet.[0m
+[34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: No courses added.[0m
+[34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Programme hasn't added any course.
+[34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Course List is Empty.[0m
+[34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of Programmes ::
+
+Programme ID          Programme Name
+-----------------------------------------------
+RDS                   Data Science
+RSW                   Software Engineering
+Enter Programme ID to remove course: [34mMessage: Programme with ID '8' not found.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Faculty: FACULTY OF COMPUTING AND INFORMATION TECHNOLOGY
+No courses available.
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Faculty: FACULTY OF ENGINEERING AND TECHNOLOGY
+[34mMessage: Available Courses[0m
+No      Course Code         Course Name
+--------------------------------------------------------
+1.      BAET1111            BASIC ELECTRONIC
+2.      BAET2222            ELECTRIC CIRCUITS
+3.      BAET3333            ENGINEERING MATHEMATICS
+4.      BAET4444            DIGITAL LOGIC DESIGN
+5.      BAET5555            MICROPROCESSOR SYSTEM
+6.      BAET6666            ELECTRICAL TECHNOLOGY 
+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Available Course IDs:
+- BAET1111
+- BAET2222
+- BAET3333
+- BAET4444
+- BAET5555
+- BAET6666
+Enter the Course ID to view details:
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Course with ID 5 not found.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m

@@ -16,10 +16,10 @@ public class FacultyManagement {
     private final ProgrammeManagement pm;
     private final CourseManagement cm;
 
-    public FacultyManagement(Faculty faculty, DoublyLinkedList<Faculty> facultyList) {
+    public FacultyManagement(Faculty faculty, DoublyLinkedList<Faculty> facultyList, CodeReferences references) {
         this.faculty = faculty;
-        this.pm = new ProgrammeManagement(faculty, facultyList);
-        this.cm = new CourseManagement(faculty);
+        this.pm = new ProgrammeManagement(faculty, facultyList, references);
+        this.cm = new CourseManagement(faculty, references);
     }
 
     public void run() {

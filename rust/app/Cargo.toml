@@ -1,0 +1,22 @@
+[package]
+name = "uni-management-system"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.87"
+description = "Rust port of the University Management System console application"
+publish = false
+
+[[bin]]
+name = "uni-management-system"
+path = "src/main.rs"
+
+[dependencies]
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"

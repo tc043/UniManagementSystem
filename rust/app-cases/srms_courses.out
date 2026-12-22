@@ -1,0 +1,560 @@
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Applicable Courses =
+Programme   : RME
+Student ID  : S000005
+
+Main Courses:
+- BAET4444
+Tuition Fee : $888.00
+
+Elective Courses:
+- BAET2222
+- BAET6666
+Enter the number of elective courses you want to select: [34mMessage: Please enter a valid number.[0m
+Please enter a number between 1 and 2.
+Enter the number of elective courses you want to select: Enter course code: Invalid course code. Please select from the available elective courses.
+Enter course code: Invalid course code. Please select from the available elective courses.
+Enter course code: Invalid course code. Please select from the available elective courses.
+Enter course code: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+[Student Enrollment Summary]
+Programme        : RME
+Student ID       : S000005
+Total Tuition Fee: $1968.00
+Selected Courses :
+- BAET4444 main
+- BAET2222 elective
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Applicable Courses =
+Programme   : RSW
+Student ID  : S000006
+
+Main Courses:
+- BACS6666
+Tuition Fee : $7777.00
+
+Elective Courses:
+- BACS5555
+Enter the number of elective courses you want to select: Enter course code: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+[Student Enrollment Summary]
+Programme        : RSW
+Student ID       : S000006
+Total Tuition Fee: $8554.00
+Selected Courses :
+- BACS6666 main
+- BACS5555 elective
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Student already registered for courses, any addition are not allowed.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Student not found.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Applicable Courses =
+Programme   : RSW
+Student ID  : S000009
+
+Main Courses:
+- BACS6666
+Tuition Fee : $7777.00
+
+Elective Courses:
+- BACS5555
+Enter the number of elective courses you want to select: Enter course code: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+[Student Enrollment Summary]
+Programme        : RSW
+Student ID       : S000009
+Total Tuition Fee: $8554.00
+Selected Courses :
+- BACS6666 main
+- BACS5555 elective
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Student course registration cancelled.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Enrolled Courses =
+- BAET4444 main
+- BAET2222 elective
+Enter the course code to remove (0 to remove all): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Removing Courses for Student ID: S000005
+- BAET2222
+Confirm removal? (Y/Else): [34mMessage: Courses removed successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Enrolled Courses =
+- BACS6666 main
+- BACS5555 elective
+Enter the course code to remove (0 to remove all): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Removing Courses for Student ID: S000006
+- BACS6666
+- BACS5555
+Confirm removal? (Y/Else): [34mMessage: Removal cancelled. No courses removed.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Enrolled Courses =
+- BACS6666 main
+- BACS5555 elective
+Enter the course code to remove (0 to remove all): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Removing Courses for Student ID: S000006
+- BACS6666
+- BACS5555
+Confirm removal? (Y/Else): [34mMessage: Courses removed successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Enrolled Courses =
+- BACS1111 main
+- BACS2222 elective
+- BACS4444 main
+Enter the course code to remove (0 to remove all): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Invalid option, no courses removed.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Student not found.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Registered Courses for Student ID: S000005
+- Course Code: BAET4444
+  Course Type: main
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Registered Courses for Student ID: S000001
+- Course Code: BACS1111
+  Course Type: main
+- Course Code: BACS2222
+  Course Type: elective
+- Course Code: BACS4444
+  Course Type: main
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Student not found.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Set Filters or Criteria: 
+Enter programme code (or 0 to finish): Enter programme code (or 0 to finish): Enter programme code (or 0 to finish): Enter minimum fee (or 0/- for no minimum): [34mMessage: Invalid input, please enter a valid number for minimum fee.[0m
+Enter minimum fee (or 0/- for no minimum): Enter maximum fee (or 0/- for no maximum): Enter payment status ([1]paid, [2]unpaid, [Else]no filter): Enter course codes (separated by commas) to filter: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Nothing filter out.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Set Filters or Criteria: 
+Enter programme code (or 0 to finish): Enter minimum fee (or 0/- for no minimum): [34mMessage: Invalid input, please enter a valid number for minimum fee.[0m
+Enter minimum fee (or 0/- for no minimum): [34mMessage: Invalid input, please enter a valid number for minimum fee.[0m
+Enter minimum fee (or 0/- for no minimum): Enter maximum fee (or 0/- for no maximum): [34mMessage: Invalid input, please enter a valid number for maximum fee.[0m
+Enter maximum fee (or 0/- for no maximum): [34mMessage: Invalid input, please enter a valid number for maximum fee.[0m
+Enter maximum fee (or 0/- for no maximum): Enter payment status ([1]paid, [2]unpaid, [Else]no filter): Enter course codes (separated by commas) to filter: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Nothing filter out.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Set Filters or Criteria: 
+Enter programme code (or 0 to finish): Enter minimum fee (or 0/- for no minimum): Enter maximum fee (or 0/- for no maximum): Enter payment status ([1]paid, [2]unpaid, [Else]no filter): Enter course codes (separated by commas) to filter: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Course BACS1111($777.00) :
+=============================================================================
+| Student ID | Name                      | Programme | Tuition Fee | Status |
+=============================================================================
+| S000001    | Emily Wong                | RDS       | 2634.00     | Unpaid |
+| S000002    | Chan Wei Xin              | RDS       | 2634.00     | Unpaid |
+=============================================================================
+Course BACS2222($777.00) :
+=============================================================================
+| Student ID | Name                      | Programme | Tuition Fee | Status |
+=============================================================================
+| S000001    | Emily Wong                | RDS       | 2634.00     | Unpaid |
+| S000002    | Chan Wei Xin              | RDS       | 2634.00     | Unpaid |
+=============================================================================
+Course BAET4444($888.00) :
+=============================================================================
+| Student ID | Name                      | Programme | Tuition Fee | Status |
+=============================================================================
+| S000005    | Lewis Milton              | RME       | 888.00      | Unpaid |
+=============================================================================
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Set Filters or Criteria: 
+Enter programme code (or 0 to finish): Enter minimum fee (or 0/- for no minimum): Enter maximum fee (or 0/- for no maximum): Enter payment status ([1]paid, [2]unpaid, [Else]no filter): Enter course codes (separated by commas) to filter: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Course BACS1111($777.00) :
+=============================================================================
+| Student ID | Name                      | Programme | Tuition Fee | Status |
+=============================================================================
+| S000001    | Emily Wong                | RDS       | 2634.00     | Unpaid |
+| S000002    | Chan Wei Xin              | RDS       | 2634.00     | Unpaid |
+=============================================================================
+Course BACS2222($777.00) :
+=============================================================================
+| Student ID | Name                      | Programme | Tuition Fee | Status |
+=============================================================================
+| S000001    | Emily Wong                | RDS       | 2634.00     | Unpaid |
+| S000002    | Chan Wei Xin              | RDS       | 2634.00     | Unpaid |
+=============================================================================
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+==============================================================================================
+| Student ID | Course Code     | Type       | Price      | Register Date   | Removed Date    |
+==============================================================================================
+| S000005    | BAET2222        | elective   | 1080.0     | 2026-12-22      | 2026-12-22      |
+| S000006    | BACS6666        | main       | 7777.0     | 2026-12-22      | 2026-12-22      |
+| S000006    | BACS5555        | elective   | 777.0      | 2026-12-22      | 2026-12-22      |
+==============================================================================================
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m

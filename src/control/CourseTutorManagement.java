@@ -153,34 +153,29 @@ public class CourseTutorManagement {
                             }
                         }
                         if (validTutor) {
-                            if (addTutorToTutGrp == null) {
-                                UI.nextSlide();
-                                UI.message("Invalid asign tutor.");
-                            } else {
-                                boolean addTutor = false;
-                                for (TutorialGrpCourseAssociation e : tutorialGrpWithoutTutor) {
-                                    if (e.getCourseCode()
-                                            .equals(addTutorToTutGrp.getCourseCode()) 
-                                            && e.getGroupId()
-                                                    .equals(addTutorToTutGrp.getGroupId())) {
-                                        UI.nextSlide();
-                                        if (UI.confirmUI(addTutorToTutGrp.details())) {
-                                            tutorialGrpCourseList
-                                                    .add(addTutorToTutGrp);
-                                            tutorialGrpCourseList
-                                                    .remove(tutorialGrpCourseList.positionOf(e));
-                                        } else {
-                                            UI.message("Assign tutor cancelled.");
-                                        }
-                                        addTutor = true;
-                                        break;
-                                    }
-
-                                }
-                                if (!addTutor) {
+                            boolean addTutor = false;
+                            for (TutorialGrpCourseAssociation e : tutorialGrpWithoutTutor) {
+                                if (e.getCourseCode()
+                                        .equals(addTutorToTutGrp.getCourseCode()) 
+                                        && e.getGroupId()
+                                                .equals(addTutorToTutGrp.getGroupId())) {
                                     UI.nextSlide();
-                                    UI.message("Invalid tutor to tutorial group assignment.");
+                                    if (UI.confirmUI(addTutorToTutGrp.details())) {
+                                        tutorialGrpCourseList
+                                                .add(addTutorToTutGrp);
+                                        tutorialGrpCourseList
+                                                .remove(tutorialGrpCourseList.positionOf(e));
+                                    } else {
+                                        UI.message("Assign tutor cancelled.");
+                                    }
+                                    addTutor = true;
+                                    break;
                                 }
+
+                            }
+                            if (!addTutor) {
+                                UI.nextSlide();
+                                UI.message("Invalid tutor to tutorial group assignment.");
                             }
                         } else {
                             UI.nextSlide();
@@ -238,7 +233,7 @@ public class CourseTutorManagement {
                             System.out.println();
                         }
                     } else {
-                        System.out.println("No courses found for the specified tutor.");
+                        UI.message("No tutors found for the specified course.");
                     }
                 }
                 case 2 -> {

@@ -23,7 +23,7 @@ public class TutorialGroupManagementSubsystem {
     private final TutorialGroupManagementReport tutorialGroupManagementReport;
 
     public TutorialGroupManagementSubsystem(DoublyLinkedList<Student> studentList, DoublyLinkedList<TutorialGroup> tutorialGroupList, DoublyLinkedList<Programme> programmeList,DoublyLinkedList<Student> waitingListHistory) {
-        tutorialGroupAdministration = new TutorialGroupAdministration(tutorialGroupList, programmeList);
+        tutorialGroupAdministration = new TutorialGroupAdministration(tutorialGroupList, programmeList, waitingListHistory);
         tutorialGroupStudentManagement = new TutorialGroupStudentManagement(studentList, tutorialGroupList, programmeList,waitingListHistory);
         tutorialGroupManagementReport = new TutorialGroupManagementReport(tutorialGroupList, programmeList);
     }

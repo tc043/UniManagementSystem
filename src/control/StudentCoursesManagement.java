@@ -238,7 +238,15 @@ public class StudentCoursesManagement {
             }
         }
 
-        if (student.getTuitionFee() == 0) {
+        boolean hasCourses = false;
+        for (StudentCourseAssociation e : studentCourseList) {
+            if (e.getStudentId().equals(student.getStudentId())) {
+                hasCourses = true;
+                break;
+            }
+        }
+        if (!hasCourses) {
+            fee = 0;
             dueDate = null;
             student.setTuitionFeeStatus(true);
         }
@@ -314,7 +322,8 @@ public class StudentCoursesManagement {
         if (!programmeFilter.isEmpty()) {
             for (String p : programmeFilter) {
                 for (Student s : studentList) {
-                    if (s.getChosenProgramme().equals(p)) {
+                    if (s.getChosenProgramme().equals(p)
+                            && !filterStudent.contains(s)) {
                         filterStudent.add(s);
                     }
                 }
@@ -330,49 +339,32 @@ public class StudentCoursesManagement {
 
     private DoublyLinkedList<Student> passTuitionFeeFilter(DoublyLinkedList<Student> filterStudent, 
             double minFeeFilter, double maxFeeFilter) {
-        if (maxFeeFilter > 0) {
-            for (int i = 0; i < filterStudent.size(); i++) {
-                for (Student s : filterStudent) {
-                    if (s.getTuitionFee() < minFeeFilter) {
-                        filterStudent.remove(filterStudent.positionOf(s));
-                    }
-                }
+        DoublyLinkedList<Student> result = new DoublyLinkedList<>();
+        for (Student s : filterStudent) {
+            if (minFeeFilter > 0 && s.getTuitionFee() < minFeeFilter) {
+                continue;
             }
-        }
-
-        if (maxFeeFilter > 0) {
-            for (int i = 0; i < filterStudent.size(); i++) {
-                for (Student s : filterStudent) {
-                    if (s.getTuitionFee() > maxFeeFilter) {
-                        filterStudent.remove(filterStudent.positionOf(s));
-                    }
-                }
+            if (maxFeeFilter > 0 && s.getTuitionFee() > maxFeeFilter) {
+                continue;
             }
+            result.add(s);
         }
-        return filterStudent;
+        return result;
     }
 
     private DoublyLinkedList<Student> passPaymentStatusFilter(DoublyLinkedList<Student> filterStudent, 
             String paymentStatusFilter) {
-        if (paymentStatusFilter.equals("1")) {
-            for (int i = 0; i < filterStudent.size(); i++) {
-                for (Student s : filterStudent) {
-                    if (!s.getTuitionFeeStatus()) {
-                        filterStudent.remove(filterStudent.positionOf(s));
-                        break;
-                    }
-                }
+        DoublyLinkedList<Student> result = new DoublyLinkedList<>();
+        for (Student s : filterStudent) {
+            if (paymentStatusFilter.equals("1") && !s.getTuitionFeeStatus()) {
+                continue;
             }
-        } else if (paymentStatusFilter.equals("2")) {
-            for (int i = 0; i < filterStudent.size(); i++) {
-                for (Student s : filterStudent) {
-                    if (s.getTuitionFeeStatus()) {
-                        filterStudent.remove(filterStudent.positionOf(s));
-                    }
-                }
+            if (paymentStatusFilter.equals("2") && s.getTuitionFeeStatus()) {
+                continue;
             }
+            result.add(s);
         }
-        return filterStudent;
+        return result;
     }
 
     private DoublyLinkedList<String> passCourseFilter(DoublyLinkedList<String> courseFilter) {
@@ -380,8 +372,16 @@ public class StudentCoursesManagement {
         if (courseFilter != null) {
             for (String f : courseFilter) {
                 for (Course c : courseList) {
-                    if (f.toUpperCase().equals(c.getCourseCode().toUpperCase())) {
+                    if (f.toUpperCase().equals(c.getCourseCode().toUpperCase())
+                            && !filterCourse.contains(c.getCourseCode())) {
                         filterCourse.add(c.getCourseCode());
+                    }
+                }
+                // A removed course can still have students enrolled in it.
+                for (StudentCourseAssociation e : studentCourseList) {
+                    if (f.equalsIgnoreCase(e.getCourseCode())
+                            && !filterCourse.contains(e.getCourseCode())) {
+                        filterCourse.add(e.getCourseCode());
                     }
                 }
             }

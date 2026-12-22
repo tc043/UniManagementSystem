@@ -1,0 +1,791 @@
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Available Course IDs:
+- BACS1111
+- BACS2222
+- BACS3333
+- BACS4444
+- BACS5555
+- BACS6666
+- BAET1111
+- BAET2222
+- BAET3333
+- BAET4444
+- BAET5555
+- BAET6666
+Enter the Course ID to view details:
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Details ::
+
+Course Code  : BACS1111
+Course Name  : DATA SCIENCE
+Course Type  : MAIN
+Price        : RM777.0
+Credit Hours : 3
+Faculty      : FOCS - FACULTY OF COMPUTING AND INFORMATION TECHNOLOGY
+
+Course Materials:
+- No materials found for this course.
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of Programmes ::
+
+Programme ID          Programme Name
+-----------------------------------------------
+RDS                   Data Science
+RSW                   Software Engineering
+Enter Programme ID to edit: Enter new Programme ID (Format: XXX, Current: RDS): [34mMessage: A programme with this ID 'RSW' already exists.
+[0mEnter new Programme ID (Format: XXX, Current: RDS): [34mMessage: A programme with this ID 'REE' already exists.
+[0mEnter new Programme ID (Format: XXX, Current: RDS): Enter new Programme Name (Current: Data Science): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to update the programme details? (Yes/No): [34mMessage: Programme details updated successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of Programmes ::
+
+Programme ID          Programme Name
+-----------------------------------------------
+RDS                   RENAMED
+RSW                   Software Engineering
+Enter Programme ID to remove: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to remove this programme? (Yes/No)
+[34mMessage: Programme removal cancelled.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Programme Course List ::
+
+Programme ID        Course ID          Course Type
+------------------------------------------------------------
+RDS                 BACS1111           MAIN
+RDS                 BACS2222           ELECTIVE
+RDS                 BACS4444           MAIN
+RSW                 BACS3333           ELECTIVE
+RSW                 BACS5555           REPEAT
+RSW                 BACS6666           MAIN
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS1111            DATA SCIENCE
+BACS2222            ARTIFICIAL INTELLIGENCE
+BACS3333            STATISTICS FOR DATA SCIENCE
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code to add materials:
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Choose materials to add ('done' to finish):
+1. Lecture Notes
+2. Lecture Slides
+3. Tutorial Slides
+4. Tutorial Questions
+5. Practical Notes
+6. Practical Questions
+Enter the number of the material to add:
+[34mMessage: Material 'Lecture Notes' added to course 'BACS1111'.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the number of the material to add:
+[34mMessage: Material 'Lecture Slides' added to course 'BACS1111'.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the number of the material to add:
+[34mMessage: Materials added successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS1111            DATA SCIENCE
+BACS2222            ARTIFICIAL INTELLIGENCE
+BACS3333            STATISTICS FOR DATA SCIENCE
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code to add materials:
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Choose materials to add ('done' to finish):
+1. Lecture Notes
+2. Lecture Slides
+3. Tutorial Slides
+4. Tutorial Questions
+5. Practical Notes
+6. Practical Questions
+Enter the number of the material to add:
+[34mMessage: Material 'Lecture Notes' has already been added to the course.
+[0mEnter the number of the material to add:
+[34mMessage: Material 'Tutorial Slides' added to course 'BACS1111'.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the number of the material to add:
+[34mMessage: Materials added successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS1111            DATA SCIENCE
+BACS2222            ARTIFICIAL INTELLIGENCE
+BACS3333            STATISTICS FOR DATA SCIENCE
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code to add materials:
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Choose materials to add ('done' to finish):
+1. Lecture Notes
+2. Lecture Slides
+3. Tutorial Slides
+4. Tutorial Questions
+5. Practical Notes
+6. Practical Questions
+Enter the number of the material to add:
+[34mMessage: Material 'Lecture Notes' added to course 'BACS2222'.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the number of the material to add:
+[34mMessage: Materials added successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS1111            DATA SCIENCE
+BACS2222            ARTIFICIAL INTELLIGENCE
+BACS3333            STATISTICS FOR DATA SCIENCE
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course ID to remove materials from:
+1. Lecture Notes
+Enter the number of the material to remove (or type 'cancel' to exit):
+[34mMessage: Material removed successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Summary Report ::
+
+Total number of course materials assigned: 3
+-------------------------------------------------
+:: Course Material Details ::
+
+- Lecture Notes       : 1
+- Lecture Slides      : 1
+- Tutorial Slides     : 1
+- Tutorial Questions  : 0
+- Practical Notes     : 0
+- Practical Questions : 0
+
+
+:: Course's Course Material Details ::
+
+Course ID: BACS1111
+Course Name: DATA SCIENCE
+Materials:
+- Lecture Notes
+- Lecture Slides
+- Tutorial Slides
+-------------------------------------------------
+
+Course ID: BACS2222
+Course Name: ARTIFICIAL INTELLIGENCE
+Materials:
+- No materials have been added to this course yet!
+-------------------------------------------------
+
+Course ID: BACS3333
+Course Name: STATISTICS FOR DATA SCIENCE
+Materials:
+- No materials have been added to this course yet!
+-------------------------------------------------
+
+Course ID: BACS4444
+Course Name: DATABASE MANAGEMENT
+Materials:
+- No materials have been added to this course yet!
+-------------------------------------------------
+
+Course ID: BACS5555
+Course Name: CYBER SECURITY
+Materials:
+- No materials have been added to this course yet!
+-------------------------------------------------
+
+Course ID: BACS6666
+Course Name: NATURAL LANGUAGE PROCESSING
+Materials:
+- No materials have been added to this course yet!
+-------------------------------------------------
+
+
+Courses registered with materials: 1/6
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS1111            DATA SCIENCE
+BACS2222            ARTIFICIAL INTELLIGENCE
+BACS3333            STATISTICS FOR DATA SCIENCE
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code of the course to edit: Editing course: BACS1111 - DATA SCIENCE
+Enter new course code (current: BACS1111): Enter new course name (current: DATA SCIENCE): Enter new course type (current: MAIN): Enter new fee (current: 777.0): Enter new credit hour (current: 3): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to save changes? (Yes/No)
+[34mMessage: Course details updated successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List with Materials ::
+
+Course ID        : BACS9999
+Course Name      : X
+Course Materials
+- Lecture Notes
+- Lecture Slides
+- Tutorial Slides
+-------------------------------------------------
+
+Course ID        : BACS2222
+Course Name      : ARTIFICIAL INTELLIGENCE
+Course Materials
+- No materials found for this course 
+-------------------------------------------------
+
+Course ID        : BACS3333
+Course Name      : STATISTICS FOR DATA SCIENCE
+Course Materials
+- No materials found for this course 
+-------------------------------------------------
+
+Course ID        : BACS4444
+Course Name      : DATABASE MANAGEMENT
+Course Materials
+- No materials found for this course 
+-------------------------------------------------
+
+Course ID        : BACS5555
+Course Name      : CYBER SECURITY
+Course Materials
+- No materials found for this course 
+-------------------------------------------------
+
+Course ID        : BACS6666
+Course Name      : NATURAL LANGUAGE PROCESSING
+Course Materials
+- No materials found for this course 
+-------------------------------------------------
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS9999            X
+BACS2222            ARTIFICIAL INTELLIGENCE
+BACS3333            STATISTICS FOR DATA SCIENCE
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code to remove:
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to remove the course BACS9999 - X? (Yes/No)
+[34mMessage: Course removed successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Summary Report ::
+
+Total number of course materials assigned: 0
+-------------------------------------------------
+:: Course Material Details ::
+
+- Lecture Notes       : 0
+- Lecture Slides      : 0
+- Tutorial Slides     : 0
+- Tutorial Questions  : 0
+- Practical Notes     : 0
+- Practical Questions : 0
+
+
+[34mMessage: No course materials added.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m

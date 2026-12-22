@@ -114,8 +114,8 @@ public class TutorialGroupManagementReport {
 
     private void generateStudentWaitingListReport() {
         UI.nextSlide();
-        System.out.println("+------------------------- Tutorial Group Summary"
-                + " Report -------------------------+");
+        System.out.println("+-------------------------- Student Waiting List"
+                + " Report --------------------------+");
         int totalWaitingListQueue = 0;
         System.out.println("\nTotal Of Students In Waiting List Queue :\n");
         for (Programme programme : programmeList) {

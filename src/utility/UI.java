@@ -4,7 +4,6 @@
  */
 package utility;
 
-import java.util.Scanner;
 
 /**
  *
@@ -34,8 +33,7 @@ public class UI {
     public static boolean confirmUI(Object o) {
         System.out.println(o);
         System.out.print("Please confirm your action. Proceed? (Y/Else): ");
-        Scanner scanner = new Scanner(System.in);
-        String confirm = scanner.nextLine().trim().toUpperCase();
+        String confirm = Input.nextLine().trim().toUpperCase();
         if (confirm.equals("Y")) {
             message("Action Confirmed.\n");
             return true;
@@ -47,8 +45,7 @@ public class UI {
     public static boolean confirmUI(String s) {
         System.out.println(s);
         System.out.print("Please confirm your action. Proceed? (Y/Else): ");
-        Scanner scanner = new Scanner(System.in);
-        String confirm = scanner.nextLine().trim().toUpperCase();
+        String confirm = Input.nextLine().trim().toUpperCase();
         if (confirm.equals("Y")) {
             message("Action Confirmed.\n");
             return true;
@@ -60,12 +57,11 @@ public class UI {
     public static void message(String s) {
         final String ANSI_BLUE = "\u001B[34m";
         final String ANSI_RESET = "\u001B[0m";
-        System.out.print(ANSI_BLUE + "Message: " + s + ANSI_RESET);
+        System.out.print(ANSI_BLUE + "Message: " + s + ANSI_RESET + (s.endsWith("\n") ? "" : "\n"));
     }
 
     public static void pressToCont() {
-        message("Press any key to continue...");
-        Scanner scanner = new Scanner(System.in);
-        scanner.nextLine();
+        message("Press Enter to continue...");
+        Input.nextLine();
     }
 }

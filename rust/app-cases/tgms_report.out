@@ -1,0 +1,145 @@
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management Reports ::
+
+ 1. Generate Tutorial Group Summary Report         2. Generate Student Waiting List Report
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
++------------------------- Tutorial Group Summary Report -------------------------+
+
+Total Tutorial Groups : 4
+
+Tutorial Groups By Programme : 
+
+Programme  RDS        
+===============
+ Total Number of Tutorial Groups  :  1   
+ Total Capacity of Tutorial Groups:  24  
+ Total Number of Enrolled Students:  2   
+-------------------------------------------
+
+
+Programme  RSW        
+===============
+ Total Number of Tutorial Groups  :  1   
+ Total Capacity of Tutorial Groups:  24  
+ Total Number of Enrolled Students:  1   
+-------------------------------------------
+
+
+Programme  REE        
+===============
+ Total Number of Tutorial Groups  :  1   
+ Total Capacity of Tutorial Groups:  24  
+ Total Number of Enrolled Students:  0   
+-------------------------------------------
+
+
+Programme  RME        
+===============
+ Total Number of Tutorial Groups  :  1   
+ Total Capacity of Tutorial Groups:  24  
+ Total Number of Enrolled Students:  0   
+-------------------------------------------
+
+ Overall Summary    
+------------------------------------------------
+ Total Number of All Tutorial Groups   :  4   
+ Total Capacity of All Tutorial Groups :  96  
+ Total Number of All Enrolled Students :  3   
+------------------------------------------------
+
++--------------------------------- End Of Report ---------------------------------+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management Reports ::
+
+ 1. Generate Tutorial Group Summary Report         2. Generate Student Waiting List Report
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
++-------------------------- Student Waiting List Report --------------------------+
+
+Total Of Students In Waiting List Queue :
+
+Programme  RDS          0
+Programme  RSW          0
+Programme  REE          0
+Programme  RME          0
+---------------------------------------------
+Overall                 0
+
++--------------------------------- End Of Report ---------------------------------+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management Reports ::
+
+ 1. Generate Tutorial Group Summary Report         2. Generate Student Waiting List Report
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m

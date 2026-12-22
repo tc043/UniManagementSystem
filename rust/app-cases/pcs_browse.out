@@ -1,0 +1,232 @@
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Faculty: FACULTY OF COMPUTING AND INFORMATION TECHNOLOGY
+[34mMessage: Available Courses[0m
+No      Course Code         Course Name
+--------------------------------------------------------
+1.      BACS1111            DATA SCIENCE
+2.      BACS2222            ARTIFICIAL INTELLIGENCE
+3.      BACS3333            STATISTICS FOR DATA SCIENCE
+4.      BACS4444            DATABASE MANAGEMENT
+5.      BACS5555            CYBER SECURITY
+6.      BACS6666            NATURAL LANGUAGE PROCESSING
+
+Faculty: FACULTY OF ENGINEERING AND TECHNOLOGY
+[34mMessage: Available Courses[0m
+No      Course Code         Course Name
+--------------------------------------------------------
+1.      BAET1111            BASIC ELECTRONIC
+2.      BAET2222            ELECTRIC CIRCUITS
+3.      BAET3333            ENGINEERING MATHEMATICS
+4.      BAET4444            DIGITAL LOGIC DESIGN
+5.      BAET5555            MICROPROCESSOR SYSTEM
+6.      BAET6666            ELECTRICAL TECHNOLOGY 
+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Available Course IDs:
+- BACS1111
+- BACS2222
+- BACS3333
+- BACS4444
+- BACS5555
+- BACS6666
+- BAET1111
+- BAET2222
+- BAET3333
+- BAET4444
+- BAET5555
+- BAET6666
+Enter the Course ID to view details:
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Details ::
+
+Course Code  : BACS1111
+Course Name  : DATA SCIENCE
+Course Type  : MAIN
+Price        : RM777.0
+Credit Hours : 3
+Faculty      : FOCS - FACULTY OF COMPUTING AND INFORMATION TECHNOLOGY
+
+Course Materials:
+- No materials found for this course.
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Available Course IDs:
+- BACS1111
+- BACS2222
+- BACS3333
+- BACS4444
+- BACS5555
+- BACS6666
+- BAET1111
+- BAET2222
+- BAET3333
+- BAET4444
+- BAET5555
+- BAET6666
+Enter the Course ID to view details:
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Course with ID XXXX9999 not found.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Available Course IDs:
+- BACS1111
+- BACS2222
+- BACS3333
+- BACS4444
+- BACS5555
+- BACS6666
+- BAET1111
+- BAET2222
+- BAET3333
+- BAET4444
+- BAET5555
+- BAET6666
+Enter the Course ID to view details:
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Details ::
+
+Course Code  : BAET6666
+Course Name  : ELECTRICAL TECHNOLOGY 
+Course Type  : ELECTIVE
+Price        : RM777.0
+Credit Hours : 3
+Faculty      : FOET - FACULTY OF ENGINEERING AND TECHNOLOGY
+
+Course Materials:
+- No materials found for this course.
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::       Overall Summary Report      ::
+
+------------- Faculty Summary ------------
+ |    Total number of faculties  : 2    |
+ |    Total number of programmes : 4    |
+ |    Total number of courses    : 12   |
+------------------------------------------
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
