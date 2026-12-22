@@ -10,14 +10,14 @@ Format: Google's Open Knowledge Format (OKF) v0.2. Every page has YAML frontmatt
 
 ## What this repo is
 
-A university management console program written in Java (NetBeans project, entry point `tester.Tester`) by four students, and a Rust port of it under `rust/` that reproduces it byte for byte, bugs included. The Java is the reference; the Rust is checked against recordings of it.
+A university management console program written in Java (NetBeans project, entry point `tester.Tester`) by four students, and a Rust port of it under `rust/` that reproduces it byte for byte. The Java is the reference; the Rust is checked against recordings of it. Bugs are fixed in both together.
 
 ## Pages
 
 | Page | Type | Read it to learn |
 |---|---|---|
 | [code-map.md](code-map.md) | map | Where the Java and the Rust live, how one maps to the other, and what not to edit. |
-| [subsystems.md](subsystems.md) | register | The four subsystems: their menus, the data they share, the cases that cover them and the Java bugs the port keeps. |
+| [subsystems.md](subsystems.md) | register | The four subsystems: their menus, the data they share, the cases that cover them and the bugs that were fixed. |
 | [port-status.md](port-status.md) | status | What is ported and checked, the last test and lint results, known gaps, and how to refresh. Has `stale_after`. |
 | [log.md](log.md) | log | Changes to this wiki, newest first. |
 
@@ -25,9 +25,9 @@ A university management console program written in Java (NetBeans project, entry
 
 Standing rules, from [AGENTS.md](../../../AGENTS.md) and [rust/RULES.md](../../../rust/RULES.md). Those files win if they differ.
 
-1. Never edit `src/`. It is the oracle the port is checked against.
+1. `src/` is the oracle the port is checked against. Edit it only to fix a bug or make a change the user asked for, with the Rust in step.
 2. Never hand-edit a recording (`rust/app-cases/*.out`, `.exit`, `.today`) or `rust/app/src/java/number_oracle.tsv`. Regenerate them from Java.
-3. When Rust and Java disagree, fix the Rust. Keep the Java bugs unless a change says it fixes one and records a decision.
+3. When Rust and Java disagree, fix the Rust, unless the Java has the bug. Then fix both, re-record and add it to [DECISIONS D-13](../../../rust/DECISIONS.md).
 4. A behaviour change comes with a recorded case in the same change.
 5. Before committing Rust: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` and `cargo test` in `rust/app` all pass.
 6. Keep answers short and plain.

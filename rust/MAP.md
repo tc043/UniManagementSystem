@@ -9,14 +9,15 @@ The original splits each feature into a `control` class and a `boundary` (UI) cl
 | Java | Rust |
 |---|---|
 | `tester.Tester` | `main.rs` `main()`: builds the lists, as `Tester.main` does |
-| `control.UniSystem` | `main.rs` `main()`: creates the four subsystems and runs the top menu |
+| `control.UniSystem` | `main.rs` `main()`: creates the four subsystems, runs the top menu and refills the combined lists after PCS |
+| `control.CodeReferences` | `code_references.rs` `CodeReferences` |
 | `boundary.UniSystemUI` | `main.rs` `main()`: the top `ui::Menu` |
 
 ## `adt`
 
 | Java | Rust |
 |---|---|
-| `DoublyLinkedList` | `java/list.rs` `DList` (arena of nodes; keeps the sort bug, see DECISIONS D-6) |
+| `DoublyLinkedList` | `java/list.rs` `DList` (arena of nodes, see DECISIONS D-6) |
 | `ArrayList` | `java/list.rs` `AList` |
 | `LinkedQueue` | `java/list.rs` `Queue` |
 | `ListInterface`, `QueueInterface` | not ported: the Rust types have the methods directly |
@@ -65,6 +66,7 @@ All in `dao.rs`, one function per initializer.
 |---|---|
 | `UI` (static helpers) | `ui.rs` `title`, `next_slide`, `exit`, `truncate_string`, `confirm_ui`, `message`, `press_to_cont` |
 | `Menu` | `ui.rs` `Menu` |
+| `Input` | `java/io.rs` `next_line` |
 
 ## Student Registration Management Subsystem: `srms.rs`
 
@@ -83,13 +85,13 @@ All in `dao.rs`, one function per initializer.
 
 | Java | Rust |
 |---|---|
-| `control.ProgrammeCourseSubsystem` | `ProgrammeCourseSubsystem`; its static scanner is `PCS_SCANNER` |
+| `control.ProgrammeCourseSubsystem` | `ProgrammeCourseSubsystem` |
 | `boundary.ProgrammeCourseSubsystemUI` | the menu built in `ProgrammeCourseSubsystem` |
 | `control.FacultyManagement` | `FacultyManagement` |
 | `boundary.FacultyManagementUI` | `FACULTY_MENU` (`thread_local!`, one per class as in Java) |
-| `control.ProgrammeManagement` | `ProgrammeManagement`; static scanner `PM_SCANNER` |
+| `control.ProgrammeManagement` | `ProgrammeManagement` |
 | `boundary.ProgrammeManagementUI` | the menu built in `ProgrammeManagement` |
-| `control.CourseManagement` | `CourseManagement`; static scanner `CM_SCANNER` |
+| `control.CourseManagement` | `CourseManagement` |
 | `boundary.CourseManagementUI` | `COURSE_MENUS` (`thread_local!`) |
 
 ## Tutorial Group Management Subsystem: `tgms.rs`
@@ -123,7 +125,7 @@ All in `dao.rs`, one function per initializer.
 | Java | Rust |
 |---|---|
 | `System.out.print`/`println`, flushing | `java/io.rs` `print`, `println`, `flush` |
-| `java.util.Scanner` on `System.in` | `java/io.rs` `Scanner` (`next_line`, `next`, `next_int`, `has_next_int`, `next_double`, `has_next_double`) |
+| `java.util.Scanner.nextLine` on `System.in` | `java/io.rs` `Scanner`, private to `next_line` |
 | uncaught exception in `main` | `java/mod.rs` `crash`, `npe` |
 | `Double.toString`, `String.valueOf(double)` | `java/num.rs` `double_to_string` |
 | `String.format("%.Nf")` | `java/num.rs` `fixed` |

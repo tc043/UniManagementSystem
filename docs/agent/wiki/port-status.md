@@ -8,15 +8,15 @@ sources:
   - resource: ../../../rust/app/tests/app_cases.rs
   - resource: ../../../rust/app/src/java/oracle.rs
   - resource: ../../../rust/app-cases/
-  - resource: "cargo fmt --check; cargo clippy --all-targets -- -D warnings; cargo test (run in rust/app, 2026-12-15)"
-  - resource: "python3 rust/tools/record.py, full re-record then git status (run 2026-12-15)"
-  - resource: "cargo 1.97.0; openjdk 21.0.13.1 (checked 2026-12-15)"
+  - resource: "cargo fmt --check; cargo clippy --all-targets -- -D warnings; cargo test (run in rust/app, 2026-12-22)"
+  - resource: "python3 rust/tools/record.py, full re-record then git status (run 2026-12-22)"
+  - resource: "cargo 1.97.0; openjdk 21.0.13.1 (checked 2026-12-22)"
 generated:
   by: "claude-code"
-  at: "2026-12-15T17:00:00+00:00"
+  at: "2026-12-22T12:00:00+00:00"
 verified: []
 status: draft
-stale_after: "2027-01-15T00:00:00+00:00"
+stale_after: "2027-01-22T00:00:00+00:00"
 tags: [status, tests, port]
 ---
 
@@ -28,24 +28,25 @@ tags: [status, tests, port]
 
 Every Java class in `src/` is ported ([rust/MAP.md](../../../rust/MAP.md)). All four subsystems and every menu are reachable in the Rust binary. The port matches the Java program on every recorded case and on every line of the number and text oracle.
 
-## Checks, last run 2026-12-15
+## Checks, last run 2026-12-22
 
 | Check | Command (in `rust/app`) | Result |
 |---|---|---|
 | Format | `cargo fmt --check` | clean |
 | Lint | `cargo clippy --all-targets -- -D warnings` | clean |
-| Unit tests, including the oracle | `cargo test` (unit) | 15 passed |
-| Recorded cases | `cargo test --test app_cases` | 32 of 32 match (stdout bytes, exit status, first stderr line) |
+| Unit tests, including the oracle | `cargo test` (unit) | 14 passed |
+| Recorded cases | `cargo test --test app_cases` | 37 of 37 match (stdout bytes, exit status, first stderr line) |
 | Recordings are reproducible | `python3 rust/tools/record.py` from the repo root, then `git status rust/app-cases` | no file changed |
 | Oracle is reproducible | `rust/tools/oracle/regen.sh`, then `git status` | no file changed |
 
-Toolchain: cargo 1.97.0 (the crate needs 1.87 or later), OpenJDK 21.0.13 for recording, Linux x86_64. The cases were recorded on 2026-12-15; `UMS_TODAY` pins the replay to that date.
+Toolchain: cargo 1.97.0 (the crate needs 1.87 or later), OpenJDK 21.0.13 for recording, Linux x86_64. The cases were recorded on 2026-12-22; `UMS_TODAY` pins the replay to that date.
 
 ## Coverage
 
-- **Cases:** 32 in [`rust/app-cases/`](../../../rust/app-cases/). 22 end with a clean exit and 10 with a Java exception. Per-subsystem lists are in [subsystems.md](subsystems.md).
-- **Oracle:** about 18,700 lines from Java 21. They cover `Integer.parseInt`, `Double.parseDouble`, `Scanner.nextInt`/`nextDouble`, `Double.toString`, `%.2f`/`%.1f`/`%.0f`, `toUpperCase`/`toLowerCase` for every code point and sample strings, `equalsIgnoreCase`, and the digit value of every code point.
-- **Kept bugs:** every bug in [subsystems.md](subsystems.md#known-bugs-kept) is reached by a case, except the TGMS lookup that takes the last matching group, which the seed data cannot show.
+- **Cases:** 37 in [`rust/app-cases/`](../../../rust/app-cases/). All end with exit status 0; four of them by running out of input. Per-subsystem lists are in [subsystems.md](subsystems.md).
+- **Oracle:** about 18,400 lines from Java 21. They cover `Integer.parseInt`, `Double.parseDouble`, `Double.toString`, `%.2f`/`%.1f`/`%.0f`, `toUpperCase`/`toLowerCase` for every code point and sample strings, `equalsIgnoreCase`, and the digit value of every code point.
+- **Fixed bugs:** see [subsystems.md](subsystems.md#fixed-bugs) for the case that guards each one.
+- **Random sessions:** on 2026-12-22, 680 random sessions gave the same bytes in both programs, and 14,400 more in the Rust alone did not crash. The generator is not in the repo.
 
 ## Known gaps
 

@@ -6,12 +6,20 @@ sources:
   - resource: index.md
 generated:
   by: "claude-code"
-  at: "2026-12-15T17:00:00+00:00"
+  at: "2026-12-22T12:00:00+00:00"
 verified: []
 status: draft
 ---
 
 # Wiki change log
+
+## 2026-12-22
+
+- Fixed every known bug in the Java and the Rust together ([DECISIONS D-13 to D-15](../../../rust/DECISIONS.md)). Rules here, in [AGENTS.md](../../../AGENTS.md) and in [RULES](../../../rust/RULES.md) now say to fix bugs in both programs instead of keeping them.
+- [subsystems.md](subsystems.md): the kept-bugs table became a fixed-bugs table. Dropped the row on the TGMS group lookup, which was wrong: callers only pass the groups of the chosen programme.
+- Cases went from 32 to 37. Renamed: `srms_sort_bug` to `srms_sort`, `srms_tuition_npe` to `srms_blacklist_no_due_date`, `tgms_capacity_crash` to `tgms_big_numbers`, `tas_age_crash` to `tas_age_invalid`; `tas_age_overflow` merged into the last one. New: `srms_course_filters`, `srms_student_list_short`, `pcs_programme_course_fixes`, `tgms_group_fixes`, `pcs_changes_in_srms`, `pcs_changes_in_tgms_tas`.
+- `record.py` now pipes the input in and runs the cases in parallel; it no longer needs Linux.
+- Refreshed the results in [port-status.md](port-status.md).
 
 ## 2026-12-15
 

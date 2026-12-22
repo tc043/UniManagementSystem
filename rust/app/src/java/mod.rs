@@ -1,6 +1,6 @@
 //! Emulation of the parts of the Java runtime the original program leans on.
 //!
-//! The port keeps the original's observable behaviour, bugs included, so the
+//! The port must print exactly what the Java program prints, so the
 //! pieces of `java.lang`, `java.util` and `java.time` whose output reaches the
 //! console are reproduced here rather than replaced with Rust idioms.
 

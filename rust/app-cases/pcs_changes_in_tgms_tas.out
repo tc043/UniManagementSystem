@@ -988,33 +988,6 @@ BACS1112             G0001                   T0001
  3. Search tutor for a course                      4. List tutors and tutorial groups for a course
  5. Exit                                          
 
-Enter your option: 
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: List of tutor added in courses ::
-
-Course          Tutorial Group       Tutor Id
-BAET4444             G0001                   -
-BACS3333             G0002                   -
-BAET4444             G0002                   -
-BACS6666             G0003                   -
-BAET6666             G0003                   -
-BACS2222             G0004                   -
-BAET4444             G0004                   -
-BACS1112             G0001                   T0001
-
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Teaching Assignment Management | Course Tutor Management ::
-
- 1. Assign tutor to courses                        2. Add tutor to a tutorial group for a course
- 3. Search tutor for a course                      4. List tutors and tutorial groups for a course
- 5. Exit                                          
-
 Enter your option: [34mMessage: Exit...
 [0m
 
@@ -1026,5 +999,17 @@ Enter your option: [34mMessage: Exit...
  1. Tutor Management                               2. Course Tutor Management
  3. Report                                         4. Exit
 
-Enter your option: 
-End of input.
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m

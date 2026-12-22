@@ -1,13 +1,6 @@
 //! The original `adt` package: `DoublyLinkedList`, `ArrayList`, `LinkedQueue`.
 //!
-//! These are ported node for node, because the original's bugs are visible
-//! on the console. The main one: `DoublyLinkedList.sort()` sorts the node
-//! chain but throws the new head away, so `head`/`tail` keep pointing at
-//! their old nodes, iteration from `head` sees only part of the chain, and
-//! later operations can walk off the end (`NullPointerException`).
-//!
-//! Nodes live in an arena (`Vec<Node>`) and links are indices, so the exact
-//! pointer structure, including detached and dangling nodes, is preserved.
+//! These are ported node for node (see DECISIONS D-6).
 
 use std::cell::RefCell;
 use std::collections::VecDeque;

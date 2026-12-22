@@ -12,6 +12,8 @@ Why the port is built the way it is. Each entry is a choice someone could reason
 
 ## D-2. Record one line at a time, not by piping stdin
 
+**Superseded by D-14.** The Java now has one input reader, so a pipe works.
+
 **Decision.** `tools/record.py` starts the JVM with a pipe on stdin and writes the next input line only when a JVM thread is blocked in `read(0)` (seen in `/proc/<pid>/task/*/syscall`) and the pipe has been empty for 30 ms (`FIONREAD`). When the program blocks and no lines are left, it closes stdin.
 
 **Why.** The Java code creates a new `Scanner(System.in)` in many methods. Each scanner reads a buffer of up to 1024 characters from `System.in` and keeps whatever it does not use. With all input piped at once, the first scanner swallows every line and later scanners see end of input. A person typing at a console never hits this, because the console hands over one line per read. Feeding one line per blocking read reproduces the console.
@@ -38,6 +40,8 @@ The Rust `Scanner` reads one line per `read` call (`java::io::read_chunk`), whic
 
 ## D-5. Keep the original's bugs
 
+**Superseded by D-13.** The bugs are now fixed in both programs.
+
 **Decision.** Bugs that reach the console are reproduced: the `DoublyLinkedList.sort` stale head and tail, the tuition-fee filter that ignores the minimum, course material counts that never go down, the uncaught exceptions on bad input, the misspelled labels. See the "Known bugs kept" section of the wiki's subsystem register for the list.
 
 **Why.** The port's job is to be the same program in another language. A fixed bug is a behaviour change, and it would make the recordings disagree, which hides real regressions behind expected ones.
@@ -48,13 +52,13 @@ The Rust `Scanner` reads one line per `read` call (`java::io::read_chunk`), whic
 
 **Decision.** `DoublyLinkedList` is `java::DList`: nodes in a `Vec`, links as indices, `head` and `tail` stored separately. `ArrayList` is `AList` (a `Vec<Option<T>>`, nulls allowed), and `LinkedQueue` is `Queue` (a `VecDeque`). All three are reference types (`Rc<RefCell<..>>`), so clones share state as Java references do.
 
-**Why.** `DoublyLinkedList.sort()` relinks the nodes but keeps the old `head` and `tail`. After a sort, iteration from `head` can see only part of the chain, `add` can attach to a node no longer at the end, and `getNodeAtIndex` can return `null`. The outputs this gives are not "sorted" or "unsorted"; they depend on the exact pointer structure. Java-verified examples are in the unit test `sort_keeps_stale_head_and_tail_like_java`. An arena keeps that structure exactly, without `unsafe` and without reference cycles.
+**Why.** The original `sort()` relinked the nodes but kept the old `head` and `tail`, and what the program then printed depended on the exact pointers. An arena kept that structure without `unsafe` and without reference cycles. The sort is fixed (D-13), so the arena is no longer needed for that, but it works and mirrors the Java method for method.
 
-`ArrayList` and `LinkedQueue` have no visible quirks, so standard containers are enough.
-
-**Cost of undoing.** Using `Vec` for `DList` would sort correctly and break `srms_sort_bug` and the tutorial group listings.
+**Cost of undoing.** Low. A `Vec` would now give the same output; the cases would show any slip.
 
 ## D-7. Scanners stay where the Java put them
+
+**Superseded by D-14.** Both programs now have one shared line reader.
 
 **Decision.** Every `new Scanner(System.in)` in the Java becomes `Scanner::new()` at the same point in the Rust. Java `static` scanners (`ProgrammeCourseSubsystem.scanner`, `ProgrammeManagement.scanner`, `CourseManagement.scanner`) become `thread_local!` scanners in `pcs.rs`, shared for the program's life. Static UI objects become `thread_local!` too.
 
@@ -66,7 +70,7 @@ The Rust `Scanner` reads one line per `read` call (`java::io::read_chunk`), whic
 
 **Decision.** `java::crash(text)` flushes stdout, prints `Exception in thread "main" <text>` on stderr and exits with status 1. `java::npe(message)` builds the JDK's helpful `NullPointerException` message. The replay test compares the first stderr line; the stack trace is not reproduced.
 
-**Why.** Many inputs crash the Java program (end of input, `3000000000` for an age, `99999999999` for a capacity, a student with no tuition due date). Users see the exception line. The stack trace is long, and nobody reads past its first line, so it is not worth tying the Rust to JVM frame names.
+**Why.** When this was written many inputs crashed the Java program. Those are fixed (D-13) and no recorded case crashes, but an exception nobody has found yet should still look the same in both. Users see the exception line. The stack trace is long, and nobody reads past its first line, so it is not worth tying the Rust to JVM frame names.
 
 **Cost of undoing.** Returning errors instead would change the exit status and the output.
 
@@ -78,8 +82,6 @@ The Rust `Scanner` reads one line per `read` call (`java::io::read_chunk`), whic
 - `String.format("%.Nf")`: Java rounds the shortest round-trip digits (the ones `Double.toString` would print) half up, not the exact binary value. So `0.125` gives `0.13` and `1.005` gives `1.01`.
 - `Integer.parseInt`: optional sign, then digits where any BMP Unicode decimal digit counts (`Character.digit`). Supplementary-plane digits are surrogate pairs in Java and fail.
 - `Double.parseDouble`: Java's decimal syntax, including `NaN`, `Infinity`, the `fFdD` suffixes and hex floats (`0x1.8p1`, the binary exponent is required). Hex floats are rounded half-even, including subnormals, with overflow to infinity.
-- `Scanner.nextInt`/`hasNextInt`: the `en_US` integer pattern (digits from any plane, or comma groups of three), then commas removed and `parseInt`, so `1,000` is 1000 and `𝟏` matches the pattern but fails to parse.
-- `Scanner.nextDouble`/`hasNextDouble`: decimal, hex float (the dot is required) or signed `NaN`/`Infinity`/`∞`. Commas are removed and BMP non-ASCII digits turned into ASCII, then `parseDouble`. `∞` matches the pattern and then fails to parse, giving `InputMismatchException: For input string: "∞"`.
 - Which code points are digits (`\p{javaDigit}`), for all 1,114,112 code points.
 - `toUpperCase`/`toLowerCase`: Java 21 uses Unicode 15 and Rust uses a newer version. 138 code points differ; `text.rs` keeps them in a generated exception table and uses Rust's mapping for the rest, so context rules such as the final sigma still apply.
 - `equalsIgnoreCase`: same UTF-16 length, and each pair of code points is equal, or equal after simple upper-casing, or equal after simple lower-casing of the upper-cased forms. So `ſ` equals `s`, the Kelvin sign equals `k`, and `İ` equals `i`.
@@ -113,3 +115,40 @@ These differences are known, judged unlikely to matter, and not covered by a cas
 - **Time zone.** `LocalDate.now()` uses the local time zone through chrono, as Java uses the JVM default zone. They agree unless the two are configured differently.
 - **Stack traces.** Only the first line of a crash is reproduced (D-8).
 - **Default `toString`.** `entity.Course@0` and the like stand in for Java's identity hash (D-10).
+
+## D-13. Bugs are fixed in both programs
+
+**Decision.** A bug is fixed in the Java and in the Rust in one change, and the cases are re-recorded from the fixed Java. The Java stays the oracle. This replaces D-5. On 2026-12-22 every known bug was fixed:
+
+| Area | Fixed |
+|---|---|
+| List | `DoublyLinkedList.sort()` lost elements: it kept the old head and tail and split odd sizes wrongly. |
+| SRMS | Blacklisting a student with no tuition due date crashed. Listing the top or bottom ten of a short list crashed. The minimum fee filter did nothing without a maximum, and the "paid" filter let unpaid students through. Repeated codes in a filter repeated the rows. Removing all courses left an unpaid $0 fee. The reports divided by zero. "Appove". |
+| PCS | A programme's course links were dropped before the removal was confirmed. A programme could be renamed to an ID in use. Adding a course refused decimal prices; editing one accepted `NaN` and negative values. Material counts never went down, the same material could be added twice, and materials outlived or lost their course. Course search did not trim. "Serach". |
+| TGMS | Numbers of 11 or more digits crashed. Capacity could go below the number enrolled, and adding from the queue ignored it. A student could change to the group they were in. A removed student stayed representative and could never queue again, and seeded members could be queued into a second group. Cancelling used up group IDs and said "Programme not found." Up to 2 billion groups could be added at once; the limit is 100. |
+| TAS | A tutor age that was not a number crashed. "Total Courses" counted assignments. A missing tutor printed as "null". Several prompts did not trim, and two messages named the wrong thing. |
+| Everywhere | Piped input was lost and end of input crashed (D-14). Programmes and courses changed in PCS did not show in the other subsystems (D-15). Messages ran into the next prompt. "Press any key" needed Enter. |
+
+**Why.** The owner asked for the bugs to be fixed. Fixing both sides keeps the recordings meaningful: a one-sided fix would hide real regressions behind expected differences.
+
+**Cost of undoing.** The original behaviour is in the git history before commit `8c9ae7b`.
+
+## D-14. One reader for all input, one line per prompt
+
+**Decision.** `utility.Input` owns the only `Scanner` on `System.in`. Every prompt reads a whole line through it and parses that. When there is no line left, it prints `End of input.` and exits with status 0. The Rust has the same reader in `java::io::next_line`. The recorder pipes the case file in. This replaces D-2 and D-7.
+
+**Why.** The Java used to open 40 scanners. Each reads ahead into its own buffer, so with piped input the first one swallowed everything and the rest saw end of input, which crashed. Token reads (`nextInt`, `next`) also left the rest of the line for some later prompt, so `1 2` at a menu answered two prompts.
+
+Small changes that follow: a blank line at a menu is an invalid choice instead of being skipped, and `1,000` is not a number.
+
+**Cost of undoing.** The program could not be piped or scripted, and recording would need the old trick of feeding one line per blocked read.
+
+## D-15. PCS changes reach the other subsystems
+
+**Decision.** The faculties own the programmes and courses. When PCS returns to the top menu, `UniSystem` refills the combined course, programme and link lists in place, since the other subsystems hold those same lists. A rename also goes through `control.CodeReferences`, which updates the ID or code in students, registrants, tutorial groups, enrolments and tutor links.
+
+Removing a programme or course does not touch those records. A student stays in a removed programme and keeps the enrolments and fee, and the course can still be filtered on.
+
+**Why.** The combined lists were built once at start-up, so a new programme could not be chosen when registering a student. Once the lists are refreshed, a rename that left the old code in other records would orphan them. Deleting people's records because a course was withdrawn would lose history nobody asked to lose.
+
+**Cost of undoing.** The subsystems would disagree about which courses exist.
