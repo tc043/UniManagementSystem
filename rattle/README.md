@@ -20,7 +20,7 @@ cd PATH/TO/rattle/rattle
 ./bootstrap.sh
 ```
 
-Rattle's README gives four to six hours for this, on 12 cores with 32 GiB of memory. This port needs only the compiler from stage 1, `build/stage1/bootstrap`, so you can stop the script once it prints `Stage 2`. Stage 1 may use 4 GiB for each job, and runs fewer jobs when less memory is free. Starting the script again deletes the stages and begins anew.
+Rattle's README gives four to six hours for this, on 12 cores with 32 GiB of memory. This port needs only the compiler from stage 1, `build/stage1/bootstrap`, so you can stop the script once it prints `Stage 2`. Up to there it took 3 hours 20 minutes on 4 cores with 15 GiB. Stage 1 may use 4 GiB for each job, and runs fewer jobs when less memory is free. Starting the script again deletes the stages and begins anew.
 
 Then, from the root of this repository:
 
@@ -28,7 +28,7 @@ Then, from the root of this repository:
 rattle/tools/build.sh PATH/TO/rattle/rattle
 ```
 
-This uses the finished compiler (`build/rattle`) if there is one, else the one from stage 2 or stage 1. It writes `rattle/build/app`, the program, and `rattle/build/oracle`, a check. The first run also compiles Rattle's standard library, into `rattle/build/library`.
+This uses the finished compiler (`build/rattle`) if there is one, else the one from stage 2 or stage 1. It writes `rattle/build/app`, the program, and `rattle/build/oracle`, a check. The first run also compiles Rattle's standard library, into `rattle/build/library`, and takes about three minutes on 4 cores. Later runs take about 20 seconds.
 
 ## Run it
 
@@ -66,14 +66,17 @@ python3 rattle/tools/random_sessions.py rattle/build/app rust/app/target/release
 
 ### Results
 
-| Check | Built by Rattle, `--unproved` | Built by plain `rustc`, 2026-12-22 |
-|---|---|---|
-| Recorded cases | TODO-RESULT | 38 of 38 match |
-| Number and text oracle | TODO-RESULT | 2,385,951 checks, 0 failed |
-| Calendar and time zones | TODO-RESULT | 499 zones, 11 rules, 596,986 questions, 0 wrong |
-| Random sessions, against the Rust port | TODO-RESULT | 3,636 of 3,636 the same |
+On 2026-12-22, built by the stage 1 compiler from Rattle commit `3237c1496`:
 
-The `rustc` column is the same sources without the two lines that only Rattle knows, `#![dialect(Rust)]` and `#![targets("x86_64-linux")]`. It checks the port's logic. It doesn't show that Rattle accepts the code or compiles it correctly.
+| Check | Result |
+|---|---|
+| Recorded cases | 38 of 38 match |
+| Number and text oracle | 2,385,951 checks, 0 failed |
+| Calendar and time zones | 499 zones, 11 rules, 596,986 questions, 0 wrong |
+| Random sessions against the Rust port | 8,440 of 8,440 the same |
+| Random sessions against the Java program | 896 of 896 the same |
+
+No case or random session ends in a Java exception, so none of these checks tests a crash.
 
 ## Layout
 

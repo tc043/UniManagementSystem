@@ -6,7 +6,7 @@ sources:
   - resource: index.md
 generated:
   by: "claude-code"
-  at: "2026-12-22T18:00:00+00:00"
+  at: "2026-12-22T20:30:00+00:00"
 verified: []
 status: draft
 ---
@@ -21,7 +21,7 @@ status: draft
 - `record.py` now pipes the input in and runs the cases in parallel; it no longer needs Linux.
 - Refreshed the results in [port-status.md](port-status.md).
 - Fixed a Rust-only crash on long emails with emoji, found in review of the pull request: `substring` counted code points where Java counts UTF-16 units. New case `srms_emoji_email`, so 38 cases.
-- Added the Rattle port in [`rattle/`](../../../rattle/README.md) (commit `400e428`) to [index.md](index.md), [code-map.md](code-map.md) and [port-status.md](port-status.md). The rules here and in [AGENTS.md](../../../AGENTS.md) now cover three programs. It is built without proofs. Built with plain `rustc`: 38 of 38 cases match and the oracle has 0 failures. Built with Rattle: TODO-RESULT.
+- Added the Rattle port in [`rattle/`](../../../rattle/README.md) (commit `400e428`) to [index.md](index.md), [code-map.md](code-map.md) and [port-status.md](port-status.md). The rules here and in [AGENTS.md](../../../AGENTS.md) now cover three programs. It is built without proofs. Rattle's stage 1 compiler accepted it unchanged. 38 of 38 cases match, the oracle and the time zone check have 0 failures, and 8,440 random sessions match the Rust and 896 the Java.
 
 ## 2026-12-15
 

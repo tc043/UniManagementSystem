@@ -14,10 +14,10 @@ sources:
   - resource: ../../../rattle/README.md
   - resource: ../../../rattle/tools/check.py
   - resource: ../../../rattle/oracle/src/main.rt
-  - resource: "rattle/tools/check.py and the oracle program on a plain rustc build of rattle/, less its two Rattle-only attribute lines (run 2026-12-22)"
+  - resource: "rattle/tools/check.py, zones.py, random_sessions.py and the oracle program on a build of rattle/ by Rattle's stage 1 compiler (run 2026-12-22)"
 generated:
   by: "claude-code"
-  at: "2026-12-22T18:00:00+00:00"
+  at: "2026-12-22T20:30:00+00:00"
 verified: []
 status: draft
 stale_after: "2027-01-22T00:00:00+00:00"
@@ -49,17 +49,17 @@ Toolchain: cargo 1.97.0 (the crate needs 1.87 or later), OpenJDK 21.0.13 for rec
 
 ## Rattle port
 
-The sources in [`rattle/`](../../../rattle/README.md) cover everything the Rust port does. They are written against Rattle commit `3237c1496`. The port is built with `--unproved`, so **nothing about it is proved**, not even memory safety. Its evidence is the same cases and oracle table.
+The sources in [`rattle/`](../../../rattle/README.md) cover everything the Rust port does. They are written against Rattle commit `3237c1496`. The port is built with `--unproved`, so **nothing about it is proved**, not even memory safety. Its evidence is the checks below.
 
-| Check | Built by Rattle | Built by plain `rustc`, 2026-12-22 |
-|---|---|---|
-| Compiles: `rattle/tools/build.sh PATH/TO/rattle/rattle` | TODO-RESULT | yes |
-| Recorded cases: `python3 rattle/tools/check.py rattle/build/app` | TODO-RESULT | 38 of 38 match |
-| Number and text oracle: `rattle/build/oracle rust/app/src/java/number_oracle.tsv` | TODO-RESULT | 2,385,951 checks, 0 failed |
-| Calendar and time zones: `python3 rattle/tools/zones.py rattle/build/oracle` | TODO-RESULT | 499 zones, 11 rules, 596,986 questions, 0 wrong |
-| Random sessions: `python3 rattle/tools/random_sessions.py rattle/build/app RUST_BINARY` | TODO-RESULT | 3,636 of 3,636 the same as the Rust, and 256 of 256 as the Java |
+| Check | Result, 2026-12-22 |
+|---|---|
+| Compiles with the stage 1 compiler: `rattle/tools/build.sh PATH/TO/rattle/rattle` | yes |
+| Recorded cases: `python3 rattle/tools/check.py rattle/build/app` | 38 of 38 match |
+| Number and text oracle: `rattle/build/oracle rust/app/src/java/number_oracle.tsv` | 2,385,951 checks, 0 failed |
+| Calendar and time zones: `python3 rattle/tools/zones.py rattle/build/oracle` | 499 zones, 11 rules, 596,986 questions, 0 wrong |
+| Random sessions: `python3 rattle/tools/random_sessions.py rattle/build/app OTHER` | 8,440 of 8,440 the same as the Rust, and 896 of 896 as the Java |
 
-The `rustc` column is the same sources without the two lines that only Rattle knows. It checks the port's logic, not whether Rattle accepts the code or compiles it correctly. No recorded case reaches the time zone code, since `UMS_TODAY` pins the date, so `zones.py` checks it.
+No recorded case reaches the time zone code, since `UMS_TODAY` pins the date, so `zones.py` checks it. No case or random session ends in a Java exception. `java::crash` and `java::npe` were tried once in a separate program: the right message on stderr, and exit status 1.
 
 ## Coverage
 
