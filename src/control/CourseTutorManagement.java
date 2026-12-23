@@ -74,6 +74,15 @@ public class CourseTutorManagement {
         return false;
     }
 
+    private boolean hasTutor(String courseCode) {
+        for (TutorCourseAssociation e : tutorCourseList) {
+            if (e.getCourseCode().equals(courseCode)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private void AssignTutorToCourse() {
         if (tutorList.isEmpty() || courseList.isEmpty()) {
             messageOnNextSlide("No tutor or course in the system.");
@@ -155,6 +164,10 @@ public class CourseTutorManagement {
         String courseCode = ui.inputCourseCode();
         if (!withoutTutor.contains(courseCode)) {
             messageOnNextSlide(whyNot(courseCode, group));
+            return;
+        }
+        if (!hasTutor(courseCode)) {
+            messageOnNextSlide("No tutor has this course yet.");
             return;
         }
         String tutorId = ui.inputTutorId();
