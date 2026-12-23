@@ -5,6 +5,7 @@ import entity.Tutor;
 import entity.TutorCourseAssociation;
 import entity.TutorTutorialGrpAssociation;
 import entity.TutorialGroup;
+import java.util.function.Predicate;
 import utility.Input;
 import utility.Menu;
 import utility.UI;
@@ -20,6 +21,8 @@ public class TutorManagementUI {
         menu.add("List tutorial Groups and tutor");
         menu.add("Search/List Courses by tutor Id");
         menu.add("Filter Tutor");
+        menu.add("Add tutor");
+        menu.add("Remove tutor");
         menu.add("Exit");
 
         subMenu1.add("Search Course by tutor id");
@@ -72,9 +75,57 @@ public class TutorManagementUI {
         return tg;
     }
 
-    public TutorTutorialGrpAssociation inputTutorialGrpsTutor(String groupId, String tutorId) {
+    /** Asks for a new tutor. Null if the user gives up or says no. Only a yes uses up an ID. */
+    public Tutor inputTutor() {
+        System.out.println("= Tutor Details =");
+        String name = inputDetail("Tutor Name: ", "Invalid name. It can't be empty.", answer -> !answer.isEmpty());
+        if (name == null) {
+            return null;
+        }
+        String age = inputDetail("Age (18 to 100): ",
+                "Invalid age. Please enter a whole number from 18 to 100.", TutorManagementUI::isAge);
+        if (age == null) {
+            return null;
+        }
+        String gender = inputDetail("Gender (M/F): ", "Invalid gender. Please enter M or F.",
+                answer -> answer.equals("M") || answer.equals("F"));
+        if (gender == null) {
+            return null;
+        }
+        String level = inputDetail("Education Level (Degree/Master/Doctorate): ",
+                "Invalid education level. Please enter Degree, Master or Doctorate.",
+                answer -> answer.equals("DEGREE") || answer.equals("MASTER") || answer.equals("DOCTORATE"));
+        if (level == null) {
+            return null;
+        }
+        int years = Integer.parseInt(age);
+        UI.nextSlide();
+        return UI.confirmUI(Tutor.details(name, years, gender, level)) ? new Tutor(name, years, gender, level) : null;
+    }
 
-        return new TutorTutorialGrpAssociation(groupId, tutorId);
+    /** Asks until the answer is valid, and returns it in upper case. Null if the user gives up. */
+    private static String inputDetail(String question, String invalid, Predicate<String> isValid) {
+        while (true) {
+            System.out.print(question);
+            String answer = Input.nextLine().trim().toUpperCase();
+            if (isValid.test(answer)) {
+                return answer;
+            }
+            UI.message(invalid);
+            System.out.print("Press 'R' to retry or ELSE to quit: ");
+            if (!Input.nextLine().trim().toUpperCase().equals("R")) {
+                return null;
+            }
+        }
+    }
+
+    private static boolean isAge(String answer) {
+        try {
+            int age = Integer.parseInt(answer);
+            return age >= 18 && age <= 100;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 
     public void displayTutorialGrpTutorList(DoublyLinkedList<TutorTutorialGrpAssociation> tutorialGrpsTutorList) {
@@ -254,7 +305,7 @@ public class TutorManagementUI {
             for (Tutor t : tutorList) {
                 // get the details of the filtered tutor
                 String tutorId = t.getTutorId();
-                String tutorName = t.getTutorName();
+                String tutorName = UI.truncateString(t.getTutorName(), 25);
                 int tutorAge = t.getTutorAge();
                 String gender = t.getGender();
                 String educationLevel = t.getEducationLevel();

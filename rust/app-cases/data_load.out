@@ -1648,7 +1648,8 @@ Enter your option:
 
  1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
  3. Search/List Courses by tutor Id                4. Filter Tutor
- 5. Exit                                          
+ 5. Add tutor                                      6. Remove tutor
+ 7. Exit                                          
 
 Enter your option: 
 
@@ -1687,7 +1688,8 @@ Tutorial Group:
 
  1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
  3. Search/List Courses by tutor Id                4. Filter Tutor
- 5. Exit                                          
+ 5. Add tutor                                      6. Remove tutor
+ 7. Exit                                          
 
 Enter your option: 
 
@@ -1763,7 +1765,8 @@ Enter your option: [34mMessage: Exit...
 
  1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
  3. Search/List Courses by tutor Id                4. Filter Tutor
- 5. Exit                                          
+ 5. Add tutor                                      6. Remove tutor
+ 7. Exit                                          
 
 Enter your option: [34mMessage: Exit...
 [0m
