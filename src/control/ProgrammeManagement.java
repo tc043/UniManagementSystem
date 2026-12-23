@@ -85,7 +85,7 @@ public class ProgrammeManagement {
         }
 
         System.out.print("Enter Programme Name: ");
-        String name = Input.nextLine().toUpperCase();
+        String name = Input.nextLine().trim().toUpperCase();
         if (name.isEmpty()) {
             UI.message("Programme Name cannot be empty.");
             return;
@@ -198,7 +198,7 @@ public class ProgrammeManagement {
         } while (!validProgrammeIDFormat);
 
         System.out.print("Enter new Programme Name (Current: " + programmeToEdit.getProgrammeName() + "): ");
-        String newProgrammeName = Input.nextLine().toUpperCase();
+        String newProgrammeName = Input.nextLine().trim().toUpperCase();
         if (newProgrammeName.isEmpty()) {
             UI.message("Programme Name cannot be empty.\n");
             return;

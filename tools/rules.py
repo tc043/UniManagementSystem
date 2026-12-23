@@ -471,8 +471,9 @@ def names(data: Data) -> Found:
     named = [(who, person.name) for who, person in data.people()]
     named += [(thing.id, thing.name) for thing in data.tutors + data.programmes]
     named += [(course.code, course.name) for faculty in data.faculties for course in faculty.courses]
+    blanks = "".join(map(chr, range(33)))  # what the programs take off, as Java's trim does
     for who, name in named:
-        if not name or name != name.strip():
+        if not name or name != name.strip(blanks):
             yield who, f"{who} has the name {name!r}"
 
 

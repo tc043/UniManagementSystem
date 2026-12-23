@@ -73,6 +73,7 @@ A bug is fixed in the Java and in both ports in one change, and the cases are re
 | PCS | Material counts never went down. A material could be added twice, and outlive or lose its course. | `pcs_material_counts`, `pcs_programme_course_fixes` |
 | PCS | A programme or course could be removed while people still used it. It stays now while a student on the roll or blacklisted has it, and a programme also for a registrant or a tutorial group. A course that goes takes its links to tutors and tutorial groups with it. | `pcs_remove_in_use` |
 | PCS | A course could be given a code that the other faculty uses, and then enrolments and links could mean either. | `pcs_code_elsewhere` |
+| SRMS, PCS | A name could be blank or start and end with blanks. A CGPA of -0 was kept as -0.0. | `blank_names` |
 | TGMS | Numbers of 11 or more digits crashed. Any number of groups could be added at once; the limit is 100 now. | `tgms_big_numbers` |
 | TGMS | A capacity could go below the number enrolled, and the queue ignored it. A student could change to the same group, stay representative after leaving, never queue again, or be in two groups. Cancelling used up group IDs. | `tgms_group_fixes`, `tgms_admin_groups` |
 | TAS | An age that is not a number crashed. "Total Courses" counted assignments. A missing tutor printed as `null`. | `tas_age_invalid` |

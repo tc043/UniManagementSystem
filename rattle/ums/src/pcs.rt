@@ -379,7 +379,7 @@ impl ProgrammeManagement {
                 return;
             }
         }
-        let name = upper(&ui::ask("Enter Programme Name", ": ", Kind::Text));
+        let name = upper(&trim(&ui::ask("Enter Programme Name", ": ", Kind::Text)));
         if name.is_empty() {
             ui::message("Programme Name cannot be empty.");
             return;
@@ -494,7 +494,7 @@ impl ProgrammeManagement {
             Kind::Text,
         )
         .current(&current);
-        let new_programme_name = upper(&question.ask());
+        let new_programme_name = upper(&trim(&question.ask()));
         if new_programme_name.is_empty() {
             ui::message("Programme Name cannot be empty.\n");
             return;
@@ -941,7 +941,7 @@ impl CourseManagement {
         }
         let mut course_name;
         loop {
-            course_name = upper(&ui::ask("Enter Course Name", ": \n", Kind::Text));
+            course_name = upper(&trim(&ui::ask("Enter Course Name", ": \n", Kind::Text)));
             if !course_name.is_empty() {
                 break;
             }
@@ -1126,7 +1126,7 @@ impl CourseManagement {
         let current = course_to_edit.borrow().course_name.clone();
         let question = change_question("Enter new course name", &current, Kind::Text);
         loop {
-            new_course_name = upper(&question.ask());
+            new_course_name = upper(&trim(&question.ask()));
             if !new_course_name.is_empty() {
                 break;
             }

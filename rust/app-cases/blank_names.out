@@ -1,0 +1,662 @@
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter Programme ID (Format: XXX): Enter Programme Name: [34mMessage: Programme Name cannot be empty.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter Programme ID (Format: XXX): Enter Programme Name: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to add this programme? (Y/N): [34mMessage: Programme added successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of Programmes ::
+
+Programme ID          Programme Name
+-----------------------------------------------
+RDS                   Data Science
+RSW                   Software Engineering
+NEW                   NEW ONE
+Enter Programme ID to edit: Enter new Programme ID (Format: XXX, Current: NEW): Enter new Programme Name (Current: NEW ONE): [34mMessage: Programme Name cannot be empty.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of Programmes ::
+
+Programme ID          Programme Name
+-----------------------------------------------
+RDS                   Data Science
+RSW                   Software Engineering
+NEW                   NEW ONE
+Enter Programme ID to edit: Enter new Programme ID (Format: XXX, Current: NEW): Enter new Programme Name (Current: NEW ONE): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to update the programme details? (Y/N): [34mMessage: Programme details updated successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of Programmes ::
+
+Programme ID          Programme Name
+-----------------------------------------------
+RDS                   Data Science
+RSW                   Software Engineering
+NEW                   NEWER
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter Course Code (Format: XXXX1234): 
+Enter Course Name: 
+[34mMessage: Course Name cannot be empty.[0m
+Enter Course Name: 
+Enter Course Type (Main, Elective, Repeat): 
+Enter Price(RM): 
+Enter Credit Hour(s): 
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to save this course? (Y/N): [34mMessage: Course added to list.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS1111            DATA SCIENCE
+BACS2222            ARTIFICIAL INTELLIGENCE
+BACS3333            STATISTICS FOR DATA SCIENCE
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+BACS7777            NEW COURSE
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code of the course to edit: Editing course: BACS7777 - NEW COURSE
+Enter new course code (current: BACS7777): Enter new course name (current: NEW COURSE): [34mMessage: Course Name cannot be empty.
+[0mEnter new course name (current: NEW COURSE): Enter new course type (current: MAIN): Enter new fee (current: 10.0): Enter new credit hour (current: 1): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to save changes? (Y/N): [34mMessage: Course details updated successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: :: Current semester available courses ::
+
+Course Code  : BACS1111
+Name         : DATA SCIENCE
+Course Type  : MAIN
+Course Fee   : RM777.0
+Credit Hours : 3
+
+Course Code  : BACS2222
+Name         : ARTIFICIAL INTELLIGENCE
+Course Type  : ELECTIVE
+Course Fee   : RM777.0
+Credit Hours : 4
+
+Course Code  : BACS3333
+Name         : STATISTICS FOR DATA SCIENCE
+Course Type  : REPEAT
+Course Fee   : RM777.0
+Credit Hours : 3
+
+Course Code  : BACS4444
+Name         : DATABASE MANAGEMENT
+Course Type  : MAIN
+Course Fee   : RM1080.0
+Credit Hours : 3
+
+Course Code  : BACS5555
+Name         : CYBER SECURITY
+Course Type  : ELECTIVE
+Course Fee   : RM777.0
+Credit Hours : 4
+
+Course Code  : BACS6666
+Name         : NATURAL LANGUAGE PROCESSING
+Course Type  : MAIN
+Course Fee   : RM7777.0
+Credit Hours : 3
+
+Course Code  : BACS7777
+Name         : NEWER COURSE
+Course Type  : MAIN
+Course Fee   : RM10.0
+Credit Hours : 1
+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Registrant Details =
+Registrant Name  : [34mMessage: Invalid name format.[0m
+Press 'R' to retry or ELSE to quit: Registrant Name  : Registrant Email : 
+Programme List   :
+- RDS: Data Science
+- RSW: Software Engineering
+- NEW: NEWER
+- REE: Electrical And Electronics Engineering
+- RME: Mechanical Engineering
+Chosen Program ID: 
+Gender (M/F)     : High School CGPA : Registration Fee Paid (Y/N): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : ANN LEE               |
+| Email                   : ann@x.com             |
+| Chosen Program          : NEW                   |
+| Registration Date       : 23-12-2026            |
+| Gender                  : F                     |
+| High School Result      : 0.0                   |
+| Registration Fee Payment: Paid                  |
+\=================================================|
+
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Registrant Details =
+Registrant Name  : Registrant Email : 
+Programme List   :
+- RDS: Data Science
+- RSW: Software Engineering
+- NEW: NEWER
+- REE: Electrical And Electronics Engineering
+- RME: Mechanical Engineering
+Chosen Program ID: 
+Gender (M/F)     : High School CGPA : Registration Fee Paid (Y/N): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : BOB LEE               |
+| Email                   : bob@x.com             |
+| Chosen Program          : NEW                   |
+| Registration Date       : 23-12-2026            |
+| Gender                  : M                     |
+| High School Result      : 0.0                   |
+| Registration Fee Payment: Paid                  |
+\=================================================|
+
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : BOB LEE               |
+| Email                   : bob@x.com             |
+| Chosen Program          : NEW                   |
+| Registration Date       : 23-12-2026            |
+| Gender                  : M                     |
+| High School Result      : 0.0                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000013               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | About Student ::
+
+ 1. Show Student List                              2. Amend Student Details
+ 3. Exit                                          
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : BOB LEE               |
+| Email                   : bob@x.com             |
+| Chosen Program          : NEW                   |
+| Registration Date       : 23-12-2026            |
+| Gender                  : M                     |
+| High School Result      : 0.0                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000013               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+
+*Select edit section*
+[1]Personal Information
+[2]Fee Payment Status
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[1]Name
+[2]Email
+[Else]Back
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Original Name: BOB LEE
+Enter new name for student: [34mMessage: Invalid name format.[0m
+Press 'R' to retry or ELSE to quit: Enter new name for student: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Original: BOB LEE
+New     : ROB LEE
+Confirm modification? (Y/N): [34mMessage: Student amend successful.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | About Student ::
+
+ 1. Show Student List                              2. Amend Student Details
+ 3. Exit                                          
+
+Enter your option: *Sorted by registered date*
+[1]All
+[2]Recent Ten(10)
+[3]Oldest Ten(10)
+[4]Fail Registration Fee Payment
+[5]Fail Tuition Fee Payment
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+All Students:
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Michael Tan          | S000004    | RSW        | 2024-03-04           |
+| Lewis Milton         | S000005    | RME        | 2024-03-04           |
+| Jason Lau Meng Fai   | S000006    | RSW        | 2024-03-06           |
+| Kong Yu Han          | S000007    | RDS        | 2024-03-06           |
+| Wong Shi Lu          | S000008    | REE        | 2024-03-06           |
+| Tong Kah Seng        | S000009    | RSW        | 2024-03-06           |
+| Johnny Pang          | S000010    | REE        | 2024-03-06           |
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
+| David Lim            | S000012    | RSW        | 2024-03-07           |
+| ROB LEE              | S000013    | NEW        | 2026-12-23           |
+=========================================================================
+*Sorted by registered date*
+[1]All
+[2]Recent Ten(10)
+[3]Oldest Ten(10)
+[4]Fail Registration Fee Payment
+[5]Fail Tuition Fee Payment
+[Else]Exit
+Enter your selection: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | About Student ::
+
+ 1. Show Student List                              2. Amend Student Details
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Invalid option, please enter a number between 1 and 3.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | About Student ::
+
+ 1. Show Student List                              2. Amend Student Details
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m[34mMessage: Your changes are saved in ums-data.txt.[0m

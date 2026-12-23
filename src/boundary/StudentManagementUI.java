@@ -106,6 +106,7 @@ public class StudentManagementUI {
             try {
                 highSchoolResult = Double.parseDouble(Input.nextLine());
                 if (highSchoolResult >= 0 && highSchoolResult <= 4.0) {
+                    highSchoolResult = Math.abs(highSchoolResult); // -0.0 becomes 0.0
                     break;
                 } else {
                     System.out.println("Invalid CGPA.");
@@ -132,7 +133,7 @@ public class StudentManagementUI {
     private String askName(String prompt) {
         while (true) {
             System.out.print(prompt);
-            String name = Input.nextLine().toUpperCase();
+            String name = Input.nextLine().trim().toUpperCase();
             if (name.matches("^[a-zA-Z ]+$") && name.length() < 25) {
                 return name;
             }

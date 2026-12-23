@@ -124,7 +124,7 @@ impl StudentManagementUi {
     ) -> Option<Registrant> {
         ui::heading("Registrant Details");
         let name = loop {
-            let name = upper(&ui::ask("Registrant Name", "  : ", Kind::Text));
+            let name = upper(&trim(&ui::ask("Registrant Name", "  : ", Kind::Text)));
             if valid_name(&name) {
                 break name;
             }
@@ -181,7 +181,7 @@ impl StudentManagementUi {
             match parse_double(&ui::ask("High School CGPA", " : ", Kind::Number)) {
                 Ok(v) => {
                     if (0.0..=4.0).contains(&v) {
-                        break v;
+                        break v.abs(); // -0.0 becomes 0.0
                     }
                     ui::note("Invalid CGPA.");
                 }
@@ -380,7 +380,7 @@ impl StudentManagementUi {
                                 Question::new("Enter new name for student", ": ", Kind::Text)
                                     .current(&original);
                             let new_name = loop {
-                                let n = upper(&question.ask());
+                                let n = upper(&trim(&question.ask()));
                                 if valid_name(&n) {
                                     break n;
                                 }

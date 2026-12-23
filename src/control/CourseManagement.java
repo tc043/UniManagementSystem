@@ -76,7 +76,7 @@ public class CourseManagement {
         String courseName;
         do {
             System.out.println("Enter Course Name: ");
-            courseName = Input.nextLine().toUpperCase();
+            courseName = Input.nextLine().trim().toUpperCase();
             if (courseName.isEmpty()) {
                 UI.message("Course Name cannot be empty.");
             }
@@ -229,7 +229,7 @@ public class CourseManagement {
         String newCourseName;
         do {
             System.out.print("Enter new course name (current: " + courseToEdit.getCourseName() + "): ");
-            newCourseName = Input.nextLine().toUpperCase();
+            newCourseName = Input.nextLine().trim().toUpperCase();
             if (newCourseName.isEmpty()) {
                 UI.message("Course Name cannot be empty.\n");
             }
