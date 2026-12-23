@@ -864,8 +864,8 @@ Enter Course Code: Enter Tutor Id:
        Add tutor to tutorial Group Information
 /-------------------------------------------------\
 | Tutorial Group No:      : G0001                 |
-| Course Code:            : BAET4444              |
-| Tutor Id                : T0003                 |
+| Course Code:            : BACS1111              |
+| Tutor Id                : T0001                 |
 \-------------------------------------------------/
 
 Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
@@ -1171,7 +1171,7 @@ Enter your option:
 :: List of tutor added in courses ::
 
 Course          Tutorial Group       Tutor Id
-BACS1111             G0001                   -
+BAET4444             G0001                   -
 BACS3333             G0002                   -
 BAET4444             G0002                   -
 BACS6666             G0003                   -
@@ -1181,7 +1181,7 @@ BAET4444             G0004                   -
 BACS1111             G0005                   T0001
 BACS2222             G0005                   T0003
 BACS4444             G0005                   T0003
-BAET4444             G0001                   T0003
+BACS1111             G0001                   T0001
 Enter Tutorial group No :
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -1372,7 +1372,7 @@ Enter your option:
 :: List of tutor added in courses ::
 
 Course          Tutorial Group       Tutor Id
-BACS1111             G0001                   -
+BAET4444             G0001                   -
 BACS3333             G0002                   -
 BAET4444             G0002                   -
 BACS6666             G0003                   -
@@ -1382,7 +1382,7 @@ BAET4444             G0004                   -
 BACS1111             G0005                   T0001
 BACS2222             G0005                   T0003
 BACS4444             G0005                   T0003
-BAET4444             G0001                   T0003
+BACS1111             G0001                   T0001
 Enter Tutorial group No :
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -1445,7 +1445,7 @@ Enter your option:
 :: List of tutor added in courses ::
 
 Course          Tutorial Group       Tutor Id
-BACS1111             G0001                   -
+BAET4444             G0001                   -
 BACS3333             G0002                   -
 BAET4444             G0002                   -
 BACS6666             G0003                   -
@@ -1455,7 +1455,7 @@ BAET4444             G0004                   -
 BACS1111             G0005                   T0001
 BACS2222             G0005                   T0003
 BACS4444             G0005                   T0003
-BAET4444             G0001                   T0003
+BACS1111             G0001                   T0001
 BACS1111             G0006                   T0002
 Enter Tutorial group No :
 
@@ -1521,7 +1521,7 @@ Enter your option:
 :: List of tutor added in courses ::
 
 Course          Tutorial Group       Tutor Id
-BACS1111             G0001                   -
+BAET4444             G0001                   -
 BACS3333             G0002                   -
 BAET4444             G0002                   -
 BACS6666             G0003                   -
@@ -1531,7 +1531,7 @@ BAET4444             G0004                   -
 BACS1111             G0005                   T0001
 BACS2222             G0005                   T0003
 BACS4444             G0005                   T0003
-BAET4444             G0001                   T0003
+BACS1111             G0001                   T0001
 BACS1111             G0006                   T0002
 BACS3333             G0008                   T0004
 

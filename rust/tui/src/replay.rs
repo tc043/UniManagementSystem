@@ -62,7 +62,7 @@ const OFFERS: [(&str, &str); 22] = [
     ("4 1 1 T0001", "Enter Tutorial group No: [G0002] G0003 G0004"),
     ("4 2 1 T0001", "Enter course Id: [BACS2222] BACS3333 BACS4444 BACS5555 BACS6666 BAET2222 BAET3333 BAET5555 BAET6666"),
     ("3 1 1 1 RDS 1 y 5 4 4 4 2 2", "Enter Tutorial group No: [G0001] G0002 G0003 G0004 G0005"),
-    ("4 2 2 G0001", "Enter Course Code: [BACS1111] BAET4444 BACS2222 BACS4444"),
+    ("3 1 1 1 RDS 1 y 5 4 4 4 2 2 G0005", "Enter Course Code: [BACS1111] BACS2222 BACS4444"),
     ("4 2 2 G0001 BACS1111", "Enter Tutor Id: [T0001] T0002"),
     ("4 1 5 ANN 30 F", "Education Level: [Degree] Master Doctorate"),
     ("4 1 6", "Enter Tutor Id: [T0001] T0002 T0003 T0004 T0005 T0006"),

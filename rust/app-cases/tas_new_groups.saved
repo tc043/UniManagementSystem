@@ -107,7 +107,7 @@ tutor-course	T0005	BACS5555	LECTURE
 tutor-course	T0006	BACS5555	LECTURE
 tutor-course	T0003	BACS2222	LECTURE
 tutor-course	T0003	BACS4444	LECTURE
-group-course	G0001	BACS1111	\-
+group-course	G0001	BAET4444	\-
 group-course	G0002	BACS3333	\-
 group-course	G0002	BAET4444	\-
 group-course	G0003	BACS6666	\-
@@ -117,7 +117,7 @@ group-course	G0004	BAET4444	\-
 group-course	G0005	BACS1111	T0001
 group-course	G0005	BACS2222	T0003
 group-course	G0005	BACS4444	T0003
-group-course	G0001	BAET4444	T0003
+group-course	G0001	BACS1111	T0001
 group-course	G0006	BACS1111	T0002
 group-course	G0008	BACS3333	T0004
 group-tutor	G0001	T0001
