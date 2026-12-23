@@ -16,6 +16,7 @@ status: draft
 ## 2026-12-23
 
 - Proved that the Rattle port has no undefined behavior, with the new `rattle/tools/prove.sh` and Rattle's stage 2 compiler. The port's code didn't change. [index.md](index.md), [code-map.md](code-map.md), [port-status.md](port-status.md) and [AGENTS.md](../../../AGENTS.md) no longer say that nothing is proved.
+- `ReadMe.txt` became [`README.md`](../../../README.md), rewritten in Markdown. Updated [code-map.md](code-map.md).
 
 ## 2026-12-22
 

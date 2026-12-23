@@ -3,7 +3,7 @@ type: map
 title: Code map
 description: Where the Java original, the Rust port and the Rattle port live, how the Java packages map to Rust files and those to Rattle files, and which paths are generated.
 sources:
-  - resource: ../../../ReadMe.txt
+  - resource: ../../../README.md
   - resource: ../../../src/
   - resource: ../../../rust/README.md
   - resource: ../../../rust/MAP.md
@@ -30,7 +30,7 @@ tags: [code, layout, port]
 | Path | What it is |
 |---|---|
 | [`src/`](../../../src/) | The Java original and the oracle for the ports. Edit only together with them. Packages below. |
-| [`ReadMe.txt`](../../../ReadMe.txt) | The authors' readme: how to run the Java in an IDE, and the two ports. |
+| [`README.md`](../../../README.md) | The front page: what the program does and how to run each version. |
 | `build.xml`, `manifest.mf`, `nbproject/` | NetBeans/Ant project files for the Java. |
 | `build/` | Compiled Java classes committed by the authors. Not used by the recorder, which compiles `src/` itself. |
 | [`rust/`](../../../rust/) | The Rust port, its tests, recordings, tools and docs. |
