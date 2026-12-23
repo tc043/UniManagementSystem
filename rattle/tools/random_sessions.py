@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compare two builds of the program on random console sessions, or restart one.
 
-    python3 rattle/tools/random_sessions.py A B [--seconds 45] [--seed N] [--jobs N]
+    python3 rattle/tools/random_sessions.py A B [--rules] [--seconds 45] [--seed N] [--jobs N]
     python3 rattle/tools/random_sessions.py --restart A [B] [the same options]
     python3 rattle/tools/random_sessions.py .. --only SEED [--save FILE]
 
@@ -20,6 +20,9 @@ the same.
 With A and B, both get the same input, and all of stdout, the exit status, the
 first line of stderr and the files left behind must be the same. Then both start
 again from the data file that A left, as it is or damaged, with another input.
+
+--rules also checks the files that the sessions leave, and A's reports on them, with
+tools/rules.py: whether the data is right, and not only the same in both programs.
 
 --restart shows that saving forgets nothing. It plays a session in one go, and
 again with an exit and a new start at one or more of its top menus. From each new
@@ -50,6 +53,9 @@ from concurrent.futures import Future, ThreadPoolExecutor
 from itertools import zip_longest
 from pathlib import Path
 from typing import Callable, NamedTuple
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
+import rules  # noqa: E402
 
 TIMEOUT = 60
 MAX_FAILURES = 5
@@ -114,7 +120,7 @@ SLOTS: dict[str, Slot] = {
         "777; 1080.0; 0; 0.125; 1.005; 12.5f; 1e3; 1e10; 1e22; 0x1p4; .5; -0; 99999.995"
     ),
     "FEE": one_of("0; -; 500; 2000; 2634"),
-    "CGPA": one_of("4; 0; 3.75; 2.5; 3.005; 4.0000001"),
+    "CGPA": one_of("4; 0; 3.75; 2.5; 3.005; 4.0000001; -0"),
     "AGE": one_of("30; 50; 25; 31"),
     "SEX": one_of("m; f; M; F"),
     "KIND": one_of("main; elective; Repeat"),
@@ -122,7 +128,7 @@ SLOTS: dict[str, Slot] = {
     "LESSON": one_of("lecture; tutorial; Practical"),
     # A student's name has at most 24 characters.
     "PERSON": one_of(
-        "Emily_Wong; Alice_Tan; bob; Exactly_Twenty_Four_Char; Twenty_Five_Characters_Xy"
+        "Emily_Wong; Alice_Tan; bob; _; Exactly_Twenty_Four_Char; Twenty_Five_Characters_Xy"
     ),
     "EMAIL": lambda r: r.choice(["a@b.com", text(r) + "@" + text(r)]).replace(" ", "_"),
     "TITLE": lambda r: r.choice(["Test Name", text(r)]).replace(" ", "_"),
@@ -454,7 +460,18 @@ class Outcome(NamedTuple):
     counts: dict[str, int] = {}  # what to add up over all sessions
 
 
-def compare(programs: list[list[str]], seed: int) -> Outcome:
+def broken_rules(program: list[str], saved: bytes) -> tuple[list[str], Counter[str]]:
+    """The breaks in a data file that are not known, and how many rules in it are known to break."""
+    try:
+        found = rules.check(saved, program)
+    except (ValueError, IndexError, KeyError, subprocess.TimeoutExpired) as problem:
+        return [f"tools/rules.py cannot check the data file: {problem}"], Counter()
+    new = [f"breaks the rule {one.rule}: {one.text}" for one in found if not rules.known(one)]
+    open_rules = {one.rule for one in found if one.rule in rules.OPEN and not rules.in_sample(one)}
+    return new, Counter(f"files that break {name}, a rule not kept yet" for name in sorted(open_rules))
+
+
+def compare(programs: list[list[str]], seed: int, with_rules: bool) -> Outcome:
     """One session on both programs, then another from the data file it left."""
     typed = session(seed)
     a, b = (run(program, typed) for program in programs)
@@ -463,6 +480,12 @@ def compare(programs: list[list[str]], seed: int) -> Outcome:
         return Outcome(problems, [a.stdout] if a else [])
     r = random.Random(f"{seed} again")
     saved = a.files[DATA]
+    counts: Counter[str] = Counter()
+    if with_rules:
+        problems, counts = broken_rules(programs[0], saved)
+        counts["files checked for broken rules"] = 1
+        if problems:
+            return Outcome(problems, [a.stdout], counts)
     data = damage(r, saved) if r.random() < 0.7 else saved
     typed = session(r.randrange(10**9))
     a2, b2 = (run(program, typed, data) for program in programs)
@@ -476,7 +499,7 @@ def compare(programs: list[list[str]], seed: int) -> Outcome:
             problems.append("A did not load what it had saved")
     if problems:
         problems = ["after a new start from this data file:", repr(data), *problems]
-    counts = {"new starts from a data file": 1, "of them refused": refused}
+    counts.update({"new starts from a data file": 1, "of them refused": refused})
     return Outcome(problems, [a.stdout, a2.stdout if a2 else b""], counts)
 
 
@@ -641,6 +664,7 @@ def main() -> int:
     parser.add_argument("programs", metavar="A B", type=command, nargs="+")
     option = parser.add_argument
     option("--restart", action="store_true", help="play each session of A in one go and in parts")
+    option("--rules", action="store_true", help="check the rules in tools/rules.py too")
     option("--seconds", type=float, default=45, help="how long to go on (default: 45)")
     option("--seed", type=int, help="the first seed (default: random)")
     option("--jobs", type=int, default=os.cpu_count() or 1, help="default: one per core")
@@ -649,6 +673,8 @@ def main() -> int:
     args = parser.parse_args()
     if len(args.programs) > 2 or (len(args.programs) < 2 and not args.restart):
         parser.error("give two programs, or with --restart one or two")
+    if args.rules and args.restart:
+        parser.error("--rules needs two programs, without --restart")
     if args.jobs < 1:
         parser.error("--jobs must be 1 or more")
     if args.save and args.only is None:
@@ -657,7 +683,7 @@ def main() -> int:
     def play_seed(seed: int) -> Outcome:
         if args.restart:
             return restart(args.programs[0], args.programs[-1], seed)
-        return compare(args.programs, seed)
+        return compare(args.programs, seed, args.rules)
 
     if args.only is not None:
         if args.save:
