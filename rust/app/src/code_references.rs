@@ -2,7 +2,8 @@
 //! programme ID or a course code, or that depends on a programme. These
 //! records follow a change to one.
 
-use crate::entity::{Faculty, Programme, R};
+use crate::entity::{Faculty, Programme, TutorialGrpCourseAssociation, R};
+use crate::java::DList;
 use crate::university::University;
 use std::rc::Rc;
 
@@ -118,6 +119,39 @@ impl CodeReferences {
             if e.borrow().course_code == course_code {
                 group_courses.remove(group_courses.position_of(&e));
             }
+        }
+    }
+
+    /// The rows of the tutorial groups of a programme that have a course.
+    pub fn groups_with_course(
+        &self,
+        programme_id: &str,
+        course_code: &str,
+    ) -> DList<R<TutorialGrpCourseAssociation>> {
+        let u = &self.university;
+        let rows = DList::new();
+        for group in u.tutorial_group_list.iter() {
+            let group = group.borrow();
+            if group.programme_id != programme_id {
+                continue;
+            }
+            for e in u.tutorial_grp_course_list.iter() {
+                let hit = {
+                    let e = e.borrow();
+                    e.group_id == group.group_id && e.course_code == course_code
+                };
+                if hit {
+                    rows.add(e);
+                }
+            }
+        }
+        rows
+    }
+
+    pub fn remove_from_groups(&self, rows: &DList<R<TutorialGrpCourseAssociation>>) {
+        let group_courses = &self.university.tutorial_grp_course_list;
+        for e in rows.iter() {
+            group_courses.remove(group_courses.position_of(&e));
         }
     }
 
