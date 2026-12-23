@@ -35,6 +35,18 @@ fn get_tutorial_group(
         .find(|g| g.borrow().group_id == group_id)
 }
 
+/// The courses of a tutor. One can be there twice, with another tutor type.
+fn count_courses(tutor_course_list: &DList<R<TutorCourseAssociation>>, tutor_id: &str) -> i32 {
+    let codes: DList<String> = DList::new();
+    for e in tutor_course_list.iter() {
+        let e = e.borrow();
+        if e.tutor_id == tutor_id && !codes.contains(&e.course_code) {
+            codes.add(e.course_code.clone());
+        }
+    }
+    codes.size()
+}
+
 fn print_tutor_ids(tutor_list: &DList<R<Tutor>>) {
     for tutor in tutor_list.iter() {
         println(&tutor.borrow().tutor_id);
@@ -508,7 +520,7 @@ impl TutorManagement {
         let question = format!(
             "Tutor {tutor_id}, {}, will be removed.\n{} course(s) and {} tutorial group(s) will lose this tutor.",
             tutor.borrow().tutor_name,
-            self.count_courses(&tutor_id),
+            count_courses(&self.tutor_course_list, &tutor_id),
             self.count_groups(&tutor_id)
         );
         if !ui::confirm_removal_ui(&question) {
@@ -518,18 +530,6 @@ impl TutorManagement {
         self.remove_links(&tutor_id);
         self.tutor_list.remove(self.tutor_list.position_of(&tutor));
         ui::message(&format!("Tutor {tutor_id} removed."));
-    }
-
-    /// A tutor can have one course twice, with another tutor type.
-    fn count_courses(&self, tutor_id: &str) -> i32 {
-        let codes: DList<String> = DList::new();
-        for e in self.tutor_course_list.iter() {
-            let e = e.borrow();
-            if e.tutor_id == tutor_id && !codes.contains(&e.course_code) {
-                codes.add(e.course_code.clone());
-            }
-        }
-        codes.size()
     }
 
     /// The groups that have the tutor, for a course or without one.
@@ -982,10 +982,14 @@ impl TeachingAssignmentReport {
                 .filter_map(|j| list.get(j))
                 .any(|a| a.borrow().course_code == course_code);
             if !already_printed {
-                let coverage = list
-                    .iter()
-                    .filter(|e| e.borrow().course_code == course_code)
-                    .count();
+                let tutors: DList<String> = DList::new();
+                for e in list.iter() {
+                    let e = e.borrow();
+                    if e.course_code == course_code && !tutors.contains(&e.tutor_id) {
+                        tutors.add(e.tutor_id.clone());
+                    }
+                }
+                let coverage = tutors.size();
                 println(&format!("-> {course_code}, Tutors Assigned: {coverage}"));
             }
         }
@@ -1002,11 +1006,7 @@ impl TeachingAssignmentReport {
             };
             println(&format!("Tutor ID: {tutor_id}"));
             println(&format!("Tutor Name: {tutor_name}"));
-            let courses_assigned = self
-                .tutor_course_list
-                .iter()
-                .filter(|a| a.borrow().tutor_id == tutor_id)
-                .count();
+            let courses_assigned = count_courses(&self.tutor_course_list, &tutor_id);
             println(&format!("Number of Courses Assigned: {courses_assigned}"));
             let groups_assigned = self
                 .tutorial_grps_tutor_list

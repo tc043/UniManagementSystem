@@ -31,7 +31,7 @@ what the program had read before a menu, it plays shorter and shorter sessions. 
 can do that, which is faster when A is the Java program: it shows the same menus.
 
 The last lines say how much was reached. The four subsystems have 26 menus, and
-1,000 sessions reach all of them and about 135 messages. Far lower numbers mean
+1,000 sessions reach all of them and about 155 messages. Far lower numbers mean
 that the sessions no longer fit the program. --restart counts the restarts from a
 file that held a waiting list, a representative and so on. It fails when 300 or
 more sessions never had one of these.
@@ -69,7 +69,7 @@ IN_MEMORY = "/dev/shm" if os.access("/dev/shm", os.W_OK) else None
 # ---------------------------------------------------------------- what to type
 
 BAD_NUMBERS = (
-    "abc -1 1,000 2147483647 2147483648 99999999999 1e400 NaN Infinity 0x1.8p1 3.5.1 1_000 +5 "
+    "abc -1 1,000 100000.01 2147483647 2147483648 99999999999 1e400 NaN Infinity 0x1.8p1 3.5.1 1_000 +5 "
     "٣ ３ 𝟏 ४.५"
 ).split() + ["", " 2 "]
 OTHER = (
@@ -112,16 +112,16 @@ FACULTIES = {"focs": (["RDS", "RSW"], "BACS"), "foet": (["REE", "RME"], "BAET")}
 # a space. Any other word is typed as it is.
 SLOTS: dict[str, Slot] = {
     "ENTER": one_of(""),
-    "YN": one_of("y; y; Y; n"),
-    "YES": one_of("yes; yes; YES; no; yeſ"),
+    # The prompt asks again after any other answer, so play() types one at times.
+    "YN": one_of("y; y; Y; yes; YES; yeſ; n; No"),
     "DIGIT": one_of("1; 2; 3; 4; 5; 6"),
     "COUNT": one_of("1; 2; 3; 30; 100; 101"),
     "PRICE": one_of(
-        "777; 1080.0; 0; 0.125; 1.005; 12.5f; 1e3; 1e10; 1e22; 0x1p4; .5; -0; 99999.995"
+        "777; 1080.0; 0; 0.125; 1.005; 12.5f; 1e3; 1e5; 0x1p4; .5; -0; 99999.995"
     ),
     "FEE": one_of("0; -; 500; 2000; 2634"),
     "CGPA": one_of("4; 0; 3.75; 2.5; 3.005; 4.0000001; -0"),
-    "AGE": one_of("30; 50; 25; 31"),
+    "AGE": one_of("30; 50; 25; 18; 100"),
     "SEX": one_of("m; f; M; F"),
     "KIND": one_of("main; elective; Repeat"),
     "LEVEL": one_of("degree; master; Doctorate; none"),
@@ -139,7 +139,7 @@ SLOTS: dict[str, Slot] = {
     "NEWCOURSE": one_of("ABCD1234; bacs7777; BAET0000"),
     "STUDENT": number("S", 6, 15),
     "GROUP": number("G", 4, 8),
-    "TUTOR": number("T", 4, 7),
+    "TUTOR": number("T", 4, 9),
     "TUTORNAME": one_of("CHAN_WEI_KIEN; CHONG_WEI_LE; Kong_Jia_Xin; yap_jie_ying"),
     # A programme and one of its groups, with a member in SEAT. G0005 and G0006 are new groups.
     "PLACE": one_of(
@@ -161,7 +161,7 @@ class Area(NamedTuple):
     """A menu: the lines from the top menu to it, the lines back, and the scripts to play in it.
 
     The scripts are separated by "; ". "?" after a word marks a prompt that asks again after a
-    bad answer, and "*" one that asks for an R first.
+    bad answer, and "*" one that asks for an R first. YN needs none.
     """
 
     way_in: str
@@ -170,7 +170,7 @@ class Area(NamedTuple):
 
 
 REGISTRANT = "PERSON* EMAIL* PROG* SEX* CGPA* YN YN"
-COURSE_DETAILS = "TITLE? KIND? PRICE? DIGIT? YES"
+COURSE_DETAILS = "TITLE? KIND? PRICE? DIGIT? YN"
 AREAS = [
     # Student registration
     Area(
@@ -232,9 +232,14 @@ AREAS = [
         "1 1 4 RDS G0001 2 y 5 4 2 6 1 RDS y n 3 1 RDS G0001 7",
     ),
     # Teaching assignment
-    Area("4 1", "5 4", "1 TUTOR GROUP y YN GROUP YN n; 2"),
-    Area("4 1 3", "3 5 4", "1 TUTOR; 2"),
-    Area("4 1 4", "7 5 4", "1; 2 TUTOR; 3 TUTORNAME; 4 AGE; 5 SEX; 6 LEVEL"),
+    Area(
+        "4 1",
+        "7 4",
+        "1 TUTOR GROUP y YN GROUP YN n; 2; 5 TITLE* AGE* SEX* LEVEL* YN; 6 TUTOR YN; "
+        f"5 bob 30 f master y 6 T0007 YN; {' '.join(f'6 T{n:04} y' for n in range(1, 7))}",
+    ),
+    Area("4 1 3", "3 7 4", "1 TUTOR; 2"),
+    Area("4 1 4", "7 7 4", "1; 2 TUTOR; 3 TUTORNAME; 4 AGE; 5 SEX; 6 LEVEL"),
     Area(
         "4 2",
         "5 4",
@@ -246,15 +251,16 @@ AREAS = [
 # The menus that each faculty has.
 for _menu, (_name, (_programmes, _prefix)) in enumerate(FACULTIES.items(), 1):
     _prog, _course = f"{_name}-prog", f"{_name}-course"
-    _every_programme = " ".join(f"2 {p} yes" for p in _programmes)
-    _every_course = " ".join(f"2 {_prefix}{n * 1111} yes" for n in range(1, 7))
+    _every_programme = " ".join(f"2 {p} y" for p in _programmes)
+    _every_course = " ".join(f"2 {_prefix}{n * 1111} y" for n in range(1, 7))
     AREAS += [
         Area(
             f"2 {_menu} 1",
             "9 3 6",
-            f"1 NEWPROG? TITLE YES; 1 PROG; 2 {_prog} YES; 3 {_prog} NEWPROG? TITLE YES; "
-            f"3 NEWPROG NEWPROG? TITLE YES; 4; 5 {_prog} {_course} {_course} done; "
-            f"5 NEWPROG {_course} COURSE done; 6 {_prog} {_course} YES; 6 NEWPROG; 7; 8 ENTER; "
+            f"1 NEWPROG? TITLE YN; 1 PROG; 2 {_prog} YN; 3 {_prog} NEWPROG? TITLE YN; "
+            f"3 NEWPROG NEWPROG? TITLE YN; 4; 5 {_prog} {_course} {_course} done; "
+            f"5 NEWPROG {_course} COURSE done; 6 {_prog} {_course} YN; 6 NEWPROG; 7; 8 ENTER; "
+            f"1 XYA TITLE y 2 XYA YN; "
             f"{_every_programme} 6 4",
         ),
         Area(
@@ -262,7 +268,8 @@ for _menu, (_name, (_programmes, _prefix)) in enumerate(FACULTIES.items(), 1):
             "7 3 6",
             f"1 NEWCOURSE? {COURSE_DETAILS}; 3 {_course} {_course}? {COURSE_DETAILS}; "
             f"3 {_course} NEWCOURSE? {COURSE_DETAILS}; 3 NEWCOURSE {_course}? {COURSE_DETAILS}; "
-            f"2 {_course} YES; 5 ENTER; 6 ENTER; {_every_course}",
+            f"2 {_course} YN; 5 ENTER; 6 ENTER; 1 ABCD1234 TITLE KIND PRICE 3 y 2 ABCD1234 YN; "
+            f"{_every_course}",
         ),
         Area(
             f"2 {_menu} 2 4",
@@ -302,7 +309,8 @@ def play(r: random.Random, script: str, mistakes: float) -> list[str]:
     lines = []
     for word in script.split(" "):
         slot = word.rstrip("?*")
-        if word != slot and r.random() < max(mistakes, 0.1):
+        asks_again = word != slot or slot == "YN"
+        if asks_again and r.random() < max(mistakes, 0.1):
             lines += [mistake(r)] + ["r"] * word.endswith("*")
         answer = SLOTS[slot](r) if slot in SLOTS else slot
         for line in answer.split(" "):

@@ -273,10 +273,10 @@ def money(data: Data) -> Found:
             yield who, f"{who} has {what} of {amount}"
 
 
-@rule("price", "A course has a price above 0, and 1 credit hour or more.")
+@rule("price", "A course has a price from 0 to 100000, and 1 credit hour or more.")
 def price(data: Data) -> Found:
     for course in [course for faculty in data.faculties for course in faculty.courses]:
-        if not course.price > 0 or course.hours < 1:
+        if not 0 <= course.price <= 100_000 or course.hours < 1:
             yield course.code, f"{course.code} costs {course.price} and gives {course.hours} credit hours"
 
 
@@ -514,6 +514,7 @@ def from_reports(shown: str) -> dict[str, list[float]]:
         "Waiting for {}": rf"^Programme +(\w+) +{NUMBER}$",
         "Tutors of {}": rf"^-> (\w+), Tutors Assigned: {NUMBER}$",
         "Enrolled in {}": rf"^(\w+) +\| {NUMBER} +\| [^|\n]+\| [^|\n]+$",
+        "Price of {}": rf"^(\w+) +\| \d+ +\| {NUMBER} *\| [^|\n]+$",
         "Subtotal of {}": rf"^(\w+) +\| \d+ +\| [^|\n]+\| {NUMBER} *$",
     }
     numbers: dict[str, list[float]] = {}
@@ -584,6 +585,7 @@ def from_data(data: Data) -> dict[str, list[float]]:
         prices = [e.price for e in enrolments if e.course == code]
         result[f"Enrolled in {code}"] = [len(prices)]
         result[f"Subtotal of {code}"] = [total_of(prices)]
+        result[f"Price of {code}"] = [course.price for f in data.faculties for course in f.courses if course.code == code][:1]
     return result
 
 
@@ -632,7 +634,7 @@ SAMPLE = {
 # Not kept yet. Fix the programs, then take the rule out of here. The group-courses
 # are open because of the sample data: a merge gives its mistakes to the new group.
 OPEN = set(
-    "fee-is-the-sum money price unpaid enrolled-once own-courses unique programme-exists group-exists links "
+    "enrolled-once own-courses unique programme-exists group-exists links "
     "group-courses names people one-person reports".split()
 )
 

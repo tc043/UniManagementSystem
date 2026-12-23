@@ -14,6 +14,7 @@ use crate::java::{npe, print, println, DList, JObj, LocalDate, Queue};
 use crate::tgms::is_rep;
 use crate::ui::{self, Choice, Kind, Menu, Question};
 use crate::university::University;
+use std::collections::{HashMap, HashSet};
 
 fn student_header() -> String {
     format!(
@@ -442,6 +443,10 @@ impl StudentManagementUi {
                         }
                         "2" => {
                             let paid = s.borrow().tuition_fee_status;
+                            if paid && s.borrow().tuition_fee == 0.0 {
+                                ui::message("This student has no tuition fee to pay.");
+                                return false;
+                            }
                             if self.switch_status("Tuition Fee Payment Status", paid) {
                                 s.borrow_mut().tuition_fee_status = !paid;
                                 edited = true;
@@ -1214,6 +1219,15 @@ impl StudentCoursesManagementUi {
 
 // ======================================================= StudentCoursesManagement
 
+/// A fee that is still to pay. Nothing to pay, as with free courses only,
+/// counts as paid.
+fn set_fee(student: &R<Student>, fee: f64, due_date: Option<LocalDate>) {
+    let mut s = student.borrow_mut();
+    s.tuition_fee = fee;
+    s.tuition_fee_status = fee == 0.0;
+    s.tuition_fee_due_date = if fee == 0.0 { None } else { due_date };
+}
+
 struct StudentCoursesManagement {
     ui: StudentCoursesManagementUi,
     student_list: DList<R<Student>>,
@@ -1249,9 +1263,13 @@ impl StudentCoursesManagement {
     }
 
     fn course_application(&mut self) {
+        let mut enrolled = HashSet::new();
+        for e in self.student_course_list.iter() {
+            enrolled.insert(e.borrow().student_id.clone());
+        }
         let without_courses = DList::new();
         for s in self.student_list.iter() {
-            if s.borrow().tuition_fee == 0.0 {
+            if !enrolled.contains(&s.borrow().student_id) {
                 without_courses.add(s);
             }
         }
@@ -1261,7 +1279,7 @@ impl StudentCoursesManagement {
             ui::message("Student not found.");
             return;
         };
-        if student.borrow().tuition_fee != 0.0 {
+        if enrolled.contains(&student.borrow().student_id) {
             ui::message("Student already registered for courses, any addition are not allowed.");
             return;
         }
@@ -1344,7 +1362,7 @@ impl StudentCoursesManagement {
             }
         }
         ui::next_slide();
-        if fee == 0.0 {
+        if main_courses.is_empty() && picked.is_empty() {
             return None;
         }
         let id = student.borrow().student_id.clone();
@@ -1361,10 +1379,7 @@ impl StudentCoursesManagement {
             }
         }
         if StudentCoursesManagementUi::show_selected_courses(student, &enrolments, fee) {
-            let mut s = student.borrow_mut();
-            s.tuition_fee = fee;
-            s.tuition_fee_status = false;
-            s.tuition_fee_due_date = Some(LocalDate::now().plus_weeks(2));
+            set_fee(student, fee, Some(LocalDate::now().plus_weeks(2)));
             return Some(enrolments);
         }
         None
@@ -1387,7 +1402,11 @@ impl StudentCoursesManagement {
             ui::message("Student not found.");
             return;
         };
-        if student.borrow().tuition_fee_status {
+        let has_paid = {
+            let s = student.borrow();
+            s.tuition_fee_status && s.tuition_fee > 0.0
+        };
+        if has_paid {
             ui::message("Student paid tuition fee any modification are not allowed.");
             return;
         }
@@ -1432,16 +1451,10 @@ impl StudentCoursesManagement {
     }
 
     fn remove_courses_from_student(&mut self, student: &R<Student>, to_remove: &DList<String>) {
-        let mut fee = student.borrow().tuition_fee;
-        let mut due_date = Some(LocalDate::now().plus_weeks(2));
         let id = student.borrow().student_id.clone();
-        for e in self.student_course_list.iter() {
-            let (sid, code, price) = {
-                let a = e.borrow();
-                (a.student_id.clone(), a.course_code.clone(), a.price)
-            };
-            if sid == id && to_remove.contains(&code) {
-                fee -= price;
+        for e in self.enrolled_courses(&id).iter() {
+            let code = e.borrow().course_code.clone();
+            if to_remove.contains(&code) {
                 e.borrow_mut().removed_date = Some(LocalDate::now());
                 self.student_course_history.add(e);
             }
@@ -1452,18 +1465,14 @@ impl StudentCoursesManagement {
                     .remove(self.student_course_list.position_of(&e));
             }
         }
-        let has_courses = self
-            .student_course_list
-            .iter()
-            .any(|e| e.borrow().student_id == id);
-        let mut s = student.borrow_mut();
-        if !has_courses {
-            fee = 0.0;
-            due_date = None;
-            s.tuition_fee_status = true;
+        // Summed again: subtracting prices would leave rounding errors.
+        let mut fee = 0.0;
+        for e in self.enrolled_courses(&id).iter() {
+            fee += e.borrow().price;
         }
-        s.tuition_fee = fee;
-        s.tuition_fee_due_date = due_date;
+        // Dropping a course gives no extra time to pay.
+        let due_date = student.borrow().tuition_fee_due_date;
+        set_fee(student, fee, due_date);
     }
 
     fn search_student_course(&mut self) {
@@ -1794,45 +1803,46 @@ impl Report {
     fn financial_summary_report(&self) {
         let num_courses = self.course_list.size();
         let num_students = self.student_list.size();
-        let mut num_registered = 0;
-        for e in self.student_list.iter() {
-            if e.borrow().tuition_fee != 0.0 {
-                num_registered += 1;
-            }
+        let mut on_roll = HashMap::new();
+        for s in self.student_list.iter() {
+            let s = s.borrow();
+            on_roll.insert(s.student_id.clone(), s.tuition_fee_status);
         }
-        let num_unregistered = num_students - num_registered;
+        let mut registered = HashSet::new();
+        let mut num_registered = 0;
         let codes: DList<String> = DList::new();
         let regs: DList<i32> = DList::new();
-        let prices: DList<f64> = DList::new();
+        let subtotals: DList<f64> = DList::new();
+        let (mut paid_amount, mut unpaid_amount) = (0.0, 0.0);
         for e in self.student_course_list.iter() {
-            let (code, price) = {
-                let a = e.borrow();
-                (a.course_code.clone(), a.price)
-            };
-            let index = codes.position_of(&code);
-            if index == -1 {
-                codes.add(code);
-                regs.add(1);
-                prices.add(price);
-            } else {
-                let v = regs.get(index).unwrap_or(0);
-                regs.set(index, v.wrapping_add(1));
-            }
-        }
-        let mut paid_amount = 0.0;
-        for e in self.student_list.iter() {
             let e = e.borrow();
-            if e.tuition_fee_status {
-                paid_amount += e.tuition_fee;
+            let Some(paid) = on_roll.get(&e.student_id) else {
+                continue;
+            };
+            if registered.insert(e.student_id.clone()) {
+                num_registered += 1;
+            }
+            // The price of a course can change, so each enrolment has its own.
+            if *paid {
+                paid_amount += e.price;
+            } else {
+                unpaid_amount += e.price;
+            }
+            let index = codes.position_of(&e.course_code);
+            if index == -1 {
+                codes.add(e.course_code.clone());
+                regs.add(1);
+                subtotals.add(e.price);
+            } else {
+                regs.set(index, regs.get(index).unwrap_or(0).wrapping_add(1));
+                subtotals.set(index, subtotals.get(index).unwrap_or(0.0) + e.price);
             }
         }
 
         // StudentRegistrationManagementReportUI.generateRegistrationReport
         ui::next_slide();
-        let mut total_tuition = 0.0;
-        for i in 0..codes.size() {
-            total_tuition += f64::from(regs.get(i).unwrap_or(0)) * prices.get(i).unwrap_or(0.0);
-        }
+        let num_unregistered = num_students - num_registered;
+        let total_tuition = paid_amount + unpaid_amount;
         let average = average(total_tuition, num_registered);
         let dash = "-------------------------------------------------------------------------";
         println("[===================== Courses Registration Report =====================]\n");
@@ -1859,22 +1869,22 @@ impl Report {
             left("Subtotal", 8)
         ));
         println(dash);
-        let mut total = 0.0;
         for i in 0..codes.size() {
-            let n = regs.get(i).unwrap_or(0);
-            let price = prices.get(i).unwrap_or(0.0);
-            let subtotal = f64::from(n) * price;
+            let code = codes.get(i).unwrap_or_default();
             print(&format!(
                 "{} | {} | {} | {}\n",
-                left(&codes.get(i).unwrap_or_default(), 12),
-                left(&n.to_string(), 18),
-                left(&fixed(price, 2), 12),
-                left(&fixed(subtotal, 2), 8)
+                left(&code, 12),
+                left(&regs.get(i).unwrap_or(0).to_string(), 18),
+                left(&self.price_now(&code), 12),
+                left(&fixed(subtotals.get(i).unwrap_or(0.0), 2), 8)
             ));
-            total += subtotal;
         }
         println(dash);
-        print(&format!("{} {}\n", right("Total:", 50), fixed(total, 2)));
+        print(&format!(
+            "{} {}\n",
+            right("Total:", 50),
+            fixed(total_tuition, 2)
+        ));
         println(dash);
         println("");
         println("Tuition Fee Summary:");
@@ -1889,7 +1899,7 @@ impl Report {
         ));
         println(&format!(
             "  Amount of Unpaid       : ${}",
-            fixed(total_tuition - paid_amount, 2)
+            fixed(unpaid_amount, 2)
         ));
         println("----------------------------------------------");
         println(&format!(
@@ -1898,6 +1908,16 @@ impl Report {
         ));
         println("");
         println("[============================= END of Report =============================]");
+    }
+
+    /// The price of a course, or `-` for one that is not there any more.
+    fn price_now(&self, course_code: &str) -> String {
+        for c in self.course_list.iter() {
+            if c.borrow().course_code == course_code {
+                return fixed(c.borrow().price, 2);
+            }
+        }
+        "-".to_string()
     }
 }
 

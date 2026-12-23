@@ -320,7 +320,7 @@ BACS6666            NATURAL LANGUAGE PROCESSING
 
 
 Enter the Course Code of the course to edit: Editing course: BACS1111 - X
-Enter new course code (current: BACS1111): Enter new course name (current: X): Enter new course type (current: MAIN): Enter new fee (current: 192.0): [34mMessage: Price must be a number, 0 or more.
+Enter new course code (current: BACS1111): Enter new course name (current: X): Enter new course type (current: MAIN): Enter new fee (current: 192.0): [34mMessage: Price must be a number from 0 to 100000.
 [0mEnter new fee (current: 192.0): Enter new credit hour (current: 3): 
 
 ----------------------------------------------------------------------------------------------------------------------
