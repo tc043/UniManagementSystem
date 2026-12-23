@@ -20,6 +20,7 @@ cd rust/tui && cargo run --release
 | 1 to 9 | Choose from a menu at once. Most buttons take their first letter. |
 | Esc | Go back, or clear what is typed |
 | PgUp PgDn | Scroll the text |
+| Home End | To the start or end of the text, or of a list to pick from. In what you type, they move the cursor. |
 | Tab | Show the text on the full screen, and back |
 | Ctrl+C | Quit, after asking |
 

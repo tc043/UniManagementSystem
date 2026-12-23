@@ -90,49 +90,70 @@ fn header(frame: &mut Frame, app: &App, area: Rect) {
     frame.render_widget(Paragraph::new(format!(" {text}")).style(style), area);
 }
 
-fn footer(frame: &mut Frame, app: &App, area: Rect) {
-    let scrolls = app.scroll.max_down > 0;
-    let mut keys: Vec<(&str, &str)> = vec![("Ctrl+C", "quit")];
-    if app.quitting {
-        keys = vec![("Enter", "quit"), ("Esc", "stay")];
-    } else if app.zoomed {
-        keys.extend([("Tab", "close"), ("↑↓ ←→", "scroll"), ("PgUp PgDn", "page")]);
+/// The keys that do something now, and what. `ends` also names Home and End.
+fn footer_keys(app: &App, ends: bool) -> Vec<(&'static str, &'static str)> {
+    let pages = if ends {
+        "PgUp PgDn Home End"
     } else {
-        match &app.control {
-            Control::List(pick) => {
-                keys.extend([("↑↓", "move"), ("Enter", "choose")]);
-                if pick.back.is_some() && !app.is_top() {
-                    keys.push(("Esc", "back"));
-                }
-            }
-            Control::Buttons(pick) if pick.items.len() == 1 => keys.push(("Enter", "continue")),
-            Control::Buttons(_) => keys.extend([("←→", "move"), ("Enter", "choose")]),
-            Control::Entry(entry) => {
-                if !entry.matches().is_empty() {
-                    keys.push(("↑↓", "pick"));
-                }
-                keys.push(("Enter", "accept"));
-                if !entry.field.is_empty() {
-                    keys.push(("Esc", "clear"));
-                }
+        "PgUp PgDn"
+    };
+    let mut keys = vec![("Ctrl+C", "quit")];
+    if app.quitting {
+        return vec![("Enter", "quit"), ("Esc", "stay")];
+    }
+    if app.zoomed {
+        keys.extend([("Tab", "close"), ("↑↓ ←→", "scroll"), (pages, "page")]);
+        return keys;
+    }
+    match &app.control {
+        Control::List(pick) => {
+            keys.extend([("↑↓", "move"), ("Enter", "choose")]);
+            if pick.back.is_some() && !app.is_top() {
+                keys.push(("Esc", "back"));
             }
         }
-        if !app.page.is_empty() {
-            if scrolls {
-                keys.push(("PgUp PgDn", "scroll"));
+        Control::Buttons(pick) if pick.items.len() == 1 => keys.push(("Enter", "continue")),
+        Control::Buttons(_) => keys.extend([("←→", "move"), ("Enter", "choose")]),
+        Control::Entry(entry) => {
+            let matches = entry.matches().len();
+            if ends && entry.field.is_empty() && matches > max_suggestions(app) {
+                keys.push(("↑↓ Home End", "pick"));
+            } else if matches > 0 {
+                keys.push(("↑↓", "pick"));
             }
-            keys.push(("Tab", "full view"));
+            keys.push(("Enter", "accept"));
+            if !entry.field.is_empty() {
+                keys.push(("Esc", "clear"));
+            }
         }
+    }
+    if !app.page.is_empty() {
+        if app.scrolls() {
+            let has_ends = app.control.has_ends();
+            keys.push((if has_ends { "PgUp PgDn" } else { pages }, "scroll"));
+        }
+        keys.push(("Tab", "full view"));
+    }
+    keys
+}
+
+fn footer(frame: &mut Frame, app: &App, area: Rect) {
+    let width = |(key, does): &(&str, &str)| key.width() + does.width() + 4;
+    let room = usize::from(area.width);
+    // Home and End are named only if that leaves no other key out.
+    let mut keys = footer_keys(app, true);
+    if keys.iter().map(width).sum::<usize>() > room {
+        keys = footer_keys(app, false);
     }
     let mut spans = Vec::new();
     let mut used = 0;
     // Quitting is listed first so that it is never the one left out.
-    for (key, does) in keys {
-        let width = key.width() + does.width() + 4;
-        if used + width > usize::from(area.width) {
+    for key in keys {
+        used += width(&key);
+        if used > room {
             break;
         }
-        used += width;
+        let (key, does) = key;
         spans.extend([
             Span::styled(format!(" {key} "), Style::new().bold()),
             Span::styled(format!("{does}  "), DIM),
@@ -536,6 +557,45 @@ fn quit(frame: &mut Frame, app: &App, area: Rect) {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use crate::app::Step;
+    use ratatui::backend::TestBackend;
+    use ratatui::crossterm::event::{Event, KeyCode, KeyEvent, KeyModifiers};
+    use ratatui::Terminal;
+    use ums::{Kind, Question, Show};
+
+    fn screen(app: &mut App, width: u16) -> String {
+        let mut terminal = Terminal::new(TestBackend::new(width, 24)).unwrap();
+        terminal.draw(|frame| draw(frame, app)).unwrap();
+        let cells = terminal.backend().buffer().content();
+        cells.iter().map(|cell| cell.symbol()).collect()
+    }
+
+    fn press(app: &mut App, code: KeyCode) {
+        let key = KeyEvent::new(code, KeyModifiers::NONE);
+        assert_eq!(app.event(&Event::Key(key)), Step::Stay);
+    }
+
+    #[test]
+    fn home_and_end_go_to_the_ends_of_a_long_text() {
+        let mut app = App::new();
+        for i in 1..=30_000 {
+            app.show(Show::Text, &format!("Student {i}\n"));
+        }
+        app.ask(&Question::new("", "", Kind::Enter));
+        assert!(screen(&mut app, 80).contains("PgUp PgDn Home End"));
+        assert!(!screen(&mut app, 60).contains("Home"));
+        // Beside the question, and then filling the screen.
+        for zoomed in [false, true] {
+            assert_eq!(app.zoomed, zoomed);
+            press(&mut app, KeyCode::Home);
+            assert!(screen(&mut app, 80).contains(" Student 1 "));
+            press(&mut app, KeyCode::End);
+            assert!(screen(&mut app, 80).contains(" Student 30000 "));
+            press(&mut app, KeyCode::PageUp);
+            assert!(!screen(&mut app, 80).contains(" Student 30000 "));
+            press(&mut app, KeyCode::Tab);
+        }
+    }
 
     #[test]
     fn wrapping_keeps_every_character() {
