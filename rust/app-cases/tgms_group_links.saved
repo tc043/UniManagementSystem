@@ -1,5 +1,5 @@
 university	1
-counters	12	6	6
+counters	12	6	8
 registration	open
 registrant	Liew Jia Jia	lindatan123@gmail.com	RME	2024-03-08	F	3.6	60.0	yes	2024-03-22
 registrant	Linda Tan	lindatan123@gmail.com	RDS	2024-03-08	F	3.6	60.0	yes	2024-03-22
@@ -27,11 +27,11 @@ student	S000012	David Lim	davidlim123@gmail.com	RSW	2024-03-07	M	3.27	60.0	no	20
 students	S000001	S000002	S000003	S000004	S000005	S000006	S000007	S000008	S000009	S000010	S000011	S000012
 blacklist
 removed
-waited	S000001	S000002
+waited	S000001	S000002	S000007
 group	G0003	24	\-	REE
 group	G0004	24	\-	RME
-group	G0006	24	\-	RDS	S000001	S000002
-groups	G0003	G0004	G0006
+group	G0008	24	S000002	RDS	S000001	S000002	S000007
+groups	G0003	G0004	G0008
 faculty	FOCS	FACULTY OF COMPUTING AND INFORMATION TECHNOLOGY
 course	BACS1111	DATA SCIENCE	MAIN	777.0	3
 course	BACS2222	ARTIFICIAL INTELLIGENCE	ELECTIVE	777.0	4
@@ -40,7 +40,7 @@ course	BACS4444	DATABASE MANAGEMENT	MAIN	1080.0	3
 course	BACS5555	CYBER SECURITY	ELECTIVE	777.0	4
 course	BACS6666	NATURAL LANGUAGE PROCESSING	MAIN	7777.0	3
 programme	RDS	Data Science
-programme-groups	G0006
+programme-groups	G0008
 waiting
 programme	RSW	Software Engineering
 programme-groups
@@ -100,15 +100,15 @@ tutor-course	T0004	BAET1111	PRACTICAL
 tutor-course	T0005	BACS5555	PRACTICAL
 tutor-course	T0005	BACS5555	LECTURE
 tutor-course	T0006	BACS5555	LECTURE
-group-course	G0006	BACS1111	T0002
-group-course	G0006	BACS4444	T0001
-group-course	G0006	BACS2222	\-
+group-course	G0008	BACS1111	T0002
+group-course	G0008	BACS4444	T0001
+group-course	G0008	BACS2222	\-
 group-course	G0003	BACS6666	\-
 group-course	G0003	BAET6666	\-
 group-course	G0004	BACS2222	\-
 group-course	G0004	BAET4444	\-
-group-tutor	G0006	T0001
-group-tutor	G0006	T0002
-group-tutor	G0006	T0005
+group-tutor	G0008	T0001
+group-tutor	G0008	T0002
+group-tutor	G0008	T0005
 group-tutor	G0003	T0003
 end

@@ -74,7 +74,7 @@ A bug is fixed in the Java and in both ports in one change, and the cases are re
 | PCS | Material counts never went down. A material could be added twice, and outlive or lose its course. | `pcs_material_counts`, `pcs_programme_course_fixes` |
 | TGMS | Numbers of 11 or more digits crashed. Any number of groups could be added at once; the limit is 100 now. | `tgms_big_numbers` |
 | TGMS | A capacity could go below the number enrolled, and the queue ignored it. A student could change to the same group, stay representative after leaving, never queue again, or be in two groups. Cancelling used up group IDs. | `tgms_group_fixes`, `tgms_admin_groups` |
-| TGMS | A removed or merged group left its courses and tutors to a group that was gone. | `tgms_group_links` |
+| TGMS | A removed or merged group left its courses and tutors to a group that was gone. A merge lost the representative. | `tgms_group_links` |
 | TAS | An age that is not a number crashed. "Total Courses" counted assignments. A missing tutor printed as `null`. | `tas_age_invalid` |
 | All | Piped input was lost, and the end of input crashed (D-14). | `main_eof_immediately`, `tas_age_eof` |
 | All | Changes in PCS did not show in the other subsystems (D-15). | `pcs_changes_in_srms`, `pcs_changes_in_tgms_tas` |
@@ -91,7 +91,7 @@ The faculties own the programmes and courses. The other subsystems hold combined
 
 Removing a programme or course leaves those records alone, since nobody asked to lose them: a student stays in a removed programme and keeps the enrolments and the fee. Only its queue goes, and those students can queue again.
 
-A removed tutorial group takes its links to courses and tutors with it. A merge gives them to the new group, each once. If both groups have a tutor for one course, the first group's stays.
+A removed tutorial group takes its links to courses and tutors with it. A merge gives them to the new group, each once. If both groups have a representative, or a tutor for one course, the first group's stays.
 
 A blacklisted student leaves the tutorial group and the queue, and keeps the courses and the fee: one who comes back still owes them. Removing the student for good moves the courses to the history. An unpaid fee stays, as a debt.
 

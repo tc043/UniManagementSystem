@@ -510,6 +510,11 @@ impl TutorialGroupAdministration {
             let mut m = merged_group.borrow_mut();
             m.enrolled_students = merge_student_list;
             m.capacity = capacity;
+            // The first group's one, or else the second's.
+            m.group_rep = match group1.borrow().group_rep.clone() {
+                Some(rep) => Some(rep),
+                None => group2.borrow().group_rep.clone(),
+            };
         }
         let merged_id = group_id(&merged_group);
         groups_of(&programme).add(merged_group.clone());

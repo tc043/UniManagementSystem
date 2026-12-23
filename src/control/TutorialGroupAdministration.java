@@ -241,6 +241,8 @@ public class TutorialGroupAdministration {
         merged.setEnrolledStudents(
                 DoublyLinkedList.combine(group1.getEnrolledStudents(), group2.getEnrolledStudents()));
         merged.setCapacity(capacity);
+        // The first group's one, or else the second's.
+        merged.setGroupRep(group1.getGroupRep() != null ? group1.getGroupRep() : group2.getGroupRep());
         addToLists(merged, programme);
         removeFromLists(group1, programme);
         removeFromLists(group2, programme);

@@ -191,8 +191,9 @@ Group List :
 ==============================================================================================
 | Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
 ==============================================================================================
-| G0001    | 24         | No Group Representative        | 2                    | RDS        |
-| G0005    | 24         | No Group Representative        | 0                    | RDS        |
+| G0001    | 24         | No Group Representative        | 1                    | RDS        |
+| G0005    | 24         | Chan Mun Kit                   | 1                    | RDS        |
+| G0006    | 24         | Kong Yu Han                    | 1                    | RDS        |
 ==============================================================================================
 Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : Tutorial Groups G0001 and G0005 will be merged. 
 Please confirm your action. Proceed? (Y/N): [34mMessage: Merge cancelled. [0m
@@ -219,8 +220,9 @@ Group List :
 ==============================================================================================
 | Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
 ==============================================================================================
-| G0001    | 24         | No Group Representative        | 2                    | RDS        |
-| G0005    | 24         | No Group Representative        | 0                    | RDS        |
+| G0001    | 24         | No Group Representative        | 1                    | RDS        |
+| G0005    | 24         | Chan Mun Kit                   | 1                    | RDS        |
+| G0006    | 24         | Kong Yu Han                    | 1                    | RDS        |
 ==============================================================================================
 Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : Tutorial Groups G0001 and G0005 will be merged. 
 Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
@@ -248,10 +250,40 @@ Group List :
 ==============================================================================================
 | Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
 ==============================================================================================
-| G0001    | 24         | No Group Representative        | 2                    | RDS        |
-| G0005    | 24         | No Group Representative        | 0                    | RDS        |
+| G0001    | 24         | No Group Representative        | 1                    | RDS        |
+| G0005    | 24         | Chan Mun Kit                   | 1                    | RDS        |
+| G0006    | 24         | Kong Yu Han                    | 1                    | RDS        |
 ==============================================================================================
 Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : Tutorial Groups G0001 and G0005 will be merged. 
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0m[34mMessage:  Merge successful.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Merger ::
+
+Enter Programme ID (eg. RDS) : 
+Group List : 
+==============================================================================================
+| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
+==============================================================================================
+| G0006    | 24         | Kong Yu Han                    | 1                    | RDS        |
+| G0007    | 24         | Chan Mun Kit                   | 2                    | RDS        |
+==============================================================================================
+Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : Tutorial Groups G0007 and G0006 will be merged. 
 Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage:  Merge successful.[0m
 
@@ -413,17 +445,17 @@ Enter your option:
 Tutor ID: T0001
 -------------------
 Tutorial Group:
-- G0006
+- G0008
 
 Tutor ID: T0002
 -------------------
 Tutorial Group:
-- G0006
+- G0008
 
 Tutor ID: T0005
 -------------------
 Tutorial Group:
-- G0006
+- G0008
 
 Tutor ID: T0003
 -------------------
@@ -471,9 +503,9 @@ Enter your option:
 :: List of tutor added in courses ::
 
 Course          Tutorial Group       Tutor Id
-BACS1111             G0006                   T0002
-BACS4444             G0006                   T0001
-BACS2222             G0006                   -
+BACS1111             G0008                   T0002
+BACS4444             G0008                   T0001
+BACS2222             G0008                   -
 BACS6666             G0003                   -
 BAET6666             G0003                   -
 BACS2222             G0004                   -
