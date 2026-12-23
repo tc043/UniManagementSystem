@@ -3,7 +3,7 @@
 
 use crate::app::App;
 use crate::control::{Control, Entry, Pick};
-use crate::output::Line as Shown;
+use crate::page::Line as Shown;
 use ratatui::layout::{Constraint, Layout, Margin, Position, Rect};
 use ratatui::style::{Color, Modifier, Style, Stylize};
 use ratatui::text::{Line, Span};
@@ -11,12 +11,13 @@ use ratatui::widgets::{
     Block, BorderType, Clear, Paragraph, Scrollbar, ScrollbarOrientation, ScrollbarState,
 };
 use ratatui::Frame;
+use ums::Saving;
 use unicode_segmentation::UnicodeSegmentation;
 use unicode_width::UnicodeWidthStr;
 
 const ACCENT: Color = Color::Cyan;
 const DIM: Style = Style::new().fg(Color::DarkGray);
-const PICKED: Style = Style::new().fg(Color::Black).bg(ACCENT);
+pub const PICKED: Style = Style::new().fg(Color::Black).bg(ACCENT);
 const MIN_WIDTH: u16 = 44;
 const MIN_HEIGHT: u16 = 12;
 /// Room for the tables that come up often, with a frame.
@@ -57,7 +58,7 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
         } else {
             // The question follows the text, and stays in sight if it is long.
             let lines = page_lines(&app.page, body.width.saturating_sub(4)).len() + 2;
-            let height = ask_height(app, body.width).min(body.height.saturating_sub(5));
+            let height = ask_height(app, body.width).min(body.height.saturating_sub(4));
             let [upper, lower, _] = Layout::vertical([
                 Constraint::Max(u16::try_from(lines).unwrap_or(u16::MAX)),
                 Constraint::Length(height),
@@ -70,7 +71,7 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
     }
     footer(frame, app, bottom);
     if app.quitting {
-        quit(frame, area);
+        quit(frame, app, area);
     }
 }
 
@@ -224,8 +225,6 @@ fn page_lines(page: &[Shown], width: u16) -> Vec<Line<'static>> {
                 let is_table_head = rule(i.checked_sub(1)) && rule(Some(i + 1));
                 if is_table_head {
                     lines.push(Line::styled(text.clone(), Style::new().bold()));
-                } else if text.starts_with("Invalid ") {
-                    message(text, width, &mut lines);
                 } else {
                     lines.push(Line::raw(text.clone()));
                 }
@@ -244,7 +243,8 @@ fn page_lines(page: &[Shown], width: u16) -> Vec<Line<'static>> {
     lines
 }
 
-/// A message in the colour of its news. Only the look depends on this guess.
+/// A message in the colour of its news. That is a guess from its words, and
+/// only the look depends on it.
 fn message(text: &str, width: u16, lines: &mut Vec<Line<'static>>) {
     const BAD: [&str; 11] = [
         "invalid",
@@ -349,6 +349,7 @@ fn ask_height(app: &App, width: u16) -> u16 {
     let control = match &app.control {
         Control::List(pick) => pick.items.len(),
         Control::Buttons(_) => 1,
+        Control::Entry(entry) if entry.fits_nothing() => 2,
         Control::Entry(entry) => 1 + entry.matches().len().min(max_suggestions(app)),
     };
     u16::try_from(question + control + 2).unwrap_or(u16::MAX)
@@ -368,10 +369,14 @@ fn ask(frame: &mut Frame, app: &App, area: Rect) {
     frame.render_widget(block, area);
     let inner = area.inner(Margin::new(2, 1));
     let question = wrap(&app.question, inner.width);
-    // The control matters more than the end of a long question.
+    // What Enter would give matters more than the end of a long question.
+    let needed = match &app.control {
+        Control::Entry(entry) if !entry.matches().is_empty() => 2,
+        _ => 1,
+    };
     let rows = question
         .len()
-        .min(usize::from(inner.height.saturating_sub(1)));
+        .min(usize::from(inner.height.saturating_sub(needed)));
     let [upper, lower] = Layout::vertical([
         Constraint::Length(u16::try_from(rows).unwrap_or(0)),
         Constraint::Fill(1),
@@ -444,18 +449,22 @@ fn field(frame: &mut Frame, app: &App, entry: &Entry, area: Rect) {
     let [input, below] = Layout::vertical([Constraint::Length(1), Constraint::Fill(1)]).areas(area);
     let width = input.width.saturating_sub(3);
     let (text, cursor) = entry.field.view(usize::from(width));
-    frame.render_widget(
-        Line::from(vec![
-            Span::styled("› ", Style::new().fg(ACCENT).bold()),
-            Span::raw(text),
-        ]),
-        input,
-    );
+    let text = if entry.field.is_empty() {
+        Span::styled(entry.hint, DIM)
+    } else {
+        Span::raw(text)
+    };
+    let mark = Span::styled("› ", Style::new().fg(ACCENT).bold());
+    frame.render_widget(Line::from(vec![mark, text]), input);
     if !app.quitting {
         let x = input.x + 2 + u16::try_from(cursor).unwrap_or(0).min(width);
         frame.set_cursor_position(Position::new(x, input.y));
     }
 
+    if entry.fits_nothing() {
+        frame.render_widget(Line::styled("  nothing here fits", DIM), below);
+        return;
+    }
     let matches = entry.matches();
     let height = usize::from(below.height);
     let ids = matches.iter().map(|s| s.id.width()).max().unwrap_or(0);
@@ -476,14 +485,6 @@ fn field(frame: &mut Frame, app: &App, entry: &Entry, area: Rect) {
 /// What the program holds, beside a menu that has nothing else to show.
 fn glance(frame: &mut Frame, app: &App, area: Rect) {
     let Some(records) = &app.records else { return };
-    let counts = [
-        ("Students", records.students().len()),
-        ("On the blacklist", records.blacklisted().len()),
-        ("Programmes", records.programmes().len()),
-        ("Courses", records.courses().len()),
-        ("Tutorial groups", records.groups().len()),
-        ("Tutors", records.tutors().len()),
-    ];
     let width = 28;
     if area.width < width {
         return;
@@ -494,7 +495,8 @@ fn glance(frame: &mut Frame, app: &App, area: Rect) {
         ..area
     };
     frame.render_widget(frame_block("At a glance", Color::DarkGray), area);
-    let rows: Vec<Line> = counts
+    let rows: Vec<Line> = records
+        .counts()
         .iter()
         .map(|(name, n)| {
             Line::from(vec![
@@ -506,20 +508,28 @@ fn glance(frame: &mut Frame, app: &App, area: Rect) {
     frame.render_widget(Paragraph::new(rows), area.inner(Margin::new(2, 1)));
 }
 
-fn quit(frame: &mut Frame, area: Rect) {
-    let area = area.centered(Constraint::Length(44), Constraint::Length(5));
+fn quit(frame: &mut Frame, app: &App, area: Rect) {
+    let lost: &[&str] = match (app.saving, app.is_menu()) {
+        (Saving::Off, _) => &["Nothing is saved: changes will be lost."],
+        (Saving::Fails, _) => &["Saving failed: changes will be lost."],
+        (Saving::Works, true) => &["Changes are saved at each menu."],
+        (Saving::Works, false) => &[
+            "Changes are saved at each menu.",
+            "What you did since the last one is lost.",
+        ],
+    };
+    let height = u16::try_from(lost.len() + 4).unwrap_or(u16::MAX);
+    let area = area.centered(Constraint::Length(44), Constraint::Length(height));
     frame.render_widget(Clear, area);
     frame.render_widget(frame_block("Quit?", Color::Yellow), area);
-    let text = vec![
-        Line::raw("Nothing is saved: changes will be lost."),
-        Line::raw(""),
-        Line::from(vec![
-            Span::styled("Enter", Style::new().bold()),
-            Span::styled(" quit    ", DIM),
-            Span::styled("Esc", Style::new().bold()),
-            Span::styled(" stay", DIM),
-        ]),
-    ];
+    let mut text: Vec<Line> = lost.iter().map(|line| Line::raw(*line)).collect();
+    text.push(Line::raw(""));
+    text.push(Line::from(vec![
+        Span::styled("Enter", Style::new().bold()),
+        Span::styled(" quit    ", DIM),
+        Span::styled("Esc", Style::new().bold()),
+        Span::styled(" stay", DIM),
+    ]));
     frame.render_widget(Paragraph::new(text), area.inner(Margin::new(2, 1)));
 }
 

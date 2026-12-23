@@ -5,9 +5,8 @@ use std::fmt;
 
 /// Name of the environment variable that pins "today" (`yyyy-MM-dd`).
 ///
-/// Test seam only: the golden cases were recorded on a known date, and the
-/// replay pins the port to that date. Unset, `now()` is the local date, as
-/// `LocalDate.now()` is in Java.
+/// The recorded cases need it to give the same on any day. Unset, or not a
+/// date, `now()` is the local date.
 pub const TODAY_ENV: &str = "UMS_TODAY";
 
 #[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Debug)]
@@ -17,11 +16,33 @@ impl LocalDate {
     /// `LocalDate.now()`.
     pub fn now() -> Self {
         if let Ok(pinned) = std::env::var(TODAY_ENV) {
-            if let Ok(date) = NaiveDate::parse_from_str(&pinned, "%Y-%m-%d") {
-                return Self(date);
+            if let Some(date) = Self::parse_iso(&pinned) {
+                return date;
             }
         }
         Self(chrono::Local::now().date_naive())
+    }
+
+    /// A real day written as exactly `yyyy-MM-dd`, in ASCII digits.
+    pub fn parse_iso(text: &str) -> Option<Self> {
+        let bytes = text.as_bytes();
+        if bytes.len() != 10 {
+            return None;
+        }
+        for (i, byte) in bytes.iter().enumerate() {
+            let is_right = if i == 4 || i == 7 {
+                *byte == b'-'
+            } else {
+                byte.is_ascii_digit()
+            };
+            if !is_right {
+                return None;
+            }
+        }
+        let year = text[0..4].parse().ok()?;
+        let month = text[5..7].parse().ok()?;
+        let day = text[8..10].parse().ok()?;
+        NaiveDate::from_ymd_opt(year, month, day).map(Self)
     }
 
     /// `LocalDate.parse(text, ofPattern("dd-MM-yyyy"))` for the program's

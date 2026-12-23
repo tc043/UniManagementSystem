@@ -26,11 +26,11 @@ A university management console program written in Java (NetBeans project, entry
 Standing rules, from [AGENTS.md](../../../AGENTS.md) and [rust/RULES.md](../../../rust/RULES.md). Those files win if they differ.
 
 1. `src/` is the oracle the ports are checked against. Edit it only to fix a bug or make a change the user asked for, with both ports in step.
-2. Never hand-edit a recording (`rust/app-cases/*.out`, `.exit`, `.today`) or `rust/app/src/java/number_oracle.tsv`. Regenerate them from Java.
+2. Never hand-edit a recording (`rust/app-cases/*.out`, `.exit`, `.saved`) or `rust/app/src/java/number_oracle.tsv`. Regenerate them from Java.
 3. When a port and the Java disagree, fix the port, unless the Java has the bug. Then fix all three, re-record and add it to [DECISIONS D-13](../../../rust/DECISIONS.md).
 4. A behaviour change goes to all three programs, with a recorded case, in the same change.
-5. Before committing Rust: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` and `cargo test` all pass, in `rust/app` and in `rust/tui`.
-6. Before committing Rattle: build it, replay the cases and run the oracle, as [rattle/README.md](../../../rattle/README.md) says. Keep each `.rt` file close to its `.rs` twin.
+5. Before committing: `python3 tools/check.py`.
+6. Any edit to the Rattle port needs a new proof, as [rattle/README.md](../../../rattle/README.md) says. Ten files are the same text in both ports.
 7. Keep answers short and plain.
 
 ## Agent rules for this wiki

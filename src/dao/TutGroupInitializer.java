@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package dao;
 
 import adt.DoublyLinkedList;
@@ -28,8 +24,7 @@ public class TutGroupInitializer {
         programmeList.get(1).getTutorialGroupList().add(tutorialGroup2);
         programmeList.get(2).getTutorialGroupList().add(tutorialGroup3);
         programmeList.get(3).getTutorialGroupList().add(tutorialGroup4);
-        
-        
+
         tutorialGroupList.add(tutorialGroup1);
         tutorialGroupList.add(tutorialGroup2);
         tutorialGroupList.add(tutorialGroup3);

@@ -5,22 +5,34 @@ pub fn trim(s: &str) -> String {
     s.trim_matches(|c: char| c <= ' ').to_string()
 }
 
-/// Characters whose case mapping in Java 21 (Unicode 15.0, `en` locale)
-/// differs from Rust's: letters added in later Unicode versions, which
-/// Java leaves unchanged, and the one-char `Character` mappings that are
-/// not the full string mapping. Columns: char, `toUpperCase` of it as a
-/// string, `toLowerCase` as a string, `Character.toUpperCase`,
-/// `Character.toLowerCase`. Generated from `number_oracle.tsv`; the oracle
-/// test checks every code point.
-/// One row of `CASE_EXCEPTIONS`.
+/// Letters that Java 21 (Unicode 15.0) gives no other case and a later
+/// Unicode does: the first and last of each run, in order. Which of them Rust
+/// knows depends on its version. Java has no case for anything else in a run.
+const NO_CASE: [(char, char); 14] = [
+    ('\u{19B}', '\u{19B}'),
+    ('\u{264}', '\u{264}'),
+    ('\u{277}', '\u{277}'),
+    ('\u{27C}', '\u{27C}'),
+    ('\u{1C89}', '\u{1C8A}'),
+    ('\u{A7CB}', '\u{A7CF}'),
+    ('\u{A7D2}', '\u{A7D5}'),
+    ('\u{A7DA}', '\u{A7F1}'),
+    ('\u{AB4B}', '\u{AB4C}'),
+    ('\u{AB6C}', '\u{AB6D}'),
+    ('\u{10D50}', '\u{10D65}'),
+    ('\u{10D70}', '\u{10D85}'),
+    ('\u{16EA0}', '\u{16ED3}'),
+    ('\u{1DF40}', '\u{1DF95}'),
+];
+
+/// One row of `CASE_EXCEPTIONS`: a character, `toUpperCase` of it as a string,
+/// `toLowerCase` as a string, `Character.toUpperCase`, `Character.toLowerCase`.
 type CaseRow = (char, &'static str, &'static str, char, char);
 
-const CASE_EXCEPTIONS: [CaseRow; 138] = [
+/// Characters whose `Character` mapping is not the full string mapping, taken
+/// from `number_oracle.tsv`. The oracle test checks every code point.
+const CASE_EXCEPTIONS: [CaseRow; 28] = [
     ('\u{130}', "\u{130}", "i\u{307}", '\u{130}', 'i'),
-    ('\u{19B}', "\u{19B}", "\u{19B}", '\u{19B}', '\u{19B}'),
-    ('\u{264}', "\u{264}", "\u{264}", '\u{264}', '\u{264}'),
-    ('\u{1C89}', "\u{1C89}", "\u{1C89}", '\u{1C89}', '\u{1C89}'),
-    ('\u{1C8A}', "\u{1C8A}", "\u{1C8A}", '\u{1C8A}', '\u{1C8A}'),
     (
         '\u{1F80}',
         "\u{1F08}\u{399}",
@@ -210,676 +222,6 @@ const CASE_EXCEPTIONS: [CaseRow; 138] = [
         '\u{1FFC}',
         '\u{1FF3}',
     ),
-    ('\u{A7CB}', "\u{A7CB}", "\u{A7CB}", '\u{A7CB}', '\u{A7CB}'),
-    ('\u{A7CC}', "\u{A7CC}", "\u{A7CC}", '\u{A7CC}', '\u{A7CC}'),
-    ('\u{A7CD}', "\u{A7CD}", "\u{A7CD}", '\u{A7CD}', '\u{A7CD}'),
-    ('\u{A7CE}', "\u{A7CE}", "\u{A7CE}", '\u{A7CE}', '\u{A7CE}'),
-    ('\u{A7CF}', "\u{A7CF}", "\u{A7CF}", '\u{A7CF}', '\u{A7CF}'),
-    ('\u{A7D2}', "\u{A7D2}", "\u{A7D2}", '\u{A7D2}', '\u{A7D2}'),
-    ('\u{A7D3}', "\u{A7D3}", "\u{A7D3}", '\u{A7D3}', '\u{A7D3}'),
-    ('\u{A7D4}', "\u{A7D4}", "\u{A7D4}", '\u{A7D4}', '\u{A7D4}'),
-    ('\u{A7D5}', "\u{A7D5}", "\u{A7D5}", '\u{A7D5}', '\u{A7D5}'),
-    ('\u{A7DA}', "\u{A7DA}", "\u{A7DA}", '\u{A7DA}', '\u{A7DA}'),
-    ('\u{A7DB}', "\u{A7DB}", "\u{A7DB}", '\u{A7DB}', '\u{A7DB}'),
-    ('\u{A7DC}', "\u{A7DC}", "\u{A7DC}", '\u{A7DC}', '\u{A7DC}'),
-    (
-        '\u{10D50}',
-        "\u{10D50}",
-        "\u{10D50}",
-        '\u{10D50}',
-        '\u{10D50}',
-    ),
-    (
-        '\u{10D51}',
-        "\u{10D51}",
-        "\u{10D51}",
-        '\u{10D51}',
-        '\u{10D51}',
-    ),
-    (
-        '\u{10D52}',
-        "\u{10D52}",
-        "\u{10D52}",
-        '\u{10D52}',
-        '\u{10D52}',
-    ),
-    (
-        '\u{10D53}',
-        "\u{10D53}",
-        "\u{10D53}",
-        '\u{10D53}',
-        '\u{10D53}',
-    ),
-    (
-        '\u{10D54}',
-        "\u{10D54}",
-        "\u{10D54}",
-        '\u{10D54}',
-        '\u{10D54}',
-    ),
-    (
-        '\u{10D55}',
-        "\u{10D55}",
-        "\u{10D55}",
-        '\u{10D55}',
-        '\u{10D55}',
-    ),
-    (
-        '\u{10D56}',
-        "\u{10D56}",
-        "\u{10D56}",
-        '\u{10D56}',
-        '\u{10D56}',
-    ),
-    (
-        '\u{10D57}',
-        "\u{10D57}",
-        "\u{10D57}",
-        '\u{10D57}',
-        '\u{10D57}',
-    ),
-    (
-        '\u{10D58}',
-        "\u{10D58}",
-        "\u{10D58}",
-        '\u{10D58}',
-        '\u{10D58}',
-    ),
-    (
-        '\u{10D59}',
-        "\u{10D59}",
-        "\u{10D59}",
-        '\u{10D59}',
-        '\u{10D59}',
-    ),
-    (
-        '\u{10D5A}',
-        "\u{10D5A}",
-        "\u{10D5A}",
-        '\u{10D5A}',
-        '\u{10D5A}',
-    ),
-    (
-        '\u{10D5B}',
-        "\u{10D5B}",
-        "\u{10D5B}",
-        '\u{10D5B}',
-        '\u{10D5B}',
-    ),
-    (
-        '\u{10D5C}',
-        "\u{10D5C}",
-        "\u{10D5C}",
-        '\u{10D5C}',
-        '\u{10D5C}',
-    ),
-    (
-        '\u{10D5D}',
-        "\u{10D5D}",
-        "\u{10D5D}",
-        '\u{10D5D}',
-        '\u{10D5D}',
-    ),
-    (
-        '\u{10D5E}',
-        "\u{10D5E}",
-        "\u{10D5E}",
-        '\u{10D5E}',
-        '\u{10D5E}',
-    ),
-    (
-        '\u{10D5F}',
-        "\u{10D5F}",
-        "\u{10D5F}",
-        '\u{10D5F}',
-        '\u{10D5F}',
-    ),
-    (
-        '\u{10D60}',
-        "\u{10D60}",
-        "\u{10D60}",
-        '\u{10D60}',
-        '\u{10D60}',
-    ),
-    (
-        '\u{10D61}',
-        "\u{10D61}",
-        "\u{10D61}",
-        '\u{10D61}',
-        '\u{10D61}',
-    ),
-    (
-        '\u{10D62}',
-        "\u{10D62}",
-        "\u{10D62}",
-        '\u{10D62}',
-        '\u{10D62}',
-    ),
-    (
-        '\u{10D63}',
-        "\u{10D63}",
-        "\u{10D63}",
-        '\u{10D63}',
-        '\u{10D63}',
-    ),
-    (
-        '\u{10D64}',
-        "\u{10D64}",
-        "\u{10D64}",
-        '\u{10D64}',
-        '\u{10D64}',
-    ),
-    (
-        '\u{10D65}',
-        "\u{10D65}",
-        "\u{10D65}",
-        '\u{10D65}',
-        '\u{10D65}',
-    ),
-    (
-        '\u{10D70}',
-        "\u{10D70}",
-        "\u{10D70}",
-        '\u{10D70}',
-        '\u{10D70}',
-    ),
-    (
-        '\u{10D71}',
-        "\u{10D71}",
-        "\u{10D71}",
-        '\u{10D71}',
-        '\u{10D71}',
-    ),
-    (
-        '\u{10D72}',
-        "\u{10D72}",
-        "\u{10D72}",
-        '\u{10D72}',
-        '\u{10D72}',
-    ),
-    (
-        '\u{10D73}',
-        "\u{10D73}",
-        "\u{10D73}",
-        '\u{10D73}',
-        '\u{10D73}',
-    ),
-    (
-        '\u{10D74}',
-        "\u{10D74}",
-        "\u{10D74}",
-        '\u{10D74}',
-        '\u{10D74}',
-    ),
-    (
-        '\u{10D75}',
-        "\u{10D75}",
-        "\u{10D75}",
-        '\u{10D75}',
-        '\u{10D75}',
-    ),
-    (
-        '\u{10D76}',
-        "\u{10D76}",
-        "\u{10D76}",
-        '\u{10D76}',
-        '\u{10D76}',
-    ),
-    (
-        '\u{10D77}',
-        "\u{10D77}",
-        "\u{10D77}",
-        '\u{10D77}',
-        '\u{10D77}',
-    ),
-    (
-        '\u{10D78}',
-        "\u{10D78}",
-        "\u{10D78}",
-        '\u{10D78}',
-        '\u{10D78}',
-    ),
-    (
-        '\u{10D79}',
-        "\u{10D79}",
-        "\u{10D79}",
-        '\u{10D79}',
-        '\u{10D79}',
-    ),
-    (
-        '\u{10D7A}',
-        "\u{10D7A}",
-        "\u{10D7A}",
-        '\u{10D7A}',
-        '\u{10D7A}',
-    ),
-    (
-        '\u{10D7B}',
-        "\u{10D7B}",
-        "\u{10D7B}",
-        '\u{10D7B}',
-        '\u{10D7B}',
-    ),
-    (
-        '\u{10D7C}',
-        "\u{10D7C}",
-        "\u{10D7C}",
-        '\u{10D7C}',
-        '\u{10D7C}',
-    ),
-    (
-        '\u{10D7D}',
-        "\u{10D7D}",
-        "\u{10D7D}",
-        '\u{10D7D}',
-        '\u{10D7D}',
-    ),
-    (
-        '\u{10D7E}',
-        "\u{10D7E}",
-        "\u{10D7E}",
-        '\u{10D7E}',
-        '\u{10D7E}',
-    ),
-    (
-        '\u{10D7F}',
-        "\u{10D7F}",
-        "\u{10D7F}",
-        '\u{10D7F}',
-        '\u{10D7F}',
-    ),
-    (
-        '\u{10D80}',
-        "\u{10D80}",
-        "\u{10D80}",
-        '\u{10D80}',
-        '\u{10D80}',
-    ),
-    (
-        '\u{10D81}',
-        "\u{10D81}",
-        "\u{10D81}",
-        '\u{10D81}',
-        '\u{10D81}',
-    ),
-    (
-        '\u{10D82}',
-        "\u{10D82}",
-        "\u{10D82}",
-        '\u{10D82}',
-        '\u{10D82}',
-    ),
-    (
-        '\u{10D83}',
-        "\u{10D83}",
-        "\u{10D83}",
-        '\u{10D83}',
-        '\u{10D83}',
-    ),
-    (
-        '\u{10D84}',
-        "\u{10D84}",
-        "\u{10D84}",
-        '\u{10D84}',
-        '\u{10D84}',
-    ),
-    (
-        '\u{10D85}',
-        "\u{10D85}",
-        "\u{10D85}",
-        '\u{10D85}',
-        '\u{10D85}',
-    ),
-    (
-        '\u{16EA0}',
-        "\u{16EA0}",
-        "\u{16EA0}",
-        '\u{16EA0}',
-        '\u{16EA0}',
-    ),
-    (
-        '\u{16EA1}',
-        "\u{16EA1}",
-        "\u{16EA1}",
-        '\u{16EA1}',
-        '\u{16EA1}',
-    ),
-    (
-        '\u{16EA2}',
-        "\u{16EA2}",
-        "\u{16EA2}",
-        '\u{16EA2}',
-        '\u{16EA2}',
-    ),
-    (
-        '\u{16EA3}',
-        "\u{16EA3}",
-        "\u{16EA3}",
-        '\u{16EA3}',
-        '\u{16EA3}',
-    ),
-    (
-        '\u{16EA4}',
-        "\u{16EA4}",
-        "\u{16EA4}",
-        '\u{16EA4}',
-        '\u{16EA4}',
-    ),
-    (
-        '\u{16EA5}',
-        "\u{16EA5}",
-        "\u{16EA5}",
-        '\u{16EA5}',
-        '\u{16EA5}',
-    ),
-    (
-        '\u{16EA6}',
-        "\u{16EA6}",
-        "\u{16EA6}",
-        '\u{16EA6}',
-        '\u{16EA6}',
-    ),
-    (
-        '\u{16EA7}',
-        "\u{16EA7}",
-        "\u{16EA7}",
-        '\u{16EA7}',
-        '\u{16EA7}',
-    ),
-    (
-        '\u{16EA8}',
-        "\u{16EA8}",
-        "\u{16EA8}",
-        '\u{16EA8}',
-        '\u{16EA8}',
-    ),
-    (
-        '\u{16EA9}',
-        "\u{16EA9}",
-        "\u{16EA9}",
-        '\u{16EA9}',
-        '\u{16EA9}',
-    ),
-    (
-        '\u{16EAA}',
-        "\u{16EAA}",
-        "\u{16EAA}",
-        '\u{16EAA}',
-        '\u{16EAA}',
-    ),
-    (
-        '\u{16EAB}',
-        "\u{16EAB}",
-        "\u{16EAB}",
-        '\u{16EAB}',
-        '\u{16EAB}',
-    ),
-    (
-        '\u{16EAC}',
-        "\u{16EAC}",
-        "\u{16EAC}",
-        '\u{16EAC}',
-        '\u{16EAC}',
-    ),
-    (
-        '\u{16EAD}',
-        "\u{16EAD}",
-        "\u{16EAD}",
-        '\u{16EAD}',
-        '\u{16EAD}',
-    ),
-    (
-        '\u{16EAE}',
-        "\u{16EAE}",
-        "\u{16EAE}",
-        '\u{16EAE}',
-        '\u{16EAE}',
-    ),
-    (
-        '\u{16EAF}',
-        "\u{16EAF}",
-        "\u{16EAF}",
-        '\u{16EAF}',
-        '\u{16EAF}',
-    ),
-    (
-        '\u{16EB0}',
-        "\u{16EB0}",
-        "\u{16EB0}",
-        '\u{16EB0}',
-        '\u{16EB0}',
-    ),
-    (
-        '\u{16EB1}',
-        "\u{16EB1}",
-        "\u{16EB1}",
-        '\u{16EB1}',
-        '\u{16EB1}',
-    ),
-    (
-        '\u{16EB2}',
-        "\u{16EB2}",
-        "\u{16EB2}",
-        '\u{16EB2}',
-        '\u{16EB2}',
-    ),
-    (
-        '\u{16EB3}',
-        "\u{16EB3}",
-        "\u{16EB3}",
-        '\u{16EB3}',
-        '\u{16EB3}',
-    ),
-    (
-        '\u{16EB4}',
-        "\u{16EB4}",
-        "\u{16EB4}",
-        '\u{16EB4}',
-        '\u{16EB4}',
-    ),
-    (
-        '\u{16EB5}',
-        "\u{16EB5}",
-        "\u{16EB5}",
-        '\u{16EB5}',
-        '\u{16EB5}',
-    ),
-    (
-        '\u{16EB6}',
-        "\u{16EB6}",
-        "\u{16EB6}",
-        '\u{16EB6}',
-        '\u{16EB6}',
-    ),
-    (
-        '\u{16EB7}',
-        "\u{16EB7}",
-        "\u{16EB7}",
-        '\u{16EB7}',
-        '\u{16EB7}',
-    ),
-    (
-        '\u{16EB8}',
-        "\u{16EB8}",
-        "\u{16EB8}",
-        '\u{16EB8}',
-        '\u{16EB8}',
-    ),
-    (
-        '\u{16EBB}',
-        "\u{16EBB}",
-        "\u{16EBB}",
-        '\u{16EBB}',
-        '\u{16EBB}',
-    ),
-    (
-        '\u{16EBC}',
-        "\u{16EBC}",
-        "\u{16EBC}",
-        '\u{16EBC}',
-        '\u{16EBC}',
-    ),
-    (
-        '\u{16EBD}',
-        "\u{16EBD}",
-        "\u{16EBD}",
-        '\u{16EBD}',
-        '\u{16EBD}',
-    ),
-    (
-        '\u{16EBE}',
-        "\u{16EBE}",
-        "\u{16EBE}",
-        '\u{16EBE}',
-        '\u{16EBE}',
-    ),
-    (
-        '\u{16EBF}',
-        "\u{16EBF}",
-        "\u{16EBF}",
-        '\u{16EBF}',
-        '\u{16EBF}',
-    ),
-    (
-        '\u{16EC0}',
-        "\u{16EC0}",
-        "\u{16EC0}",
-        '\u{16EC0}',
-        '\u{16EC0}',
-    ),
-    (
-        '\u{16EC1}',
-        "\u{16EC1}",
-        "\u{16EC1}",
-        '\u{16EC1}',
-        '\u{16EC1}',
-    ),
-    (
-        '\u{16EC2}',
-        "\u{16EC2}",
-        "\u{16EC2}",
-        '\u{16EC2}',
-        '\u{16EC2}',
-    ),
-    (
-        '\u{16EC3}',
-        "\u{16EC3}",
-        "\u{16EC3}",
-        '\u{16EC3}',
-        '\u{16EC3}',
-    ),
-    (
-        '\u{16EC4}',
-        "\u{16EC4}",
-        "\u{16EC4}",
-        '\u{16EC4}',
-        '\u{16EC4}',
-    ),
-    (
-        '\u{16EC5}',
-        "\u{16EC5}",
-        "\u{16EC5}",
-        '\u{16EC5}',
-        '\u{16EC5}',
-    ),
-    (
-        '\u{16EC6}',
-        "\u{16EC6}",
-        "\u{16EC6}",
-        '\u{16EC6}',
-        '\u{16EC6}',
-    ),
-    (
-        '\u{16EC7}',
-        "\u{16EC7}",
-        "\u{16EC7}",
-        '\u{16EC7}',
-        '\u{16EC7}',
-    ),
-    (
-        '\u{16EC8}',
-        "\u{16EC8}",
-        "\u{16EC8}",
-        '\u{16EC8}',
-        '\u{16EC8}',
-    ),
-    (
-        '\u{16EC9}',
-        "\u{16EC9}",
-        "\u{16EC9}",
-        '\u{16EC9}',
-        '\u{16EC9}',
-    ),
-    (
-        '\u{16ECA}',
-        "\u{16ECA}",
-        "\u{16ECA}",
-        '\u{16ECA}',
-        '\u{16ECA}',
-    ),
-    (
-        '\u{16ECB}',
-        "\u{16ECB}",
-        "\u{16ECB}",
-        '\u{16ECB}',
-        '\u{16ECB}',
-    ),
-    (
-        '\u{16ECC}',
-        "\u{16ECC}",
-        "\u{16ECC}",
-        '\u{16ECC}',
-        '\u{16ECC}',
-    ),
-    (
-        '\u{16ECD}',
-        "\u{16ECD}",
-        "\u{16ECD}",
-        '\u{16ECD}',
-        '\u{16ECD}',
-    ),
-    (
-        '\u{16ECE}',
-        "\u{16ECE}",
-        "\u{16ECE}",
-        '\u{16ECE}',
-        '\u{16ECE}',
-    ),
-    (
-        '\u{16ECF}',
-        "\u{16ECF}",
-        "\u{16ECF}",
-        '\u{16ECF}',
-        '\u{16ECF}',
-    ),
-    (
-        '\u{16ED0}',
-        "\u{16ED0}",
-        "\u{16ED0}",
-        '\u{16ED0}',
-        '\u{16ED0}',
-    ),
-    (
-        '\u{16ED1}',
-        "\u{16ED1}",
-        "\u{16ED1}",
-        '\u{16ED1}',
-        '\u{16ED1}',
-    ),
-    (
-        '\u{16ED2}',
-        "\u{16ED2}",
-        "\u{16ED2}",
-        '\u{16ED2}',
-        '\u{16ED2}',
-    ),
-    (
-        '\u{16ED3}',
-        "\u{16ED3}",
-        "\u{16ED3}",
-        '\u{16ED3}',
-        '\u{16ED3}',
-    ),
 ];
 
 fn case_exception(c: char) -> Option<&'static CaseRow> {
@@ -889,28 +231,32 @@ fn case_exception(c: char) -> Option<&'static CaseRow> {
         .and_then(|i| CASE_EXCEPTIONS.get(i))
 }
 
-/// Maps a string run by run: runs without exception characters go through
+fn has_no_case(c: char) -> bool {
+    NO_CASE.iter().any(|&(first, last)| first <= c && c <= last)
+}
+
+/// Maps a string run by run: runs without special characters go through
 /// Rust's full mapping (which keeps its context rules, like the Greek
-/// final sigma), exception characters through the table.
+/// final sigma), the special ones through the tables.
 fn map_case(
     s: &str,
     whole: fn(&str) -> String,
     pick: fn(&'static CaseRow) -> &'static str,
 ) -> String {
-    if !s.chars().any(|c| case_exception(c).is_some()) {
-        return whole(s);
-    }
     let mut out = String::new();
     let mut run = String::new();
     for c in s.chars() {
-        match case_exception(c) {
-            Some(e) => {
-                out.push_str(&whole(&run));
-                run.clear();
-                out.push_str(pick(e));
-            }
-            None => run.push(c),
-        }
+        let special = if has_no_case(c) {
+            c.to_string()
+        } else if let Some(e) = case_exception(c) {
+            pick(e).to_string()
+        } else {
+            run.push(c);
+            continue;
+        };
+        out.push_str(&whole(&run));
+        run.clear();
+        out.push_str(&special);
     }
     out.push_str(&whole(&run));
     out
@@ -929,6 +275,9 @@ pub fn lower(s: &str) -> String {
 /// `Character.toUpperCase(int)`: the one-to-one mapping (a character whose
 /// full mapping is several characters, like `ß`, maps to itself).
 pub fn simple_upper(c: char) -> char {
+    if has_no_case(c) {
+        return c;
+    }
     if let Some(e) = case_exception(c) {
         return e.3;
     }
@@ -941,6 +290,9 @@ pub fn simple_upper(c: char) -> char {
 
 /// `Character.toLowerCase(int)`: the one-to-one mapping.
 pub fn simple_lower(c: char) -> char {
+    if has_no_case(c) {
+        return c;
+    }
     if let Some(e) = case_exception(c) {
         return e.4;
     }

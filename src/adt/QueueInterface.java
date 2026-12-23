@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
- */
 package adt;
 
 /**
@@ -44,9 +40,4 @@ public interface QueueInterface<T> {
      * @return the number of elements in the queue
      */
     int size();
-
-    /**
-     * Removes all elements from the queue.
-     */
-    void clear();
 }

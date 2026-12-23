@@ -1,0 +1,83 @@
+# Runs tools/check.py. `python3 tools/check.py` does the same on your own computer.
+name: Check
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+# A new push to a branch stops the older run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: never
+
+jobs:
+  java:
+    name: Java, and Java against Rust
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+      - run: python3 tools/check.py java cases table random damaged saving restart shared docs
+
+  # The proof itself takes a compiler that takes hours to build. This only tells whether the
+  # Rattle port has changed since rattle/tools/prove.sh wrote rattle/PROVED.
+  proof:
+    name: Rattle proof is up to date
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 tools/check.py proof
+
+  rust:
+    name: Rust on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      # The runners have both already. This makes sure.
+      - run: rustup component add clippy rustfmt
+      - run: python3 tools/check.py lint-app test-app lint-tui test-tui
+
+  # The `rust-version` in each Cargo.toml.
+  oldest-rust:
+    name: ${{ matrix.part }} on Rust ${{ matrix.rust }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - part: test-app
+            rust: "1.87"
+          - part: test-tui
+            rust: "1.88"
+    env:
+      RUSTUP_TOOLCHAIN: ${{ matrix.rust }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: rustup toolchain install ${{ matrix.rust }} --profile minimal
+      - run: python3 tools/check.py ${{ matrix.part }}

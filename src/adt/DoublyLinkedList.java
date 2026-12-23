@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package adt;
 
 import java.util.Iterator;
@@ -16,7 +12,6 @@ public class DoublyLinkedList<T> implements ListInterface<T>, Iterable<T> {
     private Node<T> head;
     private Node<T> tail;
     private int size;
-    private boolean modifiable;
 
     private static class Node<T> {
 
@@ -33,18 +28,15 @@ public class DoublyLinkedList<T> implements ListInterface<T>, Iterable<T> {
         head = null;
         tail = null;
         size = 0;
-        this.modifiable = true;
     }
 
     @Override
     public boolean add(T newEntry) {
-        checkModifiable();
         return add(newEntry, size);
     }
 
     @Override
     public boolean add(T newEntry, int index) {
-        checkModifiable();
         if (index < 0 || index > size) {
             return false;
         }
@@ -79,7 +71,6 @@ public class DoublyLinkedList<T> implements ListInterface<T>, Iterable<T> {
 
     @Override
     public T remove(int index) {
-        checkModifiable();
         if (index < 0 || index >= size) {
             return null;
         }
@@ -108,7 +99,6 @@ public class DoublyLinkedList<T> implements ListInterface<T>, Iterable<T> {
 
     @Override
     public void clear() {
-        checkModifiable();
         head = null;
         tail = null;
         size = 0;
@@ -160,7 +150,6 @@ public class DoublyLinkedList<T> implements ListInterface<T>, Iterable<T> {
 
     @Override
     public void set(int index, T element) {
-        checkModifiable();
         if (index < 0 || index >= size) {
             return;
         }
@@ -177,7 +166,6 @@ public class DoublyLinkedList<T> implements ListInterface<T>, Iterable<T> {
 
     @Override
     public void sort() {
-        checkModifiable();
         head = mergeSort(head, size);
         if (head != null) {
             head.prev = null;
@@ -204,25 +192,26 @@ public class DoublyLinkedList<T> implements ListInterface<T>, Iterable<T> {
     }
 
     private Node<T> merge(Node<T> left, Node<T> right) {
-        Node<T> result = null;
-
-        if (left == null) {
-            return right;
+        Node<T> start = new Node<>(null);
+        Node<T> last = start;
+        while (left != null && right != null) {
+            if (((Comparable<T>) left.data).compareTo(right.data) <= 0) {
+                last.next = left;
+                left.prev = last;
+                left = left.next;
+            } else {
+                last.next = right;
+                right.prev = last;
+                right = right.next;
+            }
+            last = last.next;
         }
-        if (right == null) {
-            return left;
+        Node<T> rest = left != null ? left : right;
+        last.next = rest;
+        if (rest != null) {
+            rest.prev = last;
         }
-
-        if (((Comparable<T>) left.data).compareTo(right.data) <= 0) {
-            result = left;
-            result.next = merge(left.next, right);
-            result.next.prev = result;
-        } else {
-            result = right;
-            result.next = merge(left, right.next);
-            result.next.prev = result;
-        }
-        return result;
+        return start.next;
     }
 
     private Node<T> getMiddle(Node<T> head) {
@@ -237,22 +226,17 @@ public class DoublyLinkedList<T> implements ListInterface<T>, Iterable<T> {
         return slow;
     }
 
-    @Override
-    public T[] getArray() {
-        @SuppressWarnings("unchecked")
-        T[] array = (T[]) new Object[size];
+    public void reverse() {
         Node<T> current = head;
-        int index = 0;
         while (current != null) {
-            array[index++] = current.data;
-            current = current.next;
+            Node<T> next = current.next;
+            current.next = current.prev;
+            current.prev = next;
+            current = next;
         }
-        return array;
-    }
-
-    @Override
-    public void setModifiable(boolean modifiable) {
-        this.modifiable = modifiable;
+        Node<T> first = head;
+        head = tail;
+        tail = first;
     }
 
     @Override
@@ -272,12 +256,6 @@ public class DoublyLinkedList<T> implements ListInterface<T>, Iterable<T> {
                 return data;
             }
         };
-    }
-
-    private void checkModifiable() {
-        if (!modifiable) {
-            throw new UnsupportedOperationException("List unmodifiable.");
-        }
     }
 
     @Override

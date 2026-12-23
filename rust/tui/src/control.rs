@@ -1,11 +1,14 @@
-//! Turns what the program asks into a control: a list to pick from, a row of
-//! buttons, or a field with suggestions. Whatever the control, the program
-//! gets the line it would get from someone typing at the console.
+//! Turns a question into a control: a list to pick from, a row of buttons, or
+//! a field with suggestions. Whatever the control, the program gets the line
+//! it would get from someone typing at the console.
 
 use crate::field::Field;
-use crate::output::{Asks, Line};
 use ratatui::crossterm::event::{KeyCode, KeyEvent, KeyModifiers};
-use ums::{Record, Records};
+use ums::{Choice, Kind, Question};
+use unicode_width::UnicodeWidthStr;
+
+/// The room for a row of buttons in the smallest window.
+const BUTTONS_WIDTH: usize = 40;
 
 /// One thing to pick.
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -26,6 +29,11 @@ impl Item {
             key,
         }
     }
+
+    /// The columns of a button: two blanks on each side, and one between.
+    fn button_width(&self) -> usize {
+        self.label.width() + 5
+    }
 }
 
 #[derive(Debug)]
@@ -42,20 +50,6 @@ pub struct Suggestion {
     pub id: String,
     pub label: String,
     pub answer: String,
-    /// Offered only once something is typed: the page lists what the program
-    /// will take, and this is not on it.
-    pub hidden: bool,
-}
-
-impl Suggestion {
-    fn new(id: &str, label: &str) -> Self {
-        Self {
-            id: id.to_string(),
-            label: label.to_string(),
-            answer: id.to_string(),
-            hidden: false,
-        }
-    }
 }
 
 #[derive(Debug)]
@@ -64,6 +58,10 @@ pub struct Entry {
     pub suggestions: Vec<Suggestion>,
     /// The highlighted one of [`Entry::matches`].
     pub at: usize,
+    /// What to say in the empty field.
+    pub hint: &'static str,
+    /// Whether the program takes nothing but a suggestion.
+    strict: bool,
 }
 
 #[derive(Debug)]
@@ -82,38 +80,56 @@ pub struct Reply {
     pub line: String,
 }
 
-/// What the control can look at besides the question.
-pub struct Context<'a> {
-    pub records: Option<&'a Records>,
-    /// What is on the page.
-    pub page: &'a [Line],
-    /// The title of the last menu, and what was picked there.
-    pub menu: &'a str,
-    pub action: &'a str,
-}
-
 impl Control {
-    /// `Asks::Again` is not for here: it keeps the control there is.
-    pub fn new(asks: &Asks, context: &Context) -> Self {
-        match asks {
-            Asks::Menu { title, options } => Self::menu(title, options),
-            Asks::Options { options, .. } => Self::options(options),
-            Asks::Line { question } => Self::question(question, context),
-            Asks::Continue | Asks::Again => Self::Buttons(pick(&[("Continue", "", 'c')], Some(0))),
+    /// `is_top` is whether this is the program's first menu. Leaving another
+    /// one goes back to the one before.
+    pub fn new(question: &Question, is_top: bool) -> Self {
+        let choices = &question.choices;
+        match &question.kind {
+            Kind::Menu { options, .. } => Self::menu(options, is_top),
+            Kind::Enter => Self::Buttons(pick(&[("Continue", "")], Some(0))),
+            Kind::YesNo { yes, removes } => {
+                let mut pick = pick(&[("Yes", yes), ("No", "")], Some(1));
+                // Starts on No where Yes would take something away.
+                pick.at = usize::from(*removes);
+                Self::Buttons(pick)
+            }
+            Kind::Retry => Self::Buttons(pick(&[("Try again", "R"), ("Give up", "")], Some(1))),
+            Kind::Step => {
+                let mut pick = pick_choices(choices);
+                for item in &mut pick.items {
+                    item.key = item.answer.chars().next();
+                }
+                Self::List(pick)
+            }
+            Kind::Value if choices.is_empty() => Self::entry(question, "", false),
+            Kind::Value => {
+                let mut pick = pick_choices(choices);
+                let is_current = |i: &Item| i.answer.eq_ignore_ascii_case(&question.current);
+                if !question.current.is_empty() {
+                    pick.at = pick.items.iter().position(is_current).unwrap_or(0);
+                }
+                let width: usize = pick.items.iter().map(Item::button_width).sum();
+                if width > BUTTONS_WIDTH {
+                    Self::List(pick)
+                } else {
+                    Self::Buttons(pick)
+                }
+            }
+            Kind::Text => Self::entry(question, "", false),
+            Kind::Number => Self::entry(question, "a number", false),
+            Kind::Id if choices.is_empty() => Self::entry(question, "there is none", true),
+            Kind::Id => Self::entry(question, "type to search", true),
+            Kind::Ids => Self::entry(question, "", false).with_all(),
         }
     }
 
-    fn menu(title: &str, options: &[String]) -> Self {
+    fn menu(options: &[String], is_top: bool) -> Self {
         let last = options.len().saturating_sub(1);
         let mut items = Vec::new();
         for (i, option) in options.iter().enumerate() {
             let number = (i + 1).to_string();
-            let is_exit = i == last && option == "Exit";
-            let label = if is_exit && title != TOP_MENU {
-                "Back"
-            } else {
-                option
-            };
+            let label = if i == last && !is_top { "Back" } else { option };
             let key = number.chars().next().filter(|_| number.len() == 1);
             items.push(Item::new(label, &number, key));
         }
@@ -124,96 +140,35 @@ impl Control {
         })
     }
 
-    fn options(options: &[(String, String)]) -> Self {
-        let mut items = Vec::new();
-        let mut back = None;
-        for (key, label) in options {
-            if key == "Else" {
-                back = Some(items.len());
-                items.push(Item::new("Back", "", None));
-            } else {
-                items.push(Item::new(label, key, key.chars().next()));
-            }
-        }
-        Self::List(Pick { items, at: 0, back })
+    fn entry(question: &Question, hint: &'static str, strict: bool) -> Self {
+        let suggestion = |choice: &Choice| Suggestion {
+            id: choice.answer.clone(),
+            label: choice.label.clone(),
+            answer: choice.answer.clone(),
+        };
+        Self::Entry(Entry {
+            field: Field::new(&question.current),
+            suggestions: question.choices.iter().map(suggestion).collect(),
+            at: 0,
+            hint,
+            strict,
+        })
     }
 
-    fn question(question: &str, context: &Context) -> Self {
-        let q = question.to_lowercase();
-        let current = current_value(question, context.page);
-        if q.contains("(y/else)") {
-            return Self::Buttons(yes_no(&q, "Y", "N"));
-        }
-        if q.contains("(yes/no)") {
-            return Self::Buttons(yes_no(&q, "yes", "no"));
-        }
-        if q.contains("'r' to retry") {
-            return Self::Buttons(pick(
-                &[("Try again", "R", 't'), ("Give up", "Q", 'g')],
-                Some(1),
-            ));
-        }
-        if q.contains("gender") {
-            return Self::Buttons(pick(&[("Male", "M", 'm'), ("Female", "F", 'f')], None));
-        }
-        if q.contains("tutor type") {
-            return Self::Buttons(pick(
-                &[
-                    ("Lecture", "Lecture", 'l'),
-                    ("Tutorial", "Tutorial", 't'),
-                    ("Practical", "Practical", 'p'),
-                ],
-                None,
-            ));
-        }
-        if q.contains("course type") {
-            let mut types = pick(
-                &[
-                    ("Main", "Main", 'm'),
-                    ("Elective", "Elective", 'e'),
-                    ("Repeat", "Repeat", 'r'),
-                ],
-                None,
-            );
-            if let Some(i) = types
-                .items
-                .iter()
-                .position(|i| i.label.eq_ignore_ascii_case(&current))
-            {
-                types.at = i;
-            }
-            return Self::Buttons(types);
-        }
-        if q.contains("payment status") {
-            return Self::Buttons(pick(
-                &[
-                    ("Paid", "1", 'p'),
-                    ("Unpaid", "2", 'u'),
-                    ("Either", "", 'e'),
-                ],
-                Some(2),
-            ));
-        }
-        if q.contains("education background") {
-            let levels = context.records.map(Records::education_levels);
-            let items: Vec<Item> = levels
-                .unwrap_or_default()
-                .iter()
-                .map(|level| Item::new(level, level, None))
-                .collect();
-            if !items.is_empty() {
-                return Self::Buttons(Pick {
-                    items,
-                    at: 0,
-                    back: None,
-                });
+    /// Offers all suggestions together, before each of them.
+    fn with_all(mut self) -> Self {
+        if let Self::Entry(Entry { suggestions, .. }) = &mut self {
+            let ids: Vec<&str> = suggestions.iter().map(|s| s.id.as_str()).collect();
+            let all = Suggestion {
+                id: "all".to_string(),
+                label: "All of these".to_string(),
+                answer: ids.join(","),
+            };
+            if !suggestions.is_empty() {
+                suggestions.insert(0, all);
             }
         }
-        Self::Entry(Entry {
-            field: Field::new(&current),
-            suggestions: suggestions(&q, context),
-            at: 0,
-        })
+        self
     }
 
     /// What `key` does. `None` means that it gave no answer.
@@ -234,161 +189,29 @@ impl Control {
     }
 }
 
-pub const TOP_MENU: &str = "University Management System";
-
-fn pick(items: &[(&str, &str, char)], back: Option<usize>) -> Pick {
+/// Items that are picked by the first letter of their labels.
+fn pick(items: &[(&str, &str)], back: Option<usize>) -> Pick {
+    let mut found: Vec<Item> = Vec::new();
+    for (label, answer) in items {
+        let key = label.chars().next().map(|c| c.to_ascii_lowercase());
+        let is_free = found.iter().all(|item| item.key != key);
+        found.push(Item::new(label, answer, key.filter(|_| is_free)));
+    }
     Pick {
-        items: items
-            .iter()
-            .map(|(label, answer, key)| Item::new(label, answer, Some(*key)))
-            .collect(),
+        items: found,
         at: 0,
         back,
     }
 }
 
-/// Starts on No where Yes would take something away.
-fn yes_no(question: &str, yes: &str, no: &str) -> Pick {
-    let mut pick = pick(&[("Yes", yes, 'y'), ("No", no, 'n')], Some(1));
-    if question.contains("remov") {
-        pick.at = 1;
-    }
-    pick
-}
-
-/// The value a question offers to change: `(current: X)`, or the
-/// `Original Name: X` above it.
-fn current_value(question: &str, page: &[Line]) -> String {
-    let lower = question.to_ascii_lowercase();
-    if let Some(at) = lower.find("current: ") {
-        let value = &question[at + "current: ".len()..];
-        let value = value.trim_end_matches([':', ' ']);
-        return value.strip_suffix(')').unwrap_or(value).to_string();
-    }
-    let label = if lower.contains("new name for student") {
-        "Original Name: "
-    } else if lower.contains("new email for student") {
-        "Original Email: "
-    } else {
-        return String::new();
-    };
-    page.iter()
-        .find_map(|line| match line {
-            Line::Text(t) => t.strip_prefix(label).map(str::to_string),
-            _ => None,
-        })
-        .unwrap_or_default()
-}
-
-/// What to offer for a question, given in lower case. The program decides
-/// what is right; this only saves typing.
-fn suggestions(q: &str, context: &Context) -> Vec<Suggestion> {
-    let mut found = Vec::new();
-    if q.contains("0 to finish") {
-        found.push(Suggestion::new("0", "Finish"));
-    }
-    if q.contains("'done' to finish") || q.contains("material to add") {
-        found.push(Suggestion::new("done", "Finish"));
-    }
-    if q.contains("or 0/-") {
-        let label = if q.contains("minimum") {
-            "No minimum"
-        } else {
-            "No maximum"
-        };
-        found.push(Suggestion::new("0", label));
-    }
-    if q.contains("number of the material") {
-        found.extend(numbered(context.page));
-    } else if let Some(records) = context.records {
-        let mut records: Vec<Suggestion> = known(q, context, records)
-            .iter()
-            .map(|r| Suggestion::new(&r.id, &r.label))
-            .collect();
-        if q.contains("separated by commas") && !records.is_empty() {
-            let all: Vec<&str> = records.iter().map(|r| r.id.as_str()).collect();
-            let answer = all.join(",");
-            found.push(Suggestion {
-                id: "all".to_string(),
-                label: "Every course".to_string(),
-                answer,
-                hidden: false,
-            });
-        }
-        let listed: Vec<bool> = records
-            .iter()
-            .map(|r| on_page(&r.id, context.page))
-            .collect();
-        if listed.contains(&true) {
-            for (record, listed) in records.iter_mut().zip(listed) {
-                record.hidden = !listed;
-            }
-        }
-        found.extend(records);
-    }
-    if q.contains("0 to remove all") {
-        found.push(Suggestion::new("0", "Remove all of them"));
-    }
-    if q.contains("'cancel' to exit") {
-        found.push(Suggestion::new("cancel", "Remove nothing"));
-    }
-    found
-}
-
-/// The records whose ID a question wants. None if it wants a new one.
-fn known(q: &str, context: &Context, records: &Records) -> Vec<Record> {
-    let wants = |names: &[&str]| names.iter().any(|name| q.contains(name));
-    if wants(&["format:", "enter new "]) {
-        Vec::new()
-    } else if wants(&["student id"]) {
-        if context.menu.ends_with("Blacklist") && context.action.starts_with("Remove") {
-            records.blacklisted()
-        } else {
-            records.students()
-        }
-    } else if wants(&["programme id", "program id", "programme code"]) {
-        records.programmes()
-    } else if wants(&["course code", "course id"]) {
-        records.courses()
-    } else if wants(&["group id", "group no"]) {
-        records.groups()
-    } else if wants(&["tutor id"]) {
-        records.tutors()
-    } else if wants(&["tutor name"]) {
-        let tutors = records.tutors().into_iter();
-        tutors
-            .map(|t| Record {
-                id: t.label,
-                label: t.id,
-            })
-            .collect()
-    } else {
-        Vec::new()
-    }
-}
-
-/// The `1. Something` lines of the page.
-pub fn numbered(page: &[Line]) -> Vec<Suggestion> {
-    let mut found = Vec::new();
-    for line in page {
-        let Line::Text(text) = line else { continue };
-        let Some((number, label)) = text.split_once(". ") else {
-            continue;
-        };
-        if number.parse::<u32>().is_ok() && !label.starts_with(' ') {
-            found.push(Suggestion::new(number, label));
-        }
-    }
-    found
-}
-
-fn on_page(id: &str, page: &[Line]) -> bool {
-    page.iter().any(|line| match line {
-        Line::Text(t) => t
-            .split(|c: char| !c.is_alphanumeric())
-            .any(|word| word == id),
-        _ => false,
-    })
+/// One item for each choice. Esc picks the one with the empty answer.
+fn pick_choices(choices: &[Choice]) -> Pick {
+    let items: Vec<(&str, &str)> = choices
+        .iter()
+        .map(|c| (c.label.as_str(), c.answer.as_str()))
+        .collect();
+    let back = items.iter().position(|(_, answer)| answer.is_empty());
+    pick(&items, back)
 }
 
 impl Pick {
@@ -430,7 +253,7 @@ impl Entry {
     pub fn matches(&self) -> Vec<&Suggestion> {
         let typed = self.field.text().trim().to_lowercase();
         if typed.is_empty() {
-            return self.suggestions.iter().filter(|s| !s.hidden).collect();
+            return self.suggestions.iter().collect();
         }
         let mut found = Vec::new();
         for s in &self.suggestions {
@@ -444,10 +267,15 @@ impl Entry {
             } else {
                 continue;
             };
-            found.push(((rank, s.hidden), s));
+            found.push((rank, s));
         }
         found.sort_by_key(|(rank, _)| *rank);
         found.into_iter().map(|(_, s)| s).collect()
+    }
+
+    /// Whether the program is sure to refuse what is typed.
+    pub fn fits_nothing(&self) -> bool {
+        self.strict && !self.field.is_empty() && self.matches().is_empty()
     }
 
     pub fn paste(&mut self, text: &str) {
@@ -526,72 +354,97 @@ mod tests {
         control.key(KeyEvent::new(code, KeyModifiers::NONE))
     }
 
-    fn ask(question: &str, page: &[Line]) -> Control {
-        let asks = Asks::Line {
-            question: question.to_string(),
-        };
-        let context = Context {
-            records: None,
-            page,
-            menu: "",
-            action: "",
-        };
-        Control::new(&asks, &context)
-    }
-
     fn line(control: &mut Control, code: KeyCode) -> String {
         press(control, code).map_or("nothing".to_string(), |r| r.line)
     }
 
+    fn question(kind: Kind) -> Question {
+        Question::new("", "", kind)
+    }
+
     #[test]
     fn a_menu_takes_arrows_numbers_and_esc() {
-        let options = ["One", "Two", "Exit"].map(String::from);
-        let mut menu = Control::menu("Sub", &options);
+        let question = question(Kind::Menu {
+            title: "Sub".to_string(),
+            options: ["One", "Two", "Exit"].map(String::from).to_vec(),
+        });
+        let mut menu = Control::new(&question, false);
         assert_eq!(press(&mut menu, KeyCode::Down), None);
         assert_eq!(line(&mut menu, KeyCode::Enter), "2");
         assert_eq!(line(&mut menu, KeyCode::Char('1')), "1");
         assert_eq!(line(&mut menu, KeyCode::Char('4')), "nothing");
         assert_eq!(line(&mut menu, KeyCode::Up), "nothing");
         assert_eq!(line(&mut menu, KeyCode::Enter), "3");
-        let back = press(&mut menu, KeyCode::Esc);
-        assert_eq!(
-            back.map(|r| (r.shown, r.line)),
-            Some(("Back".into(), "3".into()))
-        );
+        for (is_top, label) in [(false, "Back"), (true, "Exit")] {
+            let mut menu = Control::new(&question, is_top);
+            let left = press(&mut menu, KeyCode::Esc).map(|r| (r.shown, r.line));
+            assert_eq!(left, Some((label.to_string(), "3".to_string())));
+        }
     }
 
     #[test]
     fn yes_and_no() {
-        let mut c = ask("Approve registrant? (Y/Else):", &[]);
-        assert_eq!(line(&mut c, KeyCode::Enter), "Y");
-        assert_eq!(line(&mut c, KeyCode::Char('n')), "N");
-        assert_eq!(line(&mut c, KeyCode::Esc), "N");
-        let mut c = ask(
-            "Are you sure you want to remove this programme? (Yes/No)",
-            &[],
-        );
-        assert_eq!(line(&mut c, KeyCode::Enter), "no");
+        let sure = |removes| {
+            let yes = "yes".to_string();
+            Control::new(&question(Kind::YesNo { yes, removes }), false)
+        };
+        let mut c = sure(false);
+        assert_eq!(line(&mut c, KeyCode::Enter), "yes");
+        assert_eq!(line(&mut c, KeyCode::Char('n')), "");
+        assert_eq!(line(&mut c, KeyCode::Esc), "");
+        let mut c = sure(true);
+        assert_eq!(line(&mut c, KeyCode::Enter), "");
         assert_eq!(line(&mut c, KeyCode::Char('Y')), "yes");
+        let mut c = Control::new(&question(Kind::Retry), false);
+        assert_eq!(line(&mut c, KeyCode::Char('g')), "");
+        assert_eq!(line(&mut c, KeyCode::Char('t')), "R");
     }
 
     #[test]
     fn a_current_value_is_filled_in() {
-        let mut c = ask("Enter new course name (current: MATHS (I)):", &[]);
+        let mut c = Control::new(&question(Kind::Text).current("MATHS (I)"), false);
         assert_eq!(line(&mut c, KeyCode::Enter), "MATHS (I)");
-        let mut c = ask("Enter new Programme ID (Format: XXX, Current: RDS):", &[]);
-        assert_eq!(line(&mut c, KeyCode::Enter), "RDS");
-        let mut c = ask("Enter new course type (current: ELECTIVE):", &[]);
+        let types = question(Kind::Value)
+            .or("Main", "Main")
+            .or("Elective", "Elective")
+            .current("ELECTIVE");
+        let mut c = Control::new(&types, false);
         assert_eq!(line(&mut c, KeyCode::Enter), "Elective");
-        let page = [Line::Text("Original Email: a@b.com".to_string())];
-        let mut c = ask("Enter new email for student:", &page);
-        assert_eq!(line(&mut c, KeyCode::Enter), "a@b.com");
+        assert_eq!(line(&mut c, KeyCode::Char('m')), "Main");
+    }
+
+    #[test]
+    fn values_are_buttons_while_there_is_room() {
+        let mut levels = question(Kind::Value);
+        assert!(matches!(Control::new(&levels, false), Control::Entry(_)));
+        for level in ["DEGREE", "DOCTORATE", "MASTER"] {
+            levels = levels.or(level, level);
+            assert!(matches!(Control::new(&levels, false), Control::Buttons(_)));
+        }
+        let Control::List(pick) = Control::new(&levels.or("DIPLOMA", "DIPLOMA"), false) else {
+            panic!("no list");
+        };
+        // Only the first D has a key.
+        let keys: Vec<Option<char>> = pick.items.iter().map(|i| i.key).collect();
+        assert_eq!(keys, [Some('d'), None, Some('m'), None]);
+    }
+
+    #[test]
+    fn a_step_goes_by_its_numbers() {
+        let step = question(Kind::Step).or("1", "All").or("", "Back");
+        let mut c = Control::new(&step, false);
+        assert_eq!(line(&mut c, KeyCode::Char('a')), "nothing");
+        assert_eq!(line(&mut c, KeyCode::Char('1')), "1");
+        assert_eq!(line(&mut c, KeyCode::Esc), "");
     }
 
     #[test]
     fn suggestions_give_way_to_what_is_typed() {
-        let page = ["1. Lecture Notes", "2. Lecture Slides", "1.   A table"];
-        let page = page.map(|t| Line::Text(t.to_string()));
-        let mut c = ask("Enter the number of the material to add:", &page);
+        let materials = question(Kind::Id)
+            .or("done", "Finish")
+            .or("1", "Lecture Notes")
+            .or("2", "Lecture Slides");
+        let mut c = Control::new(&materials, false);
         assert_eq!(line(&mut c, KeyCode::Enter), "done");
         press(&mut c, KeyCode::Down);
         press(&mut c, KeyCode::Down);
@@ -600,26 +453,24 @@ mod tests {
         press(&mut c, KeyCode::Char('o'));
         assert_eq!(line(&mut c, KeyCode::Enter), "1");
         press(&mut c, KeyCode::Char('9'));
+        assert!(matches!(&c, Control::Entry(e) if e.fits_nothing()));
         assert_eq!(line(&mut c, KeyCode::Enter), "no9");
         press(&mut c, KeyCode::Esc);
         assert_eq!(line(&mut c, KeyCode::Enter), "done");
     }
 
     #[test]
-    fn what_the_page_does_not_list_waits_to_be_typed() {
-        let suggest = |id: &str, hidden| Suggestion {
-            hidden,
-            ..Suggestion::new(id, "a course")
-        };
-        let mut c = Control::Entry(Entry {
-            field: Field::default(),
-            suggestions: vec![suggest("AB1", true), suggest("AB2", false)],
-            at: 0,
-        });
-        assert_eq!(line(&mut c, KeyCode::Enter), "AB2");
-        press(&mut c, KeyCode::Char('a'));
-        assert_eq!(line(&mut c, KeyCode::Enter), "AB2");
+    fn several_can_be_given_at_once() {
+        let mut none = Control::new(&question(Kind::Ids), false);
+        assert_eq!(line(&mut none, KeyCode::Enter), "");
+        let codes = question(Kind::Ids).or("AB1", "one").or("AB2", "two");
+        let mut c = Control::new(&codes, false);
+        assert_eq!(line(&mut c, KeyCode::Enter), "AB1,AB2");
         press(&mut c, KeyCode::Down);
         assert_eq!(line(&mut c, KeyCode::Enter), "AB1");
+        for key in "AB2,AB1".chars() {
+            press(&mut c, KeyCode::Char(key));
+        }
+        assert_eq!(line(&mut c, KeyCode::Enter), "AB2,AB1");
     }
 }

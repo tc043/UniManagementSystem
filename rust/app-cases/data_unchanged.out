@@ -1,0 +1,114 @@
+[34mMessage: Loaded the data in ums-data.txt.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | About Student ::
+
+ 1. Show Student List                              2. Amend Student Details
+ 3. Exit                                          
+
+Enter your option: *Sorted by registered date*
+[1]All
+[2]Recent Ten(10)
+[3]Oldest Ten(10)
+[4]Fail Registration Fee Payment
+[5]Fail Tuition Fee Payment
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+All Students:
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| BOB                  | S000002    | RDS        | 2026-12-01           |
+=========================================================================
+*Sorted by registered date*
+[1]All
+[2]Recent Ten(10)
+[3]Oldest Ten(10)
+[4]Fail Registration Fee Payment
+[5]Fail Tuition Fee Payment
+[Else]Exit
+Enter your selection: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | About Student ::
+
+ 1. Show Student List                              2. Amend Student Details
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m

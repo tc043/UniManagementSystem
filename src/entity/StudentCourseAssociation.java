@@ -1,10 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package entity;
 
 import java.time.LocalDate;
+import utility.Dates;
 
 public class StudentCourseAssociation implements Comparable<StudentCourseAssociation> {
 
@@ -13,22 +10,24 @@ public class StudentCourseAssociation implements Comparable<StudentCourseAssocia
     private String courseType;
     private double price;
     private final LocalDate registerDate;
-    private LocalDate removedDate = null;
+    private LocalDate removedDate;
 
     public StudentCourseAssociation(String studentId, String courseCode, String courseType, double price) {
+        this(studentId, courseCode, courseType, price, Dates.today(), null);
+    }
+
+    /** An enrolment read back from the data file, with its dates as they were. */
+    public StudentCourseAssociation(String studentId, String courseCode, String courseType, double price, LocalDate registerDate, LocalDate removedDate) {
         this.studentId = studentId;
         this.courseCode = courseCode;
         this.courseType = courseType;
         this.price = price;
-        this.registerDate = LocalDate.now();
+        this.registerDate = registerDate;
+        this.removedDate = removedDate;
     }
 
     public String getStudentId() {
         return studentId;
-    }
-
-    public void setStudentId(String studentId) {
-        this.studentId = studentId;
     }
 
     public String getCourseCode() {
@@ -43,16 +42,8 @@ public class StudentCourseAssociation implements Comparable<StudentCourseAssocia
         return courseType;
     }
 
-    public void setCourseType(String courseType) {
-        this.courseType = courseType;
-    }
-
     public double getPrice() {
         return price;
-    }
-
-    public void setPrice(double price) {
-        this.price = price;
     }
 
     public LocalDate getRegisterDate() {

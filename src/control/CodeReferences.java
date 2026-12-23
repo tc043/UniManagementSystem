@@ -2,16 +2,18 @@ package control;
 
 import adt.DoublyLinkedList;
 import adt.LinkedQueue;
+import entity.Programme;
 import entity.Registrant;
 import entity.Student;
 import entity.StudentCourseAssociation;
 import entity.TutorCourseAssociation;
 import entity.TutorialGroup;
 import entity.TutorialGrpCourseAssociation;
+import entity.University;
 
 /**
- * Everything outside the faculties that stores a programme ID or a course code.
- * When one is renamed, the records here must follow.
+ * Everything outside the faculties that stores a programme ID or a course code,
+ * or that depends on a programme. The records here must follow a change to one.
  */
 public class CodeReferences {
 
@@ -24,33 +26,24 @@ public class CodeReferences {
     private final DoublyLinkedList<StudentCourseAssociation> studentCourseList;
     private final DoublyLinkedList<TutorCourseAssociation> tutorCourseList;
     private final DoublyLinkedList<TutorialGrpCourseAssociation> tutorialGrpCourseList;
+    private final DoublyLinkedList<Student> waitingListHistory;
 
-    public CodeReferences(LinkedQueue<Registrant> registrantQueue,
-            DoublyLinkedList<Registrant> rejectedList,
-            DoublyLinkedList<Student> studentList,
-            DoublyLinkedList<Student> blackList,
-            DoublyLinkedList<Student> removedList,
-            DoublyLinkedList<TutorialGroup> tutorialGroupList,
-            DoublyLinkedList<StudentCourseAssociation> studentCourseList,
-            DoublyLinkedList<TutorCourseAssociation> tutorCourseList,
-            DoublyLinkedList<TutorialGrpCourseAssociation> tutorialGrpCourseList) {
-        this.registrantQueue = registrantQueue;
-        this.rejectedList = rejectedList;
-        this.studentList = studentList;
-        this.blackList = blackList;
-        this.removedList = removedList;
-        this.tutorialGroupList = tutorialGroupList;
-        this.studentCourseList = studentCourseList;
-        this.tutorCourseList = tutorCourseList;
-        this.tutorialGrpCourseList = tutorialGrpCourseList;
+    public CodeReferences(University university) {
+        this.registrantQueue = university.getRegistrantQueue();
+        this.rejectedList = university.getRejectedList();
+        this.studentList = university.getStudentList();
+        this.blackList = university.getBlackList();
+        this.removedList = university.getRemovedList();
+        this.tutorialGroupList = university.getTutorialGroupList();
+        this.studentCourseList = university.getStudentCourseList();
+        this.tutorCourseList = university.getTutorCourseList();
+        this.tutorialGrpCourseList = university.getTutorialGrpCourseList();
+        this.waitingListHistory = university.getWaitingListHistory();
     }
 
     public void renameProgramme(String oldId, String newId) {
-        // The queue has no iterator: take each registrant out and put it back.
-        for (int i = registrantQueue.size(); i > 0; i--) {
-            Registrant registrant = registrantQueue.dequeue();
+        for (Registrant registrant : registrantQueue) {
             renameProgramme(registrant, oldId, newId);
-            registrantQueue.enqueue(registrant);
         }
         for (Registrant registrant : rejectedList) {
             renameProgramme(registrant, oldId, newId);
@@ -74,6 +67,14 @@ public class CodeReferences {
     private static void renameProgramme(Registrant registrant, String oldId, String newId) {
         if (registrant.getChosenProgramme().equals(oldId)) {
             registrant.setChosenProgram(newId);
+        }
+    }
+
+    /** Before a programme is removed: the students in its queue can be queued again. */
+    public void clearQueue(Programme programme) {
+        while (!programme.getWaitingListQueue().isEmpty()) {
+            waitingListHistory.remove(
+                    waitingListHistory.positionOf(programme.getWaitingListQueue().dequeue()));
         }
     }
 

@@ -1,17 +1,15 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package control;
 
 import adt.DoublyLinkedList;
 import boundary.StudentCoursesManagementUI;
 import entity.Course;
+import entity.Faculty;
 import entity.Filter;
 import entity.ProgrammeCourseAssociation;
 import entity.Student;
 import entity.StudentCourseAssociation;
 import java.time.LocalDate;
+import utility.Dates;
 import utility.UI;
 
 public class StudentCoursesManagement {
@@ -21,18 +19,18 @@ public class StudentCoursesManagement {
     private final DoublyLinkedList<Course> courseList;
     private final DoublyLinkedList<StudentCourseAssociation> studentCourseList;
     private final DoublyLinkedList<StudentCourseAssociation> studentCourseHistory;
-    private final DoublyLinkedList<ProgrammeCourseAssociation> programmeCourseList;
+    private final DoublyLinkedList<Faculty> facultyList;
 
     public StudentCoursesManagement(DoublyLinkedList<Student> studentList,
             DoublyLinkedList<Course> courseList,
             DoublyLinkedList<StudentCourseAssociation> studentCourseList,
             DoublyLinkedList<StudentCourseAssociation> studentCourseHistory,
-            DoublyLinkedList<ProgrammeCourseAssociation> programmeCourseList) {
+            DoublyLinkedList<Faculty> facultyList) {
         this.studentList = studentList;
         this.courseList = courseList;
         this.studentCourseList = studentCourseList;
         this.studentCourseHistory = studentCourseHistory;
-        this.programmeCourseList = programmeCourseList;
+        this.facultyList = facultyList;
     }
 
     public void run() {
@@ -61,14 +59,18 @@ public class StudentCoursesManagement {
         UI.nextSlide();
         if (selectedStudent != null) {
             if (selectedStudent.getTuitionFee() == 0) {
-                DoublyLinkedList<String> couseApplied = selectCourse(selectedStudent);
-                if (couseApplied != null) {
-                    for (String s : couseApplied) {
-                        String[] parts = s.split("\\ ");
-                        studentCourseList.add(
-                                new StudentCourseAssociation(
-                                        selectedStudent.getStudentId(), parts[0],
-                                        parts[1], getCurrentPrice(parts[0])));
+                DoublyLinkedList<Course> courses = getProgrammeCourses(selectedStudent.getChosenProgramme());
+                DoublyLinkedList<String> coursesApplied = selectCourse(selectedStudent, courses);
+                if (coursesApplied != null) {
+                    for (String s : coursesApplied) {
+                        for (Course c : courses) {
+                            if (s.equals(withType(c))) {
+                                studentCourseList.add(
+                                        new StudentCourseAssociation(
+                                                selectedStudent.getStudentId(), c.getCourseCode(),
+                                                typeOf(c), c.getPrice()));
+                            }
+                        }
                     }
                 } else {
                     UI.message("Student course registration cancelled.");
@@ -81,35 +83,50 @@ public class StudentCoursesManagement {
         }
     }
 
-    private double getCurrentPrice(String courseCode) {
-        double currentPrice = 0;
-        for (Course c : courseList) {
-            if (c.getCourseCode().equals(courseCode)) {
-                currentPrice = c.getPrice();
+    /**
+     * The courses of a programme, from the programme's own faculty: both
+     * faculties can use the same code. Each code is there once.
+     */
+    private DoublyLinkedList<Course> getProgrammeCourses(String programmeId) {
+        DoublyLinkedList<Course> courses = new DoublyLinkedList<>();
+        DoublyLinkedList<String> codes = new DoublyLinkedList<>();
+        for (Faculty faculty : facultyList) {
+            for (ProgrammeCourseAssociation e : faculty.getProgrammeCourseList()) {
+                if (e.getProgrammeId().equals(programmeId)) {
+                    for (Course c : faculty.getCourseList()) {
+                        if (c.getCourseCode().equals(e.getCourseCode())
+                                && !codes.contains(c.getCourseCode())) {
+                            courses.add(c);
+                            codes.add(c.getCourseCode());
+                        }
+                    }
+                }
             }
         }
-        return currentPrice;
+        return courses;
     }
 
-    private DoublyLinkedList<String> selectCourse(Student student) {
+    private static String typeOf(Course course) {
+        return course.getCourseType().trim().toLowerCase();
+    }
+
+    /** A course as it stands in the list of selected courses. */
+    private static String withType(Course course) {
+        return course.getCourseCode() + " " + typeOf(course);
+    }
+
+    private DoublyLinkedList<String> selectCourse(Student student, DoublyLinkedList<Course> courses) {
         double fee = 0;
         DoublyLinkedList<String> mainCourses = new DoublyLinkedList<>();
         DoublyLinkedList<String> electiveCourses = new DoublyLinkedList<>();
         DoublyLinkedList<String> selectedCourses = new DoublyLinkedList<>();
-        for (ProgrammeCourseAssociation e : programmeCourseList) {
-            if (e.getProgrammeId().equals(student.getChosenProgramme())) {
-                for (Course c : courseList) {
-                    if (c.getCourseCode().equals(e.getCourseCode())) {
-                        if (c.getCourseType().trim().toLowerCase().equals("main")) {
-                            mainCourses.add(e.getCourseCode());
-                            selectedCourses.add(e.getCourseCode() + " main");
-                            fee += c.getPrice();
-                        } else if (c.getCourseType().trim().toLowerCase().equals("elective")) {
-                            electiveCourses.add(e.getCourseCode());
-                        }
-                    }
-
-                }
+        for (Course c : courses) {
+            if (typeOf(c).equals("main")) {
+                mainCourses.add(c.getCourseCode());
+                selectedCourses.add(withType(c));
+                fee += c.getPrice();
+            } else if (typeOf(c).equals("elective")) {
+                electiveCourses.add(c.getCourseCode());
             }
         }
 
@@ -124,20 +141,9 @@ public class StudentCoursesManagement {
             for (int i = 0; i < numCourses; i++) {
                 ui.selectECourses(electiveCourses, selectedCourses);
             }
-            for (ProgrammeCourseAssociation e : programmeCourseList) {
-                for (Course c : courseList) {
-                    if (c.getCourseCode().equals(e.getCourseCode())) {
-                        if (c.getCourseType().trim().toLowerCase().equals("elective") 
-                                && e.getProgrammeId().equals(student.getChosenProgramme())) {
-                            for (String s : selectedCourses) {
-                                String[] parts = s.split("\\ ");
-                                if (e.getCourseCode().trim().toLowerCase().equals(
-                                        parts[0].trim().toLowerCase())) {
-                                    fee += c.getPrice();
-                                }
-                            }
-                        }
-                    }
+            for (Course c : courses) {
+                if (typeOf(c).equals("elective") && selectedCourses.contains(withType(c))) {
+                    fee += c.getPrice();
                 }
             }
         }
@@ -149,7 +155,7 @@ public class StudentCoursesManagement {
         if (ui.showSelectedCourses(student, selectedCourses, fee)) {
             student.setTuitionFee(fee);
             student.setTuitionFeeStatus(false);
-            student.setTuitionFeeDueDate(LocalDate.now().plusWeeks(2));
+            student.setTuitionFeeDueDate(Dates.today().plusWeeks(2));
             return selectedCourses;
         }
         return null;
@@ -213,24 +219,23 @@ public class StudentCoursesManagement {
 
     private void removeCoursesFromStudent(Student student, DoublyLinkedList<String> coursesToRemove) {
         double fee = student.getTuitionFee();
-        LocalDate dueDate = LocalDate.now().plusWeeks(2);
+        LocalDate dueDate = Dates.today().plusWeeks(2);
 
         for (StudentCourseAssociation e : studentCourseList) {
             if (e.getStudentId().equals(student.getStudentId())) {
                 if (coursesToRemove.contains(e.getCourseCode())) {
                     fee -= e.getPrice();
-                    e.setRemovedDate(LocalDate.now());
+                    e.setRemovedDate(Dates.today());
                     studentCourseHistory.add(e);
                 }
             }
         }
 
-        for (int i = 0; i < coursesToRemove.size(); i++) {
-            for (StudentCourseAssociation e : studentCourseList) {
-                if (e.getRemovedDate() != null) {
-                    studentCourseList.remove(studentCourseList.positionOf(e));
-                    break;
-                }
+        // A data file can hold a code twice for one student.
+        for (int i = 0; i < studentCourseList.size(); i++) {
+            if (studentCourseList.get(i).getRemovedDate() != null) {
+                studentCourseList.remove(i);
+                i--;
             }
         }
 

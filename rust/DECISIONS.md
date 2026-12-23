@@ -24,7 +24,7 @@ The Rust `Scanner` reads one line per `read` call (`java::io::read_chunk`), whic
 
 ## D-3. `UMS_TODAY` pins the date
 
-**Decision.** `java::LocalDate::now()` returns the date in the environment variable `UMS_TODAY` (`yyyy-MM-dd`) when it is set, and the local date otherwise. Java cannot be pinned the same way without changing `src/`, so the recorder lets Java read the real clock and stores the date of the run in `NAME.today`; the replay sets `UMS_TODAY` from that file. Re-recording on another day changes `.today` and any dates in `.out` together.
+**Decision.** `java::LocalDate::now()` returns the date in the environment variable `UMS_TODAY` (`yyyy-MM-dd`) when it is set, and the local date otherwise. Since 2026-12-23 the Java does the same (`utility.Dates`), so a case's date is an input, written in `NAME.today`, and recording again on another day changes nothing. Anything that is not a real day in that form is ignored.
 
 **Why.** Due dates (`plusWeeks(2)`), "overdue" checks and registration dates reach the output. Without a pinned date the recordings would go stale the next day.
 
@@ -50,7 +50,7 @@ The Rust `Scanner` reads one line per `read` call (`java::io::read_chunk`), whic
 
 ## D-6. The `adt` lists are ported node for node, on an arena
 
-**Decision.** `DoublyLinkedList` is `java::DList`: nodes in a `Vec`, links as indices, `head` and `tail` stored separately. `ArrayList` is `AList` (a `Vec<Option<T>>`, nulls allowed), and `LinkedQueue` is `Queue` (a `VecDeque`). All three are reference types (`Rc<RefCell<..>>`), so clones share state as Java references do.
+**Decision.** `DoublyLinkedList` is `java::DList`: nodes in a `Vec`, links as indices, `head` and `tail` stored separately. `LinkedQueue` is `Queue` (a `VecDeque`). The Java also had an `ArrayList` of its own, with three uses; it is gone from all three programs. Both are reference types (`Rc<RefCell<..>>`), so clones share state as Java references do.
 
 **Why.** The original `sort()` relinked the nodes but kept the old `head` and `tail`, and what the program then printed depended on the exact pointers. An arena kept that structure without `unsafe` and without reference cycles. The sort is fixed (D-13), so the arena is no longer needed for that, but it works and mirrors the Java method for method.
 
@@ -84,7 +84,7 @@ The Rust `Scanner` reads one line per `read` call (`java::io::read_chunk`), whic
 - `Double.parseDouble`: Java's decimal syntax, including `NaN`, `Infinity`, the `fFdD` suffixes and hex floats (`0x1.8p1`, the binary exponent is required). Hex floats are rounded half-even, including subnormals, with overflow to infinity.
 - `String.length`, `%-Ns` padding and `substring` count UTF-16 units. A surrogate pair that `substring` cuts in half prints as `?`. Checked by a unit test and the case `srms_emoji_email`, not by the table.
 - Which code points are digits (`\p{javaDigit}`), for all 1,114,112 code points.
-- `toUpperCase`/`toLowerCase`: Java 21 uses Unicode 15 and Rust uses a newer version. 138 code points differ; `text.rs` keeps them in a generated exception table and uses Rust's mapping for the rest, so context rules such as the final sigma still apply.
+- `toUpperCase`/`toLowerCase`: Java 21 uses Unicode 15 and Rust a newer version, which grows with each Rust release. `text.rs` lists the code points that Java maps differently, and the ranges of letters that Java gives no other case. It uses Rust's mapping for the rest, so context rules such as the final sigma still apply. The oracle passes with Rust 1.87, 1.97 and 1.100.
 - `equalsIgnoreCase`: same UTF-16 length, and each pair of code points is equal, or equal after simple upper-casing, or equal after simple lower-casing of the upper-cased forms. So `ſ` equals `s`, the Kelvin sign equals `k`, and `İ` equals `i`.
 
 **Why.** Each of these reaches the output (prices, CGPAs, IDs, menu choices) or decides which branch runs. The cases in `app-cases/` only cover the inputs someone thought to type; the oracle covers the edges. It found 13 `Double.toString` mismatches, missing hex float support and 138 case mapping differences that no recording had hit.
@@ -115,16 +115,18 @@ These differences are known, judged unlikely to matter, and not covered by a cas
 - **Non-UTF-8 consoles.** Rust always writes UTF-8. Java writes in the console's charset.
 - **Time zone.** `LocalDate.now()` uses the local time zone through chrono, as Java uses the JVM default zone. They agree unless the two are configured differently.
 - **Stack traces.** Only the first line of a crash is reproduced (D-8).
+- **Names of data files.** Without a UTF-8 locale, Java can't open a `UMS_DATA` name with letters outside ASCII. The ports can.
+- **The year 10000.** Java writes a date after 9999-12-31 as `+10000-01-01` and the ports without the `+`, and none of the programs loads a file with one.
 - **Default `toString`.** `entity.Course@0` and the like stand in for Java's identity hash (D-10).
 
 ## D-13. Bugs are fixed in both programs
 
-**Decision.** A bug is fixed in the Java and in the Rust (and, since it exists, in the [Rattle port](../rattle/README.md)) in one change, and the cases are re-recorded from the fixed Java. The Java stays the oracle. This replaces D-5. On 2026-12-22 every known bug was fixed:
+**Decision.** A bug is fixed in the Java and in the Rust (and, since it exists, in the [Rattle port](../rattle/README.md)) in one change, and the cases are re-recorded from the fixed Java. The Java stays the oracle. This replaces D-5. On 2026-12-22 every known bug was fixed. Those found later are in the table too:
 
 | Area | Fixed |
 |---|---|
 | List | `DoublyLinkedList.sort()` lost elements: it kept the old head and tail and split odd sizes wrongly. |
-| SRMS | Blacklisting a student with no tuition due date crashed. Listing the top or bottom ten of a short list crashed. The minimum fee filter did nothing without a maximum, and the "paid" filter let unpaid students through. Repeated codes in a filter repeated the rows. Removing all courses left an unpaid $0 fee. The reports divided by zero. "Appove". |
+| SRMS | Blacklisting a student with no tuition due date crashed. Listing the top or bottom ten of a short list crashed. The minimum fee filter did nothing without a maximum, and the "paid" filter let unpaid students through. Repeated codes in a filter repeated the rows. Removing all courses left an unpaid $0 fee. The reports divided by zero. "Appove". Found on 2026-12-23: with a course code that both faculties use, a student was enrolled twice or charged for both courses, and the electives form could have no way out. A programme's course is now the one of its own faculty. Removing a programme left the students of its queue marked as waiting, so they were never offered again. |
 | PCS | A programme's course links were dropped before the removal was confirmed. A programme could be renamed to an ID in use. Adding a course refused decimal prices; editing one accepted `NaN` and negative values. Material counts never went down, the same material could be added twice, and materials outlived or lost their course. Course search did not trim. "Serach". |
 | TGMS | Numbers of 11 or more digits crashed. Capacity could go below the number enrolled, and adding from the queue ignored it. A student could change to the group they were in. A removed student stayed representative and could never queue again, and seeded members could be queued into a second group. Cancelling used up group IDs and said "Programme not found." Up to 2 billion groups could be added at once; the limit is 100. |
 | TAS | A tutor age that was not a number crashed. "Total Courses" counted assignments. A missing tutor printed as "null". Several prompts did not trim, and two messages named the wrong thing. |
@@ -136,7 +138,7 @@ These differences are known, judged unlikely to matter, and not covered by a cas
 
 ## D-14. One reader for all input, one line per prompt
 
-**Decision.** `utility.Input` owns the only `Scanner` on `System.in`. Every prompt reads a whole line through it and parses that. When there is no line left, it prints `End of input.` and exits with status 0. The Rust has the same reader in `java::io::next_line`. The recorder pipes the case file in. This replaces D-2 and D-7.
+**Decision.** `utility.Input` owns the only `Scanner` on `System.in`. Every prompt reads a whole line through it and parses that. When there is no line left, it prints `End of input.` and exits with status 0. The Rust has the same reader in `java::io::ask`. The recorder pipes the case file in. This replaces D-2 and D-7.
 
 **Why.** The Java used to open 40 scanners. Each reads ahead into its own buffer, so with piped input the first one swallowed everything and the rest saw end of input, which crashed. Token reads (`nextInt`, `next`) also left the rest of the line for some later prompt, so `1 2` at a menu answered two prompts.
 
@@ -146,9 +148,11 @@ Small changes that follow: a blank line at a menu is an invalid choice instead o
 
 ## D-15. PCS changes reach the other subsystems
 
-**Decision.** The faculties own the programmes and courses. When PCS returns to the top menu, `UniSystem` refills the combined course, programme and link lists in place, since the other subsystems hold those same lists. A rename also goes through `control.CodeReferences`, which updates the ID or code in students, registrants, tutorial groups, enrolments and tutor links.
+**Decision.** The faculties own the programmes and courses. When PCS returns to the top menu, `entity.University` refills the combined course and programme lists in place, since the other subsystems hold those same lists. A rename also goes through `control.CodeReferences`, which updates the ID or code in students, registrants, tutorial groups, enrolments and tutor links.
 
-Removing a programme or course does not touch those records. A student stays in a removed programme and keeps the enrolments and fee, and the course can still be filtered on.
+Removing a programme or course does not touch those records. A student stays in a removed programme and keeps the enrolments and fee, and the course can still be filtered on. Only its queue goes: those students can queue again.
+
+**Known limit.** Both faculties can use one course code, and an enrolment or tutor link holds only the code. So a rename in one faculty also renames the enrolments and tutor links that belong to the other's course.
 
 **Why.** The combined lists were built once at start-up, so a new programme could not be chosen when registering a student. Once the lists are refreshed, a rename that left the old code in other records would orphan them. Deleting people's records because a course was withdrawn would lose history nobody asked to lose.
 
@@ -156,8 +160,28 @@ Removing a programme or course does not touch those records. A student stays in 
 
 ## D-16. The full-screen interface stands in for the console
 
-**Decision.** `rust/tui` is a program of its own over the Rust port. The port hands a `FrontEnd` (`java/io.rs`) the text it would print, and asks it for each line it would read. The front end reads the menus and questions back out of the text and answers with the line someone would type. `Records` lets it look up IDs to offer. The console program, the Java and the Rattle port don't change.
+**Decision.** `rust/tui` is a program of its own over the Rust port. The port tells a `FrontEnd` (`java/io.rs`) what it shows and what it asks. Each question is a `Question` (`ui.rs`): its text, its `Kind`, the choices it takes and the value it replaces. The front end answers with the line someone would type. With no front end, the console prints the text of all that and reads a line. Nothing of this is in the Java, since the console output is the same with and without it.
 
-**Why.** The rules live between the prompts, in the four subsystem files, which are the same text as in the Rattle port. A second set of screens over the entities would copy those rules, and the recordings could not check the copy. This way the recordings check the interface too: played with key presses, they must print the same bytes. The text is safe to read back, because `ui.rs` prints every menu, message and screen break in one form.
+**Why.** The rules live between the prompts, in the four subsystem files, which are the same text as in the Rattle port. A second set of screens over the entities would copy those rules, and the recordings could not check the copy. This way the recordings check the interface too: played with key presses, they must print the same bytes.
 
-**Cost.** The interface can do only what the console can. A form that the console can't leave halfway can't be left here either. A changed prompt may lose its list or buttons and fall back to a text field; the replay test fails if that happens often.
+The first version read the questions back out of the printed text. A changed prompt could lose its list or buttons without anyone noticing. Now a new kind of question does not compile until the interface handles it.
+
+**Cost.** The interface can do only what the console can. A form that the console can't leave halfway can't be left here either. The prompts in the subsystem files say more than their Java originals do.
+
+## D-17. The data is kept in a text file
+
+**Decision.** All three programs load `ums-data.txt` from the working directory, or the file that `UMS_DATA` names, and save to it each time a menu is shown, if something changed. They write the same bytes. A line is a kind and its fields, with tabs between them; `dao.DataWriter` is the description of the format. The file is written next to the old one and then renamed over it. A file that the program would not write itself is refused, with the number of the first line that is wrong, and is never changed.
+
+**Why a file, and this one.** The program is for one person at a console, so a database would add a dependency in three languages and nothing else. Plain text needs no library, can be read and compared, and lets the recordings check the saved data byte for byte.
+
+**Why at menus.** A menu is only shown between operations, so what is saved is never half-done. What was typed since the last menu is lost if the program ends there.
+
+**Other sessions.** Before it saves, the program reads the file again. If it is not as this session left it, someone else changed it: the program leaves it alone and says that the changes are not saved. There is no lock, so two saves in the same instant can still clash.
+
+**Links and permissions.** A link stays a link, a new file gets the permissions of the old one, and a write-protected file is not replaced.
+
+**Why so strict.** After loading, the program makes the text again and compares it with the file. So nothing in a file is dropped without a word, and an ID can't be given out twice.
+
+**No login.** Anyone who can start the program can open the file, so a password would protect nothing.
+
+**Cost.** A file from a changed format needs a new version number in its first line, and code to read the old one. Two sessions can't both save to one file.

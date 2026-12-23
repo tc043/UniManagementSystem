@@ -1,0 +1,463 @@
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter Course Code (Format: XXXX1234): 
+Enter Course Name: 
+Enter Course Type (Main, Elective, Repeat): 
+Enter Price(RM): 
+Enter Credit Hour(s): 
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to save this course? (Yes/No)
+[34mMessage: Course added to list.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Applicable Courses =
+Programme   : RDS
+Student ID  : S000007
+
+Main Courses:
+- BACS1111
+- BACS4444
+Tuition Fee : $1857.00
+
+Elective Courses:
+- BACS2222
+Enter the number of elective courses you want to select: Enter course code: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+[Student Enrollment Summary]
+Programme        : RDS
+Student ID       : S000007
+Total Tuition Fee: $2634.00
+Selected Courses :
+- BACS1111 main
+- BACS4444 main
+- BACS2222 elective
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Enrolled Courses =
+- BACS1111 main
+- BACS4444 main
+- BACS2222 elective
+Enter the course code to remove (0 to remove all): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Removing Courses for Student ID: S000007
+- BACS1111
+Confirm removal? (Y/Else): [34mMessage: Courses removed successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Registered Courses for Student ID: S000007
+- Course Code: BACS4444
+  Course Type: main
+- Course Code: BACS2222
+  Course Type: elective
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+==============================================================================================
+| Student ID | Course Code     | Type       | Price      | Register Date   | Removed Date    |
+==============================================================================================
+| S000007    | BACS1111        | main       | 777.0      | 2026-12-23      | 2026-12-23      |
+==============================================================================================
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Enrolled Courses =
+- BACS4444 main
+- BACS2222 elective
+Enter the course code to remove (0 to remove all): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Removing Courses for Student ID: S000007
+- BACS4444
+Confirm removal? (Y/Else): [34mMessage: Courses removed successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Registered Courses for Student ID: S000007
+- Course Code: BACS2222
+  Course Type: elective
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+==============================================================================================
+| Student ID | Course Code     | Type       | Price      | Register Date   | Removed Date    |
+==============================================================================================
+| S000007    | BACS1111        | main       | 777.0      | 2026-12-23      | 2026-12-23      |
+| S000007    | BACS4444        | main       | 1080.0     | 2026-12-23      | 2026-12-23      |
+==============================================================================================
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Enrolled Courses =
+- BACS2222 elective
+Enter the course code to remove (0 to remove all): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Removing Courses for Student ID: S000007
+- BACS2222
+Confirm removal? (Y/Else): [34mMessage: Courses removed successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: No registered courses found for student ID: S000007[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | About Student ::
+
+ 1. Show Student List                              2. Amend Student Details
+ 3. Exit                                          
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Kong Yu Han           |
+| Email                   : kongyh1@example.com   |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.5                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000007               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+
+*Select edit section*
+[1]Personal Information
+[2]Fee Payment Status
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Student amend cancelled.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | About Student ::
+
+ 1. Show Student List                              2. Amend Student Details
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m[34mMessage: Your changes are saved in ums-data.txt.[0m

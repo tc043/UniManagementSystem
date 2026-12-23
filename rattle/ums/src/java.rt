@@ -5,6 +5,7 @@
 //! console are reproduced here rather than replaced with Rust idioms.
 
 pub mod date;
+pub mod file;
 pub mod io;
 pub mod list;
 pub mod num;
@@ -12,8 +13,8 @@ pub mod text;
 pub mod zone;
 
 pub use date::LocalDate;
-pub use io::{next_line, print, println};
-pub use list::{AList, DList, JObj, Queue};
+pub use io::{print, println};
+pub use list::{DList, JObj, Queue};
 
 /// Ends the program the way an uncaught Java exception ends `main`:
 /// flush stdout, print `Exception in thread "main" <exception>` to stderr,
@@ -21,6 +22,12 @@ pub use list::{AList, DList, JObj, Queue};
 pub fn crash(exception: &str) -> ! {
     io::flush();
     eprintln!("Exception in thread \"main\" {exception}");
+    std::process::exit(1);
+}
+
+/// Ends the program with status 1, after a message on stdout.
+pub fn stop() -> ! {
+    io::flush();
     std::process::exit(1);
 }
 

@@ -1,11 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package control;
 
 import adt.DoublyLinkedList;
 import boundary.StudentRegistrationManagementReportUI;
+import boundary.StudentRegistrationManagementReportUI.Registrations;
+import boundary.StudentRegistrationManagementReportUI.Roster;
 import entity.Course;
 import entity.Registrant;
 import entity.Student;
@@ -111,13 +109,13 @@ public class StudentRegistrationManagementReport {
         double avgAdmissionCGPA = average(totalAdmissionCGPA, studentList.size());
         double avgRejectionCGPA = average(totalRejectionCGPA, rejectedList.size());
 
-        ui.studentRosterReport(numAdmission, numRejection, maleAdmission, maleRejection, 
-                femaleAdmission, femaleRejection, totalPaid, totalUnpaid, totalRegistrationFee, 
-                avgCGPA, avgAdmissionCGPA, avgRejectionCGPA, programCodes, programApplications);
+        ui.studentRosterReport(new Roster(numAdmission, numRejection,
+                maleAdmission, maleRejection, femaleAdmission, femaleRejection,
+                totalPaid, totalUnpaid, totalRegistrationFee,
+                avgCGPA, avgAdmissionCGPA, avgRejectionCGPA, programCodes, programApplications));
     }
 
     private void financialSummaryReport() {
-        // Example data
         int numCourses = courseList.size();
         int numStudents = studentList.size();
         int numRegisteredStudents = 0;
@@ -148,8 +146,9 @@ public class StudentRegistrationManagementReport {
             }
         }
 
-        ui.generateRegistrationReport(numCourses, numStudents, numRegisteredStudents, numUnregisteredStudents, 
-                courseCodes, numRegistrations, coursePrices, paidAmount);
+        ui.generateRegistrationReport(new Registrations(numCourses, numStudents,
+                numRegisteredStudents, numUnregisteredStudents,
+                courseCodes, numRegistrations, coursePrices, paidAmount));
     }
 
     private static double average(double total, int count) {

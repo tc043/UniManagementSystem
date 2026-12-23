@@ -26,7 +26,7 @@ Terms used in the port, its docs and the original program.
 ## The port
 
 - **Oracle**: the Java program, or the table it generates, taken as the definition of correct behaviour. The port is checked against it, never the other way round.
-- **Case**: one recorded session in `app-cases/`: `NAME.in` (the lines typed), `NAME.out` (Java's stdout), `NAME.exit` (exit status, then the first stderr line if it crashed) and `NAME.today` (the date it ran on).
+- **Case**: one recorded session in `app-cases/`: `NAME.in` (the lines typed), `NAME.out` (Java's stdout), `NAME.exit` (exit status, then the first stderr line if it crashed), `NAME.today` (the date it runs on), and the data file before (`NAME.data`) and after (`NAME.saved`), if there is one.
 - **Recording**: making a case by running the Java program on its `.in` with `tools/record.py`.
 - **Replay**: running the Rust binary on a case's `.in` and comparing with the recording (`tests/app_cases.rs`).
 - **Combined lists**: the course, programme and programme-course lists of all faculties together. `UniSystem` refills them after PCS. See DECISIONS D-15.

@@ -1,114 +1,62 @@
-//! What a [`FrontEnd`](crate::FrontEnd) can look up while the program waits
-//! for a line, to offer a choice where the console wants an ID typed. The
-//! lists are the program's own, so what it changes shows here. Java has no
+//! What a [`FrontEnd`](crate::FrontEnd) can tell about the program's records.
+//! The lists are the program's own, so what it changes shows here. Java has no
 //! counterpart, and the console does not use this.
 
-use crate::entity::{Faculty, Student, Tutor, TutorialGroup, R};
-use crate::java::DList;
+use crate::java::file;
+use crate::university::University;
 
-/// One record: the ID the program takes, and words to tell it by.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Record {
-    pub id: String,
-    pub label: String,
+/// What becomes of the user's changes. The program saves them each time it
+/// shows a menu.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Saving {
+    /// There is no data file.
+    Off,
+    Works,
+    /// The last try failed.
+    Fails,
 }
 
-impl Record {
-    fn new(id: &str, label: &str) -> Self {
-        Self {
-            id: id.to_string(),
-            label: label.to_string(),
-        }
-    }
+/// For `io::ask` only. A message can come in the middle of a save, when the
+/// file is in use, and then this would panic. A question can't.
+pub(crate) fn saving() -> Saving {
+    let mut saving = Saving::Off;
+    file::with_open(|file| {
+        saving = if file.has_failed {
+            Saving::Fails
+        } else {
+            Saving::Works
+        };
+    });
+    saving
 }
 
-/// The lists behind the IDs.
 pub struct Records {
-    pub(crate) student_list: DList<R<Student>>,
-    pub(crate) black_list: DList<R<Student>>,
-    pub(crate) faculty_list: DList<R<Faculty>>,
-    pub(crate) tutorial_group_list: DList<R<TutorialGroup>>,
-    pub(crate) tutor_list: DList<R<Tutor>>,
+    university: University,
 }
 
 impl Records {
-    pub fn students(&self) -> Vec<Record> {
-        students(&self.student_list)
+    pub(crate) fn new(university: University) -> Self {
+        Self { university }
     }
 
-    pub fn blacklisted(&self) -> Vec<Record> {
-        students(&self.black_list)
-    }
-
-    /// The programmes of every faculty.
-    pub fn programmes(&self) -> Vec<Record> {
-        let mut found = Vec::new();
-        for faculty in self.faculty_list.iter() {
-            let list = faculty.borrow().programme_list.clone();
-            for p in list.iter() {
-                let p = p.borrow();
-                found.push(Record::new(&p.programme_id, &p.programme_name));
-            }
+    /// How many there are of each.
+    pub fn counts(&self) -> [(&'static str, i32); 6] {
+        let u = &self.university;
+        // The combined lists are behind while the faculty menus are open.
+        let mut programmes = 0;
+        let mut courses = 0;
+        for faculty in u.faculty_list.iter() {
+            let faculty = faculty.borrow();
+            programmes += faculty.programme_list.size();
+            courses += faculty.course_list.size();
         }
-        found
+        [
+            ("Students", u.student_list.size()),
+            ("On the blacklist", u.black_list.size()),
+            ("Programmes", programmes),
+            ("Courses", courses),
+            ("Tutorial groups", u.tutorial_group_list.size()),
+            ("Tutors", u.tutor_list.size()),
+        ]
     }
-
-    /// The courses of every faculty.
-    pub fn courses(&self) -> Vec<Record> {
-        let mut found = Vec::new();
-        for faculty in self.faculty_list.iter() {
-            let list = faculty.borrow().course_list.clone();
-            for c in list.iter() {
-                let c = c.borrow();
-                found.push(Record::new(&c.course_code, &c.course_name));
-            }
-        }
-        found
-    }
-
-    pub fn groups(&self) -> Vec<Record> {
-        let mut found = Vec::new();
-        for g in self.tutorial_group_list.iter() {
-            let g = g.borrow();
-            let label = format!(
-                "{}, {} of {} students",
-                g.programme_id,
-                g.enrolled_students.size(),
-                g.capacity
-            );
-            found.push(Record::new(&g.group_id, &label));
-        }
-        found
-    }
-
-    pub fn tutors(&self) -> Vec<Record> {
-        let mut found = Vec::new();
-        for t in self.tutor_list.iter() {
-            let t = t.borrow();
-            found.push(Record::new(&t.tutor_id, &t.tutor_name));
-        }
-        found
-    }
-
-    /// The tutors' education levels, each once.
-    pub fn education_levels(&self) -> Vec<String> {
-        let mut found = Vec::new();
-        for t in self.tutor_list.iter() {
-            let level = t.borrow().education_level.clone();
-            if !found.contains(&level) {
-                found.push(level);
-            }
-        }
-        found
-    }
-}
-
-fn students(list: &DList<R<Student>>) -> Vec<Record> {
-    let mut found = Vec::new();
-    for s in list.iter() {
-        let s = s.borrow();
-        let label = format!("{}, {}", s.reg.name, s.reg.chosen_programme);
-        found.push(Record::new(&s.student_id, &label));
-    }
-    found
 }

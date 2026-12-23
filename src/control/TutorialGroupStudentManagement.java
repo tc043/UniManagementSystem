@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package control;
 
 import adt.DoublyLinkedList;
@@ -17,16 +13,13 @@ public class TutorialGroupStudentManagement {
     public static final TutorialGroupStudentManagementUI ui
             = new TutorialGroupStudentManagementUI();
     private final DoublyLinkedList<Student> studentList;
-    private final DoublyLinkedList<TutorialGroup> tutorialGroupList;
     private final DoublyLinkedList<Programme> programmeList;
     private final DoublyLinkedList<Student> waitingListHistory;
     
     public TutorialGroupStudentManagement(DoublyLinkedList<Student> studentList,
-            DoublyLinkedList<TutorialGroup> tutorialGroupList,
             DoublyLinkedList<Programme> programmeList,
             DoublyLinkedList<Student> waitingListHistory) {
         this.studentList = studentList;
-        this.tutorialGroupList = tutorialGroupList;
         this.programmeList = programmeList;
         this.waitingListHistory = waitingListHistory;
     }

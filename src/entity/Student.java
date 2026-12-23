@@ -1,54 +1,55 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package entity;
 
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
+import utility.Dates;
 import utility.UI;
 
 public class Student extends Registrant {
 
     private static final AtomicInteger idGenerator = new AtomicInteger(0);
-    private static int numberOfStudent = 0;
-    private String studentId;
+    private final String studentId;
     private final LocalDate admissionDate;
     private double tuitionFee;
     private boolean tuitionFeeStatus;
     private LocalDate tuitionFeeDueDate = null;
-    
 
     // Constructor
-    public Student(String name, String email, String chosenProgramme, LocalDate registrationDate, String gender, double highSchoolResult, boolean regisFeeStatus) {
-        super(name, email, chosenProgramme, registrationDate, gender, highSchoolResult, regisFeeStatus);
+    public Student(Registrant registrant) {
+        super(registrant.getName(), registrant.getEmail(), registrant.getChosenProgramme(), registrant.getRegistrationDate(), registrant.getGender(), registrant.getHighSchoolResult(), registrant.getRegisFeeStatus());
         this.studentId = generateStudentId();
-        this.admissionDate = LocalDate.now();
+        this.admissionDate = Dates.today();
         this.tuitionFee = 0;
         this.tuitionFeeStatus = true;
     }
 
-    public Student(Registrant registrant) {
-        super(registrant.getName(), registrant.getEmail(), registrant.getChosenProgramme(), registrant.getRegistrationDate(), registrant.getGender(), registrant.getHighSchoolResult(), registrant.getRegisFeeStatus());
-        this.studentId = generateStudentId();
-        this.admissionDate = LocalDate.now();
-        this.tuitionFee = 0;
-        this.tuitionFeeStatus = true;
+    /** A student read back from the data file, who has an ID already. */
+    public Student(String studentId, Registrant person, LocalDate admissionDate, double tuitionFee, boolean tuitionFeeStatus, LocalDate tuitionFeeDueDate) {
+        super(person.getName(), person.getEmail(), person.getChosenProgramme(), person.getRegistrationDate(), person.getGender(), person.getHighSchoolResult(), person.getRegistrationFee(), person.getRegisFeeStatus(), person.getRegisFeeDueDate());
+        this.studentId = studentId;
+        this.admissionDate = admissionDate;
+        this.tuitionFee = tuitionFee;
+        this.tuitionFeeStatus = tuitionFeeStatus;
+        this.tuitionFeeDueDate = tuitionFeeDueDate;
     }
 
     private String generateStudentId() {
         int id = idGenerator.incrementAndGet();
-        numberOfStudent++;
         return "S" + String.format("%06d", id);
     }
 
-    // Getters and setters
-    public static int getNumberOfStudent() {
-        return numberOfStudent;
+    /** The number in the last ID given out. */
+    public static int getLastNumber() {
+        return idGenerator.get();
     }
 
+    public static void setLastNumber(int lastNumber) {
+        idGenerator.set(lastNumber);
+    }
+
+    // Getters and setters
     public String getStudentId() {
         return studentId;
     }
@@ -67,10 +68,6 @@ public class Student extends Registrant {
 
     public LocalDate getTuitionFeeDueDate() {
         return tuitionFeeDueDate;
-    }
-
-    public void setStudentId(String studentId) {
-        this.studentId = studentId;
     }
 
     public void setTuitionFee(double tuitionFee) {

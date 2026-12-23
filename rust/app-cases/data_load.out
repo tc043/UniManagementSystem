@@ -1,0 +1,1988 @@
+[34mMessage: Loaded the data in ums-data.txt.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Registration now is close.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+===================================================================================
+| Registrant Name      | Email                | Programme  | Registration Date    |
+===================================================================================
+| Linda Tan            | lindatan123@gmail... | RDS        | 2024-03-08           |
+===================================================================================
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : Max Low               |
+| Email                   : maryng123@gmail.com   |
+| Chosen Program          : RME                   |
+| Registration Date       : 09-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Paid                  |
+\=================================================|
+
+Approve registrant? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Registrant Rejected.[0m
+Continue? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Registrant Details =
+Registrant Name  : Registrant Email : 
+Programme List   :
+- RDS: Data Science
+- RSW: Software Engineering
+- AAA: NEW PROGRAMME
+- RXX: RENAMED
+- RME: Mechanical Engineering
+Chosen Program ID: 
+Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+              [Registrant Information]
+|=================================================\
+| Name                    : CAROL ONG             |
+| Email                   : carol@z.com           |
+| Chosen Program          : RSW                   |
+| Registration Date       : 20-01-2027            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Paid                  |
+\=================================================|
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : CAROL ONG             |
+| Email                   : carol@z.com           |
+| Chosen Program          : RSW                   |
+| Registration Date       : 20-01-2027            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000015               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | About Student ::
+
+ 1. Show Student List                              2. Amend Student Details
+ 3. Exit                                          
+
+Enter your option: *Sorted by registered date*
+[1]All
+[2]Recent Ten(10)
+[3]Oldest Ten(10)
+[4]Fail Registration Fee Payment
+[5]Fail Tuition Fee Payment
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+All Students:
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Lim Jia Cheng        | S000003    | RXX        | 2024-03-03           |
+| Michael Tan          | S000004    | RSW        | 2024-03-04           |
+| Lewis Milton         | S000005    | RME        | 2024-03-04           |
+| Jason Lau Meng Fai   | S000006    | RSW        | 2024-03-06           |
+| Kong Yu Han          | S000007    | RDS        | 2024-03-06           |
+| Wong Shi Lu          | S000008    | RXX        | 2024-03-06           |
+| Tong Kah Seng        | S000009    | RSW        | 2024-03-06           |
+| Johnny Pang          | S000010    | RXX        | 2024-03-06           |
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
+| David Lim            | S000012    | RSW        | 2024-03-07           |
+| Liew Jia Jia         | S000013    | RME        | 2024-03-08           |
+| BEN LEE              | S000014    | RDS        | 2026-12-23           |
+| CAROL ONG            | S000015    | RSW        | 2027-01-20           |
+=========================================================================
+*Sorted by registered date*
+[1]All
+[2]Recent Ten(10)
+[3]Oldest Ten(10)
+[4]Fail Registration Fee Payment
+[5]Fail Tuition Fee Payment
+[Else]Exit
+Enter your selection: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | About Student ::
+
+ 1. Show Student List                              2. Amend Student Details
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
+=========================================================================
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: Enter student ID: [34mMessage: Student ID not found.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Chan Mun Kit          |
+| Email                   : chanmk1@example.com   |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.7                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000002               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Registered Courses for Student ID: S000007
+- Course Code: BACS1111
+  Course Type: main
+- Course Code: BACS4444
+  Course Type: main
+- Course Code: BACS2222
+  Course Type: elective
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Student already registered for courses, any addition are not allowed.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Enrolled Courses =
+- BACS4444 main
+Enter the course code to remove (0 to remove all): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Removing Courses for Student ID: S000003
+- BACS4444
+Confirm removal? (Y/Else): [34mMessage: Courses removed successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+==============================================================================================
+| Student ID | Course Code     | Type       | Price      | Register Date   | Removed Date    |
+==============================================================================================
+| S000003    | BACS5555        | elective   | 777.0      | 2026-12-23      | 2026-12-23      |
+| S000003    | BACS4444        | main       | 1080.0     | 2026-12-23      | 2027-01-20      |
+==============================================================================================
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Set Filters or Criteria: 
+Enter programme code (or 0 to finish): Enter minimum fee (or 0/- for no minimum): Enter maximum fee (or 0/- for no maximum): Enter payment status ([1]paid, [2]unpaid, [Else]no filter): Enter course codes (separated by commas) to filter: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Course BACS1111($777.00) :
+=============================================================================
+| Student ID | Name                      | Programme | Tuition Fee | Status |
+=============================================================================
+| S000007    | Kong Yu Han               | RDS       | 2634.00     | Unpaid |
+| S000002    | Chan Mun Kit              | RDS       | 2634.00     | Unpaid |
+=============================================================================
+Course BACS4444($1080.00) :
+=============================================================================
+| Student ID | Name                      | Programme | Tuition Fee | Status |
+=============================================================================
+| S000004    | Michael Tan               | RSW       | 1857.00     | Unpaid |
+| S000007    | Kong Yu Han               | RDS       | 2634.00     | Unpaid |
+| S000002    | Chan Mun Kit              | RDS       | 2634.00     | Unpaid |
+=============================================================================
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Registration Management Report ::
+
+ 1. Student Roster Report                          2. Courses Registration Report
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[========================= Student Roster Report =========================]
+
+Number of Admission => 14 (87%)         Number of Rejection => 2 (12%)
+
+Gender Distribution:
+Male Admission      => 10 (71%)         Male Rejection      => 1 (50%)
+Female Admission    => 4 (28%)          Female Rejection    => 1 (50%)
+
+Registrant Highschool CGPA: Average = 3.67
+Avg Admission CGPA  => 3.65             Avg Rejection CGPA  => 3.80
+
+Programme Summary:
+--------------------------------------
+  RXX        | 3 (18%)
+  RSW        | 5 (31%)
+  RME        | 3 (18%)
+  RDS        | 5 (31%)
+--------------------------------------
+
+Registration Fee Payment Summary:
+--------------------------------------
+  Amount of Paid         : 660.00
+  Amount of Unpaid       : 180.00
+--------------------------------------
+  Total Registration Fee : 840.00
+
+[============================= END of Report =============================]
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Registration Management Report ::
+
+ 1. Student Roster Report                          2. Courses Registration Report
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[===================== Courses Registration Report =====================]
+
+Number of Courses               => 13
+Number of Student               => 14
+Number of Student Registered    => 3 (21%)
+Number of Student No Registered => 11 (78%)
+
+Course Apply Summary:
+-------------------------------------------------------------------------
+Course Code  | Number of Register | Course Price | Subtotal
+-------------------------------------------------------------------------
+BACS1111     | 3                  | 777.00       | 2331.00 
+BACS2222     | 3                  | 777.00       | 2331.00 
+BACS4444     | 4                  | 1080.00      | 4320.00 
+BACS5555     | 1                  | 777.00       | 777.00  
+-------------------------------------------------------------------------
+                                            Total: 9759.00
+-------------------------------------------------------------------------
+
+Tuition Fee Summary:
+Average Tuition Fee per Student => $3253.00
+----------------------------------------------
+  Amount of Paid         : $0.00
+  Amount of Unpaid       : $9759.00
+----------------------------------------------
+  Total Tuition Fee      : $9759.00
+
+[============================= END of Report =============================]
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Registration Management Report ::
+
+ 1. Student Roster Report                          2. Courses Registration Report
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of Programmes ::
+
+Programme ID          Programme Name
+-----------------------------------------------
+RDS                   Data Science
+RSW                   Software Engineering
+AAA                   NEW PROGRAMME
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Programme Course List ::
+
+Programme ID        Course ID          Course Type
+------------------------------------------------------------
+RDS                 BACS1111           MAIN
+RDS                 BACS2222           ELECTIVE
+RDS                 BACS4444           MAIN
+RSW                 BACS3333           ELECTIVE
+RSW                 BACS5555           REPEAT
+RSW                 BACS6666           MAIN
+AAA                 BACS1111           MAIN
+AAA                 BACS2222           ELECTIVE
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: :: Current semester available courses ::
+
+Course Code  : BACS1111
+Name         : DATA SCIENCE
+Course Type  : MAIN
+Course Fee   : RM777.0
+Credit Hours : 3
+
+Course Code  : BACS2222
+Name         : ARTIFICIAL INTELLIGENCE
+Course Type  : ELECTIVE
+Course Fee   : RM777.0
+Credit Hours : 4
+
+Course Code  : BACS3333
+Name         : STATISTICS FOR DATA SCIENCE
+Course Type  : REPEAT
+Course Fee   : RM777.0
+Credit Hours : 3
+
+Course Code  : BACS4444
+Name         : DATABASE MANAGEMENT
+Course Type  : MAIN
+Course Fee   : RM1080.0
+Credit Hours : 3
+
+Course Code  : BACS5555
+Name         : CYBER SECURITY
+Course Type  : ELECTIVE
+Course Fee   : RM777.0
+Credit Hours : 4
+
+Course Code  : BACS6666
+Name         : NATURAL LANGUAGE PROCESSING
+Course Type  : MAIN
+Course Fee   : RM7777.0
+Credit Hours : 3
+
+Course Code  : BACS7777
+Name         : NEW COURSE
+Course Type  : ELECTIVE
+Course Fee   : RM12.5
+Credit Hours : 2
+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List with Materials ::
+
+Course ID        : BACS1111
+Course Name      : DATA SCIENCE
+Course Materials
+- Lecture Notes
+- Lecture Slides
+-------------------------------------------------
+
+Course ID        : BACS2222
+Course Name      : ARTIFICIAL INTELLIGENCE
+Course Materials
+- No materials found for this course 
+-------------------------------------------------
+
+Course ID        : BACS3333
+Course Name      : STATISTICS FOR DATA SCIENCE
+Course Materials
+- No materials found for this course 
+-------------------------------------------------
+
+Course ID        : BACS4444
+Course Name      : DATABASE MANAGEMENT
+Course Materials
+- No materials found for this course 
+-------------------------------------------------
+
+Course ID        : BACS5555
+Course Name      : CYBER SECURITY
+Course Materials
+- No materials found for this course 
+-------------------------------------------------
+
+Course ID        : BACS6666
+Course Name      : NATURAL LANGUAGE PROCESSING
+Course Materials
+- No materials found for this course 
+-------------------------------------------------
+
+Course ID        : BACS7777
+Course Name      : NEW COURSE
+Course Materials
+- No materials found for this course 
+-------------------------------------------------
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Material Option ::
+
+ 1. Add course material to course                  2. Remove course material from course
+ 3. View course's course material                  4. Course Material Summary Report
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of Programmes ::
+
+Programme ID          Programme Name
+-----------------------------------------------
+RXX                   RENAMED
+RME                   Mechanical Engineering
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Programme Course List ::
+
+Programme ID        Course ID          Course Type
+------------------------------------------------------------
+RXX                 BAET1111           MAIN
+RXX                 BAET3333           MAIN
+RXX                 BAET5555           REPEAT
+RME                 BAET2222           ELECTIVE
+RME                 BAET4444           MAIN
+RME                 BAET6666           ELECTIVE
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Show Tutorial Group List ::
+
+*Sorted by registered date*
+[1]List all groups
+[2]List groups by programme
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: All Tutorial Group ::
+
+==============================================================================================
+| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
+==============================================================================================
+| G0001    | 24         | Chan Mun Kit                   | 2                    | RDS        |
+| G0002    | 24         | No Group Representative        | 1                    | RSW        |
+| G0003    | 24         | No Group Representative        | 0                    | RXX        |
+| G0004    | 24         | No Group Representative        | 0                    | RME        |
+| G0005    | 3          | No Group Representative        | 1                    | RDS        |
+| G0006    | 24         | No Group Representative        | 0                    | RDS        |
+==============================================================================================
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Show Tutorial Group List ::
+
+*Sorted by registered date*
+[1]List all groups
+[2]List groups by programme
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter Programme ID (eg. RDS) : 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Groups For Programme RDS ::
+
+==============================================================================================
+| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
+==============================================================================================
+| G0001    | 24         | Chan Mun Kit                   | 2                    | RDS        |
+| G0005    | 3          | No Group Representative        | 1                    | RDS        |
+| G0006    | 24         | No Group Representative        | 0                    | RDS        |
+==============================================================================================
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Show Tutorial Group List ::
+
+*Sorted by registered date*
+[1]List all groups
+[2]List groups by programme
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter Programme ID (eg. RDS) : 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Groups For Programme RXX ::
+
+==============================================================================================
+| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
+==============================================================================================
+| G0003    | 24         | No Group Representative        | 0                    | RXX        |
+==============================================================================================
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Show Tutorial Group List ::
+
+*Sorted by registered date*
+[1]List all groups
+[2]List groups by programme
+[Else]Exit
+Enter your selection: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Representative ::
+
+ 1. Add Representative                             2. Change Representative
+ 3. Remove Representative                          4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Change Group Representative ::
+
+Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Group Representative of G0001 ::
+
+               [Student Information]
+|=================================================\
+| Name                    : Chan Mun Kit          |
+| Email                   : chanmk1@example.com   |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.7                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000002               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: New Representative ::
+
+
+Student List : 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registered at        |
+=========================================================================
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
+=========================================================================
+Enter Student ID (eg. S000001): [34mMessage: Student not found or duplicate student.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Representative ::
+
+ 1. Add Representative                             2. Change Representative
+ 3. Remove Representative                          4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Remove Group Representative ::
+
+Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Chan Mun Kit          |
+| Email                   : chanmk1@example.com   |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.7                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000002               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+ will be removed as group representative of G0001
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m[34mMessage:  Group representative of G0001 is removed successfully. [0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Representative ::
+
+ 1. Add Representative                             2. Change Representative
+ 3. Remove Representative                          4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Create Tutorial Group ::
+
+Enter Programme ID (eg. RDS) : Number of group to add : 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+1 new tutorial group(s) will be created.
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0m1 Tutorial group(s) created successfully.
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Waiting List Queue Management ::
+
+ 1. Add Students to Waiting List Queue             2. View Waiting List Queue
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: View Waiting List Queue ::
+
+Enter Programme ID (eg. RDS) : Waiting list queue: 2
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Waiting List Queue Management ::
+
+ 1. Add Students to Waiting List Queue             2. View Waiting List Queue
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Add Students To Waiting List Queue ::
+
+Enter Programme ID (eg. RDS) : [34mMessage: Student Not found.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Waiting List Queue Management ::
+
+ 1. Add Students to Waiting List Queue             2. View Waiting List Queue
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Add Student To Tutorial Group ::
+
+Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :                [Student Information]
+|=================================================\
+| Name                    : Sarah Lee             |
+| Email                   : sarahlee123@gmail...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 3.9                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000011               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+Sarah Lee will be added to tutorial group G0006
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0mStudent added successfully to tutorial group G0006 Of Programme RDS
+Continue? (Y/Else):                [Student Information]
+|=================================================\
+| Name                    : BEN LEE               |
+| Email                   : ben@y.com             |
+| Chosen Program          : RDS                   |
+| Registration Date       : 23-12-2026            |
+| Gender                  : M                     |
+| High School Result      : 3.0                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000014               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+BEN LEE will be added to tutorial group G0006
+Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+[0mStudent added successfully to tutorial group G0006 Of Programme RDS
+Continue? (Y/Else): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List All Students ::
+
+Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Student List : 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registered at        |
+=========================================================================
+| Kong Yu Han          | S000007    | RDS        | 2024-03-06           |
+=========================================================================
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List All Students ::
+
+Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Student List : 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registered at        |
+=========================================================================
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
+| BEN LEE              | S000014    | RDS        | 2026-12-23           |
+=========================================================================
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management Reports ::
+
+ 1. Generate Tutorial Group Summary Report         2. Generate Student Waiting List Report
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
++------------------------- Tutorial Group Summary Report -------------------------+
+
+Total Tutorial Groups : 7
+
+Tutorial Groups By Programme : 
+
+Programme  RDS        
+===============
+ Total Number of Tutorial Groups  :  4   
+ Total Capacity of Tutorial Groups:  75  
+ Total Number of Enrolled Students:  5   
+-------------------------------------------
+
+
+Programme  RSW        
+===============
+ Total Number of Tutorial Groups  :  1   
+ Total Capacity of Tutorial Groups:  24  
+ Total Number of Enrolled Students:  1   
+-------------------------------------------
+
+
+Programme  AAA        
+===============
+ Total Number of Tutorial Groups  :  0   
+ Total Capacity of Tutorial Groups:  0   
+ Total Number of Enrolled Students:  0   
+-------------------------------------------
+
+
+Programme  RXX        
+===============
+ Total Number of Tutorial Groups  :  1   
+ Total Capacity of Tutorial Groups:  24  
+ Total Number of Enrolled Students:  0   
+-------------------------------------------
+
+
+Programme  RME        
+===============
+ Total Number of Tutorial Groups  :  1   
+ Total Capacity of Tutorial Groups:  24  
+ Total Number of Enrolled Students:  0   
+-------------------------------------------
+
+ Overall Summary    
+------------------------------------------------
+ Total Number of All Tutorial Groups   :  7   
+ Total Capacity of All Tutorial Groups :  147 
+ Total Number of All Enrolled Students :  6   
+------------------------------------------------
+
++--------------------------------- End Of Report ---------------------------------+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management Reports ::
+
+ 1. Generate Tutorial Group Summary Report         2. Generate Student Waiting List Report
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
++-------------------------- Student Waiting List Report --------------------------+
+
+Total Of Students In Waiting List Queue :
+
+Programme  RDS          0
+Programme  RSW          0
+Programme  AAA          0
+Programme  RXX          0
+Programme  RME          0
+---------------------------------------------
+Overall                 0
+
++--------------------------------- End Of Report ---------------------------------+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management Reports ::
+
+ 1. Generate Tutorial Group Summary Report         2. Generate Student Waiting List Report
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management ::
+
+ 1. Tutor Management                               2. Course Tutor Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management ::
+
+ 1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
+ 3. Search/List Courses by tutor Id                4. Filter Tutor
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of tutorial groups added to tutor ::
+
+
+Tutor ID: T0001
+-------------------
+Tutorial Group:
+- G0001
+- G0005
+
+Tutor ID: T0002
+-------------------
+Tutorial Group:
+- G0002
+
+Tutor ID: T0003
+-------------------
+Tutorial Group:
+- G0003
+
+Tutor ID: T0005
+-------------------
+Tutorial Group:
+- G0005
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management ::
+
+ 1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
+ 3. Search/List Courses by tutor Id                4. Filter Tutor
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management | Search/List Courses by tutor Id ::
+
+ 1. Search Course by tutor id                      2. List Course for each tutor
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of tutors added to courses ::
+
+
+Tutor ID: T0001
+Courses:
+-------------------
+- BACS1111    - TUTORIAL
+- BAET1111    - PRACTICAL
+- BAET4444    - LECTURE
+
+Tutor ID: T0002
+Courses:
+-------------------
+- BACS1111    - TUTORIAL
+- BAET2222    - PRACTICAL
+- BACS6666    - LECTURE
+
+Tutor ID: T0003
+Courses:
+-------------------
+- BAET4444    - PRACTICAL
+- BACS1111    - LECTURE
+
+Tutor ID: T0004
+Courses:
+-------------------
+- BACS3333    - LECTURE
+- BAET1111    - PRACTICAL
+
+Tutor ID: T0005
+Courses:
+-------------------
+- BACS5555    - PRACTICAL
+- BACS5555    - LECTURE
+
+Tutor ID: T0006
+Courses:
+-------------------
+- BACS5555    - LECTURE
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management | Search/List Courses by tutor Id ::
+
+ 1. Search Course by tutor id                      2. List Course for each tutor
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Tutor Management ::
+
+ 1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
+ 3. Search/List Courses by tutor Id                4. Filter Tutor
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management ::
+
+ 1. Tutor Management                               2. Course Tutor Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Course Tutor Management ::
+
+ 1. Assign tutor to courses                        2. Add tutor to a tutorial group for a course
+ 3. Search tutor for a course                      4. List tutors and tutorial groups for a course
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of tutor added in courses ::
+
+Course          Tutorial Group       Tutor Id
+BAET4444             G0001                   -
+BACS3333             G0002                   -
+BAET4444             G0002                   -
+BACS6666             G0003                   -
+BAET6666             G0003                   -
+BACS2222             G0004                   -
+BAET4444             G0004                   -
+BACS1111             G0001                   T0001
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Course Tutor Management ::
+
+ 1. Assign tutor to courses                        2. Add tutor to a tutorial group for a course
+ 3. Search tutor for a course                      4. List tutors and tutorial groups for a course
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management ::
+
+ 1. Tutor Management                               2. Course Tutor Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Teaching Assignment Management Report ::
+
+ 1. Tutor Course Association Summary Report        2. Tutor workload summary report
+ 3. Exit                                          
+
+Enter your option: 
+|--------------- Tutor-Course Association Summary ---------------|
+
+List of Tutors and Courses:
+Tutor ID: T0001
+-----------------------
+Courses:
+- BACS1111 (TUTORIAL)
+- BAET1111 (PRACTICAL)
+- BAET4444 (LECTURE)
+
+Tutor ID: T0002
+-----------------------
+Courses:
+- BACS1111 (TUTORIAL)
+- BAET2222 (PRACTICAL)
+- BACS6666 (LECTURE)
+
+Tutor ID: T0003
+-----------------------
+Courses:
+- BAET4444 (PRACTICAL)
+- BACS1111 (LECTURE)
+
+Tutor ID: T0004
+-----------------------
+Courses:
+- BACS3333 (LECTURE)
+- BAET1111 (PRACTICAL)
+
+Tutor ID: T0005
+-----------------------
+Courses:
+- BACS5555 (PRACTICAL)
+- BACS5555 (LECTURE)
+
+Tutor ID: T0006
+-----------------------
+Courses:
+- BACS5555 (LECTURE)
+
+
+======================================================
+--- Tutor Statistics ---
+Total Tutors: 6
+Total Courses: 7
+
+Course Coverage Analysis:
+Courses Covered by Tutors:
+-> BACS1111, Tutors Assigned: 3
+-> BAET1111, Tutors Assigned: 2
+-> BAET4444, Tutors Assigned: 2
+-> BAET2222, Tutors Assigned: 1
+-> BACS6666, Tutors Assigned: 1
+-> BACS3333, Tutors Assigned: 1
+-> BACS5555, Tutors Assigned: 3
+=======================================================
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Teaching Assignment Management Report ::
+
+ 1. Tutor Course Association Summary Report        2. Tutor workload summary report
+ 3. Exit                                          
+
+Enter your option: 
+|--------------- Tutor Performance Analysis ---------------|
+
+=========================================================
+
+Tutor ID: T0001
+Tutor Name: CHAN WEI KIEN
+Number of Courses Assigned: 3
+Number of Tutorial Groups Assigned: 2
+
+=========================================================
+
+Tutor ID: T0002
+Tutor Name: CHONG WEI LE
+Number of Courses Assigned: 3
+Number of Tutorial Groups Assigned: 1
+
+=========================================================
+
+Tutor ID: T0003
+Tutor Name: KONG JIA XIN
+Number of Courses Assigned: 2
+Number of Tutorial Groups Assigned: 1
+
+=========================================================
+
+Tutor ID: T0004
+Tutor Name: JEERY TAY KIEN MUN
+Number of Courses Assigned: 2
+Number of Tutorial Groups Assigned: 0
+
+=========================================================
+
+Tutor ID: T0005
+Tutor Name: YAP JIE YING
+Number of Courses Assigned: 2
+Number of Tutorial Groups Assigned: 1
+
+=========================================================
+
+Tutor ID: T0006
+Tutor Name: WONG JIA MEI
+Number of Courses Assigned: 1
+Number of Tutorial Groups Assigned: 0
+
+=========================================================
+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Teaching Assignment Management Report ::
+
+ 1. Tutor Course Association Summary Report        2. Tutor workload summary report
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management ::
+
+ 1. Tutor Management                               2. Course Tutor Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m[34mMessage: Your changes are saved in ums-data.txt.[0m

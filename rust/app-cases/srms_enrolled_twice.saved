@@ -1,0 +1,15 @@
+university	1
+counters	2	0	0
+registration	open
+student	S000002	BOB	bob@x.com	RDS	2026-12-01	M	4.0	60.0	yes	2026-12-15	2026-12-02	1080.0	no	2027-01-06
+students	S000002
+blacklist
+removed
+waited
+groups
+faculty	FOCS	COMPUTING
+faculty	FOET	ENGINEERING
+enrolment	S000002	BACS4444	main	1080.0	2026-12-23	\-
+past-enrolment	S000002	BACS1111	main	777.0	2026-12-23	2026-12-23
+past-enrolment	S000002	BACS1111	main	5.0	2026-12-23	2026-12-23
+end

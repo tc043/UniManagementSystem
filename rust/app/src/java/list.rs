@@ -1,4 +1,4 @@
-//! The original `adt` package: `DoublyLinkedList`, `ArrayList`, `LinkedQueue`.
+//! The original `adt` package: `DoublyLinkedList` and `LinkedQueue`.
 //!
 //! These are ported node for node (see DECISIONS D-6).
 
@@ -445,122 +445,6 @@ impl<T: JObj> Iterator for DIter<T> {
     }
 }
 
-/// `adt.ArrayList<T>`. Slots past `size` are `null`.
-pub struct AList<T>(Rc<RefCell<Vec<Option<T>>>>);
-
-impl<T> Clone for AList<T> {
-    fn clone(&self) -> Self {
-        Self(Rc::clone(&self.0))
-    }
-}
-
-impl<T: JObj> Default for AList<T> {
-    fn default() -> Self {
-        Self::new()
-    }
-}
-
-impl<T: JObj> AList<T> {
-    pub fn new() -> Self {
-        Self(Rc::new(RefCell::new(Vec::new())))
-    }
-
-    /// `add(newEntry)`; a `None` entry is Java's `add(null)`.
-    pub fn add_opt(&self, entry: Option<T>) {
-        self.0.borrow_mut().push(entry);
-    }
-
-    pub fn add(&self, entry: T) {
-        self.add_opt(Some(entry));
-    }
-
-    /// `get(index)`: `None` for out of range (and for a stored `null`).
-    pub fn get(&self, index: i32) -> Option<T> {
-        let v = self.0.borrow();
-        let i = usize::try_from(index).ok()?;
-        v.get(i).cloned().flatten()
-    }
-
-    /// `sort()`: top-down merge sort over `[0, size)`, stable.
-    pub fn sort(&self) {
-        let mut v = self.0.borrow_mut();
-        let n = v.len();
-        if n > 1 {
-            merge_sort(&mut v, 0, n - 1);
-        }
-    }
-
-    /// `reverse()`.
-    pub fn reverse(&self) {
-        self.0.borrow_mut().reverse();
-    }
-
-    /// `size()`.
-    pub fn size(&self) -> i32 {
-        i32::try_from(self.0.borrow().len()).unwrap_or(i32::MAX)
-    }
-
-    /// `for (T e : list)`.
-    pub fn items(&self) -> Vec<Option<T>> {
-        self.0.borrow().clone()
-    }
-
-    /// `toString()`: elements up to the first `null`, each plus newline.
-    pub fn to_jstring(&self) -> String {
-        let mut sb = String::new();
-        for e in self.0.borrow().iter() {
-            match e {
-                Some(e) => {
-                    sb.push_str(&e.jstr());
-                    sb.push('\n');
-                }
-                None => break,
-            }
-        }
-        sb
-    }
-}
-
-fn jcmp_opt<T: JObj>(a: &Option<T>, b: &Option<T>) -> i32 {
-    match (a, b) {
-        (Some(a), Some(b)) => a.jcmp(b),
-        _ => super::npe(
-            "Cannot invoke \"java.lang.Comparable.compareTo(Object)\" because \"L[i]\" is null",
-        ),
-    }
-}
-
-fn merge_sort<T: JObj>(arr: &mut [Option<T>], l: usize, r: usize) {
-    if l < r {
-        let m = (l + r) / 2;
-        merge_sort(arr, l, m);
-        merge_sort(arr, m + 1, r);
-        let left: Vec<Option<T>> = arr[l..=m].to_vec();
-        let right: Vec<Option<T>> = arr[m + 1..=r].to_vec();
-        let (mut i, mut j, mut k) = (0, 0, l);
-        while i < left.len() && j < right.len() {
-            if jcmp_opt(&left[i], &right[j]) <= 0 {
-                arr[k] = left[i].clone();
-                i += 1;
-            } else {
-                arr[k] = right[j].clone();
-                j += 1;
-            }
-            k += 1;
-        }
-        while i < left.len() {
-            arr[k] = left[i].clone();
-            i += 1;
-            k += 1;
-        }
-        while j < right.len() {
-            arr[k] = right[j].clone();
-            j += 1;
-            k += 1;
-        }
-    }
-}
-
 /// `adt.LinkedQueue<T>`.
 pub struct Queue<T>(Rc<RefCell<VecDeque<T>>>);
 
@@ -585,6 +469,11 @@ impl<T: Clone> Queue<T> {
     }
     pub fn dequeue(&self) -> Option<T> {
         self.0.borrow_mut().pop_front()
+    }
+    /// `for (T e : queue)`, from front to rear.
+    pub fn iter(&self) -> std::vec::IntoIter<T> {
+        let elements: Vec<T> = self.0.borrow().iter().cloned().collect();
+        elements.into_iter()
     }
     pub fn peek(&self) -> Option<T> {
         self.0.borrow().front().cloned()

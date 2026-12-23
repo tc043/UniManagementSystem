@@ -12,6 +12,8 @@
 #
 # Everything is written below rattle/build/proof. The library's steps are done once for
 # each compiler, logic and library. THREADS is 4 by default, and more take more memory.
+# A whole proof also writes rattle/PROVED, to be committed: which Rattle proved which
+# sources. tools/proof_stamp.py compares it with the sources.
 #
 # These are the steps and options of Rattle's own Bazel rules (bazel/{rules,proofs,dev,
 # logic}.bzl and library/*/BUILD.bazel), run by hand. Rattle's docs/THREAT_MODEL.md says
@@ -280,9 +282,18 @@ trial() {
   echo "$(date +%T) ums passes its trial${1:+, given $*}. This is not a verdict."
 }
 
+# The commit of this Rattle, for the record
+rattle_commit() {
+  local commit
+  commit=$(git rev-parse HEAD 2> /dev/null) || { echo unknown; return; }
+  git diff --quiet HEAD 2> /dev/null || commit+=" with local changes"
+  echo "$commit"
+}
+
 verdict() {
-  local crate theorems=()
+  local crate theorems=() sources
   rm -f "$port/build/app-proved"
+  sources=$(python3 "$port/tools/proof_stamp.py" hash)
   once linux_logic check_linux_logic
   for crate in core os access global alloc heap std; do
     once "$crate.theorem" library_theorem "$crate"
@@ -306,7 +317,10 @@ verdict() {
   rattle verdict --crate-name app --output "$state/app.verdict" --threads "$threads" --baseline \
     --logic-hashes "$state/linux.hashes" --checked-logic "$state/checked_linux_logic" "${linux_words[@]}" \
     "${theorems[@]}" "$state/ums.theorem" "$state/app.theorem"
+  [ "$(python3 "$port/tools/proof_stamp.py" hash)" = "$sources" ] ||
+    die "the port's sources changed during the proof, so it counts for nothing. Run it again"
   install -m 755 "$state/app.verdict" "$port/build/app-proved"
+  python3 "$port/tools/proof_stamp.py" write "$sources" "$(rattle_commit)"
   echo "$(date +%T) PROVED: $port/build/app-proved"
 }
 

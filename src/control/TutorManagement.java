@@ -1,9 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-defau
-lt.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java 
-to edit this template
- */
 package control;
 
 import adt.DoublyLinkedList;

@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package entity;
 
 import java.time.LocalDate;
@@ -33,6 +29,19 @@ public class Registrant implements Comparable<Registrant> {
         this.registrationFee = defaultRegisFee;
         this.regisFeeStatus = regisFeeStatus;
         this.regisFeeDueDate = registrationDate.plusDays(14);
+    }
+
+    /** A registrant read back from the data file, with every value as it was. */
+    public Registrant(String name, String email, String chosenProgramme, LocalDate registrationDate, String gender, double highSchoolResult, double registrationFee, boolean regisFeeStatus, LocalDate regisFeeDueDate) {
+        this.name = name;
+        this.email = email;
+        this.chosenProgramme = chosenProgramme;
+        this.registrationDate = registrationDate;
+        this.gender = gender;
+        this.highSchoolResult = highSchoolResult;
+        this.registrationFee = registrationFee;
+        this.regisFeeStatus = regisFeeStatus;
+        this.regisFeeDueDate = regisFeeDueDate;
     }
 
     // Getters and setters
@@ -84,24 +93,8 @@ public class Registrant implements Comparable<Registrant> {
         this.chosenProgramme = chosenProgramme;
     }
 
-    public void setRegistrationDate(LocalDate registrationDate) {
-        this.registrationDate = registrationDate;
-    }
-
-    public void setGender(String gender) {
-        this.gender = gender;
-    }
-
-    public void setHighSchoolResult(double highSchoolResult) {
-        this.highSchoolResult = highSchoolResult;
-    }
-
     public void setRegisFeeStatus(boolean regisFeeStatus) {
         this.regisFeeStatus = regisFeeStatus;
-    }
-
-    public static void setDefaultRegisFee(double defaultRegisFee) {
-        Registrant.defaultRegisFee = defaultRegisFee;
     }
 
     @Override

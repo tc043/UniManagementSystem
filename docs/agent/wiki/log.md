@@ -6,7 +6,7 @@ sources:
   - resource: index.md
 generated:
   by: "claude-code"
-  at: "2026-12-23T02:50:00+00:00"
+  at: "2026-12-23T06:10:00+00:00"
 verified: []
 status: draft
 ---
@@ -19,6 +19,12 @@ status: draft
 - `ReadMe.txt` became [`README.md`](../../../README.md), rewritten in Markdown. Updated [code-map.md](code-map.md).
 - Removed the four contributors' names: the `@author` lines in `src/`, and four sample applicants, who have made-up names and `example.com` addresses now, in all three programs. Re-recorded the 15 cases that show them, regenerated `RegistrantInitializer.class` in `build/`, proved the Rattle port again and refreshed [port-status.md](port-status.md).
 - Added the full-screen interface [`rust/tui/`](../../../rust/tui/README.md). For it, `rust/app` became a library, `ums` (`lib.rs`), with a small console program (`main.rs`), and got `FrontEnd` and `records.rs` ([DECISIONS D-16](../../../rust/DECISIONS.md)). The console output did not change. Updated [index.md](index.md), [code-map.md](code-map.md), [port-status.md](port-status.md) and [AGENTS.md](../../../AGENTS.md).
+- All three programs now keep their data in `ums-data.txt` ([DECISIONS D-17](../../../rust/DECISIONS.md)). New rows in [code-map.md](code-map.md) and [subsystems.md](subsystems.md), and 23 new cases, so 61. A case can start from a data file (`.data`), and the one it leaves is recorded (`.saved`). `UMS_TODAY` pins the Java's date too, so `.today` is written by hand now.
+- Fixed in all three programs: a course code that both faculties use enrolled a student twice, charged for both courses, or left no way out of the electives form; removing a programme stranded the students in its queue. Cases `srms_same_main`, `srms_same_elective`, `srms_enrolled_twice`, `pcs_remove_programme_with_queue`.
+- `rust/tui` no longer reads the questions out of the printed text: the port says what it asks ([DECISIONS D-16](../../../rust/DECISIONS.md)).
+- Tidied the Java: no `ArrayList` of its own, records in place of 14 parameters, no dead code. The recordings did not change by it.
+- Added [`tools/check.py`](../../../tools/check.py), which runs every check, a GitHub workflow that runs it on each push, and [`rattle/PROVED`](../../../rattle/PROVED), which tells whether the Rattle port is still the one that was proved. Updated the rules in [index.md](index.md) and [AGENTS.md](../../../AGENTS.md).
+- Two reviews found the course and queue bugs above, and more in the new code: a session could save over what another had saved, saving dropped the file's permissions, and `rust/tui` offered choices that the program refuses. All fixed. Proved the Rattle port again and refreshed [port-status.md](port-status.md).
 - Deleted `build/`, the compiled Java from 2025, and gitignored it. It still had the bugs that were fixed in `src/`. Updated [code-map.md](code-map.md) and [AGENTS.md](../../../AGENTS.md).
 
 ## 2026-12-22

@@ -2,12 +2,14 @@
 //! `ProgrammeCourseSubsystem`, `FacultyManagement`, `ProgrammeManagement`,
 //! `CourseManagement` and their boundary classes.
 
+use crate::choices;
 use crate::code_references::CodeReferences;
 use crate::entity::{Course, Faculty, Programme, ProgrammeCourseAssociation, R};
 use crate::java::num::{double_to_string, parse_double, parse_int};
 use crate::java::text::{eq_ignore_case, is_course_code, is_upper_letters, trim, upper};
-use crate::java::{next_line, print, println, AList, DList};
-use crate::ui::{self, Menu};
+use crate::java::{println, DList};
+use crate::ui::{self, Kind, Menu, Question};
+use crate::university::University;
 use std::rc::Rc;
 
 /// A finite price of 0 or more (`-0.0` becomes `0.0`).
@@ -32,6 +34,17 @@ fn after_colon(material: &str) -> String {
     }
 }
 
+/// Asks a question that only `yes` answers with yes.
+fn ask_yes(text: &str, end: &str, removes: bool) -> bool {
+    let yes = "yes".to_string();
+    eq_ignore_case(&ui::ask(text, end, Kind::YesNo { yes, removes }), "yes")
+}
+
+/// A message that the console prints without the colour.
+fn not_found(s: &str) {
+    crate::java::io::show(ui::Show::Message, s, &format!("Message: {s}\n"));
+}
+
 // ================================================== ProgrammeCourseSubsystem
 
 pub struct ProgrammeCourseSubsystem {
@@ -41,8 +54,9 @@ pub struct ProgrammeCourseSubsystem {
 }
 
 impl ProgrammeCourseSubsystem {
-    pub fn new(faculty_list: DList<R<Faculty>>, references: CodeReferences) -> Self {
-        let references = Rc::new(references);
+    pub fn new(university: University) -> Self {
+        let faculty_list = university.faculty_list.clone();
+        let references = Rc::new(CodeReferences::new(university));
         let mut fm_list = Vec::new();
         for i in 0..faculty_list.size() {
             if let Some(faculty) = faculty_list.get(i) {
@@ -103,7 +117,7 @@ impl ProgrammeCourseSubsystem {
             let course_list = faculty.course_list.clone();
             if course_list.is_empty() {
                 println(&format!("Faculty: {}", faculty.faculty_name));
-                println("No courses available.");
+                ui::note("No courses available.");
                 ui::next_slide();
                 continue;
             }
@@ -143,14 +157,15 @@ impl ProgrammeCourseSubsystem {
         }
         ui::next_slide();
         println("Available Course IDs:");
+        let mut question = Question::new("Enter the Course ID to view details", ":\n", Kind::Id);
         for fm in &self.fm_list {
             let course_list = fm.faculty.borrow().course_list.clone();
             for course in course_list.iter() {
                 println(&format!("- {}", course.borrow().course_code));
             }
+            question = question.with(choices::courses(&course_list));
         }
-        println("Enter the Course ID to view details:");
-        let search_course_id = upper(&trim(&next_line()));
+        let search_course_id = upper(&trim(&question.ask()));
         let mut found: Option<(R<Faculty>, R<Course>)> = None;
         for fm in &self.fm_list {
             let course_list = fm.faculty.borrow().course_list.clone();
@@ -336,8 +351,11 @@ impl ProgrammeManagement {
         let mut programme_id;
         loop {
             ui::next_slide();
-            print("Enter Programme ID (Format: XXX): ");
-            programme_id = upper(&next_line());
+            programme_id = upper(&ui::ask(
+                "Enter Programme ID (Format: XXX)",
+                ": ",
+                Kind::Text,
+            ));
             let valid = is_upper_letters(&programme_id, 3);
             if !valid {
                 ui::message("Programme ID must be in the format of 3 letters without spaces.\n");
@@ -367,17 +385,18 @@ impl ProgrammeManagement {
                 return;
             }
         }
-        print("Enter Programme Name: ");
-        let name = upper(&next_line());
+        let name = upper(&ui::ask("Enter Programme Name", ": ", Kind::Text));
         if name.is_empty() {
             ui::message("Programme Name cannot be empty.");
             return;
         }
         let new_programme = Programme::new(&programme_id, &name);
         ui::next_slide();
-        println("Are you sure you want to add this programme? (Yes/No)");
-        let confirm = next_line();
-        if eq_ignore_case(&confirm, "yes") {
+        if ask_yes(
+            "Are you sure you want to add this programme?",
+            " (Yes/No)\n",
+            false,
+        ) {
             self.programmes().add(new_programme);
             ui::message("Programme added successfully.");
         } else {
@@ -391,8 +410,7 @@ impl ProgrammeManagement {
             return;
         }
         self.display_programme_list();
-        print("Enter Programme ID to remove: ");
-        let id_to_remove = upper(&next_line());
+        let id_to_remove = self.ask_programme("Enter Programme ID to remove");
         let mut programme_found = false;
         let mut index_to_remove = -1;
         let programmes = self.programmes();
@@ -411,20 +429,25 @@ impl ProgrammeManagement {
             return;
         }
         ui::next_slide();
-        println("Are you sure you want to remove this programme? (Yes/No)");
-        let confirm = next_line();
-        if eq_ignore_case(&confirm, "yes") {
-            let associations_to_remove: AList<R<ProgrammeCourseAssociation>> = AList::new();
+        if ask_yes(
+            "Are you sure you want to remove this programme?",
+            " (Yes/No)\n",
+            true,
+        ) {
+            let associations_to_remove: DList<R<ProgrammeCourseAssociation>> = DList::new();
             for association in self.associations().iter() {
                 if association.borrow().programme_id == id_to_remove {
                     associations_to_remove.add(association);
                 }
             }
-            for association in associations_to_remove.items().into_iter().flatten() {
+            for association in associations_to_remove.iter() {
                 let index = self.associations().position_of(&association);
                 if index != -1 {
                     self.associations().remove(index);
                 }
+            }
+            if let Some(programme) = programmes.get(index_to_remove) {
+                self.references.clear_queue(&programme);
             }
             programmes.remove(index_to_remove);
             ui::message("Programme removed successfully.");
@@ -439,8 +462,7 @@ impl ProgrammeManagement {
             return;
         }
         self.display_programme_list();
-        print("Enter Programme ID to edit: ");
-        let old_programme_id = upper(&next_line());
+        let old_programme_id = self.ask_programme("Enter Programme ID to edit");
         let mut programme_to_edit = None;
         for programme in self.programmes().iter() {
             if programme.borrow().programme_id == old_programme_id {
@@ -455,12 +477,12 @@ impl ProgrammeManagement {
             return;
         };
         let mut new_programme_id;
+        let mut question = Question::new("Enter new Programme ID (Format: XXX)", "", Kind::Text)
+            .current(&old_programme_id);
+        question.console =
+            format!("Enter new Programme ID (Format: XXX, Current: {old_programme_id}): ");
         loop {
-            print(&format!(
-                "Enter new Programme ID (Format: XXX, Current: {}): ",
-                programme_to_edit.borrow().programme_id
-            ));
-            new_programme_id = upper(&next_line());
+            new_programme_id = upper(&question.ask());
             if !is_upper_letters(&new_programme_id, 3) {
                 ui::message("Programme ID must be in the format of 3 letters without spaces.\n");
             } else if new_programme_id != old_programme_id
@@ -473,19 +495,24 @@ impl ProgrammeManagement {
                 break;
             }
         }
-        print(&format!(
-            "Enter new Programme Name (Current: {}): ",
-            programme_to_edit.borrow().programme_name
-        ));
-        let new_programme_name = upper(&next_line());
+        let current = programme_to_edit.borrow().programme_name.clone();
+        let question = Question::new(
+            "Enter new Programme Name",
+            &format!(" (Current: {current}): "),
+            Kind::Text,
+        )
+        .current(&current);
+        let new_programme_name = upper(&question.ask());
         if new_programme_name.is_empty() {
             ui::message("Programme Name cannot be empty.\n");
             return;
         }
         ui::next_slide();
-        print("Are you sure you want to update the programme details? (Yes/No): ");
-        let confirm_update = next_line();
-        if eq_ignore_case(&confirm_update, "yes") {
+        if ask_yes(
+            "Are you sure you want to update the programme details?",
+            " (Yes/No): ",
+            false,
+        ) {
             {
                 let mut p = programme_to_edit.borrow_mut();
                 p.programme_id = new_programme_id.clone();
@@ -514,8 +541,7 @@ impl ProgrammeManagement {
             return;
         }
         self.display_programme_list();
-        print("Enter Programme ID to add course: ");
-        let programme_id = upper(&next_line());
+        let programme_id = self.ask_programme("Enter Programme ID to add course");
         let mut selected_programme = None;
         for programme in self.programmes().iter() {
             if programme.borrow().programme_id == programme_id {
@@ -537,8 +563,21 @@ impl ProgrammeManagement {
         }
         ui::next_slide();
         loop {
-            print("Enter course code to add (or 'done' to finish): ");
-            let course_code = upper(&next_line());
+            let mut added = Vec::new();
+            for association in self.associations().iter() {
+                let a = association.borrow();
+                if a.programme_id == programme_id {
+                    added.push(a.course_code.clone());
+                }
+            }
+            let question = Question::new(
+                "Enter course code to add",
+                " (or 'done' to finish): ",
+                Kind::Id,
+            )
+            .or("done", "Finish")
+            .with(choices::without(choices::courses(&course_list), &added));
+            let course_code = upper(&question.ask());
             if eq_ignore_case("DONE", &course_code) {
                 break;
             }
@@ -579,6 +618,12 @@ impl ProgrammeManagement {
         ui::exit();
     }
 
+    fn ask_programme(&self, text: &str) -> String {
+        let question =
+            Question::new(text, ": ", Kind::Id).with(choices::programmes(&self.programmes()));
+        upper(&question.ask())
+    }
+
     fn programme_id_exists(&self, programme_id: &str) -> bool {
         self.faculty_list.iter().any(|f| {
             f.borrow()
@@ -595,8 +640,7 @@ impl ProgrammeManagement {
             return;
         }
         self.display_programme_list();
-        print("Enter Programme ID to remove course: ");
-        let programme_id = upper(&next_line());
+        let programme_id = self.ask_programme("Enter Programme ID to remove course");
         let mut selected_programme = None;
         for programme in self.programmes().iter() {
             if programme.borrow().programme_id == programme_id {
@@ -627,15 +671,19 @@ impl ProgrammeManagement {
         ));
         println("Course Code          Course Type");
         println("-----------------------------------------------");
+        let codes = DList::new();
         for association in self.associations().iter() {
             let a = association.borrow();
             if a.programme_id == programme_id {
                 println(&format!("{}             {}", a.course_code, a.course_type));
+                codes.add(a.course_code.clone());
             }
         }
         ui::next_slide();
-        print("Enter Course Code to remove: ");
-        let course_code = upper(&next_line());
+        let courses = self.faculty.borrow().course_list.clone();
+        let question = Question::new("Enter Course Code to remove", ": ", Kind::Id)
+            .with(choices::courses_with(&codes, &courses));
+        let course_code = upper(&question.ask());
         let mut association_to_remove = None;
         for association in self.associations().iter() {
             let hit = {
@@ -654,9 +702,11 @@ impl ProgrammeManagement {
             return;
         };
         ui::next_slide();
-        print("Are you sure you want to remove this course from the programme? (Yes/No): ");
-        let confirm_delete = next_line();
-        if eq_ignore_case(&confirm_delete, "yes") {
+        if ask_yes(
+            "Are you sure you want to remove this course from the programme?",
+            " (Yes/No): ",
+            true,
+        ) {
             let associations = self.associations();
             let mut index_to_remove = -1;
             for i in 0..associations.size() {
@@ -683,7 +733,7 @@ impl ProgrammeManagement {
     fn display_programme_list(&self) {
         if self.programmes().is_empty() {
             ui::next_slide();
-            println("No programmes added.");
+            ui::note("No programmes added.");
             ui::exit();
         } else {
             ui::next_slide();
@@ -703,7 +753,7 @@ impl ProgrammeManagement {
     fn display_programme_course_list(&self) {
         if self.associations().is_empty() {
             ui::next_slide();
-            println("No programme has been added any course(s).");
+            ui::note("No programme has been added any course(s).");
             ui::exit();
             return;
         }
@@ -811,6 +861,18 @@ fn is_course_type(s: &str) -> bool {
     s == "MAIN" || s == "ELECTIVE" || s == "REPEAT"
 }
 
+/// A question for a value to put in the place of `current`.
+fn change_question(text: &str, current: &str, kind: Kind) -> Question {
+    Question::new(text, &format!(" (current: {current}): "), kind).current(current)
+}
+
+fn course_type_question(text: &str, end: &str) -> Question {
+    Question::new(text, end, Kind::Value)
+        .or("Main", "Main")
+        .or("Elective", "Elective")
+        .or("Repeat", "Repeat")
+}
+
 struct CourseManagement {
     faculty: R<Faculty>,
     course_list: DList<R<Course>>,
@@ -857,8 +919,11 @@ impl CourseManagement {
         let mut course_code;
         loop {
             ui::next_slide();
-            println("Enter Course Code (Format: XXXX1234): ");
-            course_code = upper(&next_line());
+            course_code = upper(&ui::ask(
+                "Enter Course Code (Format: XXXX1234)",
+                ": \n",
+                Kind::Text,
+            ));
             if is_course_code(&course_code) {
                 break;
             }
@@ -874,8 +939,7 @@ impl CourseManagement {
         }
         let mut course_name;
         loop {
-            println("Enter Course Name: ");
-            course_name = upper(&next_line());
+            course_name = upper(&ui::ask("Enter Course Name", ": \n", Kind::Text));
             if !course_name.is_empty() {
                 break;
             }
@@ -883,32 +947,34 @@ impl CourseManagement {
         }
         let mut course_type;
         loop {
-            println("Enter Course Type (Main, Elective, Repeat): ");
-            course_type = upper(&next_line());
+            course_type = upper(
+                &course_type_question("Enter Course Type", " (Main, Elective, Repeat): \n").ask(),
+            );
             if is_course_type(&course_type) {
                 break;
             }
             ui::message("Course Type must be either 'Main' or 'Elective'or 'Repeat'.");
         }
         let price = loop {
-            println("Enter Price(RM): ");
-            if let Some(v) = parse_price(&next_line()) {
+            if let Some(v) = parse_price(&ui::ask("Enter Price(RM)", ": \n", Kind::Number)) {
                 break v;
             }
             ui::message("Price must be a number, 0 or more.");
         };
         let credit_hour = loop {
-            println("Enter Credit Hour(s): ");
-            if let Some(v) = parse_credit_hour(&next_line()) {
+            let input = ui::ask("Enter Credit Hour(s)", ": \n", Kind::Number);
+            if let Some(v) = parse_credit_hour(&input) {
                 break v;
             }
             ui::message("Credit Hours must be a whole number, 1 or more.");
         };
         let new_course = Course::new(&course_code, &course_name, &course_type, price, credit_hour);
         ui::next_slide();
-        println("Are you sure you want to save this course? (Yes/No)");
-        let confirm = next_line();
-        if eq_ignore_case(&confirm, "yes") {
+        if ask_yes(
+            "Are you sure you want to save this course?",
+            " (Yes/No)\n",
+            false,
+        ) {
             self.course_list.add(new_course);
             ui::message("Course added to list.");
         } else {
@@ -923,8 +989,7 @@ impl CourseManagement {
         }
         ui::next_slide();
         self.display_course_list();
-        println("Enter the Course Code to remove:");
-        let course_id_to_remove = upper(&next_line());
+        let course_id_to_remove = self.ask_course("Enter the Course Code to remove", ":\n");
         let mut course_index_to_remove = -1;
         for i in 0..self.course_list.size() {
             if let Some(course) = self.course_list.get(i) {
@@ -935,8 +1000,8 @@ impl CourseManagement {
             }
         }
         if course_index_to_remove == -1 {
-            println(&format!(
-                "Message: Course with Code {course_id_to_remove} not found!"
+            not_found(&format!(
+                "Course with Code {course_id_to_remove} not found!"
             ));
             return;
         }
@@ -944,15 +1009,14 @@ impl CourseManagement {
             return;
         };
         ui::next_slide();
-        {
+        let sure = {
             let c = course_to_remove.borrow();
-            println(&format!(
-                "Are you sure you want to remove the course {} - {}? (Yes/No)",
+            format!(
+                "Are you sure you want to remove the course {} - {}?",
                 c.course_code, c.course_name
-            ));
-        }
-        let confirm = next_line();
-        if eq_ignore_case(&confirm, "yes") {
+            )
+        };
+        if ask_yes(&sure, " (Yes/No)\n", true) {
             self.course_list.remove(course_index_to_remove);
             let associations = self.associations();
             let mut i: i32 = 0;
@@ -988,8 +1052,8 @@ impl CourseManagement {
             return;
         }
         self.display_course_list();
-        print("Enter the Course Code of the course to edit: ");
-        let course_code_to_edit = upper(&next_line());
+        let course_code_to_edit =
+            self.ask_course("Enter the Course Code of the course to edit", ": ");
         let mut course_to_edit = None;
         for i in 0..self.course_list.size() {
             if let Some(course) = self.course_list.get(i) {
@@ -1000,8 +1064,8 @@ impl CourseManagement {
             }
         }
         let Some(course_to_edit) = course_to_edit else {
-            println(&format!(
-                "Message: Course Code with {course_code_to_edit} not found!"
+            not_found(&format!(
+                "Course Code with {course_code_to_edit} not found!"
             ));
             return;
         };
@@ -1013,12 +1077,9 @@ impl CourseManagement {
             ));
         }
         let mut new_course_code;
+        let question = change_question("Enter new course code", &course_code_to_edit, Kind::Text);
         loop {
-            print(&format!(
-                "Enter new course code (current: {}): ",
-                course_to_edit.borrow().course_code
-            ));
-            new_course_code = upper(&trim(&next_line()));
+            new_course_code = upper(&trim(&question.ask()));
             let mut valid = is_course_code(&new_course_code);
             if !valid {
                 ui::message(
@@ -1044,53 +1105,49 @@ impl CourseManagement {
             }
         }
         let mut new_course_name;
+        let current = course_to_edit.borrow().course_name.clone();
+        let question = change_question("Enter new course name", &current, Kind::Text);
         loop {
-            print(&format!(
-                "Enter new course name (current: {}): ",
-                course_to_edit.borrow().course_name
-            ));
-            new_course_name = upper(&next_line());
+            new_course_name = upper(&question.ask());
             if !new_course_name.is_empty() {
                 break;
             }
             ui::message("Course Name cannot be empty.\n");
         }
         let mut new_course_type;
+        let current = course_to_edit.borrow().course_type.clone();
+        let question =
+            course_type_question("Enter new course type", &format!(" (current: {current}): "))
+                .current(&current);
         loop {
-            print(&format!(
-                "Enter new course type (current: {}): ",
-                course_to_edit.borrow().course_type
-            ));
-            new_course_type = upper(&next_line());
+            new_course_type = upper(&question.ask());
             if is_course_type(&new_course_type) {
                 break;
             }
             ui::message("Course Type must be either 'Main' or 'Elective' or 'Repeat'.\n");
         }
+        let current = double_to_string(course_to_edit.borrow().price);
+        let question = change_question("Enter new fee", &current, Kind::Number);
         let new_price = loop {
-            print(&format!(
-                "Enter new fee (current: {}): ",
-                double_to_string(course_to_edit.borrow().price)
-            ));
-            if let Some(v) = parse_price(&next_line()) {
+            if let Some(v) = parse_price(&question.ask()) {
                 break v;
             }
             ui::message("Price must be a number, 0 or more.\n");
         };
+        let current = course_to_edit.borrow().credit_hour.to_string();
+        let question = change_question("Enter new credit hour", &current, Kind::Number);
         let new_credit_hour = loop {
-            print(&format!(
-                "Enter new credit hour (current: {}): ",
-                course_to_edit.borrow().credit_hour
-            ));
-            if let Some(v) = parse_credit_hour(&next_line()) {
+            if let Some(v) = parse_credit_hour(&question.ask()) {
                 break v;
             }
             ui::message("Credit Hours must be a whole number, 1 or more.\n");
         };
         ui::next_slide();
-        println("Are you sure you want to save changes? (Yes/No)");
-        let confirm = next_line();
-        if eq_ignore_case(&confirm, "yes") {
+        if ask_yes(
+            "Are you sure you want to save changes?",
+            " (Yes/No)\n",
+            false,
+        ) {
             {
                 let mut c = course_to_edit.borrow_mut();
                 c.course_code = new_course_code.clone();
@@ -1146,8 +1203,7 @@ impl CourseManagement {
             return;
         }
         self.display_course_list();
-        println("Enter the Course Code to add materials:");
-        let course_id = upper(&next_line());
+        let course_id = self.ask_course("Enter the Course Code to add materials", ":\n");
         let mut selected_course = None;
         for course in self.course_list.iter() {
             if course.borrow().course_code == course_id {
@@ -1166,8 +1222,18 @@ impl CourseManagement {
         }
         let code = selected_course.borrow().course_code.clone();
         loop {
-            println("Enter the number of the material to add:");
-            let input = upper(&next_line());
+            let mut question =
+                Question::new("Enter the number of the material to add", ":\n", Kind::Id)
+                    .or("done", "Finish");
+            for (i, option) in MATERIAL_OPTIONS.iter().enumerate() {
+                if !self
+                    .course_material_list
+                    .contains(&format!("{code}:{option}"))
+                {
+                    question = question.or(&(i + 1).to_string(), option);
+                }
+            }
+            let input = upper(&question.ask());
             if eq_ignore_case("DONE", &input) {
                 break;
             }
@@ -1207,8 +1273,13 @@ impl CourseManagement {
             return;
         }
         self.display_course_list();
-        println("Enter the Course ID to remove materials from:");
-        let course_id = upper(&next_line());
+        let course_id = self.ask_course("Enter the Course ID to remove materials from", ":\n");
+        let mut question = Question::new(
+            "Enter the number of the material to remove",
+            " (or type 'cancel' to exit):\n",
+            Kind::Id,
+        )
+        .or("cancel", "Remove nothing");
         let mut found = false;
         let to_remove_indices: DList<i32> = DList::new();
         let prefix = format!("{course_id}:");
@@ -1216,11 +1287,9 @@ impl CourseManagement {
             if let Some(material) = self.course_material_list.get(i) {
                 if material.starts_with(&prefix) {
                     to_remove_indices.add(i);
-                    println(&format!(
-                        "{}. {}",
-                        to_remove_indices.size(),
-                        after_colon(&material)
-                    ));
+                    let number = to_remove_indices.size().to_string();
+                    println(&format!("{number}. {}", after_colon(&material)));
+                    question = question.or(&number, &after_colon(&material));
                     found = true;
                 }
             }
@@ -1229,8 +1298,7 @@ impl CourseManagement {
             ui::message("No materials found for the given course ID.\n");
             return;
         }
-        println("Enter the number of the material to remove (or type 'cancel' to exit):");
-        let input = upper(&next_line());
+        let input = upper(&question.ask());
         if eq_ignore_case("CANCEL", &input) {
             ui::message("Removal cancelled.");
             return;
@@ -1308,14 +1376,14 @@ impl CourseManagement {
         };
         if programmes.is_empty() {
             ui::next_slide();
-            println("No programmes available.");
+            ui::note("No programmes available.");
             ui::exit();
             return;
         }
         let associations = self.associations();
         if associations.is_empty() {
             ui::next_slide();
-            println("Programme hasn't added any course.");
+            ui::note("Programme hasn't added any course.");
             ui::exit();
             return;
         }
@@ -1361,6 +1429,11 @@ impl CourseManagement {
             ui::next_slide();
         }
         ui::press_to_cont();
+    }
+
+    fn ask_course(&self, text: &str, end: &str) -> String {
+        let question = Question::new(text, end, Kind::Id).with(choices::courses(&self.course_list));
+        upper(&question.ask())
     }
 
     fn display_course_list(&self) {

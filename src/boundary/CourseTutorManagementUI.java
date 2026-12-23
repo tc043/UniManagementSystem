@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package boundary;
 
 import adt.DoublyLinkedList;
@@ -17,10 +13,7 @@ import utility.UI;
 public class CourseTutorManagementUI {
 
     private final Menu menu = new Menu("Teaching Assignment Management | Course Tutor Management");
-    private final Menu subMenu1 = new Menu("Teaching Assignment Management | Course Tutor Management | Assign tutor to courses");
-    private final Menu subMenu2 = new Menu("Teaching Assignment Management | Course Tutor Management | Add tutor to a tutorial group for a course");
-    private final Menu subMenu3 = new Menu("Teaching Assignment Management | Course Tutor Management | Search / List tutor for a course");
-    private final Menu subMenu4 = new Menu("Teaching Assignment Management | Course Tutor Management | List tutors and tutorial groups for a course");
+    private final Menu subMenu = new Menu("Teaching Assignment Management | Course Tutor Management | Search / List tutor for a course");
 
     public CourseTutorManagementUI() {
         menu.add("Assign tutor to courses");
@@ -29,18 +22,14 @@ public class CourseTutorManagementUI {
         menu.add("List tutors and tutorial groups for a course");
         menu.add("Exit");
 
-        subMenu3.add("Search tutor by course Id");
-        subMenu3.add("List all tutor added in courses");
-        subMenu3.add("Exit");
+        subMenu.add("Search tutor by course Id");
+        subMenu.add("List all tutor added in courses");
+        subMenu.add("Exit");
 
     }
 
     public int CourseTutorManagementMenu() {
         return menu.displayAndGetChoice();
-    }
-
-    public int AssignTutorToCourseMenu() {
-        return subMenu1.displayAndGetChoice();
     }
 
     public Tutor getTutorId(DoublyLinkedList<Tutor> tutorList) {
@@ -75,7 +64,6 @@ public class CourseTutorManagementUI {
         return tg;
     }
 
-
     public TutorCourseAssociation inputTutorCourse(String tutor, String courseId) {
         String tutorType;
         while (true) {
@@ -89,10 +77,6 @@ public class CourseTutorManagementUI {
         }
 
         return new TutorCourseAssociation(tutor, courseId, tutorType);
-    }
-
-    public int AssignTutorToTutGrpMenu() {
-        return subMenu2.displayAndGetChoice();
     }
 
     public TutorialGroup getTutorialGroup(DoublyLinkedList<TutorialGroup> tutorialList) {
@@ -134,7 +118,7 @@ public class CourseTutorManagementUI {
     }
 
     public int SearchTutorCourseMenu() {
-        return subMenu3.displayAndGetChoice();
+        return subMenu.displayAndGetChoice();
     }
 
     public DoublyLinkedList<TutorCourseAssociation> getTutorsFromCourse(DoublyLinkedList<TutorCourseAssociation> tutorCourseList) {
@@ -190,10 +174,6 @@ public class CourseTutorManagementUI {
         } else {
             UI.message("No tutors added to courses.");
         }
-    }
-
-    public int ListTutorsAndTutorialGrpMenu() {
-        return subMenu4.displayAndGetChoice();
     }
 
     public void displayTutorialGrpCourseList(DoublyLinkedList<TutorialGrpCourseAssociation> tutorialGrpCourseList) {

@@ -1,16 +1,19 @@
 //! Replays every recorded case in `rust/app-cases/` against the Rust binary.
 //!
 //! A case is `NAME.in` (stdin), `NAME.out` (expected stdout), `NAME.exit`
-//! (exit code, then the first stderr line) and `NAME.today` (the date the
-//! Java recording ran on, handed to the binary as `UMS_TODAY`). The
-//! recordings come from the original Java program via
-//! `rust/tools/record.py`; when a case fails, fix the port, never the
-//! recording.
+//! (exit code, then the first stderr line) and `NAME.today` (the date of the
+//! session, given to the program as `UMS_TODAY`). `NAME.data`, if there is
+//! one, is the data file before the session, and `NAME.saved` is the one
+//! after it; without a `.saved` there must be none. The recordings come from
+//! the original Java program via `rust/tools/record.py`; when a case fails,
+//! fix the port, never the recording.
 
+mod common;
+
+use common::{Folder, DATA};
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
 
 fn cases_dir() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../app-cases")
@@ -44,11 +47,20 @@ fn run_case(input: &Path) -> Result<(), String> {
         .ok_or("bad .exit file")?;
     let expected_err = exit_lines.next().unwrap_or("").to_string();
 
-    let mut child = Command::new(env!("CARGO_BIN_EXE_uni-management-system"))
-        .env("UMS_TODAY", today.trim())
-        .stdin(Stdio::piped())
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped())
+    let folder = Folder::new().map_err(|e| format!("make a folder: {e}"))?;
+    let data = name.with_extension("data");
+    if data.exists() {
+        fs::copy(&data, folder.path(DATA)).map_err(|e| format!("copy .data: {e}"))?;
+    }
+    let saved = name.with_extension("saved");
+    let expected_saved = if saved.exists() {
+        Some(fs::read(&saved).map_err(|e| format!("read .saved: {e}"))?)
+    } else {
+        None
+    };
+
+    let mut child = folder
+        .program(today.trim())
         .spawn()
         .map_err(|e| format!("spawn: {e}"))?;
     let stdin_bytes = fs::read(input).map_err(|e| format!("read .in: {e}"))?;
@@ -75,11 +87,38 @@ fn run_case(input: &Path) -> Result<(), String> {
     if actual_err != expected_err {
         problems.push(format!("stderr {actual_err:?}, expected {expected_err:?}"));
     }
+    problems.extend(compare_saved(&folder, expected_saved.as_deref())?);
     if problems.is_empty() {
         Ok(())
     } else {
         Err(problems.join("\n"))
     }
+}
+
+/// The data file after the session, and that there is nothing else.
+fn compare_saved(folder: &Folder, expected: Option<&[u8]>) -> Result<Option<String>, String> {
+    let names = folder
+        .names()
+        .map_err(|e| format!("list the folder: {e}"))?;
+    let expected_names: &[&str] = if expected.is_some() { &[DATA] } else { &[] };
+    if names != expected_names {
+        return Ok(Some(format!(
+            "the folder has {names:?}, expected {expected_names:?}"
+        )));
+    }
+    let Some(expected) = expected else {
+        return Ok(None);
+    };
+    let actual = fs::read(folder.path(DATA)).map_err(|e| format!("read the data file: {e}"))?;
+    if actual == expected {
+        return Ok(None);
+    }
+    let expected = String::from_utf8_lossy(expected);
+    let actual = String::from_utf8_lossy(&actual);
+    Ok(Some(format!(
+        "the data file differs at {}",
+        first_difference(&expected, &actual)
+    )))
 }
 
 #[test]

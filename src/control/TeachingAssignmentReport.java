@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package control;
 
 import adt.DoublyLinkedList;
@@ -18,7 +14,6 @@ public class TeachingAssignmentReport {
     private final DoublyLinkedList<Tutor> tutorList;
     private final DoublyLinkedList<TutorCourseAssociation> tutorCourseList;
     private final DoublyLinkedList<TutorTutorialGrpAssociation> tutorialGrpsTutorList;
-    
 
     public TeachingAssignmentReport(DoublyLinkedList<Tutor> tutorList, DoublyLinkedList<TutorCourseAssociation> tutorCourseList, DoublyLinkedList<TutorTutorialGrpAssociation> tutorialGrpsTutorList) {
         this.tutorList = tutorList;

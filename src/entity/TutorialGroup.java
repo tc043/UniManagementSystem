@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package entity;
 
 import adt.DoublyLinkedList;
@@ -10,19 +6,17 @@ import java.util.concurrent.atomic.AtomicInteger;
 public class TutorialGroup implements Comparable<TutorialGroup> {
 
     private static final AtomicInteger noGenerator = new AtomicInteger(0);
-    private String groupId;
+    private final String groupId;
     private int capacity = 24;
     private Student groupRep;
     private DoublyLinkedList<Student> enrolledStudents;
     private String programmeId;
 
     public TutorialGroup(String programmeId) {
-        this.programmeId = programmeId;
-        this.groupId = generateGroupId(programmeId);
-        this.enrolledStudents = new DoublyLinkedList<>();
-        this.groupRep = null;
+        this(generateGroupId(), programmeId);
     }
 
+    /** A group read back from the data file, which has an ID already. */
     public TutorialGroup(String groupId, String programmeId) {
         this.groupId = groupId;
         this.groupRep = null;
@@ -30,9 +24,18 @@ public class TutorialGroup implements Comparable<TutorialGroup> {
         this.programmeId = programmeId;
     }
 
-    public String generateGroupId(String programmeId) {
+    private static String generateGroupId() {
         int no = noGenerator.incrementAndGet();
         return "G" + String.format("%04d",no);
+    }
+
+    /** The number in the last ID given out. */
+    public static int getLastNumber() {
+        return noGenerator.get();
+    }
+
+    public static void setLastNumber(int lastNumber) {
+        noGenerator.set(lastNumber);
     }
 
     public String getGroupId() {
@@ -49,14 +52,6 @@ public class TutorialGroup implements Comparable<TutorialGroup> {
 
     public DoublyLinkedList<Student> getEnrolledStudents() {
         return enrolledStudents;
-    }
-
-    public String getProgrammeID() {
-        return programmeId;
-    }
-
-    public void setGroupId(String groupId) {
-        this.groupId = groupId;
     }
 
     public void setCapacity(int capacity) {

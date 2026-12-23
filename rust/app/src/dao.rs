@@ -1,4 +1,4 @@
-//! The original `dao` package: the hard-coded seed data.
+//! The original `dao` package: the hard-coded sample data.
 
 use crate::entity::r;
 use crate::entity::{
@@ -7,9 +7,33 @@ use crate::entity::{
     TutorialGroup, TutorialGrpCourseAssociation, R,
 };
 use crate::java::{npe, DList, LocalDate, Queue};
+use crate::university::University;
+
+/// `SampleData.create()`: all of it.
+pub fn initialize_university() -> University {
+    let mut university = University::new();
+    university.registrant_queue = initialize_registrant();
+    university.student_list = initialize_student(&university.registrant_queue);
+    university.student_course_list = initialize_student_course();
+    university.faculty_list = initialize_faculty();
+    university.refresh_combined_lists();
+    university.tutorial_group_list =
+        initialize_tut_group(&university.programme_list, &university.student_list);
+    // The group members are placed already, so they cannot be queued again.
+    for group in university.tutorial_group_list.iter() {
+        for student in group.borrow().enrolled_students.iter() {
+            university.waiting_list_history.add(student);
+        }
+    }
+    university.tutor_list = initialize_tutor();
+    university.tutor_course_list = initialize_tutor_course();
+    university.tutorial_grp_course_list = initialize_tut_grp_course();
+    university.tutorial_grps_tutor_list = initialize_tutor_tut_group();
+    university
+}
 
 /// `FacultyInitializer.initializeFaculty()`.
-pub fn initialize_faculty() -> DList<R<Faculty>> {
+fn initialize_faculty() -> DList<R<Faculty>> {
     let faculty_list = DList::new();
     let f1 = Faculty::new("FOCS", "FACULTY OF COMPUTING AND INFORMATION TECHNOLOGY");
     let f2 = Faculty::new("FOET", "FACULTY OF ENGINEERING AND TECHNOLOGY");
@@ -98,7 +122,7 @@ type RegistrantSeed = (
 );
 
 /// `RegistrantInitializer.initializeRegistrant()`.
-pub fn initialize_registrant() -> Queue<R<Registrant>> {
+fn initialize_registrant() -> Queue<R<Registrant>> {
     let queue = Queue::new();
     let seed: [RegistrantSeed; 23] = [
         (
@@ -324,7 +348,7 @@ pub fn initialize_registrant() -> Queue<R<Registrant>> {
 }
 
 /// `StudentInitializer.initializeStudent(queue)`.
-pub fn initialize_student(queue: &Queue<R<Registrant>>) -> DList<R<Student>> {
+fn initialize_student(queue: &Queue<R<Registrant>>) -> DList<R<Student>> {
     let list = DList::new();
     for _ in 0..12 {
         let Some(registrant) = queue.dequeue() else {
@@ -351,7 +375,7 @@ pub fn initialize_student(queue: &Queue<R<Registrant>>) -> DList<R<Student>> {
 }
 
 /// `StudentCourseInitializer.initializeStudentCourse()`.
-pub fn initialize_student_course() -> DList<R<StudentCourseAssociation>> {
+fn initialize_student_course() -> DList<R<StudentCourseAssociation>> {
     let list = DList::new();
     let seed = [
         ("S000001", "BACS1111", "main", 777.0),
@@ -372,7 +396,7 @@ pub fn initialize_student_course() -> DList<R<StudentCourseAssociation>> {
 }
 
 /// `TutGroupInitializer.initializeTutGroup(programmeList, studentList)`.
-pub fn initialize_tut_group(
+fn initialize_tut_group(
     programme_list: &DList<R<Programme>>,
     student_list: &DList<R<Student>>,
 ) -> DList<R<TutorialGroup>> {
@@ -398,7 +422,7 @@ pub fn initialize_tut_group(
 }
 
 /// `TutorInitializer.initializeTutor()`.
-pub fn initialize_tutor() -> DList<R<Tutor>> {
+fn initialize_tutor() -> DList<R<Tutor>> {
     let list = DList::new();
     let seed = [
         ("CHAN WEI KIEN", 30, "M", "DEGREE"),
@@ -415,7 +439,7 @@ pub fn initialize_tutor() -> DList<R<Tutor>> {
 }
 
 /// `TutorCourseInitializer.initializeTutorCourse()`.
-pub fn initialize_tutor_course() -> DList<R<TutorCourseAssociation>> {
+fn initialize_tutor_course() -> DList<R<TutorCourseAssociation>> {
     let list = DList::new();
     let seed = [
         ("T0001", "BACS1111", "TUTORIAL"),
@@ -438,7 +462,7 @@ pub fn initialize_tutor_course() -> DList<R<TutorCourseAssociation>> {
 }
 
 /// `TutGrpCourseInitializer.initializeTutGrpCourse()`.
-pub fn initialize_tut_grp_course() -> DList<R<TutorialGrpCourseAssociation>> {
+fn initialize_tut_grp_course() -> DList<R<TutorialGrpCourseAssociation>> {
     let list = DList::new();
     let seed = [
         ("G0001", "BACS1111"),
@@ -457,7 +481,7 @@ pub fn initialize_tut_grp_course() -> DList<R<TutorialGrpCourseAssociation>> {
 }
 
 /// `TutorTutGroupInitializer.initializeTutorTutGroup()`.
-pub fn initialize_tutor_tut_group() -> DList<R<TutorTutorialGrpAssociation>> {
+fn initialize_tutor_tut_group() -> DList<R<TutorTutorialGrpAssociation>> {
     let list = DList::new();
     for (g, t) in [
         ("G0001", "T0001"),

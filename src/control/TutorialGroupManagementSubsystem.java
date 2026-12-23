@@ -1,14 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package control;
 
-import adt.DoublyLinkedList;
 import boundary.TutorialGroupManagementUI;
-import entity.Programme;
-import entity.Student;
-import entity.TutorialGroup;
+import entity.University;
 import utility.UI;
 
 public class TutorialGroupManagementSubsystem {
@@ -18,10 +11,13 @@ public class TutorialGroupManagementSubsystem {
     private final TutorialGroupStudentManagement tutorialGroupStudentManagement;
     private final TutorialGroupManagementReport tutorialGroupManagementReport;
 
-    public TutorialGroupManagementSubsystem(DoublyLinkedList<Student> studentList, DoublyLinkedList<TutorialGroup> tutorialGroupList, DoublyLinkedList<Programme> programmeList,DoublyLinkedList<Student> waitingListHistory) {
-        tutorialGroupAdministration = new TutorialGroupAdministration(tutorialGroupList, programmeList, waitingListHistory);
-        tutorialGroupStudentManagement = new TutorialGroupStudentManagement(studentList, tutorialGroupList, programmeList,waitingListHistory);
-        tutorialGroupManagementReport = new TutorialGroupManagementReport(tutorialGroupList, programmeList);
+    public TutorialGroupManagementSubsystem(University university) {
+        tutorialGroupAdministration = new TutorialGroupAdministration(
+                university.getTutorialGroupList(), university.getProgrammeList(), university.getWaitingListHistory());
+        tutorialGroupStudentManagement = new TutorialGroupStudentManagement(
+                university.getStudentList(), university.getProgrammeList(), university.getWaitingListHistory());
+        tutorialGroupManagementReport = new TutorialGroupManagementReport(
+                university.getTutorialGroupList(), university.getProgrammeList());
     }
 
     public void run() {
