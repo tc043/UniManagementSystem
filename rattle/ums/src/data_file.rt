@@ -11,9 +11,10 @@ use crate::entity::{
 };
 use crate::java::file::{self, Contents};
 use crate::java::num::{double_to_string, parse_double, parse_int};
-use crate::java::{stop, DList, JObj, LocalDate, Queue};
+use crate::java::{stop, DList, LocalDate, Queue};
 use crate::ui;
 use crate::university::University;
+use std::collections::{HashMap, HashSet};
 
 /// The second field of the first line.
 const VERSION: &str = "1";
@@ -48,8 +49,12 @@ pub fn open() -> University {
     let Some(name) = file::data_name() else {
         return dao::initialize_university();
     };
-    let (university, is_on_disk) = match file::read(&name) {
-        Contents::Missing => (dao::initialize_university(), false),
+    let (university, saved_text, is_on_disk) = match file::read(&name) {
+        Contents::Missing => {
+            let university = dao::initialize_university();
+            let text = make_text(&university);
+            (university, text, false)
+        }
         Contents::Unreadable => {
             ui::message(&format!(
                 "{name} could not be read. Move it away to start with the sample data."
@@ -59,7 +64,8 @@ pub fn open() -> University {
         Contents::Bytes(bytes) => match load(&bytes) {
             Ok(university) => {
                 ui::message(&format!("Loaded the data in {name}."));
-                (university, true)
+                // `load` has seen to it that `make_text` gives this again.
+                (university, lossy(&bytes), true)
             }
             Err(line) => {
                 ui::message(&format!(
@@ -71,7 +77,7 @@ pub fn open() -> University {
     };
     file::keep(DataFile {
         name,
-        saved_text: make_text(&university),
+        saved_text,
         university: university.clone(),
         is_on_disk,
         has_saved: false,
@@ -233,10 +239,35 @@ fn group_ids(list: &DList<R<TutorialGroup>>) -> Vec<String> {
     ids
 }
 
-fn add_new<T: JObj>(found: &mut Vec<T>, element: T) {
-    if !found.iter().any(|e| e.jeq(&element)) {
-        found.push(element);
+/// What is found, in order, each ID once.
+struct Found<T> {
+    items: Vec<T>,
+    ids: HashSet<String>,
+}
+
+impl<T> Found<T> {
+    fn new() -> Self {
+        Self {
+            items: Vec::new(),
+            ids: HashSet::new(),
+        }
     }
+
+    fn add(&mut self, id: String, item: T) {
+        if self.ids.insert(id) {
+            self.items.push(item);
+        }
+    }
+}
+
+fn add_group(found: &mut Found<R<TutorialGroup>>, group: R<TutorialGroup>) {
+    let id = group.borrow().group_id.clone();
+    found.add(id, group);
+}
+
+fn add_student(found: &mut Found<R<Student>>, student: R<Student>) {
+    let id = student.borrow().student_id.clone();
+    found.add(id, student);
 }
 
 /// The programmes of all faculties. The university's own list is behind while
@@ -253,21 +284,21 @@ fn all_programmes(university: &University) -> Vec<R<Programme>> {
 
 /// Every group in the data, once.
 fn all_groups(university: &University) -> Vec<R<TutorialGroup>> {
-    let mut found = Vec::new();
+    let mut found = Found::new();
     for group in university.tutorial_group_list.iter() {
-        add_new(&mut found, group);
+        add_group(&mut found, group);
     }
     for programme in all_programmes(university) {
         for group in programme.borrow().tutorial_group_list.iter() {
-            add_new(&mut found, group);
+            add_group(&mut found, group);
         }
     }
-    found
+    found.items
 }
 
 /// Every student in the data, once.
 fn all_students(university: &University, groups: &[R<TutorialGroup>]) -> Vec<R<Student>> {
-    let mut found = Vec::new();
+    let mut found = Found::new();
     for list in [
         &university.student_list,
         &university.black_list,
@@ -275,24 +306,24 @@ fn all_students(university: &University, groups: &[R<TutorialGroup>]) -> Vec<R<S
         &university.waiting_list_history,
     ] {
         for student in list.iter() {
-            add_new(&mut found, student);
+            add_student(&mut found, student);
         }
     }
     for group in groups {
         let g = group.borrow();
         if let Some(student) = &g.group_rep {
-            add_new(&mut found, student.clone());
+            add_student(&mut found, student.clone());
         }
         for student in g.enrolled_students.iter() {
-            add_new(&mut found, student);
+            add_student(&mut found, student);
         }
     }
     for programme in all_programmes(university) {
         for student in programme.borrow().waiting_list_queue.iter() {
-            add_new(&mut found, student);
+            add_student(&mut found, student);
         }
     }
-    found
+    found.items
 }
 
 /// The text of the file.
@@ -447,10 +478,14 @@ fn add_assignments(out: &mut String, university: &University) {
 
 // =================================================================== Reading
 
+/// Java's `new String(bytes, UTF_8)`.
+fn lossy(bytes: &[u8]) -> String {
+    String::from_utf8_lossy(bytes).into_owned()
+}
+
 /// The data in a file, or the number of its first damaged line.
 pub fn load(bytes: &[u8]) -> Result<University, usize> {
-    let text = String::from_utf8_lossy(bytes).into_owned();
-    let mut reader = Reader::new(&text);
+    let mut reader = Reader::new(&lossy(bytes));
     let Some(university) = read_all(&mut reader) else {
         return Err(reader.taken);
     };
@@ -487,23 +522,8 @@ fn was_given_out(id: &str, letter: char, last: i32, id_of: fn(i32) -> String) ->
     }
 }
 
-fn find_student(students: &[R<Student>], id: &str) -> Option<R<Student>> {
-    for student in students {
-        if student.borrow().student_id == id {
-            return Some(student.clone());
-        }
-    }
-    None
-}
-
-fn find_group(groups: &[R<TutorialGroup>], id: &str) -> Option<R<TutorialGroup>> {
-    for group in groups {
-        if group.borrow().group_id == id {
-            return Some(group.clone());
-        }
-    }
-    None
-}
+/// The students or groups that the file has defined so far, by ID.
+type ById<T> = HashMap<String, R<T>>;
 
 fn has_tutor(tutors: &DList<R<Tutor>>, id: &str) -> bool {
     for tutor in tutors.iter() {
@@ -692,21 +712,21 @@ impl Reader {
     }
 
     /// The students that the rest of the line names.
-    fn students(&mut self, students: &[R<Student>]) -> Option<DList<R<Student>>> {
+    fn students(&mut self, students: &ById<Student>) -> Option<DList<R<Student>>> {
         let named = DList::new();
         while self.has_field() {
             let id = self.text()?;
-            named.add(find_student(students, &id)?);
+            named.add(students.get(&id)?.clone());
         }
         Some(named)
     }
 
     /// The groups that the rest of the line names.
-    fn groups(&mut self, groups: &[R<TutorialGroup>]) -> Option<DList<R<TutorialGroup>>> {
+    fn groups(&mut self, groups: &ById<TutorialGroup>) -> Option<DList<R<TutorialGroup>>> {
         let named = DList::new();
         while self.has_field() {
             let id = self.text()?;
-            named.add(find_group(groups, &id)?);
+            named.add(groups.get(&id)?.clone());
         }
         Some(named)
     }
@@ -745,7 +765,7 @@ fn read_people(
     reader: &mut Reader,
     university: &mut University,
     last_student: i32,
-) -> Option<Vec<R<Student>>> {
+) -> Option<ById<Student>> {
     while reader.is_next("registrant") {
         reader.take("registrant", PERSON)?;
         university.registrant_queue.enqueue(r(reader.person()?));
@@ -754,23 +774,22 @@ fn read_people(
         reader.take("rejected", PERSON)?;
         university.rejected_list.add(r(reader.person()?));
     }
-    let mut students = Vec::new();
+    let mut students = HashMap::new();
     while reader.is_next("student") {
         reader.take("student", PERSON + 5)?;
-        let student_id = reader.text()?;
-        if !was_given_out(&student_id, 'S', last_student, student_id_of)
-            || find_student(&students, &student_id).is_some()
-        {
+        let id = reader.text()?;
+        if !was_given_out(&id, 'S', last_student, student_id_of) || students.contains_key(&id) {
             return None;
         }
-        students.push(r(Student {
-            student_id,
+        let student = Student {
+            student_id: id.clone(),
             reg: reader.person()?,
             admission_date: reader.date()?,
             tuition_fee: reader.double()?,
             tuition_fee_status: reader.either("yes", "no")?,
             tuition_fee_due_date: reader.date_or_missing()?,
-        }));
+        };
+        students.insert(id, r(student));
     }
     reader.take_any("students")?;
     university.student_list = reader.students(&students)?;
@@ -788,29 +807,28 @@ fn read_groups(
     reader: &mut Reader,
     university: &mut University,
     last_group: i32,
-    students: &[R<Student>],
-) -> Option<Vec<R<TutorialGroup>>> {
-    let mut groups = Vec::new();
+    students: &ById<Student>,
+) -> Option<ById<TutorialGroup>> {
+    let mut groups = HashMap::new();
     while reader.is_next("group") {
         reader.take_any("group")?;
-        let group_id = reader.text()?;
-        if !was_given_out(&group_id, 'G', last_group, group_id_of)
-            || find_group(&groups, &group_id).is_some()
-        {
+        let id = reader.text()?;
+        if !was_given_out(&id, 'G', last_group, group_id_of) || groups.contains_key(&id) {
             return None;
         }
         let capacity = reader.int()?;
         let group_rep = match reader.text_or_missing()? {
-            Some(id) => Some(find_student(students, &id)?),
+            Some(rep_id) => Some(students.get(&rep_id)?.clone()),
             None => None,
         };
-        groups.push(r(TutorialGroup {
-            group_id,
+        let group = TutorialGroup {
+            group_id: id.clone(),
             capacity,
             group_rep,
             programme_id: reader.text()?,
             enrolled_students: reader.students(students)?,
-        }));
+        };
+        groups.insert(id, r(group));
     }
     reader.take_any("groups")?;
     university.tutorial_group_list = reader.groups(&groups)?;
@@ -819,8 +837,8 @@ fn read_groups(
 
 fn read_faculty(
     reader: &mut Reader,
-    students: &[R<Student>],
-    groups: &[R<TutorialGroup>],
+    students: &ById<Student>,
+    groups: &ById<TutorialGroup>,
 ) -> Option<R<Faculty>> {
     reader.take("faculty", 2)?;
     let mut faculty = Faculty {
@@ -861,8 +879,8 @@ fn read_faculty(
 
 fn read_programmes(
     reader: &mut Reader,
-    students: &[R<Student>],
-    groups: &[R<TutorialGroup>],
+    students: &ById<Student>,
+    groups: &ById<TutorialGroup>,
 ) -> Option<DList<R<Programme>>> {
     let programmes = DList::new();
     while reader.is_next("programme") {

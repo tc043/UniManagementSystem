@@ -37,7 +37,8 @@ public class DataFile {
         this.name = name;
         this.university = university;
         this.known = known;
-        this.lastSaved = DataWriter.write(university);
+        // DataReader has seen to it that writing the data gives the file again.
+        this.lastSaved = known == null ? DataWriter.write(university) : new String(known, StandardCharsets.UTF_8);
     }
 
     /**
