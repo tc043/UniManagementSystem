@@ -87,6 +87,10 @@ def run(*command: object, folder: Path = ROOT, **env: str) -> str:
     return done.stdout
 
 
+# In .notes, for each part in its own thread: how long it waited for what is made once.
+WAITED = threading.local()
+
+
 def once(make: Callable[[], Path]) -> Callable[[], Path]:
     """For what more than one part needs. Only the first part to ask reports a failure."""
     lock = threading.Lock()
@@ -94,6 +98,7 @@ def once(make: Callable[[], Path]) -> Callable[[], Path]:
     failed: list[Failed] = []
 
     def get() -> Path:
+        begun = time.monotonic()
         with lock:
             if failed:
                 raise Skipped(f"{make.__doc__} failed, as another part says")
@@ -103,6 +108,9 @@ def once(make: Callable[[], Path]) -> Callable[[], Path]:
                 except Failed as problem:
                     failed.append(problem)
                     raise
+            seconds = time.monotonic() - begun
+            if seconds >= 1:
+                WAITED.notes.append(f"{seconds:.0f} s of it {make.__doc__}")
             return made[0]
 
     return get
@@ -426,11 +434,14 @@ class Outcome(NamedTuple):
 
 def play(part: Part, named: bool) -> Outcome:
     begun = time.monotonic()
+    WAITED.notes = []
     try:
         missing = [tool for tool in part.tools if not shutil.which(tool)]
         if missing:
             raise Skipped(f"there is no {' and no '.join(missing)} here")
         word, text = "passed", part.check()
+        first, *more = text.split("\n")
+        text = "\n".join([", ".join([first, *WAITED.notes]), *more])
     except Skipped as reason:
         word, text = ("FAILED", f"could not run: {reason}") if named else ("skipped", str(reason))
     except Failed as problem:

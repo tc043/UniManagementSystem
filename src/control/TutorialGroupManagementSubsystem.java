@@ -12,12 +12,11 @@ public class TutorialGroupManagementSubsystem {
     private final TutorialGroupManagementReport tutorialGroupManagementReport;
 
     public TutorialGroupManagementSubsystem(University university) {
-        tutorialGroupAdministration = new TutorialGroupAdministration(
-                university.getTutorialGroupList(), university.getProgrammeList(), university.getWaitingListHistory());
+        tutorialGroupAdministration = new TutorialGroupAdministration(university);
         tutorialGroupStudentManagement = new TutorialGroupStudentManagement(
                 university.getStudentList(), university.getProgrammeList(), university.getWaitingListHistory());
         tutorialGroupManagementReport = new TutorialGroupManagementReport(
-                university.getTutorialGroupList(), university.getProgrammeList());
+                university.getTutorialGroupList(), university.getProgrammeList(), university.getStudentList());
     }
 
     public void run() {

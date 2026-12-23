@@ -5,13 +5,16 @@
 
 use crate::choices;
 use crate::entity::{
-    Course, Faculty, Filter, Programme, Registrant, Student, StudentCourseAssociation, R,
+    Course, Faculty, Filter, Programme, Registrant, Student, StudentCourseAssociation,
+    TutorialGroup, R,
 };
 use crate::java::num::{fixed, parse_double, parse_int};
 use crate::java::text::{eq_ignore_case, is_email, jlen, left, lower, right, split, trim, upper};
-use crate::java::{npe, print, println, DList, LocalDate, Queue};
+use crate::java::{npe, print, println, DList, JObj, LocalDate, Queue};
+use crate::tgms::is_rep;
 use crate::ui::{self, Choice, Kind, Menu, Question};
 use crate::university::University;
+use std::collections::{HashMap, HashSet};
 use std::rc::Rc;
 
 fn student_header() -> String {
@@ -463,6 +466,10 @@ impl StudentManagementUi {
                         }
                         "2" => {
                             let paid = s.borrow().tuition_fee_status;
+                            if paid && s.borrow().tuition_fee == 0.0 {
+                                ui::message("This student has no tuition fee to pay.");
+                                return false;
+                            }
                             if self.switch_status("Tuition Fee Payment Status", paid) {
                                 s.borrow_mut().tuition_fee_status = !paid;
                                 edited = true;
@@ -565,6 +572,10 @@ struct StudentManagement {
     black_list: DList<R<Student>>,
     removed_list: DList<R<Student>>,
     programme_list: DList<R<Programme>>,
+    tutorial_group_list: DList<R<TutorialGroup>>,
+    waiting_list_history: DList<R<Student>>,
+    student_course_list: DList<R<StudentCourseAssociation>>,
+    student_course_history: DList<R<StudentCourseAssociation>>,
     regis_status: R<bool>,
 }
 
@@ -740,11 +751,8 @@ impl StudentManagement {
                     }
                 }
                 2 => self.add_to_black_list(),
-                3 => {
-                    self.move_from_black_list(&self.student_list.clone(), "Student move cancelled.")
-                }
-                4 => self
-                    .move_from_black_list(&self.removed_list.clone(), "Student remove cancelled."),
+                3 => self.remove_from_black_list(),
+                4 => self.remove_student(),
                 5 => break,
                 _ => {}
             }
@@ -758,7 +766,11 @@ impl StudentManagement {
             Some(s) => {
                 ui::next_slide();
                 let details = s.borrow().details();
-                if ui::confirm_removal_ui(&details) {
+                if ui::confirm_removal_ui(&format!(
+                    "{details}This student will be moved to the blacklist.\n{}Courses and fees stay.\n",
+                    self.describe_places(&s)
+                )) {
+                    self.leave_places(&s);
                     self.black_list.add(s.clone());
                     self.student_list.remove(self.student_list.position_of(&s));
                 } else {
@@ -769,9 +781,7 @@ impl StudentManagement {
         }
     }
 
-    /// `removeFromBlackList()` (to `studentList`) and `removeStudent()`
-    /// (to `removedList`) share their shape.
-    fn move_from_black_list(&mut self, target: &DList<R<Student>>, cancelled: &str) {
+    fn remove_from_black_list(&mut self) {
         if self.black_list.is_empty() {
             ui::message("No student in blacklist.");
             return;
@@ -781,13 +791,126 @@ impl StudentManagement {
                 ui::next_slide();
                 let details = s.borrow().details();
                 if ui::confirm_removal_ui(&details) {
-                    target.add(s.clone());
+                    self.student_list.add(s.clone());
                     self.black_list.remove(self.black_list.position_of(&s));
                 } else {
-                    ui::message(cancelled);
+                    ui::message("Student move cancelled.");
                 }
             }
             None => ui::message("Student ID not found."),
+        }
+    }
+
+    fn remove_student(&mut self) {
+        if self.black_list.is_empty() {
+            ui::message("No student in blacklist.");
+            return;
+        }
+        match get_student(&self.black_list) {
+            Some(s) => {
+                ui::next_slide();
+                let details = s.borrow().details();
+                if ui::confirm_removal_ui(&format!(
+                    "{details}This student will be removed for good.\n{}{}",
+                    self.describe_places(&s),
+                    self.describe_courses(&s)
+                )) {
+                    self.leave_places(&s);
+                    self.drop_courses(&s);
+                    self.removed_list.add(s.clone());
+                    self.black_list.remove(self.black_list.position_of(&s));
+                } else {
+                    ui::message("Student remove cancelled.");
+                }
+            }
+            None => ui::message("Student ID not found."),
+        }
+    }
+
+    /// The places that the student will lose, a line for each.
+    fn describe_places(&self, student: &R<Student>) -> String {
+        let mut places = String::new();
+        for group in self.tutorial_group_list.iter() {
+            if group.borrow().enrolled_students.contains(student) {
+                let end = if is_rep(&group, student) {
+                    ", also as representative."
+                } else {
+                    "."
+                };
+                places.push_str(&format!(
+                    "The place in tutorial group {} will be lost{end}\n",
+                    group.borrow().group_id
+                ));
+            }
+        }
+        for programme in self.programme_list.iter() {
+            let programme = programme.borrow();
+            if programme.waiting_list_queue.iter().any(|e| e.jeq(student)) {
+                places.push_str(&format!(
+                    "The place in the waiting list of {} will be lost.\n",
+                    programme.programme_id
+                ));
+            }
+        }
+        places
+    }
+
+    /// Takes the student out of the tutorial group and the waiting list.
+    fn leave_places(&self, student: &R<Student>) {
+        for group in self.tutorial_group_list.iter() {
+            let students = group.borrow().enrolled_students.clone();
+            students.remove(students.position_of(student));
+            if is_rep(&group, student) {
+                group.borrow_mut().group_rep = None;
+            }
+        }
+        for programme in self.programme_list.iter() {
+            let queue = programme.borrow().waiting_list_queue.clone();
+            // Once around, without the student.
+            for _ in 0..queue.size() {
+                if let Some(first) = queue.dequeue() {
+                    if !first.jeq(student) {
+                        queue.enqueue(first);
+                    }
+                }
+            }
+        }
+        // Back on the roll, the student can be queued again.
+        self.waiting_list_history
+            .remove(self.waiting_list_history.position_of(student));
+    }
+
+    fn describe_courses(&self, student: &R<Student>) -> String {
+        let student = student.borrow();
+        let mut courses: i32 = 0;
+        for e in self.student_course_list.iter() {
+            if e.borrow().student_id == student.student_id {
+                courses = courses.wrapping_add(1);
+            }
+        }
+        let mut text = String::new();
+        if courses != 0 {
+            text.push_str(&format!("{courses} course(s) will be dropped.\n"));
+        }
+        if !student.tuition_fee_status && student.tuition_fee != 0.0 {
+            text.push_str(&format!(
+                "The tuition fee of ${} is still owed.\n",
+                fixed(student.tuition_fee, 2)
+            ));
+        }
+        text
+    }
+
+    /// Moves the courses to the history. The fee stays, as a debt.
+    fn drop_courses(&self, student: &R<Student>) {
+        let student_id = student.borrow().student_id.clone();
+        for e in self.student_course_list.iter() {
+            if e.borrow().student_id == student_id {
+                e.borrow_mut().removed_date = Some(LocalDate::now());
+                self.student_course_history.add(e.clone());
+                self.student_course_list
+                    .remove(self.student_course_list.position_of(&e));
+            }
         }
     }
 }
@@ -1147,6 +1270,15 @@ impl StudentCoursesManagementUi {
 
 // ======================================================= StudentCoursesManagement
 
+/// A fee that is still to pay. Nothing to pay, as with free courses only,
+/// counts as paid.
+fn set_fee(student: &R<Student>, fee: f64, due_date: Option<LocalDate>) {
+    let mut s = student.borrow_mut();
+    s.tuition_fee = fee;
+    s.tuition_fee_status = fee == 0.0;
+    s.tuition_fee_due_date = if fee == 0.0 { None } else { due_date };
+}
+
 struct StudentCoursesManagement {
     ui: StudentCoursesManagementUi,
     student_list: DList<R<Student>>,
@@ -1182,9 +1314,13 @@ impl StudentCoursesManagement {
     }
 
     fn course_application(&mut self) {
+        let mut enrolled = HashSet::new();
+        for e in self.student_course_list.iter() {
+            enrolled.insert(e.borrow().student_id.clone());
+        }
         let without_courses = DList::new();
         for s in self.student_list.iter() {
-            if s.borrow().tuition_fee == 0.0 {
+            if !enrolled.contains(&s.borrow().student_id) {
                 without_courses.add(s);
             }
         }
@@ -1194,7 +1330,7 @@ impl StudentCoursesManagement {
             ui::message("Student not found.");
             return;
         };
-        if student.borrow().tuition_fee != 0.0 {
+        if enrolled.contains(&student.borrow().student_id) {
             ui::message("Student already registered for courses, any addition are not allowed.");
             return;
         }
@@ -1277,7 +1413,7 @@ impl StudentCoursesManagement {
             }
         }
         ui::next_slide();
-        if fee == 0.0 {
+        if main_courses.is_empty() && picked.is_empty() {
             return None;
         }
         let id = student.borrow().student_id.clone();
@@ -1294,10 +1430,7 @@ impl StudentCoursesManagement {
             }
         }
         if StudentCoursesManagementUi::show_selected_courses(student, &enrolments, fee) {
-            let mut s = student.borrow_mut();
-            s.tuition_fee = fee;
-            s.tuition_fee_status = false;
-            s.tuition_fee_due_date = Some(LocalDate::now().plus_weeks(2));
+            set_fee(student, fee, Some(LocalDate::now().plus_weeks(2)));
             return Some(enrolments);
         }
         None
@@ -1320,7 +1453,11 @@ impl StudentCoursesManagement {
             ui::message("Student not found.");
             return;
         };
-        if student.borrow().tuition_fee_status {
+        let has_paid = {
+            let s = student.borrow();
+            s.tuition_fee_status && s.tuition_fee > 0.0
+        };
+        if has_paid {
             ui::message("Student paid tuition fee any modification are not allowed.");
             return;
         }
@@ -1365,16 +1502,10 @@ impl StudentCoursesManagement {
     }
 
     fn remove_courses_from_student(&mut self, student: &R<Student>, to_remove: &DList<String>) {
-        let mut fee = student.borrow().tuition_fee;
-        let mut due_date = Some(LocalDate::now().plus_weeks(2));
         let id = student.borrow().student_id.clone();
-        for e in self.student_course_list.iter() {
-            let (sid, code, price) = {
-                let a = e.borrow();
-                (a.student_id.clone(), a.course_code.clone(), a.price)
-            };
-            if sid == id && to_remove.contains(&code) {
-                fee -= price;
+        for e in self.enrolled_courses(&id).iter() {
+            let code = e.borrow().course_code.clone();
+            if to_remove.contains(&code) {
                 e.borrow_mut().removed_date = Some(LocalDate::now());
                 self.student_course_history.add(e);
             }
@@ -1385,18 +1516,14 @@ impl StudentCoursesManagement {
                     .remove(self.student_course_list.position_of(&e));
             }
         }
-        let has_courses = self
-            .student_course_list
-            .iter()
-            .any(|e| e.borrow().student_id == id);
-        let mut s = student.borrow_mut();
-        if !has_courses {
-            fee = 0.0;
-            due_date = None;
-            s.tuition_fee_status = true;
+        // Summed again: subtracting prices would leave rounding errors.
+        let mut fee = 0.0;
+        for e in self.enrolled_courses(&id).iter() {
+            fee += e.borrow().price;
         }
-        s.tuition_fee = fee;
-        s.tuition_fee_due_date = due_date;
+        // Dropping a course gives no extra time to pay.
+        let due_date = student.borrow().tuition_fee_due_date;
+        set_fee(student, fee, due_date);
     }
 
     fn search_student_course(&mut self) {
@@ -1727,45 +1854,46 @@ impl Report {
     fn financial_summary_report(&self) {
         let num_courses = self.course_list.size();
         let num_students = self.student_list.size();
-        let mut num_registered = 0;
-        for e in self.student_list.iter() {
-            if e.borrow().tuition_fee != 0.0 {
-                num_registered += 1;
-            }
+        let mut on_roll = HashMap::new();
+        for s in self.student_list.iter() {
+            let s = s.borrow();
+            on_roll.insert(s.student_id.clone(), s.tuition_fee_status);
         }
-        let num_unregistered = num_students - num_registered;
+        let mut registered = HashSet::new();
+        let mut num_registered = 0;
         let codes: DList<String> = DList::new();
         let regs: DList<i32> = DList::new();
-        let prices: DList<f64> = DList::new();
+        let subtotals: DList<f64> = DList::new();
+        let (mut paid_amount, mut unpaid_amount) = (0.0, 0.0);
         for e in self.student_course_list.iter() {
-            let (code, price) = {
-                let a = e.borrow();
-                (a.course_code.clone(), a.price)
-            };
-            let index = codes.position_of(&code);
-            if index == -1 {
-                codes.add(code);
-                regs.add(1);
-                prices.add(price);
-            } else {
-                let v = regs.get(index).unwrap_or(0);
-                regs.set(index, v.wrapping_add(1));
-            }
-        }
-        let mut paid_amount = 0.0;
-        for e in self.student_list.iter() {
             let e = e.borrow();
-            if e.tuition_fee_status {
-                paid_amount += e.tuition_fee;
+            let Some(paid) = on_roll.get(&e.student_id) else {
+                continue;
+            };
+            if registered.insert(e.student_id.clone()) {
+                num_registered += 1;
+            }
+            // The price of a course can change, so each enrolment has its own.
+            if *paid {
+                paid_amount += e.price;
+            } else {
+                unpaid_amount += e.price;
+            }
+            let index = codes.position_of(&e.course_code);
+            if index == -1 {
+                codes.add(e.course_code.clone());
+                regs.add(1);
+                subtotals.add(e.price);
+            } else {
+                regs.set(index, regs.get(index).unwrap_or(0).wrapping_add(1));
+                subtotals.set(index, subtotals.get(index).unwrap_or(0.0) + e.price);
             }
         }
 
         // StudentRegistrationManagementReportUI.generateRegistrationReport
         ui::next_slide();
-        let mut total_tuition = 0.0;
-        for i in 0..codes.size() {
-            total_tuition += f64::from(regs.get(i).unwrap_or(0)) * prices.get(i).unwrap_or(0.0);
-        }
+        let num_unregistered = num_students - num_registered;
+        let total_tuition = paid_amount + unpaid_amount;
         let average = average(total_tuition, num_registered);
         let dash = "-------------------------------------------------------------------------";
         println("[===================== Courses Registration Report =====================]\n");
@@ -1792,22 +1920,22 @@ impl Report {
             left("Subtotal", 8)
         ));
         println(dash);
-        let mut total = 0.0;
         for i in 0..codes.size() {
-            let n = regs.get(i).unwrap_or(0);
-            let price = prices.get(i).unwrap_or(0.0);
-            let subtotal = f64::from(n) * price;
+            let code = codes.get(i).unwrap_or_default();
             print(&format!(
                 "{} | {} | {} | {}\n",
-                left(&codes.get(i).unwrap_or_default(), 12),
-                left(&n.to_string(), 18),
-                left(&fixed(price, 2), 12),
-                left(&fixed(subtotal, 2), 8)
+                left(&code, 12),
+                left(&regs.get(i).unwrap_or(0).to_string(), 18),
+                left(&self.price_now(&code), 12),
+                left(&fixed(subtotals.get(i).unwrap_or(0.0), 2), 8)
             ));
-            total += subtotal;
         }
         println(dash);
-        print(&format!("{} {}\n", right("Total:", 50), fixed(total, 2)));
+        print(&format!(
+            "{} {}\n",
+            right("Total:", 50),
+            fixed(total_tuition, 2)
+        ));
         println(dash);
         println("");
         println("Tuition Fee Summary:");
@@ -1822,7 +1950,7 @@ impl Report {
         ));
         println(&format!(
             "  Amount of Unpaid       : ${}",
-            fixed(total_tuition - paid_amount, 2)
+            fixed(unpaid_amount, 2)
         ));
         println("----------------------------------------------");
         println(&format!(
@@ -1831,6 +1959,16 @@ impl Report {
         ));
         println("");
         println("[============================= END of Report =============================]");
+    }
+
+    /// The price of a course, or `-` for one that is not there any more.
+    fn price_now(&self, course_code: &str) -> String {
+        for c in self.course_list.iter() {
+            if c.borrow().course_code == course_code {
+                return fixed(c.borrow().price, 2);
+            }
+        }
+        "-".to_string()
     }
 }
 
@@ -1863,6 +2001,10 @@ impl StudentRegistrationManagementSubsystem {
                 black_list: d.black_list,
                 removed_list: d.removed_list,
                 programme_list: d.programme_list.clone(),
+                tutorial_group_list: d.tutorial_group_list,
+                waiting_list_history: d.waiting_list_history,
+                student_course_list: d.student_course_list.clone(),
+                student_course_history: d.student_course_history.clone(),
                 regis_status: d.regis_status,
             },
             student_courses_management: StudentCoursesManagement {

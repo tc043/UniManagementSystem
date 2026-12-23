@@ -76,14 +76,15 @@ public class TeachingAssignmentReportUI {
         return courseCodes.size();
     }
 
+    /** A tutor can have one course twice, as lecturer and for the tutorials, and counts once. */
     private int countCourseCoverage(DoublyLinkedList<TutorCourseAssociation> tutorCourseList, String courseCode) {
-        int tutorCoverage = 0;
+        DoublyLinkedList<String> tutorIds = new DoublyLinkedList<>();
         for (TutorCourseAssociation e : tutorCourseList) {
-            if (e.getCourseCode().equals(courseCode)) {
-                tutorCoverage++;
+            if (e.getCourseCode().equals(courseCode) && !tutorIds.contains(e.getTutorId())) {
+                tutorIds.add(e.getTutorId());
             }
         }
-        return tutorCoverage;
+        return tutorIds.size();
     }
 
     public void displayTutorPerformanceReport(DoublyLinkedList<Tutor> tutorList, DoublyLinkedList<TutorCourseAssociation> tutorCourseList, DoublyLinkedList<TutorTutorialGrpAssociation> tutorialGrpsTutorList) {
@@ -104,13 +105,13 @@ public class TeachingAssignmentReportUI {
     }
 
     private int countCoursesAssigned(String tutorId, DoublyLinkedList<TutorCourseAssociation> tutorCourseList) {
-        int count = 0;
+        DoublyLinkedList<String> courseCodes = new DoublyLinkedList<>();
         for (TutorCourseAssociation association : tutorCourseList) {
-            if (association.getTutorId().equals(tutorId)) {
-                count++;
+            if (association.getTutorId().equals(tutorId) && !courseCodes.contains(association.getCourseCode())) {
+                courseCodes.add(association.getCourseCode());
             }
         }
-        return count;
+        return courseCodes.size();
     }
 
     private int countTutorialGroupsAssigned(String tutorId, DoublyLinkedList<TutorTutorialGrpAssociation> tutorialGrpsTutorList) {

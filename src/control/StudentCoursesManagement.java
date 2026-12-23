@@ -55,7 +55,7 @@ public class StudentCoursesManagement {
             UI.message("Student not found.");
             return;
         }
-        if (student.getTuitionFee() != 0) {
+        if (!getEnrolledCourses(student.getStudentId()).isEmpty()) {
             UI.message("Student already registered for courses, any addition are not allowed.");
             return;
         }
@@ -145,13 +145,11 @@ public class StudentCoursesManagement {
         }
 
         UI.nextSlide();
-        if (fee == 0) {
+        if (selectedCourses.isEmpty()) {
             return null;
         }
         if (ui.showSelectedCourses(student, selectedCourses, fee)) {
-            student.setTuitionFee(fee);
-            student.setTuitionFeeStatus(false);
-            student.setTuitionFeeDueDate(Dates.today().plusWeeks(2));
+            setFee(student, fee, Dates.today().plusWeeks(2));
             return selectedCourses;
         }
         return null;
@@ -164,7 +162,7 @@ public class StudentCoursesManagement {
             UI.message("Student not found.");
             return;
         }
-        if (student.getTuitionFeeStatus()) {
+        if (student.getTuitionFeeStatus() && student.getTuitionFee() > 0) {
             UI.message("Student paid tuition fee any modification are not allowed.");
             return;
         }
@@ -210,12 +208,8 @@ public class StudentCoursesManagement {
     }
 
     private void removeCoursesFromStudent(Student student, DoublyLinkedList<String> coursesToRemove) {
-        double fee = student.getTuitionFee();
-        LocalDate dueDate = Dates.today().plusWeeks(2);
-
         for (StudentCourseAssociation e : getEnrolledCourses(student.getStudentId())) {
             if (coursesToRemove.contains(e.getCourseCode())) {
-                fee -= e.getPrice();
                 e.setRemovedDate(Dates.today());
                 studentCourseHistory.add(e);
             }
@@ -229,14 +223,20 @@ public class StudentCoursesManagement {
             }
         }
 
-        if (getEnrolledCourses(student.getStudentId()).isEmpty()) {
-            fee = 0;
-            dueDate = null;
-            student.setTuitionFeeStatus(true);
+        // Summed again: subtracting prices would leave rounding errors.
+        double fee = 0;
+        for (StudentCourseAssociation e : getEnrolledCourses(student.getStudentId())) {
+            fee += e.getPrice();
         }
+        // Dropping a course gives no extra time to pay.
+        setFee(student, fee, student.getTuitionFeeDueDate());
+    }
 
+    /** A fee that is still to pay. Nothing to pay, as with free courses only, counts as paid. */
+    private static void setFee(Student student, double fee, LocalDate dueDate) {
         student.setTuitionFee(fee);
-        student.setTuitionFeeDueDate(dueDate);
+        student.setTuitionFeeStatus(fee == 0);
+        student.setTuitionFeeDueDate(fee == 0 ? null : dueDate);
     }
 
     private void searchStudentCourse() {

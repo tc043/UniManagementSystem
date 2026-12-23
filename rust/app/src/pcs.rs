@@ -12,11 +12,14 @@ use crate::ui::{self, Kind, Menu, Question};
 use crate::university::University;
 use std::rc::Rc;
 
-/// A finite price of 0 or more (`-0.0` becomes `0.0`).
+const MAX_PRICE: f64 = 100_000.0;
+const PRICE_LIMITS: &str = "Price must be a number from 0 to 100000.";
+
+/// A price from 0 to the highest one (`-0.0` becomes `0.0`).
 fn parse_price(input: &str) -> Option<f64> {
     parse_double(input)
         .ok()
-        .filter(|v| v.is_finite() && *v >= 0.0)
+        .filter(|v| (0.0..=MAX_PRICE).contains(v))
         .map(f64::abs)
 }
 
@@ -961,7 +964,7 @@ impl CourseManagement {
             if let Some(v) = parse_price(&ui::ask("Enter Price(RM)", ": \n", Kind::Number)) {
                 break v;
             }
-            ui::message("Price must be a number, 0 or more.");
+            ui::message(PRICE_LIMITS);
         };
         let credit_hour = loop {
             let input = ui::ask("Enter Credit Hour(s)", ": \n", Kind::Number);
@@ -1150,7 +1153,7 @@ impl CourseManagement {
             if let Some(v) = parse_price(&question.ask()) {
                 break v;
             }
-            ui::message("Price must be a number, 0 or more.\n");
+            ui::message(&format!("{PRICE_LIMITS}\n"));
         };
         let current = course_to_edit.borrow().credit_hour.to_string();
         let question = change_question("Enter new credit hour", &current, Kind::Number);

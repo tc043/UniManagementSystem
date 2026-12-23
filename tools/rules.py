@@ -273,10 +273,10 @@ def money(data: Data) -> Found:
             yield who, f"{who} has {what} of {amount}"
 
 
-@rule("price", "A course has a price above 0, and 1 credit hour or more.")
+@rule("price", "A course has a price from 0 to 100000, and 1 credit hour or more.")
 def price(data: Data) -> Found:
     for course in [course for faculty in data.faculties for course in faculty.courses]:
-        if not course.price > 0 or course.hours < 1:
+        if not 0 <= course.price <= 100_000 or course.hours < 1:
             yield course.code, f"{course.code} costs {course.price} and gives {course.hours} credit hours"
 
 
@@ -305,14 +305,14 @@ def one_status(data: Data) -> Found:
             yield id, f"{id} is there {lists[id]} times"
 
 
-@rule("gone", "A blacklisted or removed student has no group, no place in a queue and no courses.")
+@rule("gone", "A blacklisted or removed student has no group and no place in a queue, and a removed one no courses.")
 def gone(data: Data) -> Found:
     for status, ids in (("blacklisted", data.blacklist), ("removed", data.removed)):
         for id in ids:
             has = [f"is in group {g.id}" for g in data.groups.values() if id in g.members]
             has += [f"represents group {g.id}" for g in data.groups.values() if id == g.representative]
             has += [f"waits for a group of {p.id}" for p in data.programmes if id in p.queue]
-            has += ["has courses"] if data.courses_of(id) else []
+            has += ["has courses"] if status == "removed" and data.courses_of(id) else []
             if has:
                 yield id, f"{id} is {status}, and {', '.join(has)}"
 
@@ -515,6 +515,7 @@ def from_reports(shown: str) -> dict[str, list[float]]:
         "Waiting for {}": rf"^Programme +(\w+) +{NUMBER}$",
         "Tutors of {}": rf"^-> (\w+), Tutors Assigned: {NUMBER}$",
         "Enrolled in {}": rf"^(\w+) +\| {NUMBER} +\| [^|\n]+\| [^|\n]+$",
+        "Price of {}": rf"^(\w+) +\| \d+ +\| {NUMBER} *\| [^|\n]+$",
         "Subtotal of {}": rf"^(\w+) +\| \d+ +\| [^|\n]+\| {NUMBER} *$",
     }
     numbers: dict[str, list[float]] = {}
@@ -532,6 +533,8 @@ def from_data(data: Data) -> dict[str, list[float]]:
     registered = len({e.student for e in enrolments})
     total = total_of(e.price for e in enrolments)
     paid = total_of(student.fee for student in on_roll if student.paid)
+    # Older files can have blacklisted students in a group.
+    on_roll_in = {id: sum(member in data.on_roll for member in group.members) for id, group in data.groups.items()}
     groups = [[data.groups[id] for id in programme.groups] for programme in data.programmes]
     every_group = [data.groups[id] for id in data.group_list]
     taught = {(tutor, course) for tutor, course, _ in data.tutor_courses}
@@ -564,10 +567,10 @@ def from_data(data: Data) -> dict[str, list[float]]:
         "Total Tutorial Groups": [len(every_group)],
         "Total Number of Tutorial Groups": [len(some) for some in groups],
         "Total Capacity of Tutorial Groups": [sum(g.capacity for g in some) for some in groups],
-        "Total Number of Enrolled Students": [sum(len(g.members) for g in some) for some in groups],
+        "Total Number of Enrolled Students": [sum(on_roll_in[g.id] for g in some) for some in groups],
         "Total Number of All Tutorial Groups": [len(every_group)],
         "Total Capacity of All Tutorial Groups": [sum(g.capacity for g in every_group)],
-        "Total Number of All Enrolled Students": [sum(len(g.members) for g in every_group)],
+        "Total Number of All Enrolled Students": [sum(on_roll_in[g.id] for g in every_group)],
         "Total Tutors": [len(data.tutors)],
         "Total Courses": [len({course for _, course in taught})],
         "Number of Courses Assigned": [sum(link[0] == tutor.id for link in taught) for tutor in data.tutors],
@@ -583,6 +586,7 @@ def from_data(data: Data) -> dict[str, list[float]]:
         prices = [e.price for e in enrolments if e.course == code]
         result[f"Enrolled in {code}"] = [len(prices)]
         result[f"Subtotal of {code}"] = [total_of(prices)]
+        result[f"Price of {code}"] = [course.price for f in data.faculties for course in f.courses if course.code == code][:1]
     return result
 
 
@@ -628,11 +632,9 @@ SAMPLE = {
     ("names", "BAET6666"),  # "ELECTRICAL TECHNOLOGY "
     ("one-person", "JOHNNY PANG"),  # S000010, and again in the queue
 }
-# Not kept yet. Fix the programs, then take the rule out of here.
-OPEN = set(
-    "fee-is-the-sum money price unpaid gone enrolled-once own-courses unique programme-exists group-exists links "
-    "names people one-person reports".split()
-)
+# Not kept yet. Fix the programs, then take the rule out of here. The group-courses
+# are open because of the sample data: a merge gives its mistakes to the new group.
+OPEN = {"group-courses"}
 
 
 def in_sample(found: Break) -> bool:

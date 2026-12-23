@@ -17,6 +17,8 @@ public class CourseManagement {
     private final Faculty faculty;
     private static final String[] MATERIAL_OPTIONS = {"Lecture Notes", "Lecture Slides",
         "Tutorial Slides", "Tutorial Questions", "Practical Notes", "Practical Questions"};
+    private static final double MAX_PRICE = 100000;
+    private static final String PRICE_LIMITS = "Price must be a number from 0 to 100000.";
     private final CodeReferences references;
 
     public CourseManagement(Faculty faculty, CodeReferences references) {
@@ -98,7 +100,7 @@ public class CourseManagement {
             if (price >= 0) {
                 break;
             }
-            UI.message("Price must be a number, 0 or more.");
+            UI.message(PRICE_LIMITS);
         }
 
         int creditHour;
@@ -251,7 +253,7 @@ public class CourseManagement {
             if (newPrice >= 0) {
                 break;
             }
-            UI.message("Price must be a number, 0 or more.\n");
+            UI.message(PRICE_LIMITS + "\n");
         }
 
         int newCreditHour;
@@ -301,12 +303,12 @@ public class CourseManagement {
         return null;
     }
 
-    /** A finite price of 0 or more, or -1 for anything else. */
+    /** A price from 0 to the highest one, or -1 for anything else. */
     private static double parsePrice(String input) {
         try {
             double price = Double.parseDouble(input);
             // abs turns -0.0 into 0.0.
-            return Double.isFinite(price) && price >= 0 ? Math.abs(price) : -1;
+            return price >= 0 && price <= MAX_PRICE ? Math.abs(price) : -1;
         } catch (NumberFormatException e) {
             return -1;
         }

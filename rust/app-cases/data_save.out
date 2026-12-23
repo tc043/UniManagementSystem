@@ -361,6 +361,9 @@ Enter student ID:
 | Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
+This student will be moved to the blacklist.
+The place in tutorial group G0001 will be lost.
+Courses and fees stay.
 
 Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
@@ -392,6 +395,9 @@ Enter your option: Enter student ID:
 | Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
+This student will be removed for good.
+3 course(s) will be dropped.
+The tuition fee of $2634.00 is still owed.
 
 Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
@@ -445,6 +451,9 @@ Enter student ID:
 | Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
+This student will be moved to the blacklist.
+The place in tutorial group G0001 will be lost.
+Courses and fees stay.
 
 Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
@@ -1011,7 +1020,7 @@ Group List :
 ==============================================================================================
 | Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
 ==============================================================================================
-| G0001    | 24         | No Group Representative        | 2                    | RDS        |
+| G0001    | 24         | No Group Representative        | 0                    | RDS        |
 | G0005    | 24         | No Group Representative        | 0                    | RDS        |
 | G0006    | 24         | No Group Representative        | 0                    | RDS        |
 ==============================================================================================
@@ -1075,8 +1084,7 @@ Student List :
 =========================================================================
 | Student Name         | Student ID | Programme  | Registered at        |
 =========================================================================
-| Emily Wong           | S000001    | RDS        | 2024-03-03           |
-| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | RXX        | 2024-03-03           |
 =========================================================================
 Enter Student ID (eg. S000001): 
 
@@ -1085,21 +1093,21 @@ Enter Student ID (eg. S000001):
 
                [Student Information]
 |=================================================\
-| Name                    : Chan Mun Kit          |
-| Email                   : chanmk1@example.com   |
-| Chosen Program          : RDS                   |
+| Name                    : Lim Jia Cheng         |
+| Email                   : limjc123@gmail.com    |
+| Chosen Program          : RXX                   |
 | Registration Date       : 03-03-2024            |
 | Gender                  : M                     |
 | High School Result      : 3.7                   |
 | Registration Fee Payment: Paid                  |
-| Student ID              : S000002               |
-| Tuition Fee             : $2634.00              |
+| Student ID              : S000003               |
+| Tuition Fee             : $1080.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
-Chan Mun Kit will be assigned as group representative of G0001
+Lim Jia Cheng will be assigned as group representative of G0002
 Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage: 
-Group representative of G0001 is assigned successfully. [0m
+Group representative of G0002 is assigned successfully. [0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
