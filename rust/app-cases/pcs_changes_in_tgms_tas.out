@@ -1051,8 +1051,8 @@ T0003               BACS9999
 :: Courses of G0001 without a tutor ::
 
 BACS1112
-BACS4444
-BACS2222
+BACS4444 (no tutor has this course yet)
+BACS2222 (no tutor has this course yet)
 Enter Course Code: Enter Tutor Id: 
 
 ----------------------------------------------------------------------------------------------------------------------

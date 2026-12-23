@@ -74,7 +74,7 @@ public class CourseTutorManagement {
         return false;
     }
 
-    private boolean hasTutor(String courseCode) {
+    private boolean hasTeacher(String courseCode) {
         for (TutorCourseAssociation e : tutorCourseList) {
             if (e.getCourseCode().equals(courseCode)) {
                 return true;
@@ -133,6 +133,10 @@ public class CourseTutorManagement {
             messageOnNextSlide("No tutorial group in the list.");
             return;
         }
+        if (!canAssignAny()) {
+            messageOnNextSlide("No tutor has a course that a group still needs.");
+            return;
+        }
 
         UI.nextSlide();
         ui.displayTutorialGrpCourseList(tutorialGrpCourseList);
@@ -149,6 +153,10 @@ public class CourseTutorManagement {
                     : "Every course of this group has a tutor.");
             return;
         }
+        if (thoseWithTeacher(withoutTutor).isEmpty()) {
+            messageOnNextSlide("No tutor has a course that this group still needs.");
+            return;
+        }
 
         UI.nextSlide();
         UI.title("List tutor course Contents:");
@@ -159,14 +167,14 @@ public class CourseTutorManagement {
         UI.nextSlide();
         UI.title("Courses of " + group.getGroupId() + " without a tutor");
         for (String code : withoutTutor) {
-            System.out.println(code);
+            System.out.println(code + (hasTeacher(code) ? "" : " (no tutor has this course yet)"));
         }
         String courseCode = ui.inputCourseCode();
         if (!withoutTutor.contains(courseCode)) {
             messageOnNextSlide(whyNot(courseCode, group));
             return;
         }
-        if (!hasTutor(courseCode)) {
+        if (!hasTeacher(courseCode)) {
             messageOnNextSlide("No tutor has this course yet.");
             return;
         }
@@ -185,6 +193,28 @@ public class CourseTutorManagement {
         }
         tutorialGrpCourseList.add(withTutor);
         removeRowWithoutTutor(group.getGroupId(), courseCode);
+    }
+
+    /** Whether some group needs a tutor for a course that a tutor has. */
+    private boolean canAssignAny() {
+        for (TutorialGroup group : tutorialGroupList) {
+            DoublyLinkedList<String> withoutTutor = coursesWithoutTutor(group, coursesOf(group.getProgrammeId()));
+            if (!thoseWithTeacher(withoutTutor).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Those of the courses that some tutor has. */
+    private DoublyLinkedList<String> thoseWithTeacher(DoublyLinkedList<String> courseCodes) {
+        DoublyLinkedList<String> found = new DoublyLinkedList<>();
+        for (String code : courseCodes) {
+            if (hasTeacher(code)) {
+                found.add(code);
+            }
+        }
+        return found;
     }
 
     /** The codes of the courses that a programme has, each once. */

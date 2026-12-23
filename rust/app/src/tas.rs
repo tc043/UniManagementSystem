@@ -718,14 +718,20 @@ impl CourseTutorManagement {
             ui::message("No tutorial group in the list.");
             return;
         }
-        ui::next_slide();
-        self.display_tutorial_grp_course_list();
         let need_tutor = DList::new();
         for group in self.tutorial_group_list.iter() {
-            if !self.courses_without_tutor(&group).is_empty() {
+            let without_tutor = self.courses_without_tutor(&group);
+            if !self.those_with_teacher(&without_tutor).is_empty() {
                 need_tutor.add(group);
             }
         }
+        if need_tutor.is_empty() {
+            ui::next_slide();
+            ui::message("No tutor has a course that a group still needs.");
+            return;
+        }
+        ui::next_slide();
+        self.display_tutorial_grp_course_list();
         let groups = choices::groups(&need_tutor);
         let Some(group) = get_tutorial_group(&self.tutorial_group_list, groups) else {
             ui::next_slide();
@@ -746,6 +752,12 @@ impl CourseTutorManagement {
             }
             return;
         }
+        let with_teacher = self.those_with_teacher(&without_tutor);
+        if with_teacher.is_empty() {
+            ui::next_slide();
+            ui::message("No tutor has a course that this group still needs.");
+            return;
+        }
         ui::next_slide();
         ui::title("List tutor course Contents:");
         println("Tutor id         Course code");
@@ -756,20 +768,20 @@ impl CourseTutorManagement {
         ui::next_slide();
         ui::title(&format!("Courses of {group_id} without a tutor"));
         for code in without_tutor.iter() {
-            println(&code);
+            if self.has_teacher(&code) {
+                println(&code);
+            } else {
+                println(&format!("{code} (no tutor has this course yet)"));
+            }
         }
-        let courses = choices::courses_with(&without_tutor, &self.course_list);
+        let courses = choices::courses_with(&with_teacher, &self.course_list);
         let course_code = ask_id("Enter Course Code", ": ", courses);
         if !without_tutor.contains(&course_code) {
             ui::next_slide();
             ui::message(&self.why_not(&course_code, &group_id, &programme_id));
             return;
         }
-        let has_tutor = self
-            .tutor_course_list
-            .iter()
-            .any(|e| e.borrow().course_code == course_code);
-        if !has_tutor {
+        if !self.has_teacher(&course_code) {
             ui::next_slide();
             ui::message("No tutor has this course yet.");
             return;
@@ -803,6 +815,23 @@ impl CourseTutorManagement {
             let e = e.borrow();
             e.course_code == course_code && e.tutor_id == tutor_id
         })
+    }
+
+    fn has_teacher(&self, course_code: &str) -> bool {
+        self.tutor_course_list
+            .iter()
+            .any(|e| e.borrow().course_code == course_code)
+    }
+
+    /// Those of the courses that some tutor has.
+    fn those_with_teacher(&self, course_codes: &DList<String>) -> DList<String> {
+        let found = DList::new();
+        for code in course_codes.iter() {
+            if self.has_teacher(&code) {
+                found.add(code);
+            }
+        }
+        found
     }
 
     /// The codes of the courses that a programme has, each once.
