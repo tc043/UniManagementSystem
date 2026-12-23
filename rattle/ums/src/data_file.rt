@@ -85,6 +85,13 @@ pub fn open() -> University {
         has_warned: false,
         has_told_of_change: false,
     });
+    // After the file was compared, so this counts as a change.
+    let count = university.clear_places();
+    if count > 0 {
+        ui::message(&format!(
+            "{count} student(s) who are not on the roll left their tutorial group or waiting list."
+        ));
+    }
     university
 }
 

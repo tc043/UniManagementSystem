@@ -114,7 +114,7 @@ Enter your option:
 Programme ID          Programme Name
 -----------------------------------------------
 RDS                   Data Science
-Enter Programme ID to remove: [34mMessage: Programme 'RDS' cannot be removed: it has 1 student(s), 0 registrant(s) and 0 tutorial group(s).[0m
+Enter Programme ID to remove: [34mMessage: Programme 'RDS' cannot be removed: it has 2 student(s), 0 registrant(s) and 0 tutorial group(s).[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -254,7 +254,40 @@ Enter your option:
 
 :: Add Students To Waiting List Queue ::
 
-Enter Programme ID (eg. RDS) : [34mMessage: Student Not found.[0m
+Enter Programme ID (eg. RDS) :                [Student Information]
+|=================================================\
+| Name                    : BEA                   |
+| Email                   : bea@x.com             |
+| Chosen Program          : RXX                   |
+| Registration Date       : 01-12-2026            |
+| Gender                  : F                     |
+| High School Result      : 3.5                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000002               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+BEA will be added to waiting list queue.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0mStudent added to waiting list.
+Continue? (Y/N): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Waiting List Queue Management ::
+
+ 1. Add Students to Waiting List Queue             2. View Waiting List Queue
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: View Waiting List Queue ::
+
+Enter Programme ID (eg. RDS) : Waiting list queue: 2
 
 
 ----------------------------------------------------------------------------------------------------------------------

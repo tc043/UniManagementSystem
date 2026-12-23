@@ -60,6 +60,11 @@ public class DataFile {
             }
             DataFile dataFile = new DataFile(name, DataReader.read(found), found);
             UI.message("Loaded the data in " + name + ".");
+            // After the file was compared, so this counts as a change.
+            int count = dataFile.university.clearPlaces();
+            if (count > 0) {
+                UI.message(count + " student(s) who are not on the roll left their tutorial group or waiting list.");
+            }
             return dataFile;
         } catch (IOException | InvalidPathException e) {
             UI.message(name + " could not be read. Move it away to start with the sample data.");

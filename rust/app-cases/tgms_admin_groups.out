@@ -163,7 +163,8 @@ Enter Group ID (eg. G0001) :
 | Students Enrolled       : 0                        |
 | Program                 : RDS                      |
 \----------------------------------------------------/
-Tutorial Group G0005 will be removed
+Tutorial Group G0005 will be removed.
+0 course(s) and 1 tutor(s) will lose this group.
 Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mTutorial Group G0005 is removed successfully. 
 
@@ -232,7 +233,8 @@ Enter Group ID (eg. G0001) :
 | Students Enrolled       : 0                        |
 | Program                 : RDS                      |
 \----------------------------------------------------/
-Tutorial Group G0006 will be removed
+Tutorial Group G0006 will be removed.
+0 course(s) and 0 tutor(s) will lose this group.
 Please confirm your action. Proceed? (Y/N): [34mMessage: Group removal cancelled.[0m
 
 
@@ -341,7 +343,7 @@ Group List :
 | G0007    | 100        | No Group Representative        | 2                    | RDS        |
 | G0008    | 24         | No Group Representative        | 0                    | RDS        |
 ==============================================================================================
-Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : [34mMessage: Invalid capacity.[0m
+Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : [34mMessage: Capacity must be from 1 to 1000.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -492,7 +494,7 @@ Group List :
 ==============================================================================================
 | G0002    | 30         | No Group Representative        | 1                    | RSW        |
 ==============================================================================================
-Enter Group ID (eg. G0001) : Enter new capacity: [34mMessage: Invalid capacity.[0m
+Enter Group ID (eg. G0001) : Enter new capacity: [34mMessage: Capacity must be from 1 to 1000.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------

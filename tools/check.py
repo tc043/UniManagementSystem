@@ -262,7 +262,7 @@ def recorded_rules() -> str:
             continue
         checked += 1
         data = saved.with_suffix(".data")
-        before = {(one.rule, one.who) for one in rules.check(data.read_bytes(), program)} if data.exists() else set()
+        before = {(one.rule, one.who) for one in rules.check(data.read_bytes())} if data.exists() else set()
         for one in rules.check(saved.read_bytes(), program):
             if not rules.known(one) and (one.rule, one.who) not in before:
                 problems.append(f"{saved.name}: {one.rule}: {one.text}")

@@ -36,7 +36,7 @@ NOT_A_NUMBER = b"Invalid input, please enter a number."
 TIMES_THE_STUDENTS = 4
 TIMES_THE_TIME = 10
 # Less than this is taken for this, in seconds: the clock ticks 100 times in a second.
-SHORT = 0.1
+SHORT = 0.15
 TIMEOUT = 120  # seconds for a session
 
 # Two faculties: the programmes, and the courses as the code, the kind, the price and whether

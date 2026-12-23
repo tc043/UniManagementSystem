@@ -2,11 +2,12 @@
 //! its lists, and `data_file` keeps them between runs.
 
 use crate::entity::{
-    r, Course, Faculty, Programme, Registrant, Student, StudentCourseAssociation, Tutor,
-    TutorCourseAssociation, TutorTutorialGrpAssociation, TutorialGroup,
+    combine, ids_of, r, Course, Faculty, Programme, Registrant, Student, StudentCourseAssociation,
+    Tutor, TutorCourseAssociation, TutorTutorialGrpAssociation, TutorialGroup,
     TutorialGrpCourseAssociation, R,
 };
-use crate::java::{DList, Queue};
+use crate::java::{DList, JObj, Queue};
+use crate::tgms::is_rep;
 
 /// A clone shares the lists and the status, as a copied Java reference does.
 #[derive(Clone)]
@@ -71,5 +72,69 @@ impl University {
                 self.programme_list.add(programme);
             }
         }
+    }
+
+    /// `leavePlaces(student)`: takes a student out of the tutorial group, also
+    /// as its representative, and out of the waiting list. Returns whether
+    /// there was a place to lose.
+    pub fn leave_places(&self, student: &R<Student>) -> bool {
+        let mut had_place = false;
+        for group in self.tutorial_group_list.iter() {
+            let students = group.borrow().enrolled_students.clone();
+            if students.remove(students.position_of(student)).is_some() {
+                had_place = true;
+            }
+            if is_rep(&group, student) {
+                group.borrow_mut().group_rep = None;
+                had_place = true;
+            }
+        }
+        for programme in self.programme_list.iter() {
+            let queue = programme.borrow().waiting_list_queue.clone();
+            // Once around, without the student.
+            for _ in 0..queue.size() {
+                if let Some(first) = queue.dequeue() {
+                    if first.jeq(student) {
+                        had_place = true;
+                    } else {
+                        queue.enqueue(first);
+                    }
+                }
+            }
+        }
+        // Back on the roll, the student can be queued again.
+        self.waiting_list_history
+            .remove(self.waiting_list_history.position_of(student));
+        had_place
+    }
+
+    /// `clearPlaces()`: takes out everyone who is not on the roll. Only an
+    /// older data file has such students. Returns how many lost a place.
+    pub fn clear_places(&self) -> i32 {
+        let mut placed = ids_of(&self.waiting_list_history);
+        for group in self.tutorial_group_list.iter() {
+            let g = group.borrow();
+            if let Some(student) = &g.group_rep {
+                placed.insert(student.borrow().student_id.clone());
+            }
+            for student in g.enrolled_students.iter() {
+                placed.insert(student.borrow().student_id.clone());
+            }
+        }
+        for programme in self.programme_list.iter() {
+            for student in programme.borrow().waiting_list_queue.iter() {
+                placed.insert(student.borrow().student_id.clone());
+            }
+        }
+
+        let mut count: i32 = 0;
+        for student in combine(&self.black_list, &self.removed_list).iter() {
+            // To look for each one everywhere would take long.
+            let is_placed = placed.contains(&student.borrow().student_id);
+            if is_placed && self.leave_places(&student) {
+                count = count.wrapping_add(1);
+            }
+        }
+        count
     }
 }

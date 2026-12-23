@@ -250,27 +250,27 @@ public class TutorialGroupStudentManagement {
             return;
         }
 
-        boolean added = false;
+        boolean asked = false;
         Set<Student> waited = new HashSet<>();
         waitingListHistory.forEach(waited::add);
         for (Student student : studentList) {
             if (!student.getChosenProgramme().equals(programme.getProgrammeId()) || waited.contains(student)) {
                 continue;
             }
-            if (!UI.confirmUI(student.details() + student.getName() + " will be added to waiting list queue.")) {
+            asked = true;
+            if (UI.confirmUI(student.details() + student.getName() + " will be added to waiting list queue.")) {
+                programme.getWaitingListQueue().enqueue(student);
+                waitingListHistory.add(student);
+                waited.add(student);
+                System.out.println("Student added to waiting list.");
+            } else {
                 UI.message("Action cancelled.");
-                continue;
             }
-            programme.getWaitingListQueue().enqueue(student);
-            waitingListHistory.add(student);
-            waited.add(student);
-            added = true;
-            System.out.println("Student added to waiting list.");
             if (!ui.nextStudent()) {
                 break;
             }
         }
-        if (!added) {
+        if (!asked) {
             UI.message("Student Not found.");
         }
     }

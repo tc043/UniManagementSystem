@@ -13,7 +13,6 @@ use crate::java::text::{is_ascii_digits, left, right, trim, upper};
 use crate::java::{print, println, DList, JObj};
 use crate::ui::{self, Choice, Kind, Menu, Question};
 use crate::university::University;
-use std::collections::HashSet;
 use std::rc::Rc;
 
 // ============================================================ shared prompts
@@ -117,6 +116,15 @@ fn read_count(question: &Question) -> i32 {
     }
 }
 
+/// `isCapacity(capacity)`: says so if a group can't have this capacity.
+fn is_capacity(capacity: i32) -> bool {
+    if (1..=MAX_CAPACITY).contains(&capacity) {
+        return true;
+    }
+    ui::message(&format!("Capacity must be from 1 to {MAX_CAPACITY}."));
+    false
+}
+
 /// Whether `student` is the group's representative (`Student.equals`).
 pub fn is_rep(group: &R<TutorialGroup>, student: &R<Student>) -> bool {
     group
@@ -127,6 +135,7 @@ pub fn is_rep(group: &R<TutorialGroup>, student: &R<Student>) -> bool {
 }
 
 const MAX_GROUPS_TO_ADD: i32 = 100;
+const MAX_CAPACITY: i32 = 1000;
 
 fn student_name(student: &R<Student>) -> String {
     student.borrow().reg.name.clone()
@@ -195,7 +204,7 @@ impl TutorialGroupManagementSubsystem {
                         "Exit",
                     ],
                 ),
-                student_list: data.student_list.clone(),
+                student_list: data.student_list,
                 programme_list: data.programme_list.clone(),
                 waiting_list_history: data.waiting_list_history,
             },
@@ -210,7 +219,6 @@ impl TutorialGroupManagementSubsystem {
                 ),
                 tutorial_group_list: data.tutorial_group_list,
                 programme_list: data.programme_list,
-                student_list: data.student_list,
             },
         }
     }
@@ -309,6 +317,37 @@ impl TutorialGroupAdministration {
             }
         }
         ui::exit();
+    }
+
+    fn count_courses(&self, group_id: &str) -> i32 {
+        let codes: DList<String> = DList::new();
+        for e in self.tutorial_grp_course_list.iter() {
+            let e = e.borrow();
+            if e.group_id == group_id && !codes.contains(&e.course_code) {
+                codes.add(e.course_code.clone());
+            }
+        }
+        codes.size()
+    }
+
+    /// The tutors of a group, for a course or without one.
+    fn count_tutors(&self, group_id: &str) -> i32 {
+        let tutor_ids: DList<String> = DList::new();
+        for e in self.tutorial_grps_tutor_list.iter() {
+            let e = e.borrow();
+            if e.group_id == group_id && !tutor_ids.contains(&e.tutor_id) {
+                tutor_ids.add(e.tutor_id.clone());
+            }
+        }
+        for e in self.tutorial_grp_course_list.iter() {
+            let e = e.borrow();
+            if let Some(tutor_id) = &e.tutor_id {
+                if e.group_id == group_id && !tutor_ids.contains(tutor_id) {
+                    tutor_ids.add(tutor_id.clone());
+                }
+            }
+        }
+        tutor_ids.size()
     }
 
     /// The courses and tutors of a group go with it.
@@ -442,8 +481,10 @@ impl TutorialGroupAdministration {
         ui::next_slide();
         let gid = group_id(&group_to_remove);
         if ui::confirm_removal_ui(&format!(
-            "{}Tutorial Group {gid} will be removed",
-            group_to_remove.borrow().details()
+            "{}Tutorial Group {gid} will be removed.\n{} course(s) and {} tutor(s) will lose this group.",
+            group_to_remove.borrow().details(),
+            self.count_courses(&gid),
+            self.count_tutors(&gid)
         )) {
             group_list.remove(group_list.position_of(&group_to_remove));
             self.tutorial_group_list
@@ -487,8 +528,7 @@ impl TutorialGroupAdministration {
         };
         let question = Question::new("Enter New Capacity For Merged Group", " : ", Kind::Number);
         let capacity = read_count(&question);
-        if capacity == 0 {
-            ui::message("Invalid capacity.");
+        if !is_capacity(capacity) {
             return;
         }
         if !ui::confirm_removal_ui(&format!(
@@ -553,8 +593,7 @@ impl TutorialGroupAdministration {
         let current = group_to_customize.borrow().capacity.to_string();
         let question = Question::new("Enter new capacity", ": ", Kind::Number).current(&current);
         let new_capacity = read_count(&question);
-        if new_capacity == 0 {
-            ui::message("Invalid capacity.");
+        if !is_capacity(new_capacity) {
             return;
         }
         let enrolled_count = enrolled(&group_to_customize).size();
@@ -1020,7 +1059,7 @@ impl TutorialGroupStudentManagement {
         }
         let pid = programme_id(&programme);
         let eligible_students: DList<R<Student>> = DList::new();
-        let mut no_of_student_add = 0;
+        let mut asked = false;
         for student in self.student_list.iter() {
             if student.borrow().reg.chosen_programme == pid {
                 eligible_students.add(student);
@@ -1030,6 +1069,7 @@ impl TutorialGroupStudentManagement {
         for student in eligible_students.iter() {
             let student_id = student.borrow().student_id.clone();
             if !waited.contains(&student_id) {
+                asked = true;
                 if ui::confirm_ui(&format!(
                     "{}{} will be added to waiting list queue.",
                     student_details(&student),
@@ -1041,17 +1081,16 @@ impl TutorialGroupStudentManagement {
                         .enqueue(student.clone());
                     self.waiting_list_history.add(student);
                     waited.insert(student_id);
-                    no_of_student_add += 1;
                     ui::note("Student added to waiting list.");
-                    if !next_student() {
-                        break;
-                    }
                 } else {
                     ui::message("Action cancelled.");
                 }
+                if !next_student() {
+                    break;
+                }
             }
         }
-        if no_of_student_add == 0 {
+        if !asked {
             ui::message("Student Not found.");
         }
     }
@@ -1063,24 +1102,11 @@ struct TutorialGroupManagementReport {
     menu: Menu,
     tutorial_group_list: DList<R<TutorialGroup>>,
     programme_list: DList<R<Programme>>,
-    student_list: DList<R<Student>>,
 }
 
 /// `String.format(" %-35s %-3d ", label, n)`.
-fn report_row(label: &str, n: i32) -> String {
+fn report_row(label: &str, n: i64) -> String {
     format!(" {} {} ", left(label, 35), left(&n.to_string(), 3))
-}
-
-/// An older data file can have blacklisted students in a group. They don't
-/// count.
-fn count_on_roll(group: &R<TutorialGroup>, on_roll: &HashSet<String>) -> i32 {
-    let mut count: i32 = 0;
-    for student in enrolled(group).iter() {
-        if on_roll.contains(&student.borrow().student_id) {
-            count = count.wrapping_add(1);
-        }
-    }
-    count
 }
 
 impl TutorialGroupManagementReport {
@@ -1103,14 +1129,14 @@ impl TutorialGroupManagementReport {
             "+------------------------- Tutorial Group Summary Report -------------------------+",
         );
         let grand_total_groups = self.tutorial_group_list.size();
-        let mut grant_total_capacity: i32 = 0;
+        let mut grant_total_capacity: i64 = 0;
         let mut grant_total_enrolled_students: i32 = 0;
-        let on_roll = ids_of(&self.student_list);
         println(&format!("\nTotal Tutorial Groups : {grand_total_groups}"));
         println("\nTutorial Groups By Programme : ");
         for programme in self.programme_list.iter() {
             let mut total_groups: i32 = 0;
-            let mut total_capacity: i32 = 0;
+            // An older data file can have capacities up to the largest int.
+            let mut total_capacity: i64 = 0;
             let mut total_enrolled_students: i32 = 0;
             println(&format!(
                 "\n{} {} ",
@@ -1119,14 +1145,15 @@ impl TutorialGroupManagementReport {
             ));
             println("===============");
             for group in groups_of(&programme).iter() {
+                let g = group.borrow();
                 total_groups = total_groups.wrapping_add(1);
-                total_capacity = total_capacity.wrapping_add(group.borrow().capacity);
+                total_capacity = total_capacity.wrapping_add(i64::from(g.capacity));
                 total_enrolled_students =
-                    total_enrolled_students.wrapping_add(count_on_roll(&group, &on_roll));
+                    total_enrolled_students.wrapping_add(g.enrolled_students.size());
             }
             println(&report_row(
                 "Total Number of Tutorial Groups  : ",
-                total_groups,
+                i64::from(total_groups),
             ));
             println(&report_row(
                 "Total Capacity of Tutorial Groups: ",
@@ -1134,7 +1161,7 @@ impl TutorialGroupManagementReport {
             ));
             println(&report_row(
                 "Total Number of Enrolled Students: ",
-                total_enrolled_students,
+                i64::from(total_enrolled_students),
             ));
             println("-------------------------------------------\n");
             grant_total_capacity = grant_total_capacity.wrapping_add(total_capacity);
@@ -1145,7 +1172,7 @@ impl TutorialGroupManagementReport {
         println("------------------------------------------------");
         println(&report_row(
             "Total Number of All Tutorial Groups   : ",
-            grand_total_groups,
+            i64::from(grand_total_groups),
         ));
         println(&report_row(
             "Total Capacity of All Tutorial Groups : ",
@@ -1153,7 +1180,7 @@ impl TutorialGroupManagementReport {
         ));
         println(&report_row(
             "Total Number of All Enrolled Students : ",
-            grant_total_enrolled_students,
+            i64::from(grant_total_enrolled_students),
         ));
         println("------------------------------------------------\n");
         println(
