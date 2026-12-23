@@ -27,6 +27,8 @@ import time
 from pathlib import Path
 from typing import Callable, NamedTuple
 
+import rules
+
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / "rust" / "app-cases"
 TABLE = ROOT / "rust" / "app" / "src" / "java" / "number_oracle.tsv"
@@ -202,9 +204,9 @@ def restart() -> str:
     return f"Rust: {rust}; Java: {java}"
 
 
-@part("random", "random sessions on the Java and the Rust", "javac java cargo", 2)
+@part("random", "random sessions on the Java and the Rust, and the rules for the data they leave", "javac java cargo", 2)
 def random_sessions() -> str:
-    return sessions(rust_program(), java_command(), seconds=20)
+    return sessions(rust_program(), java_command(), "--rules", seconds=20)
 
 
 @part("damaged", "damaged data files on the Java and the Rust", "javac java cargo", 2)
@@ -234,6 +236,26 @@ def cases() -> str:
         advice = "If the new recordings are right, run python3 rust/tools/record.py and commit them."
         raise Failed("\n".join([*problems, advice]))
     return f"{len(list(CASES.glob('*.in')))} cases, {len(recorded)} files"
+
+
+@part("rules", "the recorded data files keep the rules in tools/rules.py", "cargo")
+def recorded_rules() -> str:
+    program = [str(rust_program())]
+    problems = []
+    checked = 0
+    for saved in sorted(CASES.glob("*.saved")):
+        # A file that the program refused is still there as it was.
+        if text_of(saved.with_suffix(".exit")).split("\n")[0] != "0":
+            continue
+        checked += 1
+        data = saved.with_suffix(".data")
+        before = {(one.rule, one.who) for one in rules.check(data.read_bytes(), program)} if data.exists() else set()
+        for one in rules.check(saved.read_bytes(), program):
+            if not rules.known(one) and (one.rule, one.who) not in before:
+                problems.append(f"{saved.name}: {one.rule}: {one.text}")
+    if problems:
+        raise Failed("\n".join(problems))
+    return f"{checked} files, {len(rules.RULES)} rules" + (f", {len(rules.OPEN)} not kept yet" if rules.OPEN else "")
 
 
 @part("table", "the table of Java's numbers and text can be made again", "javac java sh")
