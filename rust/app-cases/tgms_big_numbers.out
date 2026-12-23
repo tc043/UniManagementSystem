@@ -119,7 +119,76 @@ Group List :
 | G0001    | 24         | No Group Representative        | 2                    | RDS        |
 | G0005    | 24         | No Group Representative        | 0                    | RDS        |
 ==============================================================================================
-Enter Group ID (eg. G0001) : Enter new capacity: [34mMessage: Invalid capacity.[0m
+Enter Group ID (eg. G0001) : Enter new capacity: [34mMessage: Capacity must be from 1 to 1000.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Set New Capacity ::
+
+Enter Programme ID (eg. RDS) : 
+Group List : 
+==============================================================================================
+| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
+==============================================================================================
+| G0001    | 24         | No Group Representative        | 2                    | RDS        |
+| G0005    | 24         | No Group Representative        | 0                    | RDS        |
+==============================================================================================
+Enter Group ID (eg. G0001) : Enter new capacity: [34mMessage: Capacity must be from 1 to 1000.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Set New Capacity ::
+
+Enter Programme ID (eg. RDS) : 
+Group List : 
+==============================================================================================
+| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
+==============================================================================================
+| G0001    | 24         | No Group Representative        | 2                    | RDS        |
+| G0005    | 24         | No Group Representative        | 0                    | RDS        |
+==============================================================================================
+Enter Group ID (eg. G0001) : Enter new capacity: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+             Tutorial Group Information
+/----------------------------------------------------\
+| Group ID                : G0001                    |
+| Capacity                : 24                       |
+| Group Representative    : No Group Representative  |
+| Students Enrolled       : 2                        |
+| Program                 : RDS                      |
+\----------------------------------------------------/
+The capacity of tutorial Group G0001 will be customized.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0mThe capacity of tutorial Group G0001 has been customized to 1000.
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -143,10 +212,37 @@ Group List :
 ==============================================================================================
 | Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
 ==============================================================================================
-| G0001    | 24         | No Group Representative        | 2                    | RDS        |
+| G0001    | 1000       | No Group Representative        | 2                    | RDS        |
 | G0005    | 24         | No Group Representative        | 0                    | RDS        |
 ==============================================================================================
-Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : [34mMessage: Invalid capacity.[0m
+Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : [34mMessage: Capacity must be from 1 to 1000.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Merger ::
+
+Enter Programme ID (eg. RDS) : 
+Group List : 
+==============================================================================================
+| Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
+==============================================================================================
+| G0001    | 1000       | No Group Representative        | 2                    | RDS        |
+| G0005    | 24         | No Group Representative        | 0                    | RDS        |
+==============================================================================================
+Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : [34mMessage: Capacity must be from 1 to 1000.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------

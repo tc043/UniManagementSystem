@@ -3,7 +3,6 @@ package control;
 import adt.DoublyLinkedList;
 import boundary.TutorialGroupManagementReportUI;
 import entity.Programme;
-import entity.Student;
 import entity.TutorialGroup;
 import utility.UI;
 
@@ -13,15 +12,12 @@ public class TutorialGroupManagementReport {
             = new TutorialGroupManagementReportUI();
     private final DoublyLinkedList<TutorialGroup> tutorialGroupList;
     private final DoublyLinkedList<Programme> programmeList;
-    private final DoublyLinkedList<Student> studentList;
 
     public TutorialGroupManagementReport(
             DoublyLinkedList<TutorialGroup> tutorialGroupList,
-            DoublyLinkedList<Programme> programmeList,
-            DoublyLinkedList<Student> studentList) {
+            DoublyLinkedList<Programme> programmeList) {
         this.tutorialGroupList = tutorialGroupList;
         this.programmeList = programmeList;
-        this.studentList = studentList;
     }
 
     public void run() {
@@ -46,7 +42,7 @@ public class TutorialGroupManagementReport {
                 "+------------------------- Tutorial Group Summary Report "
                 + "-------------------------+");
         int grandTotalGroups = tutorialGroupList.size();
-        int grantTotalCapacity = 0;
+        long grantTotalCapacity = 0;
         int grantTotalEnrolledStudents = 0;
         // Iterate through each programme
 
@@ -54,7 +50,8 @@ public class TutorialGroupManagementReport {
         System.out.println("\nTutorial Groups By Programme : ");
         for (Programme programme : programmeList) {
             int totalGroups = 0;
-            int totalCapacity = 0;
+            // An older data file can have capacities up to the largest int.
+            long totalCapacity = 0;
             int totalEnrolledStudents = 0;
             System.out.println(String.format("\n%-10s %-10s ",
                     "Programme ", programme.getProgrammeId()));
@@ -67,7 +64,7 @@ public class TutorialGroupManagementReport {
             for (TutorialGroup tutorialGroup : tutorialGroups) {
                 totalGroups++;
                 totalCapacity += tutorialGroup.getCapacity();
-                totalEnrolledStudents += countOnRoll(tutorialGroup);
+                totalEnrolledStudents += tutorialGroup.getEnrolledStudents().size();
             }
 
             System.out.println(String.format(" %-35s %-3d ",
@@ -105,17 +102,6 @@ public class TutorialGroupManagementReport {
         System.out.println("+--------------------------------- End Of Report "
                 + "---------------------------------+");
         UI.pressToCont();
-    }
-
-    /** An older data file can have blacklisted students in a group. They don't count. */
-    private int countOnRoll(TutorialGroup tutorialGroup) {
-        int count = 0;
-        for (Student student : tutorialGroup.getEnrolledStudents()) {
-            if (studentList.contains(student)) {
-                count++;
-            }
-        }
-        return count;
     }
 
     private void generateStudentWaitingListReport() {

@@ -16,7 +16,7 @@ public class TutorialGroupManagementSubsystem {
         tutorialGroupStudentManagement = new TutorialGroupStudentManagement(
                 university.getStudentList(), university.getProgrammeList(), university.getWaitingListHistory());
         tutorialGroupManagementReport = new TutorialGroupManagementReport(
-                university.getTutorialGroupList(), university.getProgrammeList(), university.getStudentList());
+                university.getTutorialGroupList(), university.getProgrammeList());
     }
 
     public void run() {

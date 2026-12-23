@@ -765,6 +765,15 @@ impl CourseTutorManagement {
             ui::message(&self.why_not(&course_code, &group_id, &programme_id));
             return;
         }
+        let has_tutor = self
+            .tutor_course_list
+            .iter()
+            .any(|e| e.borrow().course_code == course_code);
+        if !has_tutor {
+            ui::next_slide();
+            ui::message("No tutor has this course yet.");
+            return;
+        }
         let teachers = DList::new();
         for tutor in self.tutor_list.iter() {
             if self.teaches(&tutor.borrow().tutor_id, &course_code) {

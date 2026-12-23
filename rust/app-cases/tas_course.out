@@ -586,6 +586,70 @@ Enter your option:
 ----------------------------------------------------------------------------------------------------------------------
 
 
+:: List of tutor added in courses ::
+
+Course          Tutorial Group       Tutor Id
+BAET4444             G0001                   -
+BACS3333             G0002                   -
+BAET4444             G0002                   -
+BACS6666             G0003                   -
+BAET6666             G0003                   -
+BACS2222             G0004                   -
+BAET4444             G0004                   -
+BACS1111             G0001                   T0001
+Enter Tutorial group No :
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List tutor course Contents: ::
+
+Tutor id         Course code
+T0001               BACS1111
+T0001               BAET1111
+T0001               BAET4444
+T0002               BACS1111
+T0002               BAET2222
+T0002               BACS6666
+T0003               BAET4444
+T0004               BACS3333
+T0004               BAET1111
+T0005               BACS5555
+T0005               BACS5555
+T0006               BACS5555
+T0003               BACS1111
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Courses of G0001 without a tutor ::
+
+BAET4444
+BACS2222
+BACS4444
+Enter Course Code: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: No tutor has this course yet.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Course Tutor Management ::
+
+ 1. Assign tutor to courses                        2. Add tutor to a tutorial group for a course
+ 3. Search tutor for a course                      4. List tutors and tutorial groups for a course
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
 :: Teaching Assignment Management | Course Tutor Management | Search / List tutor for a course ::
 
  1. Search tutor by course Id                      2. List all tutor added in courses

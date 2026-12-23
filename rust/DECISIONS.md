@@ -68,7 +68,7 @@ A bug is fixed in the Java and in both ports in one change, and the cases are re
 | SRMS | The minimum fee did nothing without a maximum. "Paid" let unpaid students through. A repeated code repeated the rows. Removing all courses left an unpaid $0 fee. | `srms_fee_filter_min`, `srms_course_filters` |
 | SRMS | The reports divided by zero. | |
 | SRMS | A course code that both faculties use enrolled a student twice, charged for both courses, or left no way out of the electives form. A programme's course is now the one of its own faculty. | `srms_same_main`, `srms_same_elective`, `srms_enrolled_twice` |
-| SRMS | A blacklisted student stayed in the tutorial group and in the queue, and counted there. One removed for good kept the courses. | `srms_blacklist_places`, `srms_blacklist_old_data` |
+| SRMS | A blacklisted student stayed in the tutorial group and in the queue, and counted there. One removed for good kept the courses. The place in the queue in an older data file could then be filled, or offered for ever. | `srms_blacklist_places`, `srms_blacklist_old_data`, `data_older_places` |
 | PCS | Removing a programme dropped its course links before it was confirmed, and its queue stayed marked as waiting. A programme could be renamed to an ID in use. | `pcs_programme_course_fixes`, `pcs_remove_programme_with_queue` |
 | PCS | Adding a course refused decimal prices. Editing one took `NaN` and negative prices. | `pcs_course_fee_edge` |
 | PCS | Material counts never went down. A material could be added twice, and outlive or lose its course. | `pcs_material_counts`, `pcs_programme_course_fixes` |
@@ -77,16 +77,17 @@ A bug is fixed in the Java and in both ports in one change, and the cases are re
 | PCS | A course could be given a code that the other faculty uses, and then enrolments and links could mean either. | `pcs_code_elsewhere` |
 | SRMS, PCS | A name could be blank or start and end with blanks. A CGPA of -0 was kept as -0.0. | `blank_names` |
 | SRMS | One person could be registered twice. The name and email of someone in the queue, on the roll or blacklisted are refused now, for a new registrant and for a change. A registrant in the queue who is a student already is rejected without a question. A removed student can come back. | `srms_registered_twice`, `srms_approve_twice` |
-| TGMS | Numbers of 11 or more digits crashed. Any number of groups could be added at once; the limit is 100 now. | `tgms_big_numbers` |
+| TGMS | Numbers of 11 or more digits crashed. Any number of groups could be added at once; the limit is 100 now. Large capacities added up to less than 0 in the report: one is 1 to 1000 now. | `tgms_big_numbers`, `data_older_places` |
 | TGMS | A capacity could go below the number enrolled, and the queue ignored it. A student could change to the same group, stay representative after leaving, never queue again, or be in two groups. Cancelling used up group IDs. | `tgms_group_fixes`, `tgms_admin_groups` |
 | TGMS | A removed or merged group left its courses and tutors to a group that was gone. A merge lost the representative. | `tgms_group_links` |
+| TGMS | After a no, adding students to the waiting list went on to the next one, with no way out. | `tgms_students` |
 | TAS | An age that is not a number crashed. "Total Courses" counted assignments. A missing tutor printed as `null`. | `tas_age_invalid` |
 | SRMS | Dropping a course took its price off the fee: a price like 1e20 could leave a fee below 0. A price is 100,000 at most now, and the fee is summed again. Dropping one also gave two more weeks to pay. | `srms_fee_sum`, `pcs_course_fee_edge` |
 | SRMS | The registration report took the price of a course's first enrolment for all of them, counted a student with a free course as not registered, and added up the courses of blacklisted students. | `srms_report_prices`, `srms_sort` |
 | SRMS | A fee of 0 stood for "not enrolled". A form with free courses only was cancelled, and a student with one could enrol again and be in a course twice. | `srms_free_course` |
 | SRMS | A student without a tuition fee could be switched to unpaid. | `srms_no_fee_to_pay` |
 | TAS | The reports counted a tutor who has a course as lecturer and for the tutorials twice. | `tas_course` |
-| TAS | A new or merged group could not get a tutor for any course. The refusal did not say why. | `tas_new_groups`, `tas_no_groups` |
+| TAS | A new or merged group could not get a tutor for any course. The refusal did not say why. For a course that no tutor has, it asked for a tutor and refused every one. | `tas_new_groups`, `tas_no_groups`, `tas_course` |
 | All | Piped input was lost, and the end of input crashed (D-14). | `main_eof_immediately`, `tas_age_eof` |
 | All | Changes in PCS did not show in the other subsystems (D-15). | `pcs_changes_in_srms`, `pcs_changes_in_tgms_tas` |
 
@@ -125,6 +126,7 @@ All programs load `ums-data.txt` from the working directory, or the file that `U
 - **Why a file.** It is for one person at a console. A database would add a dependency in three languages. Text needs no library, and the recordings can compare it.
 - **Saved when a menu is shown**, if something changed. A menu only comes between operations, so nothing half-done is saved. What was typed since the last one is lost if the program ends.
 - **Strict.** After loading, the program makes the text again and compares. A file that it would not write itself is refused, with the number of the first wrong line, and stays as it is. So nothing is dropped without a word.
+- **Older files.** One can have students in a tutorial group or in the queue who are not on the roll. They leave it on loading, and the program says how many. That comes after the comparison, so it is saved like any other change.
 - **Other sessions.** If the file is not as this session left it, the program leaves it alone and says that the changes are not saved. There is no lock, so two saves in the same instant can still clash.
 - **Writing.** The new file is written next to the old one and renamed over it. A link stays a link, permissions stay, and a write-protected file is not replaced.
 - **No login.** Anyone who can start the program can open the file.
