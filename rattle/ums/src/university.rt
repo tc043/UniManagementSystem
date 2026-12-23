@@ -2,9 +2,9 @@
 //! its lists, and `data_file` keeps them between runs.
 
 use crate::entity::{
-    r, Course, Faculty, Programme, ProgrammeCourseAssociation, Registrant, Student,
-    StudentCourseAssociation, Tutor, TutorCourseAssociation, TutorTutorialGrpAssociation,
-    TutorialGroup, TutorialGrpCourseAssociation, R,
+    r, Course, Faculty, Programme, Registrant, Student, StudentCourseAssociation, Tutor,
+    TutorCourseAssociation, TutorTutorialGrpAssociation, TutorialGroup,
+    TutorialGrpCourseAssociation, R,
 };
 use crate::java::{DList, Queue};
 
@@ -22,10 +22,9 @@ pub struct University {
     pub waiting_list_history: DList<R<Student>>,
     pub tutorial_group_list: DList<R<TutorialGroup>>,
     pub faculty_list: DList<R<Faculty>>,
-    /// The courses, programmes and links of all faculties.
+    /// The courses and programmes of all faculties.
     pub course_list: DList<R<Course>>,
     pub programme_list: DList<R<Programme>>,
-    pub programme_course_list: DList<R<ProgrammeCourseAssociation>>,
     pub student_course_list: DList<R<StudentCourseAssociation>>,
     pub student_course_history: DList<R<StudentCourseAssociation>>,
     pub tutor_list: DList<R<Tutor>>,
@@ -49,7 +48,6 @@ impl University {
             faculty_list: DList::new(),
             course_list: DList::new(),
             programme_list: DList::new(),
-            programme_course_list: DList::new(),
             student_course_list: DList::new(),
             student_course_history: DList::new(),
             tutor_list: DList::new(),
@@ -64,7 +62,6 @@ impl University {
     pub fn refresh_combined_lists(&self) {
         self.course_list.clear();
         self.programme_list.clear();
-        self.programme_course_list.clear();
         for faculty in self.faculty_list.iter() {
             let f = faculty.borrow();
             for course in f.course_list.iter() {
@@ -72,9 +69,6 @@ impl University {
             }
             for programme in f.programme_list.iter() {
                 self.programme_list.add(programme);
-            }
-            for association in f.programme_course_list.iter() {
-                self.programme_course_list.add(association);
             }
         }
     }

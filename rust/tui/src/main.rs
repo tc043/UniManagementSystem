@@ -18,7 +18,7 @@ use ratatui::crossterm::execute;
 use ratatui::DefaultTerminal;
 use std::io::{stdin, stdout, IsTerminal, Write};
 use std::process::ExitCode;
-use ums::{FrontEnd, Question, Records, Show};
+use ums::{FrontEnd, Question, Records, Saving, Show};
 
 struct Screen {
     terminal: DefaultTerminal,
@@ -36,8 +36,8 @@ impl FrontEnd for Screen {
 
     /// Runs the interface until the user answers. Leaving, or losing the
     /// terminal, is the end of the input.
-    fn ask(&mut self, question: &Question) -> Option<String> {
-        self.app.saving = ums::saving();
+    fn ask(&mut self, question: &Question, saving: Saving) -> Option<String> {
+        self.app.saving = saving;
         self.app.ask(question);
         loop {
             self.terminal

@@ -2,8 +2,10 @@
 
 use crate::data_file::DataFile;
 use std::cell::RefCell;
-use std::fs;
-use std::io::ErrorKind;
+use std::ffi::OsString;
+use std::fs::{self, File, OpenOptions, Permissions};
+use std::io::{self, ErrorKind, Write};
+use std::path::PathBuf;
 
 /// Name of the environment variable that names the data file.
 const DATA_ENV: &str = "UMS_DATA";
@@ -43,15 +45,45 @@ pub fn read(name: &str) -> Contents {
 }
 
 /// Writes a new file and then gives it the name, so that a crash can't leave
-/// half a file. Gives whether it worked.
+/// half a file. A link stays, and so do the permissions of a file that is
+/// there. Gives whether it worked.
 pub fn write(name: &str, text: &str) -> bool {
-    let new_name = format!("{name}.tmp");
-    let written = fs::write(&new_name, text).and_then(|()| fs::rename(&new_name, name));
+    let Ok((path, permissions)) = place(name) else {
+        return false;
+    };
+    let mut new_path = path.clone().into_os_string();
+    new_path.push(".tmp");
+    let written =
+        write_new(&new_path, permissions, text).and_then(|()| fs::rename(&new_path, &path));
     if written.is_err() {
         // There may be none, or it can't be removed. Neither matters.
-        let _ = fs::remove_file(&new_name);
+        let _ = fs::remove_file(&new_path);
     }
     written.is_ok()
+}
+
+/// Where the text has to go: the file that a link leads to, with its
+/// permissions, or the name itself when there is no file.
+fn place(name: &str) -> io::Result<(PathBuf, Option<Permissions>)> {
+    match fs::canonicalize(name) {
+        Ok(path) => {
+            // Renaming would get past a write protection, so look for one.
+            OpenOptions::new().write(true).open(&path)?;
+            let permissions = fs::metadata(&path)?.permissions();
+            Ok((path, Some(permissions)))
+        }
+        Err(e) if e.kind() == ErrorKind::NotFound => Ok((PathBuf::from(name), None)),
+        Err(e) => Err(e),
+    }
+}
+
+/// Sets the permissions before there is anything to read.
+fn write_new(path: &OsString, permissions: Option<Permissions>, text: &str) -> io::Result<()> {
+    let mut file = File::create(path)?;
+    if let Some(permissions) = permissions {
+        fs::set_permissions(path, permissions)?;
+    }
+    file.write_all(text.as_bytes())
 }
 
 /// Makes this the file of the session.

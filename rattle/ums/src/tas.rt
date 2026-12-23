@@ -197,7 +197,14 @@ impl TutorManagement {
             for group in self.tutorial_group_list.iter() {
                 println(&group.borrow().group_id);
             }
-            let groups = choices::groups(&self.tutorial_group_list);
+            let mut taken = Vec::new();
+            for association in self.tutorial_grps_tutor_list.iter() {
+                let a = association.borrow();
+                if a.tutor_id == check_tutor_id {
+                    taken.push(a.group_id.clone());
+                }
+            }
+            let groups = choices::without(choices::groups(&self.tutorial_group_list), &taken);
             let Some(check_group) = get_tutorial_group(&self.tutorial_group_list, groups) else {
                 ui::next_slide();
                 ui::message("This Tutorial Group does not exist.");
@@ -453,7 +460,16 @@ impl CourseTutorManagement {
         for course in self.course_list.iter() {
             println(&course.borrow().course_code);
         }
-        let course_id = ask_id("Enter course Id", " :", choices::courses(&self.course_list));
+        let tid = check_tutor.borrow().tutor_id.clone();
+        let mut taken = Vec::new();
+        for association in self.tutor_course_list.iter() {
+            let a = association.borrow();
+            if a.tutor_id == tid {
+                taken.push(a.course_code.clone());
+            }
+        }
+        let courses = choices::without(choices::courses(&self.course_list), &taken);
+        let course_id = ask_id("Enter course Id", " :", courses);
         let Some(check_course) = self
             .course_list
             .iter()
@@ -463,7 +479,6 @@ impl CourseTutorManagement {
             ui::message("This course does not exist.");
             return;
         };
-        let tid = check_tutor.borrow().tutor_id.clone();
         let code = check_course.borrow().course_code.clone();
         let already_assigned = self.tutor_course_list.iter().any(|e| {
             let e = e.borrow();

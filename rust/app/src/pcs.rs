@@ -446,6 +446,9 @@ impl ProgrammeManagement {
                     self.associations().remove(index);
                 }
             }
+            if let Some(programme) = programmes.get(index_to_remove) {
+                self.references.clear_queue(&programme);
+            }
             programmes.remove(index_to_remove);
             ui::message("Programme removed successfully.");
         } else {
@@ -474,12 +477,10 @@ impl ProgrammeManagement {
             return;
         };
         let mut new_programme_id;
-        let question = Question::new(
-            "Enter new Programme ID",
-            &format!(" (Format: XXX, Current: {old_programme_id}): "),
-            Kind::Text,
-        )
-        .current(&old_programme_id);
+        let mut question = Question::new("Enter new Programme ID (Format: XXX)", "", Kind::Text)
+            .current(&old_programme_id);
+        question.console =
+            format!("Enter new Programme ID (Format: XXX, Current: {old_programme_id}): ");
         loop {
             new_programme_id = upper(&question.ask());
             if !is_upper_letters(&new_programme_id, 3) {
@@ -561,14 +562,21 @@ impl ProgrammeManagement {
             println(&format!("{}              {}", c.course_code, c.course_type));
         }
         ui::next_slide();
-        let question = Question::new(
-            "Enter course code to add",
-            " (or 'done' to finish): ",
-            Kind::Id,
-        )
-        .or("done", "Finish")
-        .with(choices::courses(&course_list));
         loop {
+            let mut added = Vec::new();
+            for association in self.associations().iter() {
+                let a = association.borrow();
+                if a.programme_id == programme_id {
+                    added.push(a.course_code.clone());
+                }
+            }
+            let question = Question::new(
+                "Enter course code to add",
+                " (or 'done' to finish): ",
+                Kind::Id,
+            )
+            .or("done", "Finish")
+            .with(choices::without(choices::courses(&course_list), &added));
             let course_code = upper(&question.ask());
             if eq_ignore_case("DONE", &course_code) {
                 break;
@@ -1209,15 +1217,22 @@ impl CourseManagement {
         };
         ui::next_slide();
         println("Choose materials to add ('done' to finish):");
-        let mut question =
-            Question::new("Enter the number of the material to add", ":\n", Kind::Id)
-                .or("done", "Finish");
         for (i, option) in MATERIAL_OPTIONS.iter().enumerate() {
             println(&format!("{}. {option}", i + 1));
-            question = question.or(&(i + 1).to_string(), option);
         }
         let code = selected_course.borrow().course_code.clone();
         loop {
+            let mut question =
+                Question::new("Enter the number of the material to add", ":\n", Kind::Id)
+                    .or("done", "Finish");
+            for (i, option) in MATERIAL_OPTIONS.iter().enumerate() {
+                if !self
+                    .course_material_list
+                    .contains(&format!("{code}:{option}"))
+                {
+                    question = question.or(&(i + 1).to_string(), option);
+                }
+            }
             let input = upper(&question.ask());
             if eq_ignore_case("DONE", &input) {
                 break;
@@ -1263,7 +1278,8 @@ impl CourseManagement {
             "Enter the number of the material to remove",
             " (or type 'cancel' to exit):\n",
             Kind::Id,
-        );
+        )
+        .or("cancel", "Remove nothing");
         let mut found = false;
         let to_remove_indices: DList<i32> = DList::new();
         let prefix = format!("{course_id}:");
@@ -1282,7 +1298,7 @@ impl CourseManagement {
             ui::message("No materials found for the given course ID.\n");
             return;
         }
-        let input = upper(&question.or("cancel", "Remove nothing").ask());
+        let input = upper(&question.ask());
         if eq_ignore_case("CANCEL", &input) {
             ui::message("Removal cancelled.");
             return;

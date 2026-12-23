@@ -5,13 +5,12 @@
 
 use crate::choices;
 use crate::entity::{
-    Course, Filter, Programme, ProgrammeCourseAssociation, Registrant, Student,
-    StudentCourseAssociation, R,
+    Course, Faculty, Filter, Programme, Registrant, Student, StudentCourseAssociation, R,
 };
 use crate::java::num::{fixed, parse_double, parse_int};
 use crate::java::text::{eq_ignore_case, jlen, left, lower, right, split, trim, upper};
-use crate::java::{crash, npe, print, println, DList, LocalDate, Queue};
-use crate::ui::{self, Kind, Menu, Question};
+use crate::java::{npe, print, println, DList, LocalDate, Queue};
+use crate::ui::{self, Choice, Kind, Menu, Question};
 use crate::university::University;
 
 fn student_header() -> String {
@@ -46,6 +45,26 @@ fn average(total: f64, count: i32) -> f64 {
     } else {
         total / f64::from(count)
     }
+}
+
+/// `getStudent(studentList)`: the last student with the ID wins.
+fn get_student(student_list: &DList<R<Student>>) -> Option<R<Student>> {
+    find_student(student_list, choices::students(student_list))
+}
+
+/// The same, where only the students in `offered` are of use.
+fn find_student(student_list: &DList<R<Student>>, offered: Vec<Choice>) -> Option<R<Student>> {
+    let mut s = None;
+    let question = Question::new("Enter student ID", ": ", Kind::Id).with(offered);
+    let student_id = upper(&trim(&question.ask()));
+    if !student_list.is_empty() {
+        for e in student_list.iter() {
+            if e.borrow().student_id == student_id {
+                s = Some(e);
+            }
+        }
+    }
+    s
 }
 
 // ======================================================= StudentManagementUI
@@ -188,7 +207,11 @@ impl StudentManagementUi {
     fn approve_registrant(&mut self, registrant: &R<Registrant>) -> Option<R<Student>> {
         ui::next_slide();
         println(&registrant.borrow().details());
-        let approved = ui::ask_y("Approve registrant?", false);
+        // Any answer takes the registrant out of the queue, so none of them is a way back.
+        let question = Question::new("Approve registrant?", " (Y/Else): ", Kind::Value)
+            .or("Y", "Approve")
+            .or("N", "Reject");
+        let approved = upper(&trim(&question.ask())) == "Y";
         ui::next_slide();
         if approved {
             let new_student = Student::from_registrant(&registrant.borrow());
@@ -323,21 +346,6 @@ impl StudentManagementUi {
         } else {
             ui::message("Registration now is close.");
         }
-    }
-
-    fn get_student(&mut self, student_list: &DList<R<Student>>) -> Option<R<Student>> {
-        let mut s = None;
-        let question =
-            Question::new("Enter student ID", ": ", Kind::Id).with(choices::students(student_list));
-        let student_id = upper(&trim(&question.ask()));
-        if !student_list.is_empty() {
-            for e in student_list.iter() {
-                if e.borrow().student_id == student_id {
-                    s = Some(e);
-                }
-            }
-        }
-        s
     }
 
     fn confirm_change(&mut self, original: &str, new: &str) -> bool {
@@ -500,7 +508,7 @@ impl StudentManagementUi {
         if potential {
             let combined = DList::combine(&list1, &list2);
             println("\n*Search for adding to blacklist*");
-            black_list_student = self.get_student(&combined);
+            black_list_student = get_student(&combined);
         } else {
             ui::press_to_cont();
         }
@@ -661,7 +669,7 @@ impl StudentManagement {
     }
 
     fn amend_student_details(&mut self) {
-        match self.ui.get_student(&self.student_list) {
+        match get_student(&self.student_list) {
             Some(s) => {
                 if self.ui.amend_student_details(&s) {
                     ui::message("Student amend successful.");
@@ -702,7 +710,7 @@ impl StudentManagement {
             Some(s) => {
                 ui::next_slide();
                 let details = s.borrow().details();
-                if ui::confirm_ui(&details) {
+                if ui::confirm_removal_ui(&details) {
                     self.black_list.add(s.clone());
                     self.student_list.remove(self.student_list.position_of(&s));
                 } else {
@@ -720,7 +728,7 @@ impl StudentManagement {
             ui::message("No student in blacklist.");
             return;
         }
-        match self.ui.get_student(&self.black_list) {
+        match get_student(&self.black_list) {
             Some(s) => {
                 ui::next_slide();
                 let details = s.borrow().details();
@@ -753,25 +761,10 @@ struct StudentCoursesManagementUi {
 }
 
 impl StudentCoursesManagementUi {
-    fn get_student(&mut self, student_list: &DList<R<Student>>) -> Option<R<Student>> {
-        let mut s = None;
-        let question =
-            Question::new("Enter student ID", ": ", Kind::Id).with(choices::students(student_list));
-        let student_id = upper(&trim(&question.ask()));
-        if !student_list.is_empty() {
-            for e in student_list.iter() {
-                if e.borrow().student_id == student_id {
-                    s = Some(e);
-                }
-            }
-        }
-        s
-    }
-
     fn show_applicable_courses(
         student: &R<Student>,
-        main_courses: &DList<String>,
-        elective_courses: &DList<String>,
+        main_courses: &DList<R<Course>>,
+        elective_courses: &DList<R<Course>>,
         fee: f64,
     ) {
         ui::heading("Applicable Courses");
@@ -785,7 +778,7 @@ impl StudentCoursesManagementUi {
             println("No main courses available.");
         } else {
             for c in main_courses.iter() {
-                println(&format!("- {c}"));
+                println(&format!("- {}", c.borrow().course_code));
             }
         }
         println(&format!("Tuition Fee : ${}", fixed(fee, 2)));
@@ -794,12 +787,12 @@ impl StudentCoursesManagementUi {
             println("No elective courses available.");
         } else {
             for c in elective_courses.iter() {
-                println(&format!("- {c}"));
+                println(&format!("- {}", c.borrow().course_code));
             }
         }
     }
 
-    fn get_number_of_e_courses(&mut self, elective_courses: &DList<String>) -> i32 {
+    fn get_number_of_e_courses(&mut self, elective_courses: &DList<R<Course>>) -> i32 {
         let mut question = Question::new(
             "Enter the number of elective courses you want to select",
             ": ",
@@ -822,30 +815,43 @@ impl StudentCoursesManagementUi {
         n
     }
 
-    fn select_e_courses(
-        &mut self,
-        elective: &DList<String>,
-        selected: &DList<String>,
-        course_list: &DList<R<Course>>,
-    ) {
-        let question = Question::new("Enter course code", ": ", Kind::Id)
-            .with(choices::courses_with(elective, course_list));
-        let mut code = upper(&trim(&question.ask()));
-        while !elective.contains(&code) || selected.contains(&format!("{code} elective")) {
-            if elective.contains(&code) {
-                ui::note("You have already selected this course. Please select another one.");
-            } else {
-                ui::note("Invalid course code. Please select from the available elective courses.");
+    /// Adds one of `electives` to `picked`.
+    fn select_e_courses(&mut self, electives: &DList<R<Course>>, picked: &DList<R<Course>>) {
+        let left = DList::new();
+        for c in electives.iter() {
+            if !picked.contains(&c) {
+                left.add(c);
             }
-            code = upper(&trim(&question.ask()));
         }
-        selected.add(format!("{code} elective"));
+        let question =
+            Question::new("Enter course code", ": ", Kind::Id).with(choices::courses(&left));
+        loop {
+            let code = upper(&trim(&question.ask()));
+            let course = electives.iter().find(|c| c.borrow().course_code == code);
+            match course {
+                Some(course) if !picked.contains(&course) => {
+                    picked.add(course);
+                    return;
+                }
+                Some(_) => {
+                    ui::note("You have already selected this course. Please select another one.");
+                }
+                None => ui::note(
+                    "Invalid course code. Please select from the available elective courses.",
+                ),
+            }
+        }
     }
 
-    fn show_selected_courses(student: &R<Student>, selected: &DList<String>, fee: f64) -> bool {
+    fn show_selected_courses(
+        student: &R<Student>,
+        selected: &DList<R<StudentCourseAssociation>>,
+        fee: f64,
+    ) -> bool {
         let mut formatted = String::new();
         for c in selected.iter() {
-            formatted.push_str(&format!("- {c}\n"));
+            let c = c.borrow();
+            formatted.push_str(&format!("- {} {}\n", c.course_code, c.course_type));
         }
         let s = student.borrow();
         let message = format!(
@@ -930,6 +936,7 @@ impl StudentCoursesManagementUi {
         &mut self,
         programme_list: &DList<R<Programme>>,
         course_list: &DList<R<Course>>,
+        student_course_list: &DList<R<StudentCourseAssociation>>,
     ) -> Filter {
         let programme_filter = DList::new();
         let course_filter = DList::new();
@@ -977,12 +984,20 @@ impl StudentCoursesManagementUi {
         .or("2", "Unpaid")
         .or("", "Either");
         let payment = trim(&lower(&question.ask()));
+        let codes = DList::new();
+        for c in course_list.iter() {
+            codes.add(c.borrow().course_code.clone());
+        }
+        // A removed course can still have students enrolled in it.
+        for e in student_course_list.iter() {
+            codes.add(e.borrow().course_code.clone());
+        }
         let question = Question::new(
             "Enter course codes (separated by commas) to filter",
             ": ",
             Kind::Ids,
         )
-        .with(choices::courses(course_list));
+        .with(choices::courses_with(&codes, course_list));
         let courses = split(&upper(&trim(&question.ask())), ",");
         for c in courses {
             course_filter.add(trim(&c));
@@ -1091,13 +1106,7 @@ struct StudentCoursesManagement {
     course_list: DList<R<Course>>,
     student_course_list: DList<R<StudentCourseAssociation>>,
     student_course_history: DList<R<StudentCourseAssociation>>,
-    programme_course_list: DList<R<ProgrammeCourseAssociation>>,
-}
-
-fn first_part(s: &str) -> String {
-    split(s, " ").first().cloned().unwrap_or_else(|| {
-        crash("java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0")
-    })
+    faculty_list: DList<R<Faculty>>,
 }
 
 impl StudentCoursesManagement {
@@ -1125,7 +1134,13 @@ impl StudentCoursesManagement {
     }
 
     fn course_application(&mut self) {
-        let selected = self.ui.get_student(&self.student_list);
+        let without_courses = DList::new();
+        for s in self.student_list.iter() {
+            if s.borrow().tuition_fee == 0.0 {
+                without_courses.add(s);
+            }
+        }
+        let selected = find_student(&self.student_list, choices::students(&without_courses));
         ui::next_slide();
         let Some(student) = selected else {
             ui::message("Student not found.");
@@ -1136,63 +1151,58 @@ impl StudentCoursesManagement {
             return;
         }
         match self.select_course(&student) {
-            Some(applied) => {
-                for s in applied.iter() {
-                    let parts = split(&s, " ");
-                    let Some(code) = parts.first() else {
-                        crash("java.lang.ArrayIndexOutOfBoundsException: Index 0 out of bounds for length 0");
-                    };
-                    let Some(kind) = parts.get(1) else {
-                        crash(&format!(
-                            "java.lang.ArrayIndexOutOfBoundsException: Index 1 out of bounds for length {}",
-                            parts.len()
-                        ));
-                    };
-                    let price = self.get_current_price(code);
-                    let id = student.borrow().student_id.clone();
-                    self.student_course_list
-                        .add(StudentCourseAssociation::new(&id, code, kind, price));
+            Some(enrolments) => {
+                for e in enrolments.iter() {
+                    self.student_course_list.add(e);
                 }
             }
             None => ui::message("Student course registration cancelled."),
         }
     }
 
-    fn get_current_price(&self, code: &str) -> f64 {
-        let mut price = 0.0;
-        for c in self.course_list.iter() {
-            if c.borrow().course_code == code {
-                price = c.borrow().price;
+    /// The courses of a programme, from the programme's own faculty: both
+    /// faculties can use the same code. Each code is there once.
+    fn programme_courses(&self, programme_id: &str) -> DList<R<Course>> {
+        let courses: DList<R<Course>> = DList::new();
+        let codes = DList::new();
+        for faculty in self.faculty_list.iter() {
+            let f = faculty.borrow();
+            for association in f.programme_course_list.iter() {
+                let a = association.borrow();
+                if a.programme_id != programme_id {
+                    continue;
+                }
+                for course in f.course_list.iter() {
+                    let code = course.borrow().course_code.clone();
+                    if code == a.course_code && !codes.contains(&code) {
+                        courses.add(course);
+                        codes.add(code);
+                    }
+                }
             }
         }
-        price
+        courses
     }
 
-    fn select_course(&mut self, student: &R<Student>) -> Option<DList<String>> {
+    /// The enrolments to make. The fee is the sum of their prices.
+    fn select_course(
+        &mut self,
+        student: &R<Student>,
+    ) -> Option<DList<R<StudentCourseAssociation>>> {
         let mut fee = 0.0;
         let main_courses = DList::new();
         let elective_courses = DList::new();
-        let selected = DList::new();
         let programme = student.borrow().reg.chosen_programme.clone();
-        for e in self.programme_course_list.iter() {
-            let (pid, code) = {
-                let e = e.borrow();
-                (e.programme_id.clone(), e.course_code.clone())
+        for course in self.programme_courses(&programme).iter() {
+            let (kind, price) = {
+                let c = course.borrow();
+                (lower(&trim(&c.course_type)), c.price)
             };
-            if pid == programme {
-                for c in self.course_list.iter() {
-                    let c = c.borrow();
-                    if c.course_code == code {
-                        let kind = lower(&trim(&c.course_type));
-                        if kind == "main" {
-                            main_courses.add(code.clone());
-                            selected.add(format!("{code} main"));
-                            fee += c.price;
-                        } else if kind == "elective" {
-                            elective_courses.add(code.clone());
-                        }
-                    }
-                }
+            if kind == "main" {
+                main_courses.add(course);
+                fee += price;
+            } else if kind == "elective" {
+                elective_courses.add(course);
             }
         }
         StudentCoursesManagementUi::show_applicable_courses(
@@ -1201,6 +1211,7 @@ impl StudentCoursesManagement {
             &elective_courses,
             fee,
         );
+        let picked = DList::new();
         if elective_courses.size() > 0 {
             let num = loop {
                 let n = self.ui.get_number_of_e_courses(&elective_courses);
@@ -1209,26 +1220,11 @@ impl StudentCoursesManagement {
                 }
             };
             for _ in 0..num {
-                self.ui
-                    .select_e_courses(&elective_courses, &selected, &self.course_list);
+                self.ui.select_e_courses(&elective_courses, &picked);
             }
-            for e in self.programme_course_list.iter() {
-                let (pid, code) = {
-                    let e = e.borrow();
-                    (e.programme_id.clone(), e.course_code.clone())
-                };
-                for c in self.course_list.iter() {
-                    let c = c.borrow();
-                    if c.course_code == code
-                        && lower(&trim(&c.course_type)) == "elective"
-                        && pid == programme
-                    {
-                        for s in selected.iter() {
-                            if lower(&trim(&code)) == lower(&trim(&first_part(&s))) {
-                                fee += c.price;
-                            }
-                        }
-                    }
+            for course in elective_courses.iter() {
+                if picked.contains(&course) {
+                    fee += course.borrow().price;
                 }
             }
         }
@@ -1236,12 +1232,25 @@ impl StudentCoursesManagement {
         if fee == 0.0 {
             return None;
         }
-        if StudentCoursesManagementUi::show_selected_courses(student, &selected, fee) {
+        let id = student.borrow().student_id.clone();
+        let enrolments = DList::new();
+        for (courses, kind) in [(&main_courses, "main"), (&picked, "elective")] {
+            for course in courses.iter() {
+                let c = course.borrow();
+                enrolments.add(StudentCourseAssociation::new(
+                    &id,
+                    &c.course_code,
+                    kind,
+                    c.price,
+                ));
+            }
+        }
+        if StudentCoursesManagementUi::show_selected_courses(student, &enrolments, fee) {
             let mut s = student.borrow_mut();
             s.tuition_fee = fee;
             s.tuition_fee_status = false;
             s.tuition_fee_due_date = Some(LocalDate::now().plus_weeks(2));
-            return Some(selected);
+            return Some(enrolments);
         }
         None
     }
@@ -1257,7 +1266,7 @@ impl StudentCoursesManagement {
     }
 
     fn remove_student_course(&mut self) {
-        let student = self.ui.get_student(&self.student_list);
+        let student = get_student(&self.student_list);
         ui::next_slide();
         let Some(student) = student else {
             ui::message("Student not found.");
@@ -1343,7 +1352,7 @@ impl StudentCoursesManagement {
     }
 
     fn search_student_course(&mut self) {
-        let student = self.ui.get_student(&self.student_list);
+        let student = get_student(&self.student_list);
         ui::next_slide();
         let Some(student) = student else {
             ui::message("Student not found.");
@@ -1361,7 +1370,11 @@ impl StudentCoursesManagement {
 
     fn list_student_course(&mut self) {
         ui::next_slide();
-        let filter = self.ui.get_filter(&self.programme_list, &self.course_list);
+        let filter = self.ui.get_filter(
+            &self.programme_list,
+            &self.course_list,
+            &self.student_course_list,
+        );
         let mut filter_student = self.pass_programme_filter(&filter.programme_filter);
         filter_student = Self::pass_tuition_fee_filter(
             filter_student,
@@ -1823,7 +1836,7 @@ impl StudentRegistrationManagementSubsystem {
                 course_list: d.course_list.clone(),
                 student_course_list: d.student_course_list.clone(),
                 student_course_history: d.student_course_history,
-                programme_course_list: d.programme_course_list,
+                faculty_list: d.faculty_list,
             },
             report: Report {
                 menu: Menu::of(

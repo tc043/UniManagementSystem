@@ -1,6 +1,8 @@
 //! `control.CodeReferences`: everything outside the faculties that stores a
-//! programme ID or a course code. When one is renamed, these records follow.
+//! programme ID or a course code, or that depends on a programme. These
+//! records follow a change to one.
 
+use crate::entity::{Programme, R};
 use crate::university::University;
 
 pub struct CodeReferences {
@@ -46,6 +48,15 @@ impl CodeReferences {
         }
         for group in u.tutorial_group_list.iter() {
             rename(&mut group.borrow_mut().programme_id, old_id, new_id);
+        }
+    }
+
+    /// Before a programme is removed: the students in its queue can be queued
+    /// again.
+    pub fn clear_queue(&self, programme: &R<Programme>) {
+        let history = &self.university.waiting_list_history;
+        while let Some(student) = programme.borrow().waiting_list_queue.dequeue() {
+            history.remove(history.position_of(&student));
         }
     }
 

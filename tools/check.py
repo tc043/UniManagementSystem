@@ -212,6 +212,11 @@ def damaged() -> str:
     return damaged_files(rust_program(), java_command(), seconds=15)
 
 
+@part("saving", "two sessions at once, links and permissions, on the Java and the Rust", "javac java cargo", 2)
+def saving() -> str:
+    return data_file_scenarios(rust_program(), java_command())
+
+
 @part("cases", "recording the cases again gives the committed files", "javac java", 2)
 def cases() -> str:
     need_java_21()
@@ -307,6 +312,7 @@ def rattle() -> str:
     notes = [output.strip().splitlines()[-1] for output in checks]
     notes.append("with the Rust, " + sessions(app, rust_program(), seconds=20))
     notes.append(damaged_files(ROOT / app, rust_program(), seconds=15))
+    notes.append(data_file_scenarios(ROOT / app, rust_program()))
     notes.append(sessions("--restart", app, rust_program(), seconds=15))
     return "\n".join(notes)
 
@@ -333,6 +339,13 @@ def sessions(*words: object, seconds: int) -> str:
 def damaged_files(*programs: object, seconds: int) -> str:
     script = "rust/tools/damaged_files.py"
     output = run(sys.executable, script, *programs, "--seconds", seconds, "--jobs", 2)
+    return output.strip().splitlines()[-1]
+
+
+def data_file_scenarios(*programs: object) -> str:
+    if os.name != "posix":
+        raise Skipped("needs Linux or macOS")
+    output = run(sys.executable, "rust/tools/saving.py", *programs, "--jobs", 2)
     return output.strip().splitlines()[-1]
 
 

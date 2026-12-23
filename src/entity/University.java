@@ -23,7 +23,6 @@ public class University {
     private final DoublyLinkedList<Faculty> facultyList = new DoublyLinkedList<>();
     private final DoublyLinkedList<Course> courseList = new DoublyLinkedList<>();
     private final DoublyLinkedList<Programme> programmeList = new DoublyLinkedList<>();
-    private final DoublyLinkedList<ProgrammeCourseAssociation> programmeCourseList = new DoublyLinkedList<>();
 
     // Tutorial groups
     private final DoublyLinkedList<TutorialGroup> tutorialGroupList = new DoublyLinkedList<>();
@@ -36,23 +35,19 @@ public class University {
     private final DoublyLinkedList<TutorTutorialGrpAssociation> tutorialGrpsTutorList = new DoublyLinkedList<>();
 
     /**
-     * Rebuilds the university-wide course, programme and link lists from the
+     * Rebuilds the university-wide course and programme lists from the
      * faculties. The subsystems hold on to these very lists, so they are
      * refilled in place.
      */
     public void refreshCombinedLists() {
         courseList.clear();
         programmeList.clear();
-        programmeCourseList.clear();
         for (Faculty faculty : facultyList) {
             for (Course course : faculty.getCourseList()) {
                 courseList.add(course);
             }
             for (Programme programme : faculty.getProgrammeList()) {
                 programmeList.add(programme);
-            }
-            for (ProgrammeCourseAssociation association : faculty.getProgrammeCourseList()) {
-                programmeCourseList.add(association);
             }
         }
     }
@@ -104,10 +99,6 @@ public class University {
 
     public DoublyLinkedList<Programme> getProgrammeList() {
         return programmeList;
-    }
-
-    public DoublyLinkedList<ProgrammeCourseAssociation> getProgrammeCourseList() {
-        return programmeCourseList;
     }
 
     public DoublyLinkedList<TutorialGroup> getTutorialGroupList() {

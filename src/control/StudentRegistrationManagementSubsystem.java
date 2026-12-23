@@ -15,7 +15,7 @@ public class StudentRegistrationManagementSubsystem {
         studentManagement = new StudentManagement(university);
         studentCoursesManagement = new StudentCoursesManagement(
                 university.getStudentList(), university.getCourseList(), university.getStudentCourseList(),
-                university.getStudentCourseHistory(), university.getProgrammeCourseList());
+                university.getStudentCourseHistory(), university.getFacultyList());
         report = new StudentRegistrationManagementReport(
                 university.getStudentList(), university.getRejectedList(), university.getCourseList(),
                 university.getStudentCourseList());

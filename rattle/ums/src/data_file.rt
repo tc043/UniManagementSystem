@@ -32,10 +32,14 @@ pub struct DataFile {
     university: University,
     /// The text last saved, or that of the data the program started with.
     saved_text: String,
+    /// Whether the file held that text when this session last used it. If
+    /// not, there was no file.
+    is_on_disk: bool,
     has_saved: bool,
     /// Whether the last try to save failed.
     pub has_failed: bool,
     has_warned: bool,
+    has_told_of_change: bool,
 }
 
 /// The data to start with: what the file holds, or the sample data when there
@@ -44,8 +48,8 @@ pub fn open() -> University {
     let Some(name) = file::data_name() else {
         return dao::initialize_university();
     };
-    let university = match file::read(&name) {
-        Contents::Missing => dao::initialize_university(),
+    let (university, is_on_disk) = match file::read(&name) {
+        Contents::Missing => (dao::initialize_university(), false),
         Contents::Unreadable => {
             ui::message(&format!(
                 "{name} could not be read. Move it away to start with the sample data."
@@ -55,7 +59,7 @@ pub fn open() -> University {
         Contents::Bytes(bytes) => match load(&bytes) {
             Ok(university) => {
                 ui::message(&format!("Loaded the data in {name}."));
-                university
+                (university, true)
             }
             Err(line) => {
                 ui::message(&format!(
@@ -69,9 +73,11 @@ pub fn open() -> University {
         name,
         saved_text: make_text(&university),
         university: university.clone(),
+        is_on_disk,
         has_saved: false,
         has_failed: false,
         has_warned: false,
+        has_told_of_change: false,
     });
     university
 }
@@ -90,10 +96,28 @@ impl DataFile {
     fn save_changes(&mut self) {
         let text = make_text(&self.university);
         if text == self.saved_text {
+            // Whatever could not be saved has been undone.
+            self.has_failed = false;
             return;
         }
-        if file::write(&self.name, &text) {
+        let is_saved = match file::read(&self.name) {
+            Contents::Missing => file::write(&self.name, &text),
+            Contents::Unreadable => false,
+            Contents::Bytes(bytes) => {
+                let bytes = bytes.as_slice();
+                if bytes == text.as_bytes() {
+                    true
+                } else if self.is_on_disk && bytes == self.saved_text.as_bytes() {
+                    file::write(&self.name, &text)
+                } else {
+                    self.leave_to_the_other_session();
+                    return;
+                }
+            }
+        };
+        if is_saved {
             self.saved_text = text;
+            self.is_on_disk = true;
             self.has_saved = true;
             self.has_failed = false;
         } else {
@@ -102,6 +126,18 @@ impl DataFile {
                 self.has_warned = true;
                 ui::message(&format!("Could not save to {}.", self.name));
             }
+        }
+    }
+
+    /// The file holds what this session did not put there. Saving would lose it.
+    fn leave_to_the_other_session(&mut self) {
+        self.has_failed = true;
+        if !self.has_told_of_change {
+            self.has_told_of_change = true;
+            ui::message(&format!(
+                "{} was changed by another session. It stays as it is, and your changes are not saved.",
+                self.name
+            ));
         }
     }
 

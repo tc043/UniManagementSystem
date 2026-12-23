@@ -16,9 +16,9 @@ pub enum Saving {
     Fails,
 }
 
-/// Call this from `FrontEnd::ask` only. A message can come in the middle of a
-/// save, when the file is in use, and then this would panic.
-pub fn saving() -> Saving {
+/// For `io::ask` only. A message can come in the middle of a save, when the
+/// file is in use, and then this would panic. A question can't.
+pub(crate) fn saving() -> Saving {
     let mut saving = Saving::Off;
     file::with_open(|file| {
         saving = if file.has_failed {

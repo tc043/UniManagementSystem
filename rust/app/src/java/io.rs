@@ -1,7 +1,7 @@
 //! `System.out`, and `utility.Input`: the one `Scanner` over `System.in`.
 //! A [`FrontEnd`] can take the place of both.
 
-use crate::records::Records;
+use crate::records::{saving, Records, Saving};
 use crate::ui::{Question, Show};
 use std::cell::RefCell;
 use std::io::{BufRead, Write};
@@ -28,7 +28,8 @@ pub trait FrontEnd {
     fn show(&mut self, what: Show, text: &str, console: &str);
 
     /// The answer, one line without its line ending, or `None` to end.
-    fn ask(&mut self, question: &Question) -> Option<String>;
+    /// `saving` is what becomes of the user's changes.
+    fn ask(&mut self, question: &Question, saving: Saving) -> Option<String>;
 }
 
 /// Puts `front` in place of the console.
@@ -101,7 +102,7 @@ fn is_line_separator(c: char) -> bool {
 /// Asks, and reads a line: `Input.nextLine()`. Ends the program when there is
 /// no input left. Only [`Question::ask`] calls this.
 pub fn ask(question: &Question) -> String {
-    let line = with_front(|front| front.ask(question)).unwrap_or_else(|| {
+    let line = with_front(|front| front.ask(question, saving())).unwrap_or_else(|| {
         print(&question.console);
         INPUT.with(|input| input.borrow_mut().next_line())
     });

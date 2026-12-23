@@ -53,6 +53,17 @@ pub fn courses_with(codes: &DList<String>, courses: &DList<R<Course>>) -> Vec<Ch
     found
 }
 
+/// The choices without the ones that the program would refuse.
+pub fn without(choices: Vec<Choice>, refused: &[String]) -> Vec<Choice> {
+    let mut left = Vec::new();
+    for choice in choices {
+        if !refused.contains(&choice.answer) {
+            left.push(choice);
+        }
+    }
+    left
+}
+
 pub fn groups(list: &DList<R<TutorialGroup>>) -> Vec<Choice> {
     let mut found = Vec::new();
     for g in list.iter() {

@@ -7,7 +7,8 @@
 //! A line that no key press can give, such as a letter where there is a menu,
 //! goes to the program directly. [`KEYED`] says how many must not need that.
 //!
-//! A second test presses random keys, to find a crash or a dead end.
+//! A second test looks at what single questions offer, and a third presses
+//! random keys, to find a crash or a dead end.
 
 use crate::app::{App, Step};
 use crate::control::{Control, Pick};
@@ -21,13 +22,13 @@ use std::fmt::Write;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::atomic::{AtomicUsize, Ordering};
-use ums::{FrontEnd, Kind, Question, Records, Show};
+use ums::{FrontEnd, Kind, Question, Records, Saving, Show};
 
 /// The least percentage of recorded lines that key presses must give.
 const KEYED: usize = 98;
 /// The questions with nothing to offer: they want a new name, code or number.
 /// Any other gets a list, buttons, suggestions or the old value.
-const BARE: [&str; 14] = [
+const BARE: [&str; 13] = [
     "Enter Course Code (Format: XXXX1234)",
     "Enter Course Name",
     "Enter Credit Hour(s)",
@@ -35,7 +36,6 @@ const BARE: [&str; 14] = [
     "Enter Price(RM)",
     "Enter Programme ID (Format: XXX)",
     "Enter Programme Name",
-    "Enter new capacity",
     "Enter the number of elective courses you want to select",
     "Enter tutor age",
     "High School CGPA",
@@ -44,6 +44,31 @@ const BARE: [&str; 14] = [
     "Registrant Name",
 ];
 const SIZES: [(u16, u16); 5] = [(80, 24), (150, 45), (44, 12), (100, 30), (20, 5)];
+/// The smallest of them that has room for everything that matters.
+const SMALLEST: usize = 2;
+/// What the interface offers at the question after these lines. The choice
+/// that Enter gives is in brackets.
+const OFFERS: [(&str, &str); 16] = [
+    // Not what the program would refuse.
+    ("1 2 1", "Enter student ID: [S000005] S000006 S000007 S000008 S000009 S000010 S000011 S000012"),
+    ("1 2 1 S000005 2 BAET6666", "Enter course code: [BAET2222]"),
+    ("2 1 1 5 RDS", "Enter course code to add: [done] BACS3333 BACS5555 BACS6666"),
+    ("2 1 2 4 1 BACS1111 1", "Enter the number of the material to add: [done] 2 3 4 5 6"),
+    ("3 1 1 1 RDS 2 y 3 RDS G0001", "Enter Group ID: [G0005] G0006"),
+    ("3 1 1 1 RDS 2 y 5 4 2 3 RDS G0001 S000001", "Enter Group ID: [G0005] G0006"),
+    ("3 1 2 1 RDS G0001 S000001 y 2 RDS G0001", "Enter Student ID: [S000002]"),
+    ("4 1 1 T0001", "Enter Tutorial group No: [G0002] G0003 G0004"),
+    ("4 2 1 T0001", "Enter course Id: [BACS2222] BACS3333 BACS4444 BACS5555 BACS6666 BAET2222 BAET3333 BAET5555 BAET6666"),
+    // Nothing goes, and nobody is rejected, unless the user says so.
+    ("2 1 2 4 1 BACS1111 1 3 done 2 BACS1111", "Enter the number of the material to remove: [cancel] 1 2"),
+    ("1 1 3 2 S000001", "Please confirm your action. Proceed?: Yes [No], Esc: No"),
+    ("3 1 1 1 RDS 2 y 3 RDS G0001 G0005 30", "Please confirm your action. Proceed?: Yes [No], Esc: No"),
+    ("1 1 1 1 ALICE a@b.com RDS F 3.5 y y 2", "Approve registrant?: [Approve] Reject"),
+    // Old values, and a removed course that still has students.
+    ("2 1 1 3 RDS", "Enter new Programme ID (Format: XXX) (current: RDS): [RDS]"),
+    ("3 1 1 4 RDS G0001", "Enter new capacity (current: 24): [24]"),
+    ("2 1 2 2 BACS1111 yes 7 3 6 1 2 4 0 0 0 0", "Enter course codes (separated by commas) to filter: [all] BACS2222 BACS3333 BACS4444 BACS5555 BACS6666 BAET1111 BAET2222 BAET3333 BAET4444 BAET5555 BAET6666 BACS1111"),
+];
 /// How many random sessions to play, and how many answers each may give.
 const RANDOM_SESSIONS: u64 = 40;
 const RANDOM_ANSWERS: usize = 150;
@@ -132,6 +157,16 @@ impl Player {
             terminal
                 .draw(|frame| view::draw(frame, &mut self.app))
                 .unwrap();
+        }
+        // Enter must not give something that is out of sight.
+        let gives_choice = match &self.app.control {
+            Control::List(_) | Control::Buttons(_) => true,
+            Control::Entry(entry) => !entry.matches().is_empty(),
+        };
+        if gives_choice && !self.app.zoomed {
+            let cells = self.terminals[SMALLEST].backend().buffer().content();
+            let is_shown = cells.iter().any(|cell| Some(cell.bg) == view::PICKED.bg);
+            assert!(is_shown, "{}: the choice is hidden", self.app.question);
         }
     }
 
@@ -231,6 +266,28 @@ fn item_for(pick: &Pick, is_menu: bool, line: &str) -> Option<usize> {
     exact.or(pick.back.filter(|_| !is_menu))
 }
 
+/// The question, and what answers it. Of a field that is its text, or else
+/// its suggestions.
+fn offer(app: &App) -> String {
+    let (labels, at, back) = match &app.control {
+        Control::List(pick) | Control::Buttons(pick) => {
+            let labels = pick.items.iter().map(|i| i.label.clone()).collect();
+            (labels, pick.at, pick.back)
+        }
+        Control::Entry(entry) if entry.field.is_empty() => {
+            let ids = entry.suggestions.iter().map(|s| s.id.clone()).collect();
+            (ids, 0, None)
+        }
+        Control::Entry(entry) => (vec![entry.field.text()], 0, None),
+    };
+    let mut labels: Vec<String> = labels;
+    let esc = back.map_or(String::new(), |i| format!(", Esc: {}", labels[i]));
+    if let Some(label) = labels.get_mut(at) {
+        *label = format!("[{label}]");
+    }
+    format!("{}: {}{esc}", app.question, labels.join(" "))
+}
+
 /// Whether the control only takes what is typed.
 fn is_bare(control: &Control) -> bool {
     match control {
@@ -249,8 +306,9 @@ impl FrontEnd for Player {
         self.app.show(what, text);
     }
 
-    fn ask(&mut self, question: &Question) -> Option<String> {
+    fn ask(&mut self, question: &Question, saving: Saving) -> Option<String> {
         self.printed.push_str(&question.console);
+        self.app.saving = saving;
         self.app.ask(question);
         self.draw();
         // There may be no record to pick, but the program said it wants one.
@@ -292,10 +350,11 @@ impl Drop for Player {
     fn drop(&mut self) {
         let bare: Vec<String> = std::mem::take(&mut self.bare).into_iter().collect();
         let result = format!(
-            "{} {}\n{}\n{}",
+            "{} {}\n{}\n{}\n{}",
             self.keyed,
             self.direct,
             bare.join("\t"),
+            offer(&self.app),
             self.printed
         );
         std::fs::write(&self.result, result).unwrap();
@@ -369,9 +428,9 @@ fn play(input: &Path, folder: &Path) -> Result<Played, String> {
         std::fs::copy(input.with_extension("data"), &data).unwrap();
     }
     let (status, result) = run(CASE, input.as_os_str(), read("today").trim(), folder)?;
-    let mut parts = result.splitn(3, '\n');
+    let mut parts = result.splitn(4, '\n');
     let mut part = || parts.next().unwrap();
-    let (counts, bare, printed) = (part(), part(), part());
+    let (counts, bare, _, printed) = (part(), part(), part(), part());
     same_bytes("the output", read("out").as_bytes(), printed.as_bytes())?;
     let expected = read("exit");
     let expected = expected.lines().next().unwrap().trim();
@@ -474,6 +533,24 @@ fn every_recorded_session_replays() {
     );
     let bare: Vec<&str> = all.bare.iter().map(String::as_str).collect();
     assert_eq!(bare, BARE, "the questions with a bare field");
+}
+
+#[test]
+fn only_what_the_program_takes_is_offered() {
+    let played = play_all(&OFFERS, |(lines, expected), folder| {
+        let input = folder.with_extension("in");
+        std::fs::write(&input, lines.replace(' ', "\n")).unwrap();
+        let (_, result) = run(CASE, input.as_os_str(), "2026-12-23", folder)?;
+        let offered = result.lines().nth(2).unwrap();
+        if offered == *expected {
+            return Ok(());
+        }
+        Err(format!(
+            "--- {lines}\n  offers {offered}\n  not    {expected}"
+        ))
+    });
+    let failures: Vec<String> = played.into_iter().filter_map(Result::err).collect();
+    assert!(failures.is_empty(), "{}", failures.join("\n"));
 }
 
 #[test]

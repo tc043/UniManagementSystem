@@ -138,9 +138,8 @@ Student ID  : S000007
 
 Main Courses:
 - BACS1111
-- BACS1111
 - BACS4444
-Tuition Fee : $1862.00
+Tuition Fee : $1857.00
 
 Elective Courses:
 - BACS2222
@@ -153,9 +152,8 @@ Enter the number of elective courses you want to select: Enter course code:
 [Student Enrollment Summary]
 Programme        : RDS
 Student ID       : S000007
-Total Tuition Fee: $2639.00
+Total Tuition Fee: $2634.00
 Selected Courses :
-- BACS1111 main
 - BACS1111 main
 - BACS4444 main
 - BACS2222 elective
@@ -178,7 +176,6 @@ Enter your option: Enter student ID:
 
 
 = Enrolled Courses =
-- BACS1111 main
 - BACS1111 main
 - BACS4444 main
 - BACS2222 elective
@@ -231,8 +228,7 @@ Enter your option:
 ==============================================================================================
 | Student ID | Course Code     | Type       | Price      | Register Date   | Removed Date    |
 ==============================================================================================
-| S000007    | BACS1111        | main       | 5.0        | 2026-12-23      | 2026-12-23      |
-| S000007    | BACS1111        | main       | 5.0        | 2026-12-23      | 2026-12-23      |
+| S000007    | BACS1111        | main       | 777.0      | 2026-12-23      | 2026-12-23      |
 ==============================================================================================
 [34mMessage: Press Enter to continue...[0m
 
@@ -301,8 +297,7 @@ Enter your option:
 ==============================================================================================
 | Student ID | Course Code     | Type       | Price      | Register Date   | Removed Date    |
 ==============================================================================================
-| S000007    | BACS1111        | main       | 5.0        | 2026-12-23      | 2026-12-23      |
-| S000007    | BACS1111        | main       | 5.0        | 2026-12-23      | 2026-12-23      |
+| S000007    | BACS1111        | main       | 777.0      | 2026-12-23      | 2026-12-23      |
 | S000007    | BACS4444        | main       | 1080.0     | 2026-12-23      | 2026-12-23      |
 ==============================================================================================
 [34mMessage: Press Enter to continue...[0m

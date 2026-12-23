@@ -19,7 +19,7 @@ mod ui;
 mod university;
 
 pub use java::io::FrontEnd;
-pub use records::{saving, Records, Saving};
+pub use records::{Records, Saving};
 pub use ui::{Choice, Kind, Question, Show};
 
 /// Runs the program with `front` in place of the console: it gets everything

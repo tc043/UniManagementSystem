@@ -36,7 +36,7 @@ impl Shown {
                 let screen = std::mem::take(&mut self.screen);
                 self.ended.push(screen);
             }
-            Show::Title | Show::Heading => {
+            Show::Title => {
                 self.screen.push(Line::Heading(text.trim().to_string()));
             }
             Show::Message => self.screen.push(Line::Message(text.trim().to_string())),
@@ -127,7 +127,7 @@ mod tests {
         let mut shown = Shown::default();
         shown.add(Show::Exit, "");
         shown.add(Show::Screen, "");
-        shown.add(Show::Heading, "Result");
+        shown.add(Show::Title, "Result");
         shown.add(Show::Text, "| A |\n\n");
         shown.add(Show::Screen, "");
         shown.add(Show::Screen, "");

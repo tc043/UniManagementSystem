@@ -277,7 +277,7 @@ mod tests {
     fn a_form_keeps_its_answers_but_not_a_retry() {
         let mut app = App::new();
         let how_many = Question::new("How many", ": ", Kind::Number).current("2");
-        app.show(Show::Heading, "Form");
+        app.show(Show::Title, "Form");
         app.ask(&how_many);
         assert_eq!(app.question, "How many (current: 2)");
         press(&mut app, KeyCode::Char('x'));

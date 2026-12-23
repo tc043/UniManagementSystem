@@ -149,6 +149,7 @@ public class ProgrammeManagement {
                 }
             }
 
+            references.clearQueue(faculty.getProgrammeList().get(indexToRemove));
             faculty.getProgrammeList().remove(indexToRemove);
             UI.message("Programme removed successfully.");
         } else {

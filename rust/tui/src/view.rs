@@ -17,7 +17,7 @@ use unicode_width::UnicodeWidthStr;
 
 const ACCENT: Color = Color::Cyan;
 const DIM: Style = Style::new().fg(Color::DarkGray);
-const PICKED: Style = Style::new().fg(Color::Black).bg(ACCENT);
+pub const PICKED: Style = Style::new().fg(Color::Black).bg(ACCENT);
 const MIN_WIDTH: u16 = 44;
 const MIN_HEIGHT: u16 = 12;
 /// Room for the tables that come up often, with a frame.
@@ -58,7 +58,7 @@ pub fn draw(frame: &mut Frame, app: &mut App) {
         } else {
             // The question follows the text, and stays in sight if it is long.
             let lines = page_lines(&app.page, body.width.saturating_sub(4)).len() + 2;
-            let height = ask_height(app, body.width).min(body.height.saturating_sub(5));
+            let height = ask_height(app, body.width).min(body.height.saturating_sub(4));
             let [upper, lower, _] = Layout::vertical([
                 Constraint::Max(u16::try_from(lines).unwrap_or(u16::MAX)),
                 Constraint::Length(height),
@@ -369,10 +369,14 @@ fn ask(frame: &mut Frame, app: &App, area: Rect) {
     frame.render_widget(block, area);
     let inner = area.inner(Margin::new(2, 1));
     let question = wrap(&app.question, inner.width);
-    // The control matters more than the end of a long question.
+    // What Enter would give matters more than the end of a long question.
+    let needed = match &app.control {
+        Control::Entry(entry) if !entry.matches().is_empty() => 2,
+        _ => 1,
+    };
     let rows = question
         .len()
-        .min(usize::from(inner.height.saturating_sub(1)));
+        .min(usize::from(inner.height.saturating_sub(needed)));
     let [upper, lower] = Layout::vertical([
         Constraint::Length(u16::try_from(rows).unwrap_or(0)),
         Constraint::Fill(1),

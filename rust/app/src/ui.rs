@@ -11,9 +11,8 @@ use crate::java::text::{left, trim, upper};
 pub enum Show {
     /// A new screen begins.
     Screen,
+    /// Of a screen, or inside one.
     Title,
-    /// A title inside a screen.
-    Heading,
     Message,
     /// A menu was left.
     Exit,
@@ -155,7 +154,7 @@ pub fn title(title: &str) {
 
 /// A title inside a screen: `= title =`.
 pub fn heading(title: &str) {
-    io::show(Show::Heading, title, &format!("= {title} =\n"));
+    io::show(Show::Title, title, &format!("= {title} =\n"));
 }
 
 /// `UI.nextSlide()`.

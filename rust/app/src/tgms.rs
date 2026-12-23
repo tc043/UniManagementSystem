@@ -8,7 +8,7 @@ use crate::entity::{Programme, Student, TutorialGroup, R};
 use crate::java::num::parse_int;
 use crate::java::text::{is_ascii_digits, left, right, trim, upper};
 use crate::java::{print, println, DList, JObj};
-use crate::ui::{self, Kind, Menu, Question};
+use crate::ui::{self, Choice, Kind, Menu, Question};
 use crate::university::University;
 use std::rc::Rc;
 
@@ -33,9 +33,24 @@ fn get_programme(programme_list: &DList<R<Programme>>) -> Option<R<Programme>> {
 /// `getTutorialGroup(programmeId, tutorialGroupList)`: the last group with
 /// the ID wins; the programme ID is unused.
 fn get_tutorial_group(group_list: &DList<R<TutorialGroup>>) -> Option<R<TutorialGroup>> {
+    find_group(group_list, choices::groups(group_list))
+}
+
+/// The same, where `group` is of no use.
+fn get_other_group(
+    group_list: &DList<R<TutorialGroup>>,
+    group: &R<TutorialGroup>,
+) -> Option<R<TutorialGroup>> {
+    let groups = choices::groups(group_list);
+    find_group(group_list, choices::without(groups, &[group_id(group)]))
+}
+
+fn find_group(
+    group_list: &DList<R<TutorialGroup>>,
+    offered: Vec<Choice>,
+) -> Option<R<TutorialGroup>> {
     let mut s = None;
-    let question = Question::new("Enter Group ID", " (eg. G0001) : ", Kind::Id)
-        .with(choices::groups(group_list));
+    let question = Question::new("Enter Group ID", " (eg. G0001) : ", Kind::Id).with(offered);
     let group_id = upper(&trim(&question.ask()));
     if !group_list.is_empty() {
         for e in group_list.iter() {
@@ -49,9 +64,13 @@ fn get_tutorial_group(group_list: &DList<R<TutorialGroup>>) -> Option<R<Tutorial
 
 /// `getStudent(studentList)`: the last student with the ID wins.
 fn get_student(student_list: &DList<R<Student>>) -> Option<R<Student>> {
+    find_student(student_list, choices::students(student_list))
+}
+
+/// The same, where only the students in `offered` are of use.
+fn find_student(student_list: &DList<R<Student>>, offered: Vec<Choice>) -> Option<R<Student>> {
     let mut s = None;
-    let question = Question::new("Enter Student ID", " (eg. S000001): ", Kind::Id)
-        .with(choices::students(student_list));
+    let question = Question::new("Enter Student ID", " (eg. S000001): ", Kind::Id).with(offered);
     let student_id = upper(&trim(&question.ask()));
     if !student_list.is_empty() {
         for e in student_list.iter() {
@@ -85,8 +104,8 @@ fn show_student_list(student_list: &DList<R<Student>>, leading_newline: bool) {
 }
 
 /// `parseCount`: digits only, else 0; a number too big for an `int` is 0.
-fn read_count(text: &str, end: &str) -> i32 {
-    let input = ui::ask(text, end, Kind::Number);
+fn read_count(question: &Question) -> i32 {
+    let input = question.ask();
     if is_ascii_digits(&input) {
         parse_int(&input).unwrap_or(0)
     } else {
@@ -298,7 +317,8 @@ impl TutorialGroupAdministration {
             ui::message("Programme not found.");
             return;
         };
-        let no_of_group_to_add = read_count("Number of group to add", " : ");
+        let question = Question::new("Number of group to add", " : ", Kind::Number);
+        let no_of_group_to_add = read_count(&question);
         if !(1..=MAX_GROUPS_TO_ADD).contains(&no_of_group_to_add) {
             ui::message(&format!(
                 "Number of groups must be from 1 to {MAX_GROUPS_TO_ADD}."
@@ -397,19 +417,20 @@ impl TutorialGroupAdministration {
             ui::message("Group not found.");
             return;
         };
-        let group2 = match get_tutorial_group(&group_list) {
+        let group2 = match get_other_group(&group_list, &group1) {
             Some(g) if !Rc::ptr_eq(&g, &group1) => g,
             _ => {
                 ui::message("Group not found or duplicate group.");
                 return;
             }
         };
-        let capacity = read_count("Enter New Capacity For Merged Group", " : ");
+        let question = Question::new("Enter New Capacity For Merged Group", " : ", Kind::Number);
+        let capacity = read_count(&question);
         if capacity == 0 {
             ui::message("Invalid capacity.");
             return;
         }
-        if !ui::confirm_ui(&format!(
+        if !ui::confirm_removal_ui(&format!(
             "Tutorial Groups {} and {} will be merged. ",
             group_id(&group1),
             group_id(&group2)
@@ -460,7 +481,9 @@ impl TutorialGroupAdministration {
             ui::message("Group not found.");
             return;
         };
-        let new_capacity = read_count("Enter new capacity", ": ");
+        let current = group_to_customize.borrow().capacity.to_string();
+        let question = Question::new("Enter new capacity", ": ", Kind::Number).current(&current);
+        let new_capacity = read_count(&question);
         if new_capacity == 0 {
             ui::message("Invalid capacity.");
             return;
@@ -604,7 +627,9 @@ impl TutorialGroupAdministration {
         ui::next_slide();
         ui::title("New Representative");
         show_student_list(&group_students, true);
-        let student_to_rep = get_student(&group_students);
+        let students = choices::students(&group_students);
+        let rep_id = group_rep.borrow().student_id.clone();
+        let student_to_rep = find_student(&group_students, choices::without(students, &[rep_id]));
         let current = group.borrow().group_rep.clone();
         let student_to_rep = match (student_to_rep, current) {
             (Some(s), Some(c)) if Rc::ptr_eq(&s, &c) => None,
@@ -816,7 +841,7 @@ impl TutorialGroupStudentManagement {
             return;
         };
         println("Change to : ");
-        let group2 = get_tutorial_group(&groups_of(&programme));
+        let group2 = get_other_group(&groups_of(&programme), &group1);
         if group2.as_ref().is_some_and(|g| Rc::ptr_eq(g, &group1)) {
             ui::message(&format!(
                 "Student is already in tutorial group {}.",
