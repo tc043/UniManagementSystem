@@ -25,6 +25,6 @@ Rules for agent sessions in this repo. Read before editing.
 - A changed prompt or menu can cost `rust/tui` its list or buttons for it: look at `rust/tui/src/control.rs` too.
 - In both ports: no `unsafe`, no `unwrap`/`expect`/`panic!` outside tests. Only the Rust's lints enforce it. A Java crash becomes `java::crash` or `java::npe`.
 - In the Java, read input only through `utility.Input`; a second `Scanner(System.in)` loses piped input. Java files use CRLF line endings.
-- Recording needs JDK 21; it compiles `src/` into a temp directory and never writes to `src/` or `build/`.
+- Recording needs JDK 21; it compiles `src/` into a temp directory and never writes to `src/`.
 - After a change that affects coverage, gaps or check results, update `docs/agent/wiki/port-status.md` (and `subsystems.md` if needed) and add a line to `docs/agent/wiki/log.md`.
 - Keep answers short and plain.

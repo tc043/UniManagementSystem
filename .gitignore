@@ -1,4 +1,6 @@
 # Where README.md has you compile the Java to.
 /out/
+# Where NetBeans compiles it to.
+/build/
 # NetBeans's settings for one person's computer. It writes them again when needed.
 /nbproject/private/

@@ -33,7 +33,7 @@ tags: [code, layout, port]
 | [`src/`](../../../src/) | The Java original and the oracle for the ports. Edit only together with them. Packages below. |
 | [`README.md`](../../../README.md) | The front page: what the program does and how to run each version. |
 | `build.xml`, `manifest.mf`, `nbproject/` | NetBeans/Ant project files for the Java. |
-| `build/` | Compiled Java classes committed by the authors. Not used by the recorder, which compiles `src/` itself. |
+| `build/`, `out/` | Compiled Java, from NetBeans and from the command in the README. Gitignored. |
 | [`docs/images/`](../../images/) | The pictures in the READMEs. |
 | [`rust/`](../../../rust/) | The Rust port, its full-screen interface, tests, recordings, tools and docs. |
 | [`rattle/`](../../../rattle/) | The Rattle port, its tools and its README. It uses the Rust port's recordings and oracle table. |
