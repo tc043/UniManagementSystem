@@ -1,0 +1,14 @@
+# Every file is checked out with the bytes that were committed, on Windows too. The recorded
+# cases, the number table and the Java sources (CRLF) need that.
+* -text
+
+# These get LF whatever an editor wrote, since Bash and git on Linux stumble over CRLF.
+.gitattributes text eol=lf
+.gitignore     text eol=lf
+*.md   text eol=lf
+*.py   text eol=lf
+*.rs   text eol=lf
+*.rt   text eol=lf
+*.sh   text eol=lf
+*.toml text eol=lf
+*.yml  text eol=lf

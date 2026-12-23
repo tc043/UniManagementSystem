@@ -4,3 +4,7 @@
 /build/
 # NetBeans's settings for one person's computer. It writes them again when needed.
 /nbproject/private/
+# What the program saves, in the folder it is started from, and its half-written copy.
+ums-data.txt
+ums-data.txt.tmp
+__pycache__/
