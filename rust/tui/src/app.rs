@@ -121,6 +121,11 @@ impl App {
         self.is_menu() && self.menu == self.top
     }
 
+    /// Whether the page is longer than its pane.
+    pub fn scrolls(&self) -> bool {
+        !self.page.is_empty() && self.scroll.max_down > 0
+    }
+
     pub fn event(&mut self, event: &Event) -> Step {
         match event {
             Event::Key(key) if key.kind != KeyEventKind::Release => self.key(*key),
@@ -174,6 +179,10 @@ impl App {
             }
             KeyCode::PageUp => self.scroll.page(-1),
             KeyCode::PageDown => self.scroll.page(1),
+            KeyCode::Home if self.scrolls() && !self.control.has_ends() => self.scroll.down = 0,
+            KeyCode::End if self.scrolls() && !self.control.has_ends() => {
+                self.scroll.down = usize::MAX;
+            }
             KeyCode::Up if matches!(self.control, Control::Buttons(_)) => self.scroll.by(-1),
             KeyCode::Down if matches!(self.control, Control::Buttons(_)) => self.scroll.by(1),
             _ => {

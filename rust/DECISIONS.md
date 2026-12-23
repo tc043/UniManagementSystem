@@ -90,7 +90,7 @@ A bug is fixed in the Java and in both ports in one change, and the cases are re
 | TGMS | A student whom an older data file marks as placed, without a group or a queue, was never offered for the waiting list. | `data_older_marks` |
 | TGMS | After a no, adding students to the waiting list went on to the next one, with no way out. | `tgms_students` |
 | TAS | An age that is not a number crashed. A missing tutor printed as `null`. The reports counted assignments, not courses, and a tutor with two roles in a course twice. | `tas_age_invalid`, `tas_course` |
-| TAS | A new or merged group could not get a tutor for any course, and the refusal did not say why. For a course that no tutor has, it asked for one and refused all. | `tas_new_groups`, `tas_no_groups`, `tas_course` |
+| TAS | A new or merged group could not get a tutor for any course, and the refusal did not say why. A course that no tutor has was listed and offered like the others, and then refused. | `tas_new_groups`, `tas_no_groups`, `tas_course`, `tas_nothing_to_assign` |
 | Sample data | People, groups and tutors had courses or groups of another programme, or that don't exist. Two courses had the wrong type in their programme. One person was registered twice. | `data_save`, `tas_course` |
 
 Not a bug: "Add New Student Manually" works while registration is closed. It is the office's own way in.

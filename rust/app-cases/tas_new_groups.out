@@ -165,8 +165,8 @@ T0006               BACS5555
 :: Courses of G0005 without a tutor ::
 
 BACS1111
-BACS2222
-BACS4444
+BACS2222 (no tutor has this course yet)
+BACS4444 (no tutor has this course yet)
 Enter Course Code: 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -228,8 +228,8 @@ T0006               BACS5555
 :: Courses of G0005 without a tutor ::
 
 BACS1111
-BACS2222
-BACS4444
+BACS2222 (no tutor has this course yet)
+BACS4444 (no tutor has this course yet)
 Enter Course Code: 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -291,8 +291,8 @@ T0006               BACS5555
 :: Courses of G0005 without a tutor ::
 
 BACS1111
-BACS2222
-BACS4444
+BACS2222 (no tutor has this course yet)
+BACS4444 (no tutor has this course yet)
 Enter Course Code: Enter Tutor Id: 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -354,8 +354,8 @@ T0006               BACS5555
 :: Courses of G0005 without a tutor ::
 
 BACS1111
-BACS2222
-BACS4444
+BACS2222 (no tutor has this course yet)
+BACS4444 (no tutor has this course yet)
 Enter Course Code: Enter Tutor Id: 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -424,8 +424,8 @@ T0006               BACS5555
 :: Courses of G0005 without a tutor ::
 
 BACS1111
-BACS2222
-BACS4444
+BACS2222 (no tutor has this course yet)
+BACS4444 (no tutor has this course yet)
 Enter Course Code: Enter Tutor Id: 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -472,36 +472,7 @@ Enter Tutorial group No :
 ----------------------------------------------------------------------------------------------------------------------
 
 
-:: List tutor course Contents: ::
-
-Tutor id         Course code
-T0001               BACS1111
-T0001               BAET1111
-T0001               BAET4444
-T0002               BACS1111
-T0002               BAET2222
-T0002               BACS6666
-T0003               BAET4444
-T0004               BACS3333
-T0004               BAET1111
-T0005               BACS5555
-T0005               BACS5555
-T0006               BACS5555
-
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: Courses of G0005 without a tutor ::
-
-BACS2222
-BACS4444
-Enter Course Code: 
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-[34mMessage: This course already has a tutor in this group: T0001.[0m
+[34mMessage: No tutor has a course that this group still needs.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -615,7 +586,71 @@ T0003               BACS2222
 :: Courses of G0005 without a tutor ::
 
 BACS2222
-BACS4444
+BACS4444 (no tutor has this course yet)
+Enter Course Code: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: This course already has a tutor in this group: T0001.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Teaching Assignment Management | Course Tutor Management ::
+
+ 1. Assign tutor to courses                        2. Add tutor to a tutorial group for a course
+ 3. Search tutor for a course                      4. List tutors and tutorial groups for a course
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of tutor added in courses ::
+
+Course          Tutorial Group       Tutor Id
+BACS1111             G0001                   -
+BACS4444             G0001                   -
+BACS3333             G0002                   -
+BACS4444             G0002                   -
+BAET1111             G0003                   -
+BAET3333             G0003                   -
+BAET2222             G0004                   -
+BAET4444             G0004                   -
+BACS1111             G0005                   T0001
+Enter Tutorial group No :
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List tutor course Contents: ::
+
+Tutor id         Course code
+T0001               BACS1111
+T0001               BAET1111
+T0001               BAET4444
+T0002               BACS1111
+T0002               BAET2222
+T0002               BACS6666
+T0003               BAET4444
+T0004               BACS3333
+T0004               BAET1111
+T0005               BACS5555
+T0005               BACS5555
+T0006               BACS5555
+T0003               BACS2222
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Courses of G0005 without a tutor ::
+
+BACS2222
+BACS4444 (no tutor has this course yet)
 Enter Course Code: Enter Tutor Id: 
 
 ----------------------------------------------------------------------------------------------------------------------
