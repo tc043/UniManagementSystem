@@ -1,13 +1,13 @@
 //! A full-screen terminal interface for the University Management System.
 //!
-//! The program itself is the Rust port, `ums`, unchanged. This stands in for
-//! its console: it shows what the program prints, and answers its questions
-//! with what the user picks or types. See `rust/tui/README.md`.
+//! The program itself is the Rust port, `ums`. This stands in for its console:
+//! it shows what the program shows, and answers its questions with what the
+//! user picks or types. See `rust/tui/README.md`.
 
 mod app;
 mod control;
 mod field;
-mod output;
+mod page;
 #[cfg(test)]
 mod replay;
 mod view;
@@ -16,9 +16,9 @@ use app::{App, Step};
 use ratatui::crossterm::event::{self, DisableBracketedPaste, EnableBracketedPaste};
 use ratatui::crossterm::execute;
 use ratatui::DefaultTerminal;
-use std::io::{stdin, stdout, IsTerminal};
+use std::io::{stdin, stdout, IsTerminal, Write};
 use std::process::ExitCode;
-use ums::{FrontEnd, Records};
+use ums::{FrontEnd, Question, Records, Show};
 
 struct Screen {
     terminal: DefaultTerminal,
@@ -30,14 +30,15 @@ impl FrontEnd for Screen {
         self.app.records = Some(records);
     }
 
-    fn print(&mut self, text: &str) {
-        self.app.print(text);
+    fn show(&mut self, what: Show, text: &str, _console: &str) {
+        self.app.show(what, text);
     }
 
     /// Runs the interface until the user answers. Leaving, or losing the
     /// terminal, is the end of the input.
-    fn read_line(&mut self) -> Option<String> {
-        self.app.ask();
+    fn ask(&mut self, question: &Question) -> Option<String> {
+        self.app.saving = ums::saving();
+        self.app.ask(question);
         loop {
             self.terminal
                 .draw(|frame| view::draw(frame, &mut self.app))
@@ -55,6 +56,10 @@ impl Drop for Screen {
     fn drop(&mut self) {
         let _ = execute!(stdout(), DisableBracketedPaste);
         ratatui::restore();
+        // The program has ended, so these have no page to go on.
+        for message in self.app.unseen() {
+            let _ = writeln!(stdout(), "{message}");
+        }
     }
 }
 

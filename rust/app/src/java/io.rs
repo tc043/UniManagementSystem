@@ -2,6 +2,7 @@
 //! A [`FrontEnd`] can take the place of both.
 
 use crate::records::Records;
+use crate::ui::{Question, Show};
 use std::cell::RefCell;
 use std::io::{BufRead, Write};
 
@@ -14,15 +15,20 @@ thread_local! {
 
 /// What stands in for the console. It is dropped before the program prints a
 /// crash or ends, so `drop` is the place to give the terminal back.
+///
+/// What it is shown and asked comes with the text that the console would
+/// print. All of that together, in order, is the console's output.
 pub trait FrontEnd {
-    /// The program's records, once, before the first line is read.
+    /// The program's records, once, before the first question. The program
+    /// may end without it, if its data file is damaged.
     fn start(&mut self, records: Records);
 
-    /// Everything the console would show, in order.
-    fn print(&mut self, text: &str);
+    /// Something to show. `text` is what it says, and `console` is how the
+    /// console says it.
+    fn show(&mut self, what: Show, text: &str, console: &str);
 
-    /// The next line without its line ending, or `None` at end of input.
-    fn read_line(&mut self) -> Option<String>;
+    /// The answer, one line without its line ending, or `None` to end.
+    fn ask(&mut self, question: &Question) -> Option<String>;
 }
 
 /// Puts `front` in place of the console.
@@ -39,15 +45,20 @@ fn with_front<T>(f: impl FnOnce(&mut dyn FrontEnd) -> T) -> Option<T> {
     FRONT.with(|front| front.borrow_mut().as_mut().map(|front| f(front.as_mut())))
 }
 
-/// `System.out.print(s)`.
-pub fn print(s: &str) {
-    if with_front(|front| front.print(s)).is_some() {
+/// Shows something. On the console, that is `console`.
+pub fn show(what: Show, text: &str, console: &str) {
+    if with_front(|front| front.show(what, text, console)).is_some() {
         return;
     }
     OUT.with(|out| {
         // A closed stdout is ignored, as PrintStream ignores write errors.
-        let _ = out.borrow_mut().write_all(s.as_bytes());
+        let _ = out.borrow_mut().write_all(console.as_bytes());
     });
+}
+
+/// `System.out.print(s)`.
+pub fn print(s: &str) {
+    show(Show::Text, s, s);
 }
 
 /// `System.out.println(s)`.
@@ -87,10 +98,13 @@ fn is_line_separator(c: char) -> bool {
     matches!(c, '\n' | '\r' | '\u{2028}' | '\u{2029}' | '\u{0085}')
 }
 
-/// `Input.nextLine()`. Ends the program when there is no input left.
-pub fn next_line() -> String {
-    let line = with_front(|front| front.read_line())
-        .unwrap_or_else(|| INPUT.with(|input| input.borrow_mut().next_line()));
+/// Asks, and reads a line: `Input.nextLine()`. Ends the program when there is
+/// no input left. Only [`Question::ask`] calls this.
+pub fn ask(question: &Question) -> String {
+    let line = with_front(|front| front.ask(question)).unwrap_or_else(|| {
+        print(&question.console);
+        INPUT.with(|input| input.borrow_mut().next_line())
+    });
     line.unwrap_or_else(|| {
         println("\nEnd of input.");
         finish();

@@ -3,11 +3,13 @@
 //! `TutorialGroupStudentManagement`, `TutorialGroupManagementReport` and
 //! their boundary classes.
 
+use crate::choices;
 use crate::entity::{Programme, Student, TutorialGroup, R};
 use crate::java::num::parse_int;
 use crate::java::text::{is_ascii_digits, left, right, trim, upper};
-use crate::java::{next_line, print, println, DList, JObj};
-use crate::ui::{self, Menu};
+use crate::java::{print, println, DList, JObj};
+use crate::ui::{self, Kind, Menu, Question};
+use crate::university::University;
 use std::rc::Rc;
 
 // ============================================================ shared prompts
@@ -15,8 +17,9 @@ use std::rc::Rc;
 /// `getProgramme(programmeList)`: the last programme with the ID wins.
 fn get_programme(programme_list: &DList<R<Programme>>) -> Option<R<Programme>> {
     let mut s = None;
-    print("Enter Programme ID (eg. RDS) : ");
-    let programme_id = upper(&trim(&next_line()));
+    let question = Question::new("Enter Programme ID", " (eg. RDS) : ", Kind::Id)
+        .with(choices::programmes(programme_list));
+    let programme_id = upper(&trim(&question.ask()));
     if !programme_list.is_empty() {
         for e in programme_list.iter() {
             if e.borrow().programme_id == programme_id {
@@ -31,8 +34,9 @@ fn get_programme(programme_list: &DList<R<Programme>>) -> Option<R<Programme>> {
 /// the ID wins; the programme ID is unused.
 fn get_tutorial_group(group_list: &DList<R<TutorialGroup>>) -> Option<R<TutorialGroup>> {
     let mut s = None;
-    print("Enter Group ID (eg. G0001) : ");
-    let group_id = upper(&trim(&next_line()));
+    let question = Question::new("Enter Group ID", " (eg. G0001) : ", Kind::Id)
+        .with(choices::groups(group_list));
+    let group_id = upper(&trim(&question.ask()));
     if !group_list.is_empty() {
         for e in group_list.iter() {
             if e.borrow().group_id == group_id {
@@ -46,8 +50,9 @@ fn get_tutorial_group(group_list: &DList<R<TutorialGroup>>) -> Option<R<Tutorial
 /// `getStudent(studentList)`: the last student with the ID wins.
 fn get_student(student_list: &DList<R<Student>>) -> Option<R<Student>> {
     let mut s = None;
-    print("Enter Student ID (eg. S000001): ");
-    let student_id = upper(&trim(&next_line()));
+    let question = Question::new("Enter Student ID", " (eg. S000001): ", Kind::Id)
+        .with(choices::students(student_list));
+    let student_id = upper(&trim(&question.ask()));
     if !student_list.is_empty() {
         for e in student_list.iter() {
             if e.borrow().student_id == student_id {
@@ -80,9 +85,8 @@ fn show_student_list(student_list: &DList<R<Student>>, leading_newline: bool) {
 }
 
 /// `parseCount`: digits only, else 0; a number too big for an `int` is 0.
-fn read_count(prompt: &str) -> i32 {
-    print(prompt);
-    let input = next_line();
+fn read_count(text: &str, end: &str) -> i32 {
+    let input = ui::ask(text, end, Kind::Number);
     if is_ascii_digits(&input) {
         parse_int(&input).unwrap_or(0)
     } else {
@@ -135,12 +139,7 @@ pub struct TutorialGroupManagementSubsystem {
 }
 
 impl TutorialGroupManagementSubsystem {
-    pub fn new(
-        student_list: DList<R<Student>>,
-        tutorial_group_list: DList<R<TutorialGroup>>,
-        programme_list: DList<R<Programme>>,
-        waiting_list_history: DList<R<Student>>,
-    ) -> Self {
+    pub fn new(data: University) -> Self {
         Self {
             menu: Menu::of(
                 "Tutorial Group Management",
@@ -152,9 +151,9 @@ impl TutorialGroupManagementSubsystem {
                 ],
             ),
             administration: TutorialGroupAdministration::new(
-                tutorial_group_list.clone(),
-                programme_list.clone(),
-                waiting_list_history.clone(),
+                data.tutorial_group_list.clone(),
+                data.programme_list.clone(),
+                data.waiting_list_history.clone(),
             ),
             student_management: TutorialGroupStudentManagement {
                 menu: Menu::of(
@@ -177,9 +176,9 @@ impl TutorialGroupManagementSubsystem {
                         "Exit",
                     ],
                 ),
-                student_list,
-                programme_list: programme_list.clone(),
-                waiting_list_history,
+                student_list: data.student_list,
+                programme_list: data.programme_list.clone(),
+                waiting_list_history: data.waiting_list_history,
             },
             report: TutorialGroupManagementReport {
                 menu: Menu::of(
@@ -190,8 +189,8 @@ impl TutorialGroupManagementSubsystem {
                         "Exit",
                     ],
                 ),
-                tutorial_group_list,
-                programme_list,
+                tutorial_group_list: data.tutorial_group_list,
+                programme_list: data.programme_list,
             },
         }
     }
@@ -299,7 +298,7 @@ impl TutorialGroupAdministration {
             ui::message("Programme not found.");
             return;
         };
-        let no_of_group_to_add = read_count("Number of group to add : ");
+        let no_of_group_to_add = read_count("Number of group to add", " : ");
         if !(1..=MAX_GROUPS_TO_ADD).contains(&no_of_group_to_add) {
             ui::message(&format!(
                 "Number of groups must be from 1 to {MAX_GROUPS_TO_ADD}."
@@ -317,7 +316,7 @@ impl TutorialGroupAdministration {
                 groups_of(&programme).add(new_group.clone());
                 self.tutorial_group_list.add(new_group);
             }
-            println(&format!(
+            ui::note(&format!(
                 "{no_of_group_to_add} Tutorial group(s) created successfully."
             ));
         } else {
@@ -362,7 +361,7 @@ impl TutorialGroupAdministration {
         };
         ui::next_slide();
         let gid = group_id(&group_to_remove);
-        if ui::confirm_ui(&format!(
+        if ui::confirm_removal_ui(&format!(
             "{}Tutorial Group {gid} will be removed",
             group_to_remove.borrow().details()
         )) {
@@ -374,7 +373,7 @@ impl TutorialGroupAdministration {
                 self.waiting_list_history
                     .remove(self.waiting_list_history.position_of(&student));
             }
-            println(&format!("Tutorial Group {gid} is removed successfully. "));
+            ui::note(&format!("Tutorial Group {gid} is removed successfully. "));
         } else {
             ui::message("Group removal cancelled.");
         }
@@ -405,7 +404,7 @@ impl TutorialGroupAdministration {
                 return;
             }
         };
-        let capacity = read_count("Enter New Capacity For Merged Group : ");
+        let capacity = read_count("Enter New Capacity For Merged Group", " : ");
         if capacity == 0 {
             ui::message("Invalid capacity.");
             return;
@@ -461,7 +460,7 @@ impl TutorialGroupAdministration {
             ui::message("Group not found.");
             return;
         };
-        let new_capacity = read_count("Enter new capacity: ");
+        let new_capacity = read_count("Enter new capacity", ": ");
         if new_capacity == 0 {
             ui::message("Invalid capacity.");
             return;
@@ -480,7 +479,7 @@ impl TutorialGroupAdministration {
             group_to_customize.borrow().details()
         )) {
             group_to_customize.borrow_mut().capacity = new_capacity;
-            println(&format!(
+            ui::note(&format!(
                 "The capacity of tutorial Group {gid} has been customized to {new_capacity}."
             ));
         } else {
@@ -563,7 +562,7 @@ impl TutorialGroupAdministration {
             return;
         };
         let gid = group_id(&group);
-        if ui::confirm_ui(&format!(
+        if ui::confirm_removal_ui(&format!(
             "{} will be removed as group representative of {gid}",
             student_details(&group_rep)
         )) {
@@ -645,9 +644,7 @@ impl TutorialGroupAdministration {
             ui::next_slide();
             ui::title("Show Tutorial Group List");
             println("*Sorted by registered date*");
-            println("[1]List all groups\n[2]List groups by programme\n[Else]Exit");
-            print("Enter your selection: ");
-            let select = next_line();
+            let select = ui::choose(&["List all groups", "List groups by programme"], "Exit");
             match select.as_str() {
                 "1" => {
                     ui::next_slide();
@@ -689,9 +686,7 @@ struct TutorialGroupStudentManagement {
 
 /// `TutorialGroupStudentManagementUI.nextStudent()`.
 fn next_student() -> bool {
-    print("Continue? (Y/Else): ");
-    let confirm = upper(&trim(&next_line()));
-    confirm == "Y"
+    ui::ask_y("Continue?", false)
 }
 
 impl TutorialGroupStudentManagement {
@@ -758,7 +753,7 @@ impl TutorialGroupStudentManagement {
             )) {
                 queue.dequeue();
                 enrolled(&group).add(student_to_add);
-                println(&format!(
+                ui::note(&format!(
                     "Student added successfully to tutorial group {gid} Of Programme {pid}"
                 ));
             } else {
@@ -783,7 +778,7 @@ impl TutorialGroupStudentManagement {
             return;
         };
         let gid = group_id(&group);
-        if ui::confirm_ui(&format!(
+        if ui::confirm_removal_ui(&format!(
             "{}{} will be removed from tutorial group {gid}",
             student_details(&student_to_remove),
             student_name(&student_to_remove)
@@ -795,7 +790,7 @@ impl TutorialGroupStudentManagement {
             // The student can be queued again.
             self.waiting_list_history
                 .remove(self.waiting_list_history.position_of(&student_to_remove));
-            println(&format!(
+            ui::note(&format!(
                 "Student is removed successfully from tutorial group {gid} Of Programme {}",
                 programme_id(&programme)
             ));
@@ -853,7 +848,7 @@ impl TutorialGroupStudentManagement {
             if is_rep(&group1, &student_to_change) {
                 group1.borrow_mut().group_rep = None;
             }
-            println(&format!(
+            ui::note(&format!(
                 "Student is changed successfully to tutorial group {} Of Programme {}",
                 group_id(&group2),
                 programme_id(&programme)
@@ -950,7 +945,7 @@ impl TutorialGroupStudentManagement {
                         .enqueue(student.clone());
                     self.waiting_list_history.add(student);
                     no_of_student_add += 1;
-                    println("Student added to waiting list.");
+                    ui::note("Student added to waiting list.");
                     if !next_student() {
                         break;
                     }

@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package control;
 
 import adt.DoublyLinkedList;
@@ -12,6 +8,7 @@ import entity.ProgrammeCourseAssociation;
 import entity.Student;
 import entity.StudentCourseAssociation;
 import java.time.LocalDate;
+import utility.Dates;
 import utility.UI;
 
 public class StudentCoursesManagement {
@@ -149,7 +146,7 @@ public class StudentCoursesManagement {
         if (ui.showSelectedCourses(student, selectedCourses, fee)) {
             student.setTuitionFee(fee);
             student.setTuitionFeeStatus(false);
-            student.setTuitionFeeDueDate(LocalDate.now().plusWeeks(2));
+            student.setTuitionFeeDueDate(Dates.today().plusWeeks(2));
             return selectedCourses;
         }
         return null;
@@ -213,24 +210,23 @@ public class StudentCoursesManagement {
 
     private void removeCoursesFromStudent(Student student, DoublyLinkedList<String> coursesToRemove) {
         double fee = student.getTuitionFee();
-        LocalDate dueDate = LocalDate.now().plusWeeks(2);
+        LocalDate dueDate = Dates.today().plusWeeks(2);
 
         for (StudentCourseAssociation e : studentCourseList) {
             if (e.getStudentId().equals(student.getStudentId())) {
                 if (coursesToRemove.contains(e.getCourseCode())) {
                     fee -= e.getPrice();
-                    e.setRemovedDate(LocalDate.now());
+                    e.setRemovedDate(Dates.today());
                     studentCourseHistory.add(e);
                 }
             }
         }
 
-        for (int i = 0; i < coursesToRemove.size(); i++) {
-            for (StudentCourseAssociation e : studentCourseList) {
-                if (e.getRemovedDate() != null) {
-                    studentCourseList.remove(studentCourseList.positionOf(e));
-                    break;
-                }
+        // One code can be in the list twice: two faculties can use the same one.
+        for (int i = 0; i < studentCourseList.size(); i++) {
+            if (studentCourseList.get(i).getRemovedDate() != null) {
+                studentCourseList.remove(i);
+                i--;
             }
         }
 

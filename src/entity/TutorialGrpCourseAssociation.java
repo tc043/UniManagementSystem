@@ -1,14 +1,9 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package entity;
 
 public class TutorialGrpCourseAssociation {
     private String groupId;
     private String CourseCode;
     private String tutorid;
-
 
     public TutorialGrpCourseAssociation(String groupId, String CourseCode, String tutorid) {
         this.groupId = groupId;
@@ -20,16 +15,8 @@ public class TutorialGrpCourseAssociation {
         return tutorid;
     }
 
-    public void setTutorid(String tutorid) {
-        this.tutorid = tutorid;
-    }
-
     public String getGroupId() {
         return groupId;
-    }
-
-    public void setGroupId(String groupId) {
-        this.groupId = groupId;
     }
 
     public String getCourseCode() {

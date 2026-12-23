@@ -1,5 +1,6 @@
 //! `System.out`, and `utility.Input`: the one `Scanner` over `System.in`.
 
+use crate::ui::{Question, Show};
 use std::cell::RefCell;
 use std::io::{BufRead, Write};
 
@@ -13,16 +14,21 @@ thread_local! {
     static INPUT: RefCell<Scanner> = RefCell::new(Scanner::new());
 }
 
-/// `System.out.print(s)`.
-pub fn print(s: &str) {
+/// Shows something. On the console, that is `console`.
+pub fn show(_what: Show, _text: &str, console: &str) {
     let is_full = OUT.with(|out| {
         let mut out = out.borrow_mut();
-        out.extend_from_slice(s.as_bytes());
+        out.extend_from_slice(console.as_bytes());
         out.len() >= OUT_BYTES
     });
     if is_full {
         flush();
     }
+}
+
+/// `System.out.print(s)`.
+pub fn print(s: &str) {
+    show(Show::Text, s, s);
 }
 
 /// `System.out.println(s)`.
@@ -57,8 +63,10 @@ fn is_line_separator(c: char) -> bool {
     matches!(c, '\n' | '\r' | '\u{2028}' | '\u{2029}' | '\u{0085}')
 }
 
-/// `Input.nextLine()`. Ends the program when there is no input left.
-pub fn next_line() -> String {
+/// Asks, and reads a line: `Input.nextLine()`. Ends the program when there is
+/// no input left. Only [`Question::ask`] calls this.
+pub fn ask(question: &Question) -> String {
+    print(&question.console);
     let line = INPUT.with(|input| input.borrow_mut().next_line());
     line.unwrap_or_else(|| {
         println("\nEnd of input.");

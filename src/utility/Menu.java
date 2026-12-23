@@ -1,18 +1,21 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package utility;
 
-import adt.ArrayList;
+import adt.DoublyLinkedList;
 
 public class Menu {
+    private static Runnable beforeEach = () -> {
+    };
     private final String title;
-    private final ArrayList<String> options;
+    private final DoublyLinkedList<String> options;
 
     public Menu(String title) {
         this.title = title;
-        this.options = new ArrayList<>();
+        this.options = new DoublyLinkedList<>();
+    }
+
+    /** What to do each time a menu is about to be shown. */
+    public static void setBeforeEach(Runnable action) {
+        beforeEach = action;
     }
 
     public void add(String option) {
@@ -20,6 +23,7 @@ public class Menu {
     }
 
     public int displayAndGetChoice() {
+        beforeEach.run();
         int choice = 0;
         boolean validInput = false;
 
@@ -65,27 +69,4 @@ public class Menu {
 
         return choice;
     }
-
-//    public static void main(String[] args) {
-//        Menu menu = new Menu("Title");
-//        menu.add("Option Option Option");
-//        menu.add("Option Option Option");
-//        menu.add("Option Option Option");
-//        menu.add("Option Option Option");
-//        menu.add("Option Option Option");
-//        menu.add("Option Option Option");
-//        menu.add("Option Option Option");
-//        menu.add("Option Option Option");
-//        menu.add("Option Option Option");
-//        menu.add("Option Option Option");
-//        menu.add("Option Option Option");
-//        menu.add("Option Option Option");
-//        menu.add("Option Option Option");
-//        menu.add("Option Option Option");
-//        menu.add("Option Option Option");
-//        menu.add("Option Option Option");
-//
-//        int choice = menu.displayAndGetChoice();
-//        System.out.println("You chose option " + choice);
-//    }
 }

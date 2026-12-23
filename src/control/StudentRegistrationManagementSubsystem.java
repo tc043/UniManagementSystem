@@ -1,18 +1,7 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package control;
 
-import adt.DoublyLinkedList;
-import adt.LinkedQueue;
 import boundary.StudentRegistrationManagementUI;
-import entity.Course;
-import entity.Programme;
-import entity.ProgrammeCourseAssociation;
-import entity.Registrant;
-import entity.Student;
-import entity.StudentCourseAssociation;
+import entity.University;
 import utility.UI;
 
 public class StudentRegistrationManagementSubsystem {
@@ -22,19 +11,14 @@ public class StudentRegistrationManagementSubsystem {
     private final StudentCoursesManagement studentCoursesManagement;
     private final StudentRegistrationManagementReport report;
 
-    public StudentRegistrationManagementSubsystem(LinkedQueue<Registrant> registrantQueue, 
-            DoublyLinkedList<Student> studentList, DoublyLinkedList<Course> courseList, 
-            DoublyLinkedList<Registrant> rejectedList, DoublyLinkedList<Student> blackList,
-            DoublyLinkedList<Student> removedList, DoublyLinkedList<StudentCourseAssociation> studentCourseList,
-            DoublyLinkedList<StudentCourseAssociation> studentCourseHistory,
-            DoublyLinkedList<ProgrammeCourseAssociation> programmeCourseList,
-            DoublyLinkedList<Programme> programmeList) {
-        studentManagement = new StudentManagement(
-                registrantQueue, studentList, rejectedList, blackList, removedList, programmeList);
+    public StudentRegistrationManagementSubsystem(University university) {
+        studentManagement = new StudentManagement(university);
         studentCoursesManagement = new StudentCoursesManagement(
-                studentList, courseList, studentCourseList, studentCourseHistory, programmeCourseList);
+                university.getStudentList(), university.getCourseList(), university.getStudentCourseList(),
+                university.getStudentCourseHistory(), university.getProgrammeCourseList());
         report = new StudentRegistrationManagementReport(
-                studentList, rejectedList, courseList, studentCourseList);
+                university.getStudentList(), university.getRejectedList(), university.getCourseList(),
+                university.getStudentCourseList());
     }
 
     public void run() {

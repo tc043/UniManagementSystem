@@ -2,29 +2,21 @@
 //! `TutorManagement`, `CourseTutorManagement`, `TeachingAssignmentReport`
 //! and their boundary classes.
 
+use crate::choices;
 use crate::entity::{
     Course, Tutor, TutorCourseAssociation, TutorTutorialGrpAssociation, TutorialGroup,
     TutorialGrpCourseAssociation, R,
 };
 use crate::java::num::parse_int;
 use crate::java::text::{left, trim, upper};
-use crate::java::{next_line, print, println, DList};
-use crate::ui::{self, Menu};
+use crate::java::{print, println, DList};
+use crate::ui::{self, Choice, Kind, Menu, Question};
+use crate::university::University;
 
-/// The lists `Tester.main` hands to `new TeachingAssignmentSubsystem(...)`.
-pub struct TasData {
-    pub tutor_list: DList<R<Tutor>>,
-    pub tutor_course_list: DList<R<TutorCourseAssociation>>,
-    pub tutorial_grp_course_list: DList<R<TutorialGrpCourseAssociation>>,
-    pub tutorial_grps_tutor_list: DList<R<TutorTutorialGrpAssociation>>,
-    pub tutorial_group_list: DList<R<TutorialGroup>>,
-    pub course_list: DList<R<Course>>,
-}
-
-/// Prompts for one line, trimmed and upper-cased.
-fn prompt_id(prompt: &str) -> String {
-    print(prompt);
-    upper(&trim(&next_line()))
+/// Asks for the ID of one of the choices, trimmed and upper-cased.
+fn ask_id(text: &str, end: &str, choices: Vec<Choice>) -> String {
+    let question = Question::new(text, end, Kind::Id).with(choices);
+    upper(&trim(&question.ask()))
 }
 
 /// `getTutor` / `getTutorId`: the first tutor with the ID.
@@ -33,8 +25,11 @@ fn find_tutor(tutor_list: &DList<R<Tutor>>, tutor_id: &str) -> Option<R<Tutor>> 
 }
 
 /// `getTutorialGroup`: the first group with the ID.
-fn get_tutorial_group(tutorial_group_list: &DList<R<TutorialGroup>>) -> Option<R<TutorialGroup>> {
-    let group_id = prompt_id("Enter Tutorial group No :");
+fn get_tutorial_group(
+    tutorial_group_list: &DList<R<TutorialGroup>>,
+    choices: Vec<Choice>,
+) -> Option<R<TutorialGroup>> {
+    let group_id = ask_id("Enter Tutorial group No", " :", choices);
     tutorial_group_list
         .iter()
         .find(|g| g.borrow().group_id == group_id)
@@ -56,7 +51,7 @@ pub struct TeachingAssignmentSubsystem {
 }
 
 impl TeachingAssignmentSubsystem {
-    pub fn new(data: TasData) -> Self {
+    pub fn new(data: University) -> Self {
         Self {
             menu: Menu::of(
                 "Teaching Assignment Management",
@@ -189,7 +184,7 @@ impl TutorManagement {
         ui::next_slide();
         println("\nTutor List Contents:");
         print_tutor_ids(&self.tutor_list);
-        let tutor_id = prompt_id("Enter Tutor Id :");
+        let tutor_id = ask_id("Enter Tutor Id", " :", choices::tutors(&self.tutor_list));
         let Some(check_tutor) = find_tutor(&self.tutor_list, &tutor_id) else {
             ui::next_slide();
             ui::message("This tutor does not exist.");
@@ -202,7 +197,8 @@ impl TutorManagement {
             for group in self.tutorial_group_list.iter() {
                 println(&group.borrow().group_id);
             }
-            let Some(check_group) = get_tutorial_group(&self.tutorial_group_list) else {
+            let groups = choices::groups(&self.tutorial_group_list);
+            let Some(check_group) = get_tutorial_group(&self.tutorial_group_list, groups) else {
                 ui::next_slide();
                 ui::message("This Tutorial Group does not exist.");
                 exit = true;
@@ -272,7 +268,8 @@ impl TutorManagement {
                     ui::next_slide();
                     println("\nTutor List Contents:");
                     print_tutor_ids(&self.tutor_list);
-                    let tutor_id = prompt_id("Enter Tutor Id: ");
+                    let tutor_id =
+                        ask_id("Enter Tutor Id", ": ", choices::tutors(&self.tutor_list));
                     let courses: Vec<R<TutorCourseAssociation>> = self
                         .tutor_course_list
                         .iter()
@@ -336,28 +333,32 @@ impl TutorManagement {
             match self.sub_menu4.display_and_get_choice() {
                 1 => display_filter_tutor(&self.tutor_list),
                 2 => {
-                    print("Enter tutor Id: ");
-                    let tutor_id = trim(&upper(&next_line()));
+                    let tutors = choices::tutors(&self.tutor_list);
+                    let tutor_id = ask_id("Enter tutor Id", ": ", tutors);
                     self.show_filtered(|t| t.tutor_id == tutor_id);
                 }
                 3 => {
-                    print("Enter tutor Name (with space): ");
-                    let tutor_name = trim(&upper(&next_line()));
+                    let names = choices::tutor_names(&self.tutor_list);
+                    let tutor_name = ask_id("Enter tutor Name", " (with space): ", names);
                     self.show_filtered(|t| t.tutor_name == tutor_name);
                 }
                 4 => {
-                    print("Enter tutor age: ");
-                    let tutor_age = parse_int(&trim(&next_line())).ok();
+                    let input = ui::ask("Enter tutor age", ": ", Kind::Number);
+                    let tutor_age = parse_int(&trim(&input)).ok();
                     self.show_filtered(|t| Some(t.tutor_age) == tutor_age);
                 }
                 5 => {
-                    print("Enter tutor gender: ");
-                    let gender = trim(&upper(&next_line()));
+                    let question = Question::new("Enter tutor gender", ": ", Kind::Value)
+                        .or("M", "Male")
+                        .or("F", "Female");
+                    let gender = trim(&upper(&question.ask()));
                     self.show_filtered(|t| t.gender == gender);
                 }
                 6 => {
-                    print("Enter tutor education background: ");
-                    let level = trim(&upper(&next_line()));
+                    let question =
+                        Question::new("Enter tutor education background", ": ", Kind::Value)
+                            .with(choices::education_levels(&self.tutor_list));
+                    let level = trim(&upper(&question.ask()));
                     self.show_filtered(|t| t.education_level == level);
                 }
                 7 => exit = true,
@@ -441,7 +442,7 @@ impl CourseTutorManagement {
         ui::next_slide();
         ui::title("Tutor List Contents:");
         print_tutor_ids(&self.tutor_list);
-        let tutor_id = prompt_id("Enter tutor Id :");
+        let tutor_id = ask_id("Enter tutor Id", " :", choices::tutors(&self.tutor_list));
         let Some(check_tutor) = find_tutor(&self.tutor_list, &tutor_id) else {
             ui::next_slide();
             ui::message("Tutor not exist.");
@@ -452,7 +453,7 @@ impl CourseTutorManagement {
         for course in self.course_list.iter() {
             println(&course.borrow().course_code);
         }
-        let course_id = prompt_id("Enter course Id :");
+        let course_id = ask_id("Enter course Id", " :", choices::courses(&self.course_list));
         let Some(check_course) = self
             .course_list
             .iter()
@@ -473,13 +474,20 @@ impl CourseTutorManagement {
             ui::message("This tutor is already assigned to this course.");
             return;
         }
+        let question = Question::new(
+            "Enter Tutor Type",
+            " (Lecture/Tutorial/Practical): ",
+            Kind::Value,
+        )
+        .or("Lecture", "Lecture")
+        .or("Tutorial", "Tutorial")
+        .or("Practical", "Practical");
         let tutor_type = loop {
-            print("Enter Tutor Type (Lecture/Tutorial/Practical): ");
-            let tutor_type = upper(&trim(&next_line()));
+            let tutor_type = upper(&trim(&question.ask()));
             if tutor_type == "LECTURE" || tutor_type == "TUTORIAL" || tutor_type == "PRACTICAL" {
                 break tutor_type;
             }
-            println(
+            ui::note(
                 "Invalid tutor type. Please enter either 'Lecture', 'Tutorial', or 'Practical'.",
             );
         };
@@ -507,7 +515,18 @@ impl CourseTutorManagement {
         }
         ui::next_slide();
         self.display_tutorial_grp_course_list();
-        let Some(selected_group) = get_tutorial_group(&self.tutorial_group_list) else {
+        let need_tutor = DList::new();
+        for group in self.tutorial_group_list.iter() {
+            let needs = self.tutorial_grp_course_list.iter().any(|e| {
+                let e = e.borrow();
+                e.tutor_id.is_none() && e.group_id == group.borrow().group_id
+            });
+            if needs {
+                need_tutor.add(group);
+            }
+        }
+        let groups = choices::groups(&need_tutor);
+        let Some(selected_group) = get_tutorial_group(&self.tutorial_group_list, groups) else {
             ui::next_slide();
             ui::message("Tutorial group not found.");
             return;
@@ -533,10 +552,23 @@ impl CourseTutorManagement {
             ui::message("Invalid tutor to tutorial group assignment.");
             return;
         }
-        print("Enter Course Code: ");
-        let course_code = upper(&trim(&next_line()));
-        print("Enter Tutor Id: ");
-        let tutor_id = upper(&trim(&next_line()));
+        let codes = DList::new();
+        for e in &without_tutor {
+            codes.add(e.borrow().course_code.clone());
+        }
+        let courses = choices::courses_with(&codes, &self.course_list);
+        let course_code = ask_id("Enter Course Code", ": ", courses);
+        let teachers = DList::new();
+        for tutor in self.tutor_list.iter() {
+            let teaches = self.tutor_course_list.iter().any(|e| {
+                let e = e.borrow();
+                e.course_code == course_code && e.tutor_id == tutor.borrow().tutor_id
+            });
+            if teaches {
+                teachers.add(tutor);
+            }
+        }
+        let tutor_id = ask_id("Enter Tutor Id", ": ", choices::tutors(&teachers));
         let add_tutor_to_tut_grp =
             TutorialGrpCourseAssociation::new(&gid, &course_code, Some(&tutor_id));
         let valid_tutor = self.tutor_course_list.iter().any(|e| {
@@ -582,6 +614,7 @@ impl CourseTutorManagement {
                 1 => {
                     ui::title("List course code contents:");
                     let list = &self.tutor_course_list;
+                    let codes = DList::new();
                     for i in 0..list.size() {
                         let Some(current) = list.get(i) else {
                             continue;
@@ -592,9 +625,11 @@ impl CourseTutorManagement {
                             .any(|a| a.borrow().course_code == current_course_code);
                         if !already_printed {
                             println(&current_course_code);
+                            codes.add(current_course_code);
                         }
                     }
-                    let course_code = prompt_id("Enter Course Code: ");
+                    let courses = choices::courses_with(&codes, &self.course_list);
+                    let course_code = ask_id("Enter Course Code", ": ", courses);
                     let tutor_course: Vec<R<TutorCourseAssociation>> = list
                         .iter()
                         .filter(|t| t.borrow().course_code == course_code)

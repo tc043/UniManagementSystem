@@ -1,0 +1,19 @@
+university	2
+counters	2	1	1
+registration	open
+registrant	ANN	ann@x.com	RDS	2026-12-01	F	3.5	60.0	no	2026-12-15
+student	S000002	BOB	bob@x.com	RDS	2026-12-01	M	4.0	60.0	yes	2026-12-15	2026-12-02	0.0	yes	\-
+students	S000002
+blacklist
+removed
+waited	S000002
+group	G0001	24	\-	RDS	S000002
+groups	G0001
+faculty	FOCS	COMPUTING
+programme	RDS	Data Science
+programme-groups	G0001
+waiting
+faculty	FOET	ENGINEERING
+tutor	T0001	CHAN	30	M	DEGREE
+group-course	G0001	BACS1111	\-
+end

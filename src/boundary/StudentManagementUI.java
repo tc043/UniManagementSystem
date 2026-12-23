@@ -1,16 +1,12 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package boundary;
 
-import adt.ArrayList;
 import adt.DoublyLinkedList;
 import entity.Programme;
 import entity.Registrant;
 import entity.Student;
 import java.time.LocalDate;
 import java.util.regex.*;
+import utility.Dates;
 import utility.Input;
 import utility.Menu;
 import utility.UI;
@@ -154,7 +150,7 @@ public class StudentManagementUI {
             }
         }
 
-        LocalDate registrationDate = LocalDate.now();
+        LocalDate registrationDate = Dates.today();
 
         System.out.print("Registration Fee Paid  (Y/Else): ");
         String yes = Input.nextLine().trim().toUpperCase();
@@ -195,7 +191,7 @@ public class StudentManagementUI {
     }
 
     public void showStudentList(DoublyLinkedList<Student> studentList) {
-        ArrayList<Student> sortedStudentList = new ArrayList<>();
+        DoublyLinkedList<Student> sortedStudentList = new DoublyLinkedList<>();
         for(int i = 0; i < studentList.size(); i++){
             sortedStudentList.add(studentList.get(i));
         }
@@ -482,7 +478,7 @@ public class StudentManagementUI {
         DoublyLinkedList<Student> failToPayStudentList1 = new DoublyLinkedList<>();
         for (Student e : studentList) {
             if (!e.getRegisFeeStatus()) {
-                if (e.getRegisFeeDueDate().isBefore(LocalDate.now())) {
+                if (e.getRegisFeeDueDate().isBefore(Dates.today())) {
                     failToPayStudentList1.add(e);
                 }
             }
@@ -502,7 +498,7 @@ public class StudentManagementUI {
         for (Student e : studentList) {
             if (!e.getTuitionFeeStatus()) {
                 if (e.getTuitionFeeDueDate() != null
-                        && e.getTuitionFeeDueDate().isBefore(LocalDate.now())) {
+                        && e.getTuitionFeeDueDate().isBefore(Dates.today())) {
                     failToPayStudentList2.add(e);
                 }
             }

@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package control;
 
 import adt.DoublyLinkedList;
@@ -10,6 +6,7 @@ import boundary.StudentManagementUI;
 import entity.Programme;
 import entity.Registrant;
 import entity.Student;
+import entity.University;
 import utility.UI;
 
 public class StudentManagement {
@@ -21,19 +18,16 @@ public class StudentManagement {
     private final DoublyLinkedList<Student> blackList;
     private final DoublyLinkedList<Student> removedList;
     private final DoublyLinkedList<Programme> programmeList;
-    private boolean regisStatus;
+    private final University university;
 
-    public StudentManagement(LinkedQueue<Registrant> registrantQueue,
-            DoublyLinkedList<Student> studentList, DoublyLinkedList<Registrant> rejectedList,
-            DoublyLinkedList<Student> blackList, DoublyLinkedList<Student> removedList,
-            DoublyLinkedList<Programme> programmeList) {
-        this.registrantQueue = registrantQueue;
-        this.studentList = studentList;
-        this.rejectedList = rejectedList;
-        this.blackList = blackList;
-        this.removedList = removedList;
-        this.programmeList = programmeList;
-        this.regisStatus = true;
+    public StudentManagement(University university) {
+        this.university = university;
+        this.registrantQueue = university.getRegistrantQueue();
+        this.studentList = university.getStudentList();
+        this.rejectedList = university.getRejectedList();
+        this.blackList = university.getBlackList();
+        this.removedList = university.getRemovedList();
+        this.programmeList = university.getProgrammeList();
     }
 
     public void run() {
@@ -76,7 +70,7 @@ public class StudentManagement {
 
     private void addNewRegistrant() {
         UI.nextSlide();
-        if (regisStatus) {
+        if (university.getRegisStatus()) {
             Registrant newRegistrant = ui.inputRegistrantDetails(programmeList);
             if (newRegistrant == null) {
                 UI.message("Invalid new registrant.");
@@ -89,7 +83,7 @@ public class StudentManagement {
                 }
             }
         } else {
-            ui.showRegisStatus(regisStatus);
+            ui.showRegisStatus(false);
         }
 
     }
@@ -140,7 +134,7 @@ public class StudentManagement {
     }
 
     private void setRegisStatus() {
-        regisStatus = ui.setToReject(regisStatus);
+        university.setRegisStatus(ui.setToReject(university.getRegisStatus()));
     }
 
     private void aboutStudent() {

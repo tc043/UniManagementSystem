@@ -1,13 +1,11 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package adt;
+
+import java.util.Iterator;
 
 /**
  * @param <T>
  */
-public class LinkedQueue<T> implements QueueInterface<T> {
+public class LinkedQueue<T> implements QueueInterface<T>, Iterable<T> {
 
     private static class Node<T> {
 
@@ -76,10 +74,23 @@ public class LinkedQueue<T> implements QueueInterface<T> {
         return size;
     }
 
+    /** From front to rear, without taking anything out. */
     @Override
-    public void clear() {
-        front = null;
-        rear = null;
-        size = 0;
+    public Iterator<T> iterator() {
+        return new Iterator<T>() {
+            private Node<T> current = front;
+
+            @Override
+            public boolean hasNext() {
+                return current != null;
+            }
+
+            @Override
+            public T next() {
+                T data = current.data;
+                current = current.next;
+                return data;
+            }
+        };
     }
 }

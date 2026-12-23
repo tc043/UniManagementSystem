@@ -8,9 +8,8 @@ use std::fmt;
 
 /// Name of the environment variable that pins "today" (`yyyy-MM-dd`).
 ///
-/// Test seam only: the golden cases were recorded on a known date, and the
-/// replay pins the port to that date. Unset, `now()` is the local date, as
-/// `LocalDate.now()` is in Java.
+/// The recorded cases need it to give the same on any day. Unset, or not a
+/// date, `now()` is the local date.
 pub const TODAY_ENV: &str = "UMS_TODAY";
 
 const SECONDS_PER_DAY: i64 = 86_400;
@@ -72,6 +71,18 @@ fn days_in_month(year: i64, month: u32) -> u32 {
     }
 }
 
+/// The number that ASCII digits write.
+fn digits(bytes: &[u8]) -> Option<u32> {
+    let mut value = 0;
+    for &b in bytes {
+        if !b.is_ascii_digit() {
+            return None;
+        }
+        value = value * 10 + u32::from(b - b'0');
+    }
+    Some(value)
+}
+
 impl LocalDate {
     fn from_days(days: i64) -> Self {
         let (year, month, day) = civil_from_days(days);
@@ -90,18 +101,24 @@ impl LocalDate {
         )
     }
 
-    /// A pinned date, `yyyy-MM-dd`. Anything else is ignored.
-    fn parse_iso(text: &str) -> Option<Self> {
-        let (year, rest) = text.split_once('-')?;
-        let (month, day) = rest.split_once('-')?;
-        let year: i32 = year.parse().ok()?;
-        let month: u32 = month.parse().ok()?;
-        let day: u32 = day.parse().ok()?;
+    /// A real day written as exactly `yyyy-MM-dd`, in ASCII digits.
+    pub fn parse_iso(text: &str) -> Option<Self> {
+        let bytes = text.as_bytes();
+        if bytes.len() != 10 || bytes[4] != b'-' || bytes[7] != b'-' {
+            return None;
+        }
+        let year = digits(&bytes[..4])?;
+        let month = digits(&bytes[5..7])?;
+        let day = digits(&bytes[8..])?;
         let is_real = (1..=12).contains(&month)
             && day >= 1
             && day <= days_in_month(i64::from(year), month);
         if is_real {
-            Some(Self { year, month, day })
+            Some(Self {
+                year: i32::try_from(year).ok()?,
+                month,
+                day,
+            })
         } else {
             None
         }

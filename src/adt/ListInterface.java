@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
- */
 package adt;
 
 /**
@@ -81,16 +77,4 @@ public interface ListInterface<T> {
      * Sorts the elements of the list in ascending order, if applicable.
      */
     void sort();
-    
-    /**
-     * Retrieves an array representation of the list.
-     * @return An array containing all elements in the list.
-     */
-    T[] getArray();
-
-    /**
-     * Sets whether the list is modifiable (can change its elements).
-     * @param modifiable True if the list should be modifiable, false otherwise.
-     */
-    void setModifiable(boolean modifiable);
 }

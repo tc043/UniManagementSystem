@@ -1,6 +1,8 @@
 //! Plays every recorded session of the Java program (`rust/app-cases`)
-//! through the interface, with key presses, and checks that the program
-//! printed what the Java did. Every screen is drawn at several sizes.
+//! through the interface, with key presses, and checks that the program did
+//! what the Java did: the same text, exit status and data file. The text is
+//! put together from what the interface is shown and asked, so nothing may get
+//! lost on the way. Every screen is drawn at several sizes.
 //!
 //! A line that no key press can give, such as a letter where there is a menu,
 //! goes to the program directly. [`KEYED`] says how many must not need that.
@@ -13,15 +15,34 @@ use crate::view;
 use ratatui::backend::TestBackend;
 use ratatui::crossterm::event::{Event, KeyCode, KeyEvent, KeyModifiers};
 use ratatui::Terminal;
+use std::collections::BTreeSet;
 use std::ffi::OsStr;
 use std::fmt::Write;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::sync::atomic::{AtomicUsize, Ordering};
-use ums::{FrontEnd, Records};
+use ums::{FrontEnd, Kind, Question, Records, Show};
 
 /// The least percentage of recorded lines that key presses must give.
-const KEYED: usize = 95;
+const KEYED: usize = 98;
+/// The questions with nothing to offer: they want a new name, code or number.
+/// Any other gets a list, buttons, suggestions or the old value.
+const BARE: [&str; 14] = [
+    "Enter Course Code (Format: XXXX1234)",
+    "Enter Course Name",
+    "Enter Credit Hour(s)",
+    "Enter New Capacity For Merged Group",
+    "Enter Price(RM)",
+    "Enter Programme ID (Format: XXX)",
+    "Enter Programme Name",
+    "Enter new capacity",
+    "Enter the number of elective courses you want to select",
+    "Enter tutor age",
+    "High School CGPA",
+    "Number of group to add",
+    "Registrant Email",
+    "Registrant Name",
+];
 const SIZES: [(u16, u16); 5] = [(80, 24), (150, 45), (44, 12), (100, 30), (20, 5)];
 /// How many random sessions to play, and how many answers each may give.
 const RANDOM_SESSIONS: u64 = 40;
@@ -31,6 +52,8 @@ const RANDOM_ANSWERS: usize = 150;
 const CASE: &str = "UMS_TUI_CASE";
 const SEED: &str = "UMS_TUI_SEED";
 const RESULT: &str = "UMS_TUI_RESULT";
+/// The program's data file, in the folder it runs in.
+const DATA: &str = "ums-data.txt";
 
 /// Where the key presses come from.
 enum Keys {
@@ -94,10 +117,13 @@ struct Player {
     app: App,
     terminals: Vec<Terminal<TestBackend>>,
     keys: Keys,
+    /// What the console would have printed.
     printed: String,
     result: PathBuf,
     keyed: usize,
     direct: usize,
+    /// The questions that got a bare field.
+    bare: BTreeSet<String>,
 }
 
 impl Player {
@@ -148,8 +174,11 @@ impl Player {
 
     /// Gives `line` with key presses, if the control can.
     fn answer(&mut self, line: &str) -> Option<String> {
+        let is_menu = self.app.is_menu();
         let (at, target) = match &self.app.control {
-            Control::List(pick) | Control::Buttons(pick) => (pick.at, item_for(pick, line)?),
+            Control::List(pick) | Control::Buttons(pick) => {
+                (pick.at, item_for(pick, is_menu, line)?)
+            }
             Control::Entry(_) => {
                 self.app
                     .event(&Event::Key(KeyEvent::new(KeyCode::Esc, KeyModifiers::NONE)));
@@ -159,11 +188,11 @@ impl Player {
                 let Control::Entry(entry) = &self.app.control else {
                     return None;
                 };
-                let given = match entry.matches().first() {
-                    Some(s) => s.answer.clone(),
-                    None => entry.field.text(),
+                let is_given = match entry.matches().first() {
+                    Some(suggestion) => same(&suggestion.answer, line),
+                    None => entry.field.text() == line,
                 };
-                if !same(&given, line) {
+                if !is_given {
                     return None;
                 }
                 return match self.press(KeyCode::Enter) {
@@ -189,17 +218,25 @@ impl Player {
     }
 }
 
-/// Whether the program takes both lines for the same answer.
+/// Whether the program takes both lines for the same choice.
 fn same(a: &str, b: &str) -> bool {
     a.trim().eq_ignore_ascii_case(b.trim())
 }
 
-/// The item that stands for `line`. Anything but a yes is a no, as it is for
-/// the program.
-fn item_for(pick: &Pick, line: &str) -> Option<usize> {
+/// The item that stands for `line`. Outside a menu, the one with no answer
+/// stands for all the rest, as it does for the program: anything but a yes is
+/// a no.
+fn item_for(pick: &Pick, is_menu: bool, line: &str) -> Option<usize> {
     let exact = pick.items.iter().position(|i| same(&i.answer, line));
-    let (first, back) = (pick.items.first()?, pick.back);
-    exact.or_else(|| back.filter(|_| ["Y", "yes", "R"].contains(&first.answer.as_str())))
+    exact.or(pick.back.filter(|_| !is_menu))
+}
+
+/// Whether the control only takes what is typed.
+fn is_bare(control: &Control) -> bool {
+    match control {
+        Control::List(_) | Control::Buttons(_) => false,
+        Control::Entry(entry) => entry.suggestions.is_empty() && entry.field.is_empty(),
+    }
 }
 
 impl FrontEnd for Player {
@@ -207,14 +244,19 @@ impl FrontEnd for Player {
         self.app.records = Some(records);
     }
 
-    fn print(&mut self, text: &str) {
-        self.printed.push_str(text);
-        self.app.print(text);
+    fn show(&mut self, what: Show, text: &str, console: &str) {
+        self.printed.push_str(console);
+        self.app.show(what, text);
     }
 
-    fn read_line(&mut self) -> Option<String> {
-        self.app.ask();
+    fn ask(&mut self, question: &Question) -> Option<String> {
+        self.printed.push_str(&question.console);
+        self.app.ask(question);
         self.draw();
+        // There may be no record to pick, but the program said it wants one.
+        if is_bare(&self.app.control) && !matches!(question.kind, Kind::Id | Kind::Ids) {
+            self.bare.insert(question.text.clone());
+        }
         if matches!(self.keys, Keys::Random(_)) {
             return self.play_random();
         }
@@ -248,7 +290,14 @@ impl FrontEnd for Player {
 
 impl Drop for Player {
     fn drop(&mut self) {
-        let result = format!("{} {}\n{}", self.keyed, self.direct, self.printed);
+        let bare: Vec<String> = std::mem::take(&mut self.bare).into_iter().collect();
+        let result = format!(
+            "{} {}\n{}\n{}",
+            self.keyed,
+            self.direct,
+            bare.join("\t"),
+            self.printed
+        );
         std::fs::write(&self.result, result).unwrap();
     }
 }
@@ -278,41 +327,91 @@ fn play_one() {
         result: std::env::var_os(RESULT).unwrap().into(),
         keyed: 0,
         direct: 0,
+        bare: BTreeSet::new(),
     }));
 }
 
-/// Runs `play_one` in a process of its own, and returns what it wrote.
-fn run(variable: &str, value: &OsStr, today: &str, result: &Path) -> Result<String, String> {
+/// Runs `play_one` in a process of its own, in `folder`, which has to be
+/// there. Returns the exit status, and what `play_one` wrote.
+fn run(variable: &str, value: &OsStr, today: &str, folder: &Path) -> Result<(i32, String), String> {
+    let result = folder.with_extension("result");
     let process = Command::new(std::env::current_exe().unwrap())
         .args(["--ignored", "--exact", "replay::play_one"])
+        .current_dir(folder)
         .env(variable, value)
-        .env(RESULT, result)
+        .env(RESULT, &result)
         .env("UMS_TODAY", today)
+        .env_remove("UMS_DATA")
         .output()
         .unwrap();
-    if !process.status.success() {
-        let out = String::from_utf8_lossy(&process.stdout).into_owned();
-        return Err(out + &String::from_utf8_lossy(&process.stderr));
+    match (process.status.code(), std::fs::read_to_string(result)) {
+        // The test itself fails with 101.
+        (Some(status @ (0 | 1)), Ok(result)) => Ok((status, result)),
+        _ => {
+            let out = String::from_utf8_lossy(&process.stdout).into_owned();
+            Err(out + &String::from_utf8_lossy(&process.stderr))
+        }
     }
-    Ok(std::fs::read_to_string(result).unwrap())
 }
 
-fn play(input: &Path, result: &Path) -> Result<(usize, usize), String> {
+/// How a recorded session went.
+#[derive(Default)]
+struct Played {
+    keyed: usize,
+    direct: usize,
+    bare: BTreeSet<String>,
+}
+
+fn play(input: &Path, folder: &Path) -> Result<Played, String> {
     let read = |ext: &str| std::fs::read_to_string(input.with_extension(ext)).unwrap();
-    let played = run(CASE, input.as_os_str(), read("today").trim(), result)?;
-    let (counts, printed) = played.split_once('\n').unwrap();
-    let expected = read("out");
-    if printed != expected {
-        let mut lines = expected.lines().zip(printed.lines()).enumerate();
-        let first = lines.find(|(_, (e, p))| e != p);
-        return Err(format!("the output differs, first at {first:?}"));
+    let data = folder.join(DATA);
+    if input.with_extension("data").exists() {
+        std::fs::copy(input.with_extension("data"), &data).unwrap();
+    }
+    let (status, result) = run(CASE, input.as_os_str(), read("today").trim(), folder)?;
+    let mut parts = result.splitn(3, '\n');
+    let mut part = || parts.next().unwrap();
+    let (counts, bare, printed) = (part(), part(), part());
+    same_bytes("the output", read("out").as_bytes(), printed.as_bytes())?;
+    let expected = read("exit");
+    let expected = expected.lines().next().unwrap().trim();
+    if status.to_string() != expected {
+        return Err(format!("exit status {status}, expected {expected}"));
+    }
+    match (input.with_extension("saved").exists(), data.exists()) {
+        (true, true) => {
+            // A damaged file may hold any bytes.
+            let expected = std::fs::read(input.with_extension("saved")).unwrap();
+            same_bytes("the data file", &expected, &std::fs::read(data).unwrap())?;
+        }
+        (false, false) => {}
+        (_, is_there) => return Err(format!("is there a data file: {is_there}")),
     }
     let (keyed, direct) = counts.split_once(' ').unwrap();
-    Ok((keyed.parse().unwrap(), direct.parse().unwrap()))
+    Ok(Played {
+        keyed: keyed.parse().unwrap(),
+        direct: direct.parse().unwrap(),
+        bare: bare
+            .split('\t')
+            .filter(|question| !question.is_empty())
+            .map(str::to_string)
+            .collect(),
+    })
+}
+
+fn same_bytes(what: &str, expected: &[u8], given: &[u8]) -> Result<(), String> {
+    if expected == given {
+        return Ok(());
+    }
+    let expected = String::from_utf8_lossy(expected);
+    let given = String::from_utf8_lossy(given);
+    let mut lines = expected.lines().zip(given.lines()).enumerate();
+    let first = lines.find(|(_, (e, g))| e != g);
+    Err(format!("{what} differs, first at {first:?}"))
 }
 
 /// Plays each of `sessions`, as many at a time as there are processors, with
-/// a file for each to write its result to.
+/// an empty folder for each.
 fn play_all<S: Sync, T: Send>(sessions: &[S], play: impl Fn(&S, &Path) -> T + Sync) -> Vec<T> {
     static FOLDERS: AtomicUsize = AtomicUsize::new(0);
     let folder = FOLDERS.fetch_add(1, Ordering::Relaxed);
@@ -326,7 +425,9 @@ fn play_all<S: Sync, T: Send>(sessions: &[S], play: impl Fn(&S, &Path) -> T + Sy
             let Some(session) = sessions.get(i) else {
                 return played;
             };
-            played.push(play(session, &folder.join(i.to_string())));
+            let folder = folder.join(i.to_string());
+            std::fs::create_dir(&folder).unwrap();
+            played.push(play(session, &folder));
         }
     };
     let played = std::thread::scope(|scope| {
@@ -352,32 +453,36 @@ fn every_recorded_session_replays() {
     inputs.sort();
     assert!(!inputs.is_empty());
 
-    let (mut keyed, mut direct, mut failures) = (0, 0, String::new());
-    for (input, played) in play_all(&inputs, |i, result| (i.clone(), play(i, result))) {
+    let (mut all, mut failures) = (Played::default(), String::new());
+    for (input, played) in play_all(&inputs, |i, folder| (i.clone(), play(i, folder))) {
         match played {
-            Ok((k, d)) => {
-                keyed += k;
-                direct += d;
+            Ok(played) => {
+                all.keyed += played.keyed;
+                all.direct += played.direct;
+                all.bare.extend(played.bare);
             }
             Err(problem) => writeln!(failures, "--- {input:?}: {problem}").unwrap(),
         }
     }
     assert!(failures.is_empty(), "{failures}");
-    println!("{keyed} lines with key presses, {direct} directly");
+    let lines = all.keyed + all.direct;
+    println!("{} of {lines} lines with key presses", all.keyed);
     assert!(
-        keyed * 100 >= (keyed + direct) * KEYED,
-        "only {keyed} of {} lines could be given with key presses",
-        keyed + direct
+        all.keyed * 100 >= lines * KEYED,
+        "only {} of {lines} lines could be given with key presses",
+        all.keyed
     );
+    let bare: Vec<&str> = all.bare.iter().map(String::as_str).collect();
+    assert_eq!(bare, BARE, "the questions with a bare field");
 }
 
 #[test]
 fn random_keys_do_no_harm() {
     let first: u64 = std::env::var(SEED).map_or(1, |seed| seed.parse().unwrap());
     let seeds: Vec<u64> = (first..first + RANDOM_SESSIONS).collect();
-    let played = play_all(&seeds, |seed, result| {
+    let played = play_all(&seeds, |seed, folder| {
         let seed = seed.to_string();
-        run(SEED, OsStr::new(&seed), "2026-12-23", result)
+        run(SEED, OsStr::new(&seed), "2026-12-23", folder)
             .map_err(|problem| format!("--- {SEED}={seed}: {problem}"))
     });
     let failures: Vec<String> = played.into_iter().filter_map(Result::err).collect();

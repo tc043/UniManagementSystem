@@ -1,9 +1,4 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package utility;
-
 
 public class UI {
 
@@ -24,18 +19,6 @@ public class UI {
             return str.substring(0, maxLength - 3) + "...";
         }
         return str;
-    }
-
-    public static boolean confirmUI(Object o) {
-        System.out.println(o);
-        System.out.print("Please confirm your action. Proceed? (Y/Else): ");
-        String confirm = Input.nextLine().trim().toUpperCase();
-        if (confirm.equals("Y")) {
-            message("Action Confirmed.\n");
-            return true;
-        } else {
-            return false;
-        }
     }
 
     public static boolean confirmUI(String s) {

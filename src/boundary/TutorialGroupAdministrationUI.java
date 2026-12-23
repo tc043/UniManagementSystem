@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package boundary;
 
 import adt.DoublyLinkedList;
@@ -17,7 +13,6 @@ public class TutorialGroupAdministrationUI {
     private final Menu menu = new Menu("Tutorial Group Management | Tutorial Group Administration");
     private final Menu subMenu1 = new Menu("Tutorial Group Management | Tutorial Group Administration | Creation And Modification");
     private final Menu subMenu2 = new Menu("Tutorial Group Management | Tutorial Group Administration | Representative");
-    private final Menu subMenu3 = new Menu("Tutorial Group Management | Tutorial Group Administration | Group Information");
 
     public TutorialGroupAdministrationUI() {
         menu.add("Creation And Modification");
@@ -51,11 +46,6 @@ public class TutorialGroupAdministrationUI {
     public int assignRepresentativeMenu() {
 
         return subMenu2.displayAndGetChoice();
-    }
-
-    public int groupInformationMenu() {
-
-        return subMenu3.displayAndGetChoice();
     }
 
     public Integer inputGroupToAdd() {

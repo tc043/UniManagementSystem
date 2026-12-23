@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package boundary;
 
 import adt.DoublyLinkedList;
@@ -47,7 +43,6 @@ public class TeachingAssignmentReportUI {
         System.out.println("--- Tutor Statistics ---");
         System.out.println("Total Tutors: " + totalTutors);
         System.out.println("Total Courses: " + totalCourses);
-        
 
         System.out.println("\nCourse Coverage Analysis:");
 
@@ -90,16 +85,9 @@ public class TeachingAssignmentReportUI {
         }
         return tutorCoverage;
     }
-    
-    
-    
-    
-    
-
 
     public void displayTutorPerformanceReport(DoublyLinkedList<Tutor> tutorList, DoublyLinkedList<TutorCourseAssociation> tutorCourseList, DoublyLinkedList<TutorTutorialGrpAssociation> tutorialGrpsTutorList) {
         System.out.println("\n|--------------- Tutor Performance Analysis ---------------|\n");
-
 
         System.out.println("=========================================================\n");
         for (Tutor tutor : tutorList) {
@@ -115,7 +103,6 @@ public class TeachingAssignmentReportUI {
         }
     }
 
-
     private int countCoursesAssigned(String tutorId, DoublyLinkedList<TutorCourseAssociation> tutorCourseList) {
         int count = 0;
         for (TutorCourseAssociation association : tutorCourseList) {
@@ -125,7 +112,6 @@ public class TeachingAssignmentReportUI {
         }
         return count;
     }
-
 
     private int countTutorialGroupsAssigned(String tutorId, DoublyLinkedList<TutorTutorialGrpAssociation> tutorialGrpsTutorList) {
         int count = 0;

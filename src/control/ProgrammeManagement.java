@@ -1,6 +1,5 @@
 package control;
 
-import adt.ArrayList;
 import adt.DoublyLinkedList;
 import boundary.ProgrammeManagementUI;
 import entity.Course;
@@ -136,7 +135,7 @@ public class ProgrammeManagement {
         System.out.println("Are you sure you want to remove this programme? (Yes/No)");
         String confirm = Input.nextLine();
         if (confirm.equalsIgnoreCase("yes")) {
-            ArrayList<ProgrammeCourseAssociation> associationsToRemove = new ArrayList<>();
+            DoublyLinkedList<ProgrammeCourseAssociation> associationsToRemove = new DoublyLinkedList<>();
             for (ProgrammeCourseAssociation association : faculty.getProgrammeCourseList()) {
                 if (association.getProgrammeId().equals(idToRemove)) {
                     associationsToRemove.add(association);

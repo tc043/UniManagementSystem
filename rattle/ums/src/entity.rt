@@ -20,18 +20,14 @@ pub fn r<T>(value: T) -> R<T> {
 /// The original classes' static counters.
 struct Counters {
     student_id: Cell<i32>,
-    number_of_student: Cell<i32>,
     tutor_id: Cell<i32>,
-    number_of_tutor: Cell<i32>,
     group_no: Cell<i32>,
 }
 
 thread_local! {
     static COUNTERS: Counters = Counters {
         student_id: Cell::new(0),
-        number_of_student: Cell::new(0),
         tutor_id: Cell::new(0),
-        number_of_tutor: Cell::new(0),
         group_no: Cell::new(0),
     };
 }
@@ -41,6 +37,32 @@ fn increment(counter: &Cell<i32>) -> i32 {
     let v = counter.get().wrapping_add(1);
     counter.set(v);
     v
+}
+
+/// The last student, tutor and group numbers given out.
+pub fn counters() -> (i32, i32, i32) {
+    COUNTERS.with(|c| (c.student_id.get(), c.tutor_id.get(), c.group_no.get()))
+}
+
+/// Goes on from these numbers.
+pub fn set_counters(student: i32, tutor: i32, group: i32) {
+    COUNTERS.with(|c| {
+        c.student_id.set(student);
+        c.tutor_id.set(tutor);
+        c.group_no.set(group);
+    });
+}
+
+pub fn student_id_of(number: i32) -> String {
+    format!("S{number:06}")
+}
+
+pub fn tutor_id_of(number: i32) -> String {
+    format!("T{number:04}")
+}
+
+pub fn group_id_of(number: i32) -> String {
+    format!("G{number:04}")
 }
 
 fn row22(label: &str, value: &str) -> String {
@@ -282,7 +304,6 @@ impl JObj for R<Registrant> {
 pub struct Student {
     pub reg: Registrant,
     pub student_id: String,
-    /// The Java original stores this but never reads it.
     pub admission_date: LocalDate,
     pub tuition_fee: f64,
     pub tuition_fee_status: bool,
@@ -302,10 +323,9 @@ impl Student {
             registrant.regis_fee_status,
         );
         let id = COUNTERS.with(|c| increment(&c.student_id));
-        COUNTERS.with(|c| increment(&c.number_of_student));
         r(Self {
             reg,
-            student_id: format!("S{id:06}"),
+            student_id: student_id_of(id),
             admission_date: LocalDate::now(),
             tuition_fee: 0.0,
             tuition_fee_status: true,
@@ -426,9 +446,8 @@ impl Tutor {
     /// generated, as in the original.
     pub fn new(name: &str, age: i32, gender: &str, education_level: &str) -> R<Self> {
         let id = COUNTERS.with(|c| increment(&c.tutor_id));
-        COUNTERS.with(|c| increment(&c.number_of_tutor));
         r(Self {
-            tutor_id: format!("T{id:04}"),
+            tutor_id: tutor_id_of(id),
             tutor_name: name.to_string(),
             tutor_age: age,
             gender: gender.to_string(),
@@ -534,7 +553,7 @@ impl TutorialGroup {
     pub fn new(programme_id: &str) -> R<Self> {
         let no = COUNTERS.with(|c| increment(&c.group_no));
         r(Self {
-            group_id: format!("G{no:04}"),
+            group_id: group_id_of(no),
             capacity: 24,
             group_rep: None,
             enrolled_students: DList::new(),

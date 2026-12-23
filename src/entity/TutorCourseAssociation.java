@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package entity;
 
 public class TutorCourseAssociation {
@@ -19,16 +15,9 @@ public class TutorCourseAssociation {
         return tutorId;
     }
 
-
-    public void setTutorId(String tutorId) {
-        this.tutorId = tutorId;
-    }
-
-
     public String getCourseCode() {
         return courseCode;
     }
-
 
     public void setCourseCode(String courseCode) {
         this.courseCode = courseCode;
@@ -36,10 +25,6 @@ public class TutorCourseAssociation {
     
     public String getTutorType() {
         return tutorType;
-    }
-
-    public void setTutorType(String tutorType) {
-        this.tutorType = tutorType;
     }
 
      public String details() {

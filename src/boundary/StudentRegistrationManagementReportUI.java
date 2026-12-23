@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package boundary;
 
 import adt.DoublyLinkedList;
@@ -11,6 +7,21 @@ import utility.UI;
 public class StudentRegistrationManagementReportUI {
 
     private final Menu menu = new Menu("Student Registration Management | Student Registration Management Report");
+
+    /** The numbers in the roster report. The two lists go together: a programme and its applications. */
+    public record Roster(int numAdmission, int numRejection,
+            int maleAdmission, int maleRejection, int femaleAdmission, int femaleRejection,
+            double totalPaid, double totalUnpaid, double totalRegistrationFee,
+            double avgCGPA, double avgAdmissionCGPA, double avgRejectionCGPA,
+            DoublyLinkedList<String> programCodes, DoublyLinkedList<Integer> programApplications) {
+    }
+
+    /** The numbers in the registration report. The three lists go together: a course, its registrations and its price. */
+    public record Registrations(int numCourses, int numStudents,
+            int numRegisteredStudents, int numUnregisteredStudents,
+            DoublyLinkedList<String> courseCodes, DoublyLinkedList<Integer> numRegistrations,
+            DoublyLinkedList<Double> coursePrices, double paidAmount) {
+    }
 
     public StudentRegistrationManagementReportUI() {
         menu.add("Student Roster Report");
@@ -22,43 +33,43 @@ public class StudentRegistrationManagementReportUI {
         return menu.displayAndGetChoice();
     }
 
-    public void studentRosterReport(int numAdmission, int numRejection, int maleAdmission, int maleRejection, int femaleAdmission, int femaleRejection, double totalPaid, double totalUnpaid, double totalRegistrationFee, double avgCGPA, double avgAdmissionCGPA, double avgRejectionCGPA, DoublyLinkedList<String> programCodes, DoublyLinkedList<Integer> programApplications) {
+    public void studentRosterReport(Roster roster) {
         UI.nextSlide();
-        int totalNumberOfRegistrant = numAdmission + numRejection;
+        int totalNumberOfRegistrant = roster.numAdmission() + roster.numRejection();
         System.out.println("[========================= Student Roster Report =========================]\n");
 
         // Number of Admission and Rejection
-        String admissionStr = padString("Number of Admission =>", 23) + numAdmission + " (" + percent(numAdmission, numAdmission + numRejection) + "%)";
-        String rejectionStr = padString("Number of Rejection =>", 23) + numRejection + " (" + percent(numRejection, numAdmission + numRejection) + "%)";
+        String admissionStr = padString("Number of Admission =>", 23) + roster.numAdmission() + " (" + percent(roster.numAdmission(), roster.numAdmission() + roster.numRejection()) + "%)";
+        String rejectionStr = padString("Number of Rejection =>", 23) + roster.numRejection() + " (" + percent(roster.numRejection(), roster.numAdmission() + roster.numRejection()) + "%)";
         System.out.println(admissionStr + padString("", 40 - admissionStr.length()) + rejectionStr);
 
         // Gender Distribution  
-        String maleADistStr = padString("Male Admission      =>", 23) + maleAdmission + " (" + percent(maleAdmission, numAdmission) + "%)";
-        String maleRDistStr = padString("Male Rejection      =>", 23) + maleRejection + " (" + percent(maleRejection, numRejection) + "%)";
-        String femaleADistStr = padString("Female Admission    =>", 23) + femaleAdmission + " (" + percent(femaleAdmission, numAdmission) + "%)";
-        String femaleRDistStr = padString("Female Rejection    =>", 23) + femaleRejection + " (" + percent(femaleRejection, numRejection) + "%)";
+        String maleADistStr = padString("Male Admission      =>", 23) + roster.maleAdmission() + " (" + percent(roster.maleAdmission(), roster.numAdmission()) + "%)";
+        String maleRDistStr = padString("Male Rejection      =>", 23) + roster.maleRejection() + " (" + percent(roster.maleRejection(), roster.numRejection()) + "%)";
+        String femaleADistStr = padString("Female Admission    =>", 23) + roster.femaleAdmission() + " (" + percent(roster.femaleAdmission(), roster.numAdmission()) + "%)";
+        String femaleRDistStr = padString("Female Rejection    =>", 23) + roster.femaleRejection() + " (" + percent(roster.femaleRejection(), roster.numRejection()) + "%)";
         System.out.println("\nGender Distribution:");
         System.out.println(maleADistStr + padString("", 40 - maleADistStr.length()) + maleRDistStr);
         System.out.println(femaleADistStr + padString("", 40 - femaleADistStr.length()) + femaleRDistStr);
 
         // Registrant Highschool CGPA
-        String cgpaStr = "\nRegistrant Highschool CGPA: Average = " + String.format("%.2f", avgCGPA);
+        String cgpaStr = "\nRegistrant Highschool CGPA: Average = " + String.format("%.2f", roster.avgCGPA());
         System.out.println(cgpaStr);
-        String avgCGPAStr = "Avg Admission CGPA  => " + String.format("%.2f", avgAdmissionCGPA) + "             Avg Rejection CGPA  => " + String.format("%.2f", avgRejectionCGPA);
+        String avgCGPAStr = "Avg Admission CGPA  => " + String.format("%.2f", roster.avgAdmissionCGPA()) + "             Avg Rejection CGPA  => " + String.format("%.2f", roster.avgRejectionCGPA());
         System.out.println(avgCGPAStr);
 
         // Programme Summary
         System.out.println("\nProgramme Summary:");
         System.out.println("--------------------------------------");
-        for (int i = 0; i < programCodes.size(); i++) {
-            System.out.println("  " + padString(programCodes.get(i), 10) + " | " + programApplications.get(i) + " (" + percent(programApplications.get(i), totalNumberOfRegistrant) + "%)");
+        for (int i = 0; i < roster.programCodes().size(); i++) {
+            System.out.println("  " + padString(roster.programCodes().get(i), 10) + " | " + roster.programApplications().get(i) + " (" + percent(roster.programApplications().get(i), totalNumberOfRegistrant) + "%)");
         }
         System.out.println("--------------------------------------");
 
         // Registration Fee Payment Summary
-        String paidStr = padString("  Amount of Paid         : ", 25) + String.format("%.2f", totalPaid);
-        String unpaidStr = padString("  Amount of Unpaid       : ", 25) + String.format("%.2f", totalUnpaid);
-        String totalFeeStr = padString("  Total Registration Fee : ", 25) + String.format("%.2f", totalRegistrationFee);
+        String paidStr = padString("  Amount of Paid         : ", 25) + String.format("%.2f", roster.totalPaid());
+        String unpaidStr = padString("  Amount of Unpaid       : ", 25) + String.format("%.2f", roster.totalUnpaid());
+        String totalFeeStr = padString("  Total Registration Fee : ", 25) + String.format("%.2f", roster.totalRegistrationFee());
         System.out.println("\nRegistration Fee Payment Summary:");
         System.out.println("--------------------------------------\n" + paidStr + "\n" + unpaidStr + "\n--------------------------------------" + "\n" + totalFeeStr);
 
@@ -66,24 +77,23 @@ public class StudentRegistrationManagementReportUI {
         System.out.println("\n[============================= END of Report =============================]");
     }
 
-    public void generateRegistrationReport(int numCourses, int numStudents, int numRegisteredStudents, int numUnregisteredStudents,
-            DoublyLinkedList<String> courseCodes, DoublyLinkedList<Integer> numRegistrations, DoublyLinkedList<Double> coursePrices, double paidAmount) {
+    public void generateRegistrationReport(Registrations registrations) {
         UI.nextSlide();
 
         double totalTuitionFee = 0;
-        for (int i = 0; i < courseCodes.size(); i++) {
-            totalTuitionFee += numRegistrations.get(i) * coursePrices.get(i);
+        for (int i = 0; i < registrations.courseCodes().size(); i++) {
+            totalTuitionFee += registrations.numRegistrations().get(i) * registrations.coursePrices().get(i);
         }
 
-        double averageTuitionFeePerStudent = numRegisteredStudents == 0
-                ? 0 : totalTuitionFee / numRegisteredStudents;
+        double averageTuitionFeePerStudent = registrations.numRegisteredStudents() == 0
+                ? 0 : totalTuitionFee / registrations.numRegisteredStudents();
 
         // Print report header
         System.out.println("[===================== Courses Registration Report =====================]\n");
-        System.out.println("Number of Courses               => " + numCourses);
-        System.out.println("Number of Student               => " + numStudents);
-        System.out.println("Number of Student Registered    => " + numRegisteredStudents + " (" + percent(numRegisteredStudents, numStudents) + "%)");
-        System.out.println("Number of Student No Registered => " + numUnregisteredStudents + " (" + percent(numUnregisteredStudents, numStudents) + "%)");
+        System.out.println("Number of Courses               => " + registrations.numCourses());
+        System.out.println("Number of Student               => " + registrations.numStudents());
+        System.out.println("Number of Student Registered    => " + registrations.numRegisteredStudents() + " (" + percent(registrations.numRegisteredStudents(), registrations.numStudents()) + "%)");
+        System.out.println("Number of Student No Registered => " + registrations.numUnregisteredStudents() + " (" + percent(registrations.numUnregisteredStudents(), registrations.numStudents()) + "%)");
         System.out.println();
 
         // Print course apply summary
@@ -92,9 +102,9 @@ public class StudentRegistrationManagementReportUI {
         System.out.printf("%-12s | %-18s | %-12s | %-8s%n", "Course Code", "Number of Register", "Course Price", "Subtotal");
         System.out.println("-------------------------------------------------------------------------");
         double total = 0;
-        for (int i = 0; i < courseCodes.size(); i++) {
-            double subtotal = numRegistrations.get(i) * coursePrices.get(i);
-            System.out.printf("%-12s | %-18d | %-12.2f | %-8.2f%n", courseCodes.get(i), numRegistrations.get(i), coursePrices.get(i), subtotal);
+        for (int i = 0; i < registrations.courseCodes().size(); i++) {
+            double subtotal = registrations.numRegistrations().get(i) * registrations.coursePrices().get(i);
+            System.out.printf("%-12s | %-18d | %-12.2f | %-8.2f%n", registrations.courseCodes().get(i), registrations.numRegistrations().get(i), registrations.coursePrices().get(i), subtotal);
             total += subtotal;
         }
         System.out.println("-------------------------------------------------------------------------");
@@ -106,8 +116,8 @@ public class StudentRegistrationManagementReportUI {
         System.out.println("Tuition Fee Summary:");
         System.out.printf("Average Tuition Fee per Student => $%.2f%n", averageTuitionFeePerStudent);
         System.out.println("----------------------------------------------");
-        System.out.println("  Amount of Paid         : $" + String.format("%.2f", paidAmount));
-        System.out.println("  Amount of Unpaid       : $" + String.format("%.2f", (totalTuitionFee - paidAmount)));
+        System.out.println("  Amount of Paid         : $" + String.format("%.2f", registrations.paidAmount()));
+        System.out.println("  Amount of Unpaid       : $" + String.format("%.2f", (totalTuitionFee - registrations.paidAmount())));
         System.out.println("----------------------------------------------");
         System.out.println("  Total Tuition Fee      : $" + String.format("%.2f", totalTuitionFee));
         System.out.println();

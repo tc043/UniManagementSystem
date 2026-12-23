@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package boundary;
 
 import adt.DoublyLinkedList;
@@ -16,10 +12,8 @@ import utility.UI;
 public class TutorManagementUI {
 
     private final Menu menu = new Menu("Teaching Assignment Management | Tutor Management");
-    private final Menu subMenu1 = new Menu("Teaching Assignment Management | Tutor Management | Add tutorial Groups to tutor");
-    private final Menu subMenu2 = new Menu("Teaching Assignment Management | Tutor Management | List tutorial Groups and tutor");
-    private final Menu subMenu3 = new Menu("Teaching Assignment Management | Tutor Management | Search/List Courses by tutor Id");
-    private final Menu subMenu4 = new Menu("Teaching Assignment Management | Tutor Management | Filter Tutor");
+    private final Menu subMenu1 = new Menu("Teaching Assignment Management | Tutor Management | Search/List Courses by tutor Id");
+    private final Menu subMenu2 = new Menu("Teaching Assignment Management | Tutor Management | Filter Tutor");
 
     public TutorManagementUI() {
         menu.add("Add tutorial Groups to tutor");
@@ -28,26 +22,22 @@ public class TutorManagementUI {
         menu.add("Filter Tutor");
         menu.add("Exit");
 
-        subMenu3.add("Search Course by tutor id");
-        subMenu3.add("List Course for each tutor");
-        subMenu3.add("Exit");
+        subMenu1.add("Search Course by tutor id");
+        subMenu1.add("List Course for each tutor");
+        subMenu1.add("Exit");
 
-        subMenu4.add("Display all tutor details");
-        subMenu4.add("Filter by tutor id");
-        subMenu4.add("Filter by tutor name");
-        subMenu4.add("Filter by tutor age");
-        subMenu4.add("Filter by tutor gender");
-        subMenu4.add("Filter by tutor education level");
-        subMenu4.add("Exit");
+        subMenu2.add("Display all tutor details");
+        subMenu2.add("Filter by tutor id");
+        subMenu2.add("Filter by tutor name");
+        subMenu2.add("Filter by tutor age");
+        subMenu2.add("Filter by tutor gender");
+        subMenu2.add("Filter by tutor education level");
+        subMenu2.add("Exit");
 
     }
 
     public int TutorManagementMenu() {
         return menu.displayAndGetChoice();
-    }
-
-    public int AssignTutorialGrpsTutorMenu() {
-        return subMenu1.displayAndGetChoice();
     }
 
     public Tutor getTutor(DoublyLinkedList<Tutor> tutorList) {
@@ -87,10 +77,6 @@ public class TutorManagementUI {
         return new TutorTutorialGrpAssociation(groupId, tutorId);
     }
 
-    public int ListTutorialGrpsTutor() {
-        return subMenu2.displayAndGetChoice();
-    }
-
     public void displayTutorialGrpTutorList(DoublyLinkedList<TutorTutorialGrpAssociation> tutorialGrpsTutorList) {
         if (!tutorialGrpsTutorList.isEmpty()) {
             UI.title("List of tutorial groups added to tutor");
@@ -105,7 +91,6 @@ public class TutorManagementUI {
                         break;
                     }
                 }
-
 
                 if (!alreadyPrinted) {
                     System.out.println("\nTutor ID: " + currentTutorId);
@@ -124,7 +109,7 @@ public class TutorManagementUI {
     }
 
     public int SearchCoursesMenu() {
-        return subMenu3.displayAndGetChoice();
+        return subMenu1.displayAndGetChoice();
     }
 
     public DoublyLinkedList<TutorCourseAssociation> getCourses(DoublyLinkedList<TutorCourseAssociation> tutorCourseList) {
@@ -175,7 +160,7 @@ public class TutorManagementUI {
     }
 
     public int FilterTutorMenu() {
-        return subMenu4.displayAndGetChoice();
+        return subMenu2.displayAndGetChoice();
     }
 
     public DoublyLinkedList<Tutor> getFilterTutorId(DoublyLinkedList<Tutor> tutorList) {
