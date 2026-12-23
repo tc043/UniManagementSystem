@@ -69,7 +69,7 @@ Tutor Name: Age (18 to 100): Gender (M/F): Education Level (Degree/Master/Doctor
 | Education Level         : DOCTORATE             |
 \-------------------------------------------------/
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage: Tutor T0008 added.[0m
 
 
@@ -148,9 +148,9 @@ Enter Tutorial group No :
 | Tutorial Group No:      : G0002                 |
 \-------------------------------------------------/
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mDo you want to assign more tutorial groups to this tutor?
-Please confirm your action. Proceed? (Y/Else): 
+Please confirm your action. Proceed? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -223,7 +223,7 @@ Enter course Id :Enter Tutor Type (Lecture/Tutorial/Practical):
 | Tutor Type              : LECTURE               |
 \-------------------------------------------------/
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -272,7 +272,7 @@ Enter Course Code: Enter Tutor Id:
 | Tutor Id                : T0008                 |
 \-------------------------------------------------/
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------

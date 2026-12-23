@@ -76,7 +76,7 @@ Enter Course Code: Enter Tutor Id:
 | Tutor Id                : T0002                 |
 \-------------------------------------------------/
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -157,7 +157,7 @@ Enter Tutor Id :
 
 Tutor T0006, WONG JIA MEI, will be removed.
 1 course(s) and 0 tutorial group(s) will lose this tutor.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage: Tutor T0006 removed.[0m
 
 
@@ -189,7 +189,7 @@ Enter Tutor Id :
 
 Tutor T0005, YAP JIE YING, will be removed.
 1 course(s) and 1 tutorial group(s) will lose this tutor.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage: Tutor T0005 removed.[0m
 
 
@@ -220,7 +220,7 @@ Enter Tutor Id :
 
 Tutor T0002, CHONG WEI LE, will be removed.
 3 course(s) and 2 tutorial group(s) will lose this tutor.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage: Tutor T0002 removed.[0m
 
 
@@ -250,7 +250,7 @@ Enter Tutor Id :
 
 Tutor T0003, KONG JIA XIN, will be removed.
 1 course(s) and 1 tutorial group(s) will lose this tutor.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage: Tutor T0003 removed.[0m
 
 
@@ -279,7 +279,7 @@ Enter Tutor Id :
 
 Tutor T0004, JEERY TAY KIEN MUN, will be removed.
 2 course(s) and 0 tutorial group(s) will lose this tutor.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage: Tutor T0004 removed.[0m
 
 
@@ -586,7 +586,7 @@ Tutor Name: Age (18 to 100): Gender (M/F): Education Level (Degree/Master/Doctor
 | Education Level         : MASTER                |
 \-------------------------------------------------/
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage: Tutor T0007 added.[0m
 
 
@@ -615,7 +615,7 @@ Enter Tutor Id :
 
 Tutor T0007, LEE MEI, will be removed.
 0 course(s) and 0 tutorial group(s) will lose this tutor.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage: Tutor T0007 removed.[0m
 
 
