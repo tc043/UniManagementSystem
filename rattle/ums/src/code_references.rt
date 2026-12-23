@@ -2,7 +2,10 @@
 //! programme ID or a course code, or that depends on a programme. These
 //! records follow a change to one.
 
-use crate::entity::{combine, Faculty, Programme, Student, TutorialGrpCourseAssociation, R};
+use crate::entity::{
+    combine, Faculty, Programme, StudentCourseAssociation, TutorCourseAssociation,
+    TutorialGrpCourseAssociation, R,
+};
 use crate::java::DList;
 use crate::university::University;
 use std::collections::HashSet;
@@ -25,10 +28,19 @@ fn has_course(faculty: &R<Faculty>, course_code: &str) -> bool {
     courses.any(|course| course.borrow().course_code == course_code)
 }
 
-fn has_programme(faculty: &R<Faculty>, programme_id: &str) -> bool {
-    let programmes = faculty.borrow().programme_list.clone();
-    let mut programmes = programmes.iter();
-    programmes.any(|programme| programme.borrow().programme_id == programme_id)
+/// The overload of `renameCourse` for one list of enrolments.
+fn rename_enrolments(
+    enrolments: &DList<R<StudentCourseAssociation>>,
+    students_elsewhere: &HashSet<String>,
+    old_code: &str,
+    new_code: &str,
+) {
+    for e in enrolments.iter() {
+        let mut e = e.borrow_mut();
+        if !students_elsewhere.contains(&e.student_id) {
+            rename(&mut e.course_code, old_code, new_code);
+        }
+    }
 }
 
 impl CodeReferences {
@@ -47,6 +59,35 @@ impl CodeReferences {
             }
         }
         false
+    }
+
+    /// In an older data file both faculties may use a code. It then means the
+    /// course of one's own faculty. These are the programmes for which it is
+    /// not the course of this faculty.
+    fn programmes_elsewhere(&self, faculty: &R<Faculty>, course_code: &str) -> HashSet<String> {
+        let mut ids = HashSet::new();
+        for other in self.university.faculty_list.iter() {
+            if !Rc::ptr_eq(&other, faculty) && has_course(&other, course_code) {
+                for programme in other.borrow().programme_list.iter() {
+                    ids.insert(programme.borrow().programme_id.clone());
+                }
+            }
+        }
+        ids
+    }
+
+    /// The IDs of the tutorial groups for which it is not the course of this
+    /// faculty either.
+    fn groups_elsewhere(&self, faculty: &R<Faculty>, course_code: &str) -> HashSet<String> {
+        let programmes = self.programmes_elsewhere(faculty, course_code);
+        let mut ids = HashSet::new();
+        for group in self.university.tutorial_group_list.iter() {
+            let group = group.borrow();
+            if programmes.contains(&group.programme_id) {
+                ids.insert(group.group_id.clone());
+            }
+        }
+        ids
     }
 
     /// Who and what belongs to a programme, or `None` if there is nothing. It
@@ -92,11 +133,12 @@ impl CodeReferences {
                 takers.insert(e.student_id.clone());
             }
         }
+        let elsewhere = self.programmes_elsewhere(faculty, course_code);
         let mut count = 0;
         for student in combine(&u.student_list, &u.black_list).iter() {
             let student = student.borrow();
             if takers.contains(&student.student_id)
-                && !self.takes_elsewhere(&student, faculty, course_code)
+                && !elsewhere.contains(&student.reg.chosen_programme)
             {
                 count += 1;
             }
@@ -104,47 +146,47 @@ impl CodeReferences {
         count
     }
 
-    /// In an older data file both faculties may use a code. It means the
-    /// course of the student's own faculty.
-    fn takes_elsewhere(&self, student: &Student, faculty: &R<Faculty>, course_code: &str) -> bool {
-        for other in self.university.faculty_list.iter() {
-            if !Rc::ptr_eq(&other, faculty)
-                && has_course(&other, course_code)
-                && has_programme(&other, &student.reg.chosen_programme)
-            {
-                return true;
-            }
-        }
-        false
-    }
-
-    /// How many times a course is assigned to a tutor or a tutorial group.
-    pub fn count_assignments(&self, course_code: &str) -> i32 {
+    /// How many times a course is assigned to a tutor or a tutorial group. A
+    /// tutor's row does not say which faculty's course it means, so it does not
+    /// count when another faculty has the code too.
+    pub fn count_assignments(&self, faculty: &R<Faculty>, course_code: &str) -> i32 {
         let u = &self.university;
         let mut count = 0;
-        for e in u.tutor_course_list.iter() {
-            if e.borrow().course_code == course_code {
-                count += 1;
+        if !self.is_course_elsewhere(faculty, course_code) {
+            for e in u.tutor_course_list.iter() {
+                if e.borrow().course_code == course_code {
+                    count += 1;
+                }
             }
         }
+        let elsewhere = self.groups_elsewhere(faculty, course_code);
         for e in u.tutorial_grp_course_list.iter() {
-            if e.borrow().course_code == course_code {
+            let e = e.borrow();
+            if e.course_code == course_code && !elsewhere.contains(&e.group_id) {
                 count += 1;
             }
         }
         count
     }
 
-    pub fn remove_assignments(&self, course_code: &str) {
+    /// Removes what `count_assignments` counts.
+    pub fn remove_assignments(&self, faculty: &R<Faculty>, course_code: &str) {
         let tutor_courses = &self.university.tutor_course_list;
-        for e in tutor_courses.iter() {
-            if e.borrow().course_code == course_code {
-                tutor_courses.remove(tutor_courses.position_of(&e));
+        if !self.is_course_elsewhere(faculty, course_code) {
+            for e in tutor_courses.iter() {
+                if e.borrow().course_code == course_code {
+                    tutor_courses.remove(tutor_courses.position_of(&e));
+                }
             }
         }
+        let elsewhere = self.groups_elsewhere(faculty, course_code);
         let group_courses = &self.university.tutorial_grp_course_list;
         for e in group_courses.iter() {
-            if e.borrow().course_code == course_code {
+            let goes = {
+                let e = e.borrow();
+                e.course_code == course_code && !elsewhere.contains(&e.group_id)
+            };
+            if goes {
                 group_courses.remove(group_courses.position_of(&e));
             }
         }
@@ -222,19 +264,72 @@ impl CodeReferences {
         }
     }
 
-    pub fn rename_course(&self, old_code: &str, new_code: &str) {
+    /// Gives a course of this faculty another code. When another faculty has
+    /// the old code too, only what is of this faculty's programmes changes. The
+    /// tutors stay with the other course then, and those of this faculty's
+    /// groups get the new one as well. Returns how many tutors stay.
+    pub fn rename_course(&self, faculty: &R<Faculty>, old_code: &str, new_code: &str) -> usize {
+        if old_code == new_code {
+            return 0;
+        }
         let u = &self.university;
-        for e in u.student_course_list.iter() {
-            rename(&mut e.borrow_mut().course_code, old_code, new_code);
+        let programmes = self.programmes_elsewhere(faculty, old_code);
+        let mut students_elsewhere = HashSet::new();
+        for student in combine(&combine(&u.student_list, &u.black_list), &u.removed_list).iter() {
+            let student = student.borrow();
+            if programmes.contains(&student.reg.chosen_programme) {
+                students_elsewhere.insert(student.student_id.clone());
+            }
         }
-        for e in u.student_course_history.iter() {
-            rename(&mut e.borrow_mut().course_code, old_code, new_code);
-        }
-        for e in u.tutor_course_list.iter() {
-            rename(&mut e.borrow_mut().course_code, old_code, new_code);
-        }
+        rename_enrolments(
+            &u.student_course_list,
+            &students_elsewhere,
+            old_code,
+            new_code,
+        );
+        rename_enrolments(
+            &u.student_course_history,
+            &students_elsewhere,
+            old_code,
+            new_code,
+        );
+
+        let groups_elsewhere = self.groups_elsewhere(faculty, old_code);
+        let mut group_tutors = HashSet::new();
         for e in u.tutorial_grp_course_list.iter() {
-            rename(&mut e.borrow_mut().course_code, old_code, new_code);
+            let mut e = e.borrow_mut();
+            if e.course_code == old_code && !groups_elsewhere.contains(&e.group_id) {
+                e.course_code = new_code.to_string();
+                if let Some(tutor_id) = &e.tutor_id {
+                    group_tutors.insert(tutor_id.clone());
+                }
+            }
         }
+
+        let is_elsewhere = self.is_course_elsewhere(faculty, old_code);
+        let mut staying = HashSet::new();
+        let added = DList::new();
+        for e in u.tutor_course_list.iter() {
+            let mut e = e.borrow_mut();
+            if e.course_code != old_code {
+                continue;
+            }
+            if !is_elsewhere {
+                e.course_code = new_code.to_string();
+                continue;
+            }
+            staying.insert(e.tutor_id.clone());
+            if group_tutors.contains(&e.tutor_id) {
+                added.add(TutorCourseAssociation::new(
+                    &e.tutor_id,
+                    new_code,
+                    &e.tutor_type,
+                ));
+            }
+        }
+        for e in added.iter() {
+            u.tutor_course_list.add(e);
+        }
+        staying.len()
     }
 }

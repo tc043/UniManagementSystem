@@ -68,13 +68,32 @@ public class CodeReferences {
         return false;
     }
 
-    private static boolean hasProgramme(Faculty faculty, String programmeId) {
-        for (Programme programme : faculty.getProgrammeList()) {
-            if (programme.getProgrammeId().equals(programmeId)) {
-                return true;
+    /**
+     * In an older data file both faculties may use a code. It then means the course of one's own faculty.
+     * These are the programmes for which it is not the course of this faculty.
+     */
+    private Set<String> programmesElsewhere(Faculty faculty, String courseCode) {
+        Set<String> ids = new HashSet<>();
+        for (Faculty other : facultyList) {
+            if (other != faculty && hasCourse(other, courseCode)) {
+                for (Programme programme : other.getProgrammeList()) {
+                    ids.add(programme.getProgrammeId());
+                }
             }
         }
-        return false;
+        return ids;
+    }
+
+    /** The IDs of the tutorial groups for which it is not the course of this faculty either. */
+    private Set<String> groupsElsewhere(Faculty faculty, String courseCode) {
+        Set<String> programmes = programmesElsewhere(faculty, courseCode);
+        Set<String> ids = new HashSet<>();
+        for (TutorialGroup group : tutorialGroupList) {
+            if (programmes.contains(group.getProgrammeId())) {
+                ids.add(group.getGroupId());
+            }
+        }
+        return ids;
     }
 
     /** Who and what belongs to a programme, or null if there is nothing. It has to stay then. */
@@ -108,45 +127,46 @@ public class CodeReferences {
                 takers.add(e.getStudentId());
             }
         }
+        Set<String> elsewhere = programmesElsewhere(faculty, courseCode);
         int count = 0;
         for (Student student : DoublyLinkedList.combine(studentList, blackList)) {
-            if (takers.contains(student.getStudentId()) && !takesElsewhere(student, faculty, courseCode)) {
+            if (takers.contains(student.getStudentId()) && !elsewhere.contains(student.getChosenProgramme())) {
                 count++;
             }
         }
         return count;
     }
 
-    /** In an older data file both faculties may use a code. It means the course of the student's own faculty. */
-    private boolean takesElsewhere(Student student, Faculty faculty, String courseCode) {
-        for (Faculty other : facultyList) {
-            if (other != faculty && hasCourse(other, courseCode) && hasProgramme(other, student.getChosenProgramme())) {
-                return true;
+    /**
+     * How many times a course is assigned to a tutor or a tutorial group. A tutor's row does not say which
+     * faculty's course it means, so it does not count when another faculty has the code too.
+     */
+    public int countAssignments(Faculty faculty, String courseCode) {
+        int count = 0;
+        if (!isCourseElsewhere(faculty, courseCode)) {
+            for (TutorCourseAssociation e : tutorCourseList) {
+                count += e.getCourseCode().equals(courseCode) ? 1 : 0;
             }
         }
-        return false;
-    }
-
-    /** How many times a course is assigned to a tutor or a tutorial group. */
-    public int countAssignments(String courseCode) {
-        int count = 0;
-        for (TutorCourseAssociation e : tutorCourseList) {
-            count += e.getCourseCode().equals(courseCode) ? 1 : 0;
-        }
+        Set<String> elsewhere = groupsElsewhere(faculty, courseCode);
         for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
-            count += e.getCourseCode().equals(courseCode) ? 1 : 0;
+            count += e.getCourseCode().equals(courseCode) && !elsewhere.contains(e.getGroupId()) ? 1 : 0;
         }
         return count;
     }
 
-    public void removeAssignments(String courseCode) {
-        for (TutorCourseAssociation e : tutorCourseList) {
-            if (e.getCourseCode().equals(courseCode)) {
-                tutorCourseList.remove(tutorCourseList.positionOf(e));
+    /** Removes what countAssignments counts. */
+    public void removeAssignments(Faculty faculty, String courseCode) {
+        if (!isCourseElsewhere(faculty, courseCode)) {
+            for (TutorCourseAssociation e : tutorCourseList) {
+                if (e.getCourseCode().equals(courseCode)) {
+                    tutorCourseList.remove(tutorCourseList.positionOf(e));
+                }
             }
         }
+        Set<String> elsewhere = groupsElsewhere(faculty, courseCode);
         for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
-            if (e.getCourseCode().equals(courseCode)) {
+            if (e.getCourseCode().equals(courseCode) && !elsewhere.contains(e.getGroupId())) {
                 tutorialGrpCourseList.remove(tutorialGrpCourseList.positionOf(e));
             }
         }
@@ -211,24 +231,61 @@ public class CodeReferences {
         }
     }
 
-    public void renameCourse(String oldCode, String newCode) {
-        for (StudentCourseAssociation e : studentCourseList) {
-            if (e.getCourseCode().equals(oldCode)) {
-                e.setCourseCode(newCode);
+    /**
+     * Gives a course of this faculty another code. When another faculty has the old code too, only what is
+     * of this faculty's programmes changes. The tutors stay with the other course then, and those of this
+     * faculty's groups get the new one as well. Returns how many tutors stay.
+     */
+    public int renameCourse(Faculty faculty, String oldCode, String newCode) {
+        if (oldCode.equals(newCode)) {
+            return 0;
+        }
+        Set<String> programmes = programmesElsewhere(faculty, oldCode);
+        Set<String> studentsElsewhere = new HashSet<>();
+        for (Student student : DoublyLinkedList.combine(
+                DoublyLinkedList.combine(studentList, blackList), removedList)) {
+            if (programmes.contains(student.getChosenProgramme())) {
+                studentsElsewhere.add(student.getStudentId());
             }
         }
-        for (StudentCourseAssociation e : studentCourseHistory) {
-            if (e.getCourseCode().equals(oldCode)) {
-                e.setCourseCode(newCode);
-            }
-        }
-        for (TutorCourseAssociation e : tutorCourseList) {
-            if (e.getCourseCode().equals(oldCode)) {
-                e.setCourseCode(newCode);
-            }
-        }
+        renameCourse(studentCourseList, studentsElsewhere, oldCode, newCode);
+        renameCourse(studentCourseHistory, studentsElsewhere, oldCode, newCode);
+
+        Set<String> groupsElsewhere = groupsElsewhere(faculty, oldCode);
+        Set<String> groupTutors = new HashSet<>();
         for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
-            if (e.getCourseCode().equals(oldCode)) {
+            if (e.getCourseCode().equals(oldCode) && !groupsElsewhere.contains(e.getGroupId())) {
+                e.setCourseCode(newCode);
+                groupTutors.add(e.getTutorid());
+            }
+        }
+
+        boolean isElsewhere = isCourseElsewhere(faculty, oldCode);
+        Set<String> staying = new HashSet<>();
+        DoublyLinkedList<TutorCourseAssociation> added = new DoublyLinkedList<>();
+        for (TutorCourseAssociation e : tutorCourseList) {
+            if (!e.getCourseCode().equals(oldCode)) {
+                continue;
+            }
+            if (!isElsewhere) {
+                e.setCourseCode(newCode);
+                continue;
+            }
+            staying.add(e.getTutorId());
+            if (groupTutors.contains(e.getTutorId())) {
+                added.add(new TutorCourseAssociation(e.getTutorId(), newCode, e.getTutorType()));
+            }
+        }
+        for (TutorCourseAssociation e : added) {
+            tutorCourseList.add(e);
+        }
+        return staying.size();
+    }
+
+    private static void renameCourse(DoublyLinkedList<StudentCourseAssociation> enrolments,
+            Set<String> studentsElsewhere, String oldCode, String newCode) {
+        for (StudentCourseAssociation e : enrolments) {
+            if (e.getCourseCode().equals(oldCode) && !studentsElsewhere.contains(e.getStudentId())) {
                 e.setCourseCode(newCode);
             }
         }

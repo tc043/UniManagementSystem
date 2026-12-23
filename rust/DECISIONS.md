@@ -79,7 +79,7 @@ A bug is fixed in the Java and in both ports in one change, and the cases are re
 | SRMS | The reports divided by zero (no case), took the first enrolment's price for all, left out students with free courses, and counted the courses of blacklisted ones. | `srms_report_prices`, `srms_sort`, `pcs_changes_in_srms` |
 | PCS | Removing a programme dropped its course links before it was confirmed, and its queue stayed marked as waiting. A programme could be renamed to an ID in use. | `pcs_programme_course_fixes`, `pcs_remove_programme_with_queue` |
 | PCS | A programme or course could be removed while in use, and left its links behind. One taken from a programme stayed with its tutorial groups. | `pcs_remove_in_use`, `pcs_code_in_both`, `pcs_remove_course_from_programme` |
-| PCS | A course could take a code of the other faculty. Renaming one left the past enrolments on the old code. | `pcs_code_elsewhere`, `pcs_code_in_both` |
+| PCS | A course could take a code of the other faculty. Renaming one left the past enrolments on the old code, and in an older file with such a code moved the records of the other course. | `pcs_code_elsewhere`, `pcs_code_in_both`, `pcs_rename_code_in_both` |
 | PCS | Adding a course refused decimal prices. Editing one took `NaN` and negative prices. | `pcs_course_fee_edge` |
 | PCS | Material counts never went down. A material could be added twice, and outlive or lose its course. | `pcs_material_counts`, `pcs_programme_course_fixes` |
 | TGMS | Numbers of 11 or more digits crashed. Any number of groups could be added at once, and large capacities added up to less than 0. Both have a limit now. | `tgms_big_numbers`, `data_older_places` |
@@ -108,10 +108,12 @@ What is in use can't be removed, since nobody asked to lose the records that nee
 - Rejected registrants, removed students and past enrolments keep the code of what is gone, as history.
 - If both groups of a merge have a representative, or a tutor for one course, the first group's stays.
 
+In an older data file, both faculties may use one course code. For a student or a tutorial group it means the course of the own faculty, and renaming or removing one course leaves the other's records alone. The row of a tutor does not say which course it means, so it stays with the other course. When a course is renamed, the tutors of its groups get a row for the new code too.
+
 **Known limits.**
 
 - A new course can take the code of a removed one. Past enrolments then seem to be of the new course.
-- In an older data file, both faculties may use one course code. Renaming one of the two courses then changes the links to the other too. Such a file may also hold a student whose programme or course is gone.
+- An older data file may hold a student whose programme or course is gone.
 - Dropping all courses and enrolling again gives two new weeks to pay.
 
 ## D-16. The full-screen interface stands in for the console

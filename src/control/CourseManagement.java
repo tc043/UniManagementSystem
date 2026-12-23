@@ -165,9 +165,7 @@ public class CourseManagement {
         }
 
         Course courseToRemove = courseList.get(courseIndexToRemove);
-        // In an older data file the other faculty may use the code too. Then the assignments stay with its course.
-        int assignments = references.isCourseElsewhere(faculty, courseIdToRemove)
-                ? 0 : references.countAssignments(courseIdToRemove);
+        int assignments = references.countAssignments(faculty, courseIdToRemove);
         UI.nextSlide();
         if (assignments > 0) {
             UI.message("Its " + assignments + " assignment(s) to tutors and tutorial groups will go too.");
@@ -190,7 +188,7 @@ public class CourseManagement {
             }
 
             if (assignments > 0) {
-                references.removeAssignments(courseIdToRemove);
+                references.removeAssignments(faculty, courseIdToRemove);
             }
 
             UI.message("Course removed successfully.");
@@ -294,9 +292,12 @@ public class CourseManagement {
                     courseMaterialList.set(i, newCourseCode + material.substring(courseCodeToEdit.length()));
                 }
             }
-            references.renameCourse(courseCodeToEdit, newCourseCode);
+            int staying = references.renameCourse(faculty, courseCodeToEdit, newCourseCode);
 
             UI.message("Course details updated successfully.");
+            if (staying > 0) {
+                UI.message(staying + " tutor(s) stay with the other faculty's course '" + courseCodeToEdit + "'.");
+            }
         } else {
             UI.message("Changes discarded.");
         }

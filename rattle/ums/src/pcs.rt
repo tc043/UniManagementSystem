@@ -1056,16 +1056,9 @@ impl CourseManagement {
         let Some(course_to_remove) = self.course_list.get(course_index_to_remove) else {
             return;
         };
-        // In an older data file the other faculty may use the code too. Then the assignments stay
-        // with its course.
-        let is_elsewhere = self
+        let assignments = self
             .references
-            .is_course_elsewhere(&self.faculty, &course_id_to_remove);
-        let assignments = if is_elsewhere {
-            0
-        } else {
-            self.references.count_assignments(&course_id_to_remove)
-        };
+            .count_assignments(&self.faculty, &course_id_to_remove);
         ui::next_slide();
         if assignments > 0 {
             ui::message(&format!(
@@ -1104,7 +1097,8 @@ impl CourseManagement {
                 i += 1;
             }
             if assignments > 0 {
-                self.references.remove_assignments(&course_id_to_remove);
+                self.references
+                    .remove_assignments(&self.faculty, &course_id_to_remove);
             }
             ui::message("Course removed successfully.");
         } else {
@@ -1231,9 +1225,17 @@ impl CourseManagement {
                     }
                 }
             }
-            self.references
-                .rename_course(&course_code_to_edit, &new_course_code);
+            let staying = self.references.rename_course(
+                &self.faculty,
+                &course_code_to_edit,
+                &new_course_code,
+            );
             ui::message("Course details updated successfully.");
+            if staying > 0 {
+                ui::message(&format!(
+                    "{staying} tutor(s) stay with the other faculty's course '{course_code_to_edit}'."
+                ));
+            }
         } else {
             ui::message("Changes discarded.");
         }
