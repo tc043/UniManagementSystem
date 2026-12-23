@@ -227,6 +227,11 @@ def saving() -> str:
     return data_file_scenarios(rust_program(), java_command())
 
 
+@part("big", "each action stays fast with 40,000 students, in the Java and the Rust", "javac java cargo", 2)
+def big() -> str:
+    return big_file(rust_program(), java_command())
+
+
 @part("cases", "recording the cases again gives the committed files", "javac java", 2)
 def cases() -> str:
     need_java_21()
@@ -343,6 +348,7 @@ def rattle() -> str:
     notes.append("with the Rust, " + sessions(app, rust_program(), seconds=20))
     notes.append(damaged_files(ROOT / app, rust_program(), seconds=15))
     notes.append(data_file_scenarios(ROOT / app, rust_program()))
+    notes.append(big_file(app, rust_program()))
     notes.append(sessions("--restart", app, rust_program(), seconds=15))
     return "\n".join(notes)
 
@@ -370,6 +376,12 @@ def damaged_files(*programs: object, seconds: int) -> str:
     script = "rust/tools/damaged_files.py"
     output = run(sys.executable, script, *programs, "--seconds", seconds, "--jobs", 2)
     return output.strip().splitlines()[-1]
+
+
+def big_file(*programs: object) -> str:
+    if not sys.platform.startswith("linux"):
+        raise Skipped("needs Linux")
+    return run(sys.executable, "rust/tools/big_file.py", *programs).strip().splitlines()[-1]
 
 
 def data_file_scenarios(*programs: object) -> str:

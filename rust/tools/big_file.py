@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
 """See that the program stays fast when the university is big.
 
-    python3 rust/tools/big_file.py A [B ..] [--students 25000]
-    python3 rust/tools/big_file.py A [B ..] --each [--students 30000]
-    python3 rust/tools/big_file.py --make FILE [--students 30000]
+    python3 rust/tools/big_file.py A [B ..] [--students 40000]
+    python3 rust/tools/big_file.py --make FILE [--students 40000]
 
 A and B are each a binary or a quoted command line, such as the Java program (see
-damaged_files.py).
+damaged_files.py). Needs Linux.
 
-This makes a data file with so many students, and one with four times as many. A
-session loads it, looks at everything and changes a bit of everything. Four times the
-students may take 8 times the time. If one step goes through all students for each
-student, that is 16 times. It is processor time, since a busy machine changes that
-less. All programs must print the same and leave the same file.
-
---each times each thing that a user does, one session for each, as the best of three.
+This makes a data file with so many students, and one with a quarter of them. In one
+session with each, a user looks at everything and changes a bit of everything. Four
+times the students may take 10 times the time, for each action. If something goes
+through all students for each student, that is nearer to 16 times. It is processor
+time, which changes less on a busy machine, and what takes too long is tried again.
+All programs must print the same and leave the same file. --make only writes the
+data file.
 """
 
 import argparse
@@ -26,16 +25,19 @@ import string
 import subprocess
 import sys
 import tempfile
-import time
+import threading
 from datetime import date, timedelta
 from pathlib import Path
-from typing import Iterable, NamedTuple
+from typing import Iterator, NamedTuple
 
 TODAY = date(2026, 12, 23)
 DATA_FILE = "ums-data.txt"
+NOT_A_NUMBER = b"Invalid input, please enter a number."
 TIMES_THE_STUDENTS = 4
-TIMES_THE_TIME = 8
-TIMEOUT = 300
+TIMES_THE_TIME = 10
+# Less than this is taken for this, in seconds: the clock ticks 100 times in a second.
+SHORT = 0.1
+TIMEOUT = 120  # seconds for a session
 
 # Two faculties: the programmes, and the courses as the code, the kind, the price and whether
 # the faculty's programmes have it.
@@ -56,14 +58,14 @@ class Action(NamedTuple):
     way_out: str
 
 
-# What a user does. Actions in the same menu are together, so that a session of all of them
-# shows few menus.
+# What a user does, in one session: few menus lie between two of these.
 ACTIONS = {
-    "load the file and leave": Action("", "", ""),
+    "load the file": Action("", "", ""),
     "add a student": Action("1 1 1", "3 NEW_ONE a@b.com RDS M 4 y y", "6 4 4"),
     "list the students, five ways": Action("1 1 2", "1 1 2 3 4 5 x", "3 4 4"),
     "rename a student": Action("1 1 2", "2 S000007 1 1 ANOTHER_NAME y", "3 4 4"),
     "put a student on the blacklist": Action("1 1 3", "2 S000008 y 1 _", "5 4 4"),
+    "remove a student for good": Action("1 1 3", "4 S000048 y", "5 4 4"),
     "apply for courses": Action("1 2", "1 S000005 1 BAET2222 y", "6 4"),
     "remove a student's course": Action("1 2", "2 S000014 BACS2222 y", "6 4"),
     "search a student's courses": Action("1 2", "3 S000006 _", "6 4"),
@@ -76,29 +78,30 @@ ACTIONS = {
     "make two groups": Action("3 1 1", "1 RDS 2 y", "5 4 4"),
     "merge two groups": Action("3 1 1", "3 RDS G0001 G0002 50 y", "5 4 4"),
     "remove a group": Action("3 1 1", "2 RDS G0005 y", "5 4 4"),
-    "list the groups": Action("3 1 3", "1 _ 2 RDS _", "x 4 4"),
+    "list the groups": Action("3 1", "3 1 _ 2 RDS _ x", "4 4"),
     "add a waiting student to a group": Action("3 2", "1 RDS G0004 y n", "7 4"),
     "remove a student from a group": Action("3 2", "2 RDS G0004 S000212 y", "7 4"),
     "change a student's group": Action("3 2", "3 RDS G0004 S000214 G0007 y", "7 4"),
     "search a student in a group": Action("3 2", "5 RDS G0004 S000216 _", "7 4"),
     "queue a student": Action("3 2 6", "1 RDS y n 2 RDS", "3 7 4"),
     "the reports on groups": Action("3 3", "1 _ 2 _", "3 4"),
-    "list the tutors' groups": Action("4 1", "2", "5 4"),
+    "list the tutors' groups": Action("4 1", "2", "7 4"),
+    "remove a tutor": Action("4 1", "6 T0002 y", "7 4"),
     "the reports on tutors": Action("4 3", "1 _ 2 _", "3 4"),
 }
 
 
-def session(actions: Iterable[Action]) -> str:
-    """What to type for the actions, and to leave."""
-    words: list[str] = []
+def steps() -> Iterator[tuple[str, str]]:
+    """Each action, with what to type for it: from the menu of the last one to its own."""
     at: list[str] = []
     back: list[str] = []
-    for way_in, typed, way_out in [*actions, Action("", "5", "")]:
+    for name, (way_in, typed, way_out) in ACTIONS.items():
         way = way_in.split()
         shared = len(os.path.commonprefix([at, way]))
-        words += back[: len(at) - shared] + way[shared:] + typed.split()
+        words = [*back[: len(at) - shared], *way[shared:], *typed.split()]
+        yield name, "".join(word.replace("_", " ").strip() + "\n" for word in words)
         at, back = way, way_out.split()
-    return "".join(word.replace("_", " ").strip() + "\n" for word in words)
+    yield "leave", "".join(f"{word}\n" for word in [*back, "5"])
 
 
 def letters(number: int) -> str:
@@ -187,33 +190,53 @@ def data(students: int) -> str:
 
 
 class Result(NamedTuple):
-    processor: float  # seconds
-    wall: float
+    seconds: dict[str, float]  # of processor time, for each action
     folder: Path  # with what it printed, and its data file
 
 
-def run(command: list[str], file: Path, typed: str, folder: Path) -> Result:
+def processor_time(process: subprocess.Popen) -> float:
+    fields = Path(f"/proc/{process.pid}/stat").read_text().rpartition(")")[2].split()
+    return (int(fields[11]) + int(fields[12])) / os.sysconf("SC_CLK_TCK")
+
+
+def run(command: list[str], file: Path, folder: Path) -> Result:
     # Java says on stderr that it picked the last two up.
     left_out = ("UMS_DATA", "JAVA_TOOL_OPTIONS", "_JAVA_OPTIONS")
     env = {k: v for k, v in os.environ.items() if k not in left_out} | {"UMS_TODAY": str(TODAY)}
     folder.mkdir()
     shutil.copy(file, folder / DATA_FILE)
-    (folder / "input").write_text(typed)
-    begun, before = time.monotonic(), os.times()
-    with open(folder / "input", "rb") as stdin, open(folder / "stdout", "wb") as stdout:
-        try:
-            done = subprocess.run(command, stdin=stdin, stdout=stdout, stderr=subprocess.PIPE, cwd=folder,
-                                  env=env, timeout=TIMEOUT)  # fmt: skip
-        except subprocess.TimeoutExpired:
-            sys.exit(f"{command[0]} takes over {TIMEOUT} seconds. --each shows what takes long.")
-    after, wall = os.times(), time.monotonic() - begun
-    if done.returncode or done.stderr:
-        sys.exit(f"{command[0]} ended with {done.returncode}: {done.stderr.decode(errors='replace')[:500]}")
-    printed = (folder / "stdout").read_bytes()
-    if b"Loaded the data in" not in printed[:200] or b"End of input" in printed[-200:]:
-        sys.exit(f"{command[0]} did not load the file, or was not done at the end of the input")
-    processor = after.children_user - before.children_user + after.children_system - before.children_system
-    return Result(processor, wall, folder)
+    seconds: dict[str, float] = {}
+    printed = bytearray()
+    before = 0.0
+    with open(folder / "stderr", "wb") as stderr:
+        process = subprocess.Popen(command, cwd=folder, env=env, stdin=subprocess.PIPE,
+                                   stdout=subprocess.PIPE, stderr=stderr)  # fmt: skip
+    timer = threading.Timer(TIMEOUT, process.kill)
+    timer.start()
+    for name, typed in steps():
+        # A menu says that this is not a number. Then the action is done.
+        end = b"" if name == "leave" else NOT_A_NUMBER
+        begin = len(printed)
+        process.stdin.write(typed.encode() + (b"?\n" if end else b""))
+        process.stdin.flush()
+        while chunk := process.stdout.read1():
+            printed += chunk
+            if end and end in printed[max(begin, len(printed) - len(chunk) - len(end)) :]:
+                break
+        else:
+            break
+        seconds[name] = processor_time(process) - before
+        before += seconds[name]
+    status = process.wait()
+    in_time = timer.is_alive()
+    timer.cancel()
+    (folder / "stdout").write_bytes(printed)
+    if not in_time:
+        sys.exit(f"{command[0]} takes over {TIMEOUT} seconds. It was at: {name}")
+    problem = (folder / "stderr").read_text(errors="replace")[:500]
+    if status or problem or name != "leave" or b"Loaded the data in" not in printed[:200]:
+        sys.exit(f"{command[0]} ended with {status}, at: {name}\n{problem}")
+    return Result(seconds, folder)
 
 
 def same(results: list[Result]) -> None:
@@ -227,38 +250,26 @@ def same(results: list[Result]) -> None:
                 sys.exit(f"{name} differs in line {at + 1}: {shown[0]!r} and {shown[1]!r}")
 
 
-def check_growth(commands: list[list[str]], students: int, folder: Path) -> None:
-    typed = session(ACTIONS.values())
-    files = [folder / "small.txt", folder / "large.txt"]
-    files[0].write_text(data(students))
-    files[1].write_text(data(students * TIMES_THE_STUDENTS))
-    results = []
-    for number, command in enumerate(commands):
-        small, large = (run(command, file, typed, folder / f"{number}-{file.stem}") for file in files)
-        results.append((small, large))
-        print(f"{command[0]}: {small.processor:.1f} s for {students} students, "
-              f"{large.processor:.1f} s for {students * TIMES_THE_STUDENTS}")  # fmt: skip
-        if large.processor > small.processor * TIMES_THE_TIME:
-            sys.exit(f"That is over {TIMES_THE_TIME} times as long for {TIMES_THE_STUDENTS} times the students. "
-                     "--each shows what takes long.")  # fmt: skip
-    for of_size in zip(*results):
-        same(list(of_size))
-
-
-def time_each(commands: list[list[str]], students: int, folder: Path) -> None:
-    file = folder / "data.txt"
-    file.write_text(data(students))
-    print(f"{students} students; seconds, with loading")
-    for name, action in ACTIONS.items():
-        results = []
-        for number, command in enumerate(commands):
-            tries = [run(command, file, session([action]), folder / f"{number}-{attempt}") for attempt in range(3)]
-            results.append(min(tries, key=lambda result: result.wall))
-        same(results)
-        print(f"{name:<34}" + "".join(f"{result.wall:8.2f}" for result in results), flush=True)
-        for number, _ in enumerate(commands):
-            for attempt in range(3):
-                shutil.rmtree(folder / f"{number}-{attempt}")
+def check(commands: list[list[str]], students: int, folder: Path) -> list[str]:
+    """Shows the times, and gives what takes too long."""
+    folder.mkdir()
+    sizes = (students // TIMES_THE_STUDENTS, students)
+    results: list[list[Result]] = []
+    for size in sizes:
+        file = folder / f"{size}.txt"
+        file.write_text(data(size))
+        results.append([run(c, file, folder / f"{size}-{n}") for n, c in enumerate(commands)])
+        same(results[-1])
+    print(f"Seconds for {sizes[0]} and {sizes[1]} students" + (", for each program" if commands[1:] else ""))
+    problems = []
+    for name in ACTIONS:
+        line = f"{name:<34}"
+        for command, small, large in zip(commands, *results):
+            line += f"{small.seconds[name]:8.2f}{large.seconds[name]:8.2f}"
+            if large.seconds[name] > max(small.seconds[name], SHORT) * TIMES_THE_TIME:
+                problems.append(f"{command[0]}: {name}")
+        print(line)
+    return problems
 
 
 def command(text: str) -> list[str]:
@@ -272,21 +283,26 @@ def command(text: str) -> list[str]:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("programs", metavar="PROGRAM", nargs="*")
-    parser.add_argument("--students", type=int, help="default: 25000, or 30000 with --each and --make")
-    parser.add_argument("--each", action="store_true", help="time each action")
+    parser.add_argument("--students", type=int, default=40_000)
     parser.add_argument("--make", type=Path, metavar="FILE", help="only write a data file")
     args = parser.parse_args()
     if args.make:
-        args.make.write_text(data(args.students or 30_000))
+        args.make.write_text(data(args.students))
         return
     if not args.programs:
         parser.error("no program")
+    if not sys.platform.startswith("linux"):
+        sys.exit("needs Linux")
     commands = [command(program) for program in args.programs]
     with tempfile.TemporaryDirectory(prefix="ums-big-") as folder:
-        if args.each:
-            time_each(commands, args.students or 30_000, Path(folder))
-        else:
-            check_growth(commands, args.students or 25_000, Path(folder))
+        problems = check(commands, args.students, Path(folder) / "first")
+        if problems:
+            again = check(commands, args.students, Path(folder) / "second")
+            problems = [problem for problem in problems if problem in again]
+    if problems:
+        limit = f"{TIMES_THE_TIME} times as long for {TIMES_THE_STUDENTS} times the students"
+        sys.exit("\n".join([f"These take over {limit}:", *problems]))
+    print(f"{len(ACTIONS)} actions, and none is much slower for {args.students} students")
 
 
 if __name__ == "__main__":
