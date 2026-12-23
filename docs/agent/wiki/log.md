@@ -17,6 +17,7 @@ One line for each change to the project that changed the wiki, newest first. Git
 ## 2026-12-23
 
 - Added [`tools/rules.py`](../../../tools/rules.py), rules for the data and the reports, to find bugs that all three programs share.
+- A data file with 30,000 students loads in under a second. It took half a minute.
 - What is in use can't be removed, and what is removed takes its links with it ([what goes along](subsystems.md#what-goes-along)).
 - Tutors can be added and removed.
 - Every yes or no is asked in the same way.

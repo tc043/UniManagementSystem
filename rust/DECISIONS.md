@@ -18,7 +18,9 @@ All programs take the date from the environment variable `UMS_TODAY` (`yyyy-MM-d
 
 ## D-6. The `adt` lists are ported node for node
 
-`DoublyLinkedList` is `DList` in `java/list.rs`: nodes in a `Vec`, links as indices, `head` and `tail` stored separately. `LinkedQueue` is `Queue`, a `VecDeque`. Both are shared references, as in Java. The original `sort()` left `head` and `tail` on the wrong nodes, and what the program printed depended on that. It is fixed (D-13), so a plain `Vec` would do now, but this mirrors the Java method for method.
+`DoublyLinkedList` is `DList` in `java/list.rs`: nodes in a `Vec`, links as indices, `head` and `tail` stored separately. `LinkedQueue` is `Queue`, a `VecDeque`. Both are shared references, as in Java. A plain `Vec` would do since `sort()` is fixed (D-13), but this mirrors the Java method for method.
+
+A list remembers where the last look by index ended, so a loop with `get(i)` takes one pass. To find a student or group among many, use a map or set of the standard library, and only for that: the order of the output comes from the lists.
 
 ## D-8. An uncaught exception ends the program as in Java
 
@@ -114,7 +116,7 @@ In an older data file, both faculties may use one course code. For a student or 
 **Known limits.**
 
 - A new course can take the code of a removed one. Past enrolments then seem to be of the new course.
-- An older data file may hold a student whose programme or course is gone.
+- An older data file may hold a student whose programme or course is gone, or a tutorial group that no menu reaches since its programme was removed.
 - Dropping all courses and enrolling again gives two new weeks to pay.
 
 ## D-16. The full-screen interface stands in for the console
@@ -132,7 +134,7 @@ All programs load `ums-data.txt` from the working directory, or the file that `U
 - **Why a file.** It is for one person at a console. A database would add a dependency in three languages. Text needs no library, and the recordings can compare it.
 - **Saved when a menu is shown**, if something changed. A menu only comes between operations, so nothing half-done is saved. What was typed since the last one is lost if the program ends.
 - **Strict.** After loading, the program makes the text again and compares. A file that it would not write itself is refused, with the number of the first wrong line, and stays as it is. So nothing is dropped without a word.
-- **Older files.** One can have students in a tutorial group or in the queue who are not on the roll. They leave it on loading. One can also mark students as placed who are in no group or queue: the mark goes. The program says how many. That comes after the comparison, so it is saved like any other change.
+- **Older files.** Students who are not on the roll leave their tutorial group or queue on loading, and those marked as placed without a place lose the mark. The program says how many. That comes after the comparison, so it is saved like any other change.
 - **Other sessions.** If the file is not as this session left it, the program leaves it alone and says that the changes are not saved. There is no lock, so two saves in the same instant can still clash.
 - **Writing.** The new file is written next to the old one and renamed over it. A link stays a link, permissions stay, and a write-protected file is not replaced.
 - **No login.** Anyone who can start the program can open the file.

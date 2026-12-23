@@ -32,7 +32,7 @@ rattle/tools/build.sh PATH/TO/rattle/rattle
 rattle/build/app
 ```
 
-The first build also compiles Rattle's standard library and takes about three minutes, later ones about 20 seconds. Input, `UMS_TODAY` and the data file work as in the [Rust port](../rust/README.md#run-it).
+The first build also compiles Rattle's standard library and takes about three minutes, later ones 15 seconds. Input, `UMS_TODAY` and the data file work as in the [Rust port](../rust/README.md#run-it).
 
 ## Prove it
 

@@ -22,7 +22,7 @@ status: draft
 | [`rust/app/`](../../../rust/app/) | The Rust port: a library, `ums`, and a small console program that calls it |
 | [`rust/tui/`](../../../rust/tui/README.md) | The full-screen interface over it |
 | [`rust/app-cases/`](../../../rust/app-cases/) | Recorded sessions, for both ports. By hand: `.in`, `.today`, `.data`. **Recorded, never edit:** `.out`, `.exit`, `.saved` |
-| [`rust/tools/`](../../../rust/tools/) | `record.py` records cases. `oracle/` makes the table of Java's numbers and text. `damaged_files.py` and `saving.py` compare builds |
+| [`rust/tools/`](../../../rust/tools/) | `record.py` records cases. `oracle/` makes the table of Java's numbers and text. `damaged_files.py`, `saving.py` and `big_file.py` compare builds |
 | [`rattle/`](../../../rattle/README.md) | The Rattle port. `ums` has all the code, `app` is the program, `oracle` checks it against the table |
 | [`rattle/tools/`](../../../rattle/tools/) | `build.sh`, `prove.sh` and the checks |
 | [`rattle/PROVED`](../../../rattle/PROVED) | Which sources were proved last |

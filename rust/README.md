@@ -29,11 +29,12 @@ cd rust/app && cargo test
 - **Numbers and text** (`src/java/oracle.rs`). A table of what Java 21 answers for parsing, printing, digits and letter case ([D-9](DECISIONS.md#d-9-a-java-runtime-layer-checked-by-its-own-table)).
 - **The data file** (`src/data_file_tests.rs`, `tests/saving.rs`). Damage gets the right line number, and a file that was changed at random is refused or kept whole.
 
-Three scripts compare any two builds, the Java included. Each says at its top how to use it:
+Four scripts compare any two builds, the Java included. Each says at its top how to use it:
 
 - `rattle/tools/random_sessions.py` plays random sessions. With `--restart` it cuts sessions of one build in two, to see that saving forgets nothing. With `--rules` it checks the data that the sessions leave against [`tools/rules.py`](../tools/rules.py).
 - `rust/tools/damaged_files.py` damages data files.
 - `rust/tools/saving.py` tries two sessions at once, links and permissions.
+- `rust/tools/big_file.py` sees that each action stays fast with 40,000 students. `--make FILE` only makes such a data file.
 
 `cargo clippy --all-targets -- -D warnings` and `cargo fmt --check` have to be clean, here and in `rust/tui`.
 
