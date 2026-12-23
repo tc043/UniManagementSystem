@@ -39,8 +39,8 @@ TIMES_THE_TIME = 10
 SHORT = 0.15
 TIMEOUT = 120  # seconds for a session
 
-# Two faculties: the programmes, and the courses as the code, the kind, the price and whether
-# the faculty's programmes have it.
+# Two faculties: the programmes, and the courses that all of them have, as the code, the kind
+# and the price. The second faculty also has a programme and a course that no one takes.
 FACULTIES = {
     "FOCS": ("RDS RSW", "BACS1111 MAIN 777.0,BACS2222 ELECTIVE 777.0,BACS3333 MAIN 1080.0"),
     "FOET": ("REE RME", "BAET1111 MAIN 888.0,BAET2222 ELECTIVE 540.0"),
@@ -48,6 +48,7 @@ FACULTIES = {
 FACULTY_OF = {p: name for name, (programmes, _) in FACULTIES.items() for p in programmes.split()}
 # Half of the students are in the first one.
 PROGRAMMES = ("RDS", "RSW", "RDS", "REE", "RDS", "RME")
+NOT_TAKEN = ["programme\tRXX\tPROGRAMME RXX", "programme-groups", "waiting"]
 MEMBERS = 20
 
 
@@ -62,6 +63,7 @@ class Action(NamedTuple):
 ACTIONS = {
     "load the file": Action("", "", ""),
     "add a student": Action("1 1 1", "3 NEW_ONE a@b.com RDS M 4 y y", "6 4 4"),
+    "approve a registrant": Action("1 1 1", "2 y n", "6 4 4"),
     "list the students, five ways": Action("1 1 2", "1 1 2 3 4 5 x", "3 4 4"),
     "rename a student": Action("1 1 2", "2 S000007 1 1 ANOTHER_NAME y", "3 4 4"),
     "put a student on the blacklist": Action("1 1 3", "2 S000008 y 1 _", "5 4 4"),
@@ -75,7 +77,9 @@ ACTIONS = {
     "rename a programme": Action("2 1 1", "3 RSW XSW NEW_NAME yes", "9 3 6"),
     "rename a course": Action("2 2 2", "3 BAET1111 BAET9999 NEW_NAME MAIN 100 3 yes", "7 3 6"),
     "try to remove a course": Action("2 2 2", "2 BAET2222", "7 3 6"),
+    "remove a course": Action("2 2 2", "2 BAET3333 y", "7 3 6"),
     "try to remove a programme": Action("2 2 1", "2 REE", "9 3 6"),
+    "remove a programme": Action("2 2 1", "2 RXX y", "9 3 6"),
     "make two groups": Action("3 1 1", "1 RDS 2 y", "5 4 4"),
     "merge two groups": Action("3 1 1", "3 RDS G0001 G0002 50 y", "5 4 4"),
     "remove a group": Action("3 1 1", "2 RDS G0005 y", "5 4 4"),
@@ -175,11 +179,15 @@ def data(students: int) -> str:
         lines.append(f"faculty\t{faculty}\tFACULTY {faculty}")
         split = [course.split(" ") for course in courses.split(",")]
         lines += [f"course\t{code}\tCOURSE {code}\t{kind}\t{price}\t3" for code, kind, price in split]
+        if faculty == "FOET":
+            lines.append("course\tBAET3333\tCOURSE BAET3333\tELECTIVE\t100.0\t3")
         lines.append(f"material\t{split[0][0]}:Lecture Notes")
         for programme in programmes.split():
             lines += [f"programme\t{programme}\tPROGRAMME {programme}"]
             lines += ["\t".join(["programme-groups", *groups[programme]])]
             lines += ["\t".join(["waiting", *waiting[programme]])]
+        if faculty == "FOET":
+            lines += NOT_TAKEN
         lines += [f"link\t{p}\t{code}\t{kind}" for p in programmes.split() for code, kind, _ in split]
     lines += enrolments + past
     lines += [f"tutor\t{tutor}\tTUTOR {tutor}\t{30 + i % 30}\t{'MF'[i % 2]}\tMASTER" for i, tutor in enumerate(tutors)]
