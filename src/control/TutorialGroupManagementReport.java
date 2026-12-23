@@ -10,10 +10,6 @@ import entity.Programme;
 import entity.TutorialGroup;
 import utility.UI;
 
-/**
- *
- * @author Tong Chun Mun
- */
 public class TutorialGroupManagementReport {
 
     public static final TutorialGroupManagementReportUI ui

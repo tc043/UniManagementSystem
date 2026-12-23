@@ -6,10 +6,6 @@ package entity;
 
 import java.util.concurrent.atomic.AtomicInteger;
 
-/**
- *
- * @author Chan Wei Xin
- */
 public class Tutor {
     private static final AtomicInteger idGenerator = new AtomicInteger(0);
     private static int numberOfTutor = 0;

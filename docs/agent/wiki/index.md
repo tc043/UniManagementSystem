@@ -10,7 +10,7 @@ Format: Google's Open Knowledge Format (OKF) v0.2. Every page has YAML frontmatt
 
 ## What this repo is
 
-A university management console program written in Java (NetBeans project, entry point `tester.Tester`) by four students, and two ports of it. The Rust port under `rust/` reproduces it byte for byte. The Rattle port under `rattle/` follows the Rust file by file, in Anthropic's Rust-like language, and is built without proofs, so nothing is proved about it. The Java is the reference; both ports are checked against recordings of it. Bugs are fixed in all three together.
+A university management console program written in Java (NetBeans project, entry point `tester.Tester`) by four students, and two ports of it. The Rust port under `rust/` reproduces it byte for byte. The Rattle port under `rattle/` follows the Rust file by file, in Anthropic's Rust-like language, and is proved to have no undefined behavior, which says nothing about its output. The Java is the reference; both ports are checked against recordings of it. Bugs are fixed in all three together.
 
 ## Pages
 

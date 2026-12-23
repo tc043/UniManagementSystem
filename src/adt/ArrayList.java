@@ -7,8 +7,6 @@ package adt;
 import java.util.Iterator;
 
 /**
- *
- * @author Kong Jia Le
  * @param <T> Generic Type
  */
 public class ArrayList<T> implements ListInterface<T>, Iterable<T> {

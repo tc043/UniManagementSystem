@@ -3,7 +3,7 @@ type: map
 title: Code map
 description: Where the Java original, the Rust port and the Rattle port live, how the Java packages map to Rust files and those to Rattle files, and which paths are generated.
 sources:
-  - resource: ../../../ReadMe.txt
+  - resource: ../../../README.md
   - resource: ../../../src/
   - resource: ../../../rust/README.md
   - resource: ../../../rust/MAP.md
@@ -15,7 +15,7 @@ sources:
   - resource: "git ls-files (run 2026-12-22)"
 generated:
   by: "claude-code"
-  at: "2026-12-22T18:00:00+00:00"
+  at: "2026-12-23T02:50:00+00:00"
 verified: []
 status: draft
 tags: [code, layout, port]
@@ -30,7 +30,7 @@ tags: [code, layout, port]
 | Path | What it is |
 |---|---|
 | [`src/`](../../../src/) | The Java original and the oracle for the ports. Edit only together with them. Packages below. |
-| [`ReadMe.txt`](../../../ReadMe.txt) | The authors' readme: how to run the Java in an IDE, and the two ports. |
+| [`README.md`](../../../README.md) | The front page: what the program does and how to run each version. |
 | `build.xml`, `manifest.mf`, `nbproject/` | NetBeans/Ant project files for the Java. |
 | `build/` | Compiled Java classes committed by the authors. Not used by the recorder, which compiles `src/` itself. |
 | [`rust/`](../../../rust/) | The Rust port, its tests, recordings, tools and docs. |
@@ -78,6 +78,7 @@ Three crates in Rattle's Rust dialect: `ums` holds all the code, `app` and `orac
 | [`rattle/ums/src/java/zone.rt`](../../../rattle/ums/src/java/zone.rt), [`date.rt`](../../../rattle/ums/src/java/date.rt) | The time zone and the calendar, written for this port. The Rust uses `chrono`. |
 | [`rattle/oracle/src/main.rt`](../../../rattle/oracle/src/main.rt) | `java/oracle.rs` in the Rust: checks the port against `number_oracle.tsv`, here as a program. |
 | [`rattle/tools/build.sh`](../../../rattle/tools/build.sh) | Compiles the port with a Rattle compiler that you built, and no proofs. |
+| [`rattle/tools/prove.sh`](../../../rattle/tools/prove.sh) | Proves that the port has no undefined behavior, and builds it with that proof. |
 | [`rattle/tools/check.py`](../../../rattle/tools/check.py) | Replays every case in `rust/app-cases/` against a binary. |
 | [`rattle/tools/zones.py`](../../../rattle/tools/zones.py) | Checks the calendar and time zones against Python and the C library. |
 | [`rattle/tools/random_sessions.py`](../../../rattle/tools/random_sessions.py) | Plays random sessions on any two builds, the Java program included, and compares them. |

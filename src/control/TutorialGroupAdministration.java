@@ -12,10 +12,6 @@ import entity.Student;
 import entity.TutorialGroup;
 import utility.UI;
 
-/**
- *
- * @author Tong Chun Mun
- */
 public class TutorialGroupAdministration {
 
     public static final TutorialGroupAdministrationUI ui

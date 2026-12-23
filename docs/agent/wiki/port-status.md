@@ -8,16 +8,18 @@ sources:
   - resource: ../../../rust/app/tests/app_cases.rs
   - resource: ../../../rust/app/src/java/oracle.rs
   - resource: ../../../rust/app-cases/
-  - resource: "cargo fmt --check; cargo clippy --all-targets -- -D warnings; cargo test (run in rust/app, 2026-12-22)"
+  - resource: "cargo fmt --check; cargo clippy --all-targets -- -D warnings; cargo test (run in rust/app, 2026-12-23)"
   - resource: "python3 rust/tools/record.py, full re-record then git status (run 2026-12-22)"
   - resource: "cargo 1.97.0; openjdk 21.0.13.1 (checked 2026-12-22)"
   - resource: ../../../rattle/README.md
   - resource: ../../../rattle/tools/check.py
+  - resource: ../../../rattle/tools/prove.sh
   - resource: ../../../rattle/oracle/src/main.rt
-  - resource: "rattle/tools/check.py, zones.py, random_sessions.py and the oracle program on a build of rattle/ by Rattle's stage 1 compiler (run 2026-12-22)"
+  - resource: "rattle/tools/check.py, zones.py, random_sessions.py and the oracle program on a build of rattle/ by Rattle's stage 2 compiler (run 2026-12-23)"
+  - resource: "rattle/tools/prove.sh with Rattle's stage 2 compiler (run 2026-12-23)"
 generated:
   by: "claude-code"
-  at: "2026-12-22T20:30:00+00:00"
+  at: "2026-12-23T02:50:00+00:00"
 verified: []
 status: draft
 stale_after: "2027-01-22T00:00:00+00:00"
@@ -32,9 +34,9 @@ tags: [status, tests, port]
 
 Every Java class in `src/` is ported to Rust ([rust/MAP.md](../../../rust/MAP.md)). All four subsystems and every menu are reachable in the Rust binary. The Rust port matches the Java program on every recorded case and on every line of the number and text oracle.
 
-The [Rattle port](#rattle-port) has the same code, file by file. It is built without proofs, so nothing is proved about it.
+The [Rattle port](#rattle-port) has the same code, file by file. It is proved to have no undefined behavior, and nothing more.
 
-## Rust checks, last run 2026-12-22
+## Rust checks, last run 2026-12-23
 
 | Check | Command (in `rust/app`) | Result |
 |---|---|---|
@@ -45,19 +47,20 @@ The [Rattle port](#rattle-port) has the same code, file by file. It is built wit
 | Recordings are reproducible | `python3 rust/tools/record.py` from the repo root, then `git status rust/app-cases` | no file changed |
 | Oracle is reproducible | `rust/tools/oracle/regen.sh`, then `git status` | no file changed |
 
-Toolchain: cargo 1.97.0 (the crate needs 1.87 or later), OpenJDK 21.0.13 for recording, Linux x86_64. The cases were recorded on 2026-12-22; `UMS_TODAY` pins the replay to that date.
+Toolchain: cargo 1.97.0 (the crate needs 1.87 or later), OpenJDK 21.0.13 for recording, Linux x86_64. 15 cases were recorded on 2026-12-23 and the rest, like the last full re-record, on 2026-12-22; `UMS_TODAY` pins the replay of each to its date.
 
 ## Rattle port
 
-The sources in [`rattle/`](../../../rattle/README.md) cover everything the Rust port does. They are written against Rattle commit `3237c1496`. The port is built with `--unproved`, so **nothing about it is proved**, not even memory safety. Its evidence is the checks below.
+The sources in [`rattle/`](../../../rattle/README.md) cover everything the Rust port does. They are written against Rattle commit `3237c1496`. `prove.sh` proves that a run has **no undefined behavior**, for any input, if what Rattle trusts is right ([rattle/README.md](../../../rattle/README.md#what-it-is-and-isnt)). It proves nothing about the output, so the evidence for that is the checks below. A build by `build.sh` has no proof.
 
-| Check | Result, 2026-12-22 |
+| Check | Result, 2026-12-23 |
 |---|---|
-| Compiles with the stage 1 compiler: `rattle/tools/build.sh PATH/TO/rattle/rattle` | yes |
-| Recorded cases: `python3 rattle/tools/check.py rattle/build/app` | 38 of 38 match |
+| Compiles, with the compiler from stage 1 or 2: `rattle/tools/build.sh PATH/TO/rattle/rattle` | yes |
+| Proof of no undefined behavior: `rattle/tools/prove.sh PATH/TO/rattle/rattle` | proved, with no axioms; two runs gave the same program, byte for byte |
+| Recorded cases: `python3 rattle/tools/check.py rattle/build/app` | 38 of 38 match, and with `app-proved` too |
 | Number and text oracle: `rattle/build/oracle rust/app/src/java/number_oracle.tsv` | 2,385,951 checks, 0 failed |
 | Calendar and time zones: `python3 rattle/tools/zones.py rattle/build/oracle` | 499 zones, 11 rules, 596,986 questions, 0 wrong |
-| Random sessions: `python3 rattle/tools/random_sessions.py rattle/build/app OTHER` | 8,440 of 8,440 the same as the Rust, and 896 of 896 as the Java |
+| Random sessions: `python3 rattle/tools/random_sessions.py rattle/build/app OTHER` | 812 of 812 the same as the Rust, and 168 of 168 as the Java; with `app-proved`, 1,792 and 288 |
 
 No recorded case reaches the time zone code, since `UMS_TODAY` pins the date, so `zones.py` checks it. No case or random session ends in a Java exception. `java::crash` and `java::npe` were tried once in a separate program: the right message on stderr, and exit status 1.
 
@@ -93,7 +96,7 @@ python3 rust/tools/record.py && rust/tools/oracle/regen.sh && git status --short
 ```
 
 ```bash
-rattle/tools/build.sh PATH/TO/rattle/rattle && python3 rattle/tools/check.py rattle/build/app && rattle/build/oracle rust/app/src/java/number_oracle.tsv
+rattle/tools/build.sh PATH/TO/rattle/rattle && rattle/tools/prove.sh PATH/TO/rattle/rattle && python3 rattle/tools/check.py rattle/build/app && rattle/build/oracle rust/app/src/java/number_oracle.tsv
 ```
 
 A re-record on a new date rewrites every `.today`, and the `.out` files wherever a date is printed. That is expected. Any other diff is a real change in the Java run or the recorder: investigate it, don't commit over it. Then update the tables above, `generated.at`, `stale_after`, and add a line to [log.md](log.md).

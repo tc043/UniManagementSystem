@@ -12,10 +12,6 @@ import entity.Student;
 import entity.StudentCourseAssociation;
 import utility.UI;
 
-/**
- *
- * @author Kong Jia Le
- */
 public class StudentRegistrationManagementReport {
 
     private static final StudentRegistrationManagementReportUI ui = new StudentRegistrationManagementReportUI();

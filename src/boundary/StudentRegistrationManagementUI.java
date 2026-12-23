@@ -6,10 +6,6 @@ package boundary;
 
 import utility.Menu;
 
-/**
- *
- * @author Kong Jia Le
- */
 public class StudentRegistrationManagementUI {
 
     private final Menu menu = new Menu("Student Registration Management");

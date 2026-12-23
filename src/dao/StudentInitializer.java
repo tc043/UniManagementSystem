@@ -11,10 +11,6 @@ import entity.Student;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
-/**
- *
- * @author Kong Jia Le
- */
 public class StudentInitializer {
 
     public DoublyLinkedList<Student> initializeStudent(LinkedQueue<Registrant> registrantQueue) {

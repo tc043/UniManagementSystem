@@ -8,10 +8,6 @@ import entity.Faculty;
 import utility.Input;
 import utility.UI;
 
-/**
- *
- * @author jerry
- */
 public class ProgrammeCourseSubsystem {
 
     private static final ProgrammeCourseSubsystemUI ui = new ProgrammeCourseSubsystemUI();

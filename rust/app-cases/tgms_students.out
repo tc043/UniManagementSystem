@@ -75,8 +75,8 @@ Enter your option:
 
 Enter Programme ID (eg. RDS) :                [Student Information]
 |=================================================\
-| Name                    : Kong Jia Le           |
-| Email                   : kongjl123@gmail.com   |
+| Name                    : Kong Yu Han           |
+| Email                   : kongyh1@example.com   |
 | Chosen Program          : RDS                   |
 | Registration Date       : 06-03-2024            |
 | Gender                  : M                     |
@@ -86,7 +86,7 @@ Enter Programme ID (eg. RDS) :                [Student Information]
 | Tuition Fee             : $0.00                 |
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
-Kong Jia Le will be added to waiting list queue.
+Kong Yu Han will be added to waiting list queue.
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Action cancelled.[0m
                [Student Information]
 |=================================================\
@@ -123,8 +123,8 @@ Enter your option:
 
 Enter Programme ID (eg. RDS) :                [Student Information]
 |=================================================\
-| Name                    : Kong Jia Le           |
-| Email                   : kongjl123@gmail.com   |
+| Name                    : Kong Yu Han           |
+| Email                   : kongyh1@example.com   |
 | Chosen Program          : RDS                   |
 | Registration Date       : 06-03-2024            |
 | Gender                  : M                     |
@@ -134,7 +134,7 @@ Enter Programme ID (eg. RDS) :                [Student Information]
 | Tuition Fee             : $0.00                 |
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
-Kong Jia Le will be added to waiting list queue.
+Kong Yu Han will be added to waiting list queue.
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 [0mStudent added to waiting list.
 Continue? (Y/Else): 
@@ -244,8 +244,8 @@ Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 [0mStudent added to waiting list.
 Continue? (Y/Else):                [Student Information]
 |=================================================\
-| Name                    : Jerry Tay Kien Hui    |
-| Email                   : jerrytay123@gmail...  |
+| Name                    : Jason Lau Meng Fai    |
+| Email                   : jasonlau1@example...  |
 | Chosen Program          : RSW                   |
 | Registration Date       : 06-03-2024            |
 | Gender                  : M                     |
@@ -255,13 +255,13 @@ Continue? (Y/Else):                [Student Information]
 | Tuition Fee             : $0.00                 |
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
-Jerry Tay Kien Hui will be added to waiting list queue.
+Jason Lau Meng Fai will be added to waiting list queue.
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 [0mStudent added to waiting list.
 Continue? (Y/Else):                [Student Information]
 |=================================================\
-| Name                    : Tong Chun Mun         |
-| Email                   : tongcm123@gmail.com   |
+| Name                    : Tong Kah Seng         |
+| Email                   : tongks1@example.com   |
 | Chosen Program          : RSW                   |
 | Registration Date       : 06-03-2024            |
 | Gender                  : M                     |
@@ -271,7 +271,7 @@ Continue? (Y/Else):                [Student Information]
 | Tuition Fee             : $0.00                 |
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
-Tong Chun Mun will be added to waiting list queue.
+Tong Kah Seng will be added to waiting list queue.
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 [0mStudent added to waiting list.
 Continue? (Y/Else):                [Student Information]
@@ -336,8 +336,8 @@ Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 [0mStudent added successfully to tutorial group G0001 Of Programme RDS
 Continue? (Y/Else):                [Student Information]
 |=================================================\
-| Name                    : Kong Jia Le           |
-| Email                   : kongjl123@gmail.com   |
+| Name                    : Kong Yu Han           |
+| Email                   : kongyh1@example.com   |
 | Chosen Program          : RDS                   |
 | Registration Date       : 06-03-2024            |
 | Gender                  : M                     |
@@ -347,12 +347,12 @@ Continue? (Y/Else):                [Student Information]
 | Tuition Fee             : $0.00                 |
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
-Kong Jia Le will be added to tutorial group G0001
+Kong Yu Han will be added to tutorial group G0001
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Adding student to tutorial group is cancelled.[0m
 Continue? (Y/Else):                [Student Information]
 |=================================================\
-| Name                    : Kong Jia Le           |
-| Email                   : kongjl123@gmail.com   |
+| Name                    : Kong Yu Han           |
+| Email                   : kongyh1@example.com   |
 | Chosen Program          : RDS                   |
 | Registration Date       : 06-03-2024            |
 | Gender                  : M                     |
@@ -362,7 +362,7 @@ Continue? (Y/Else):                [Student Information]
 | Tuition Fee             : $0.00                 |
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
-Kong Jia Le will be added to tutorial group G0001
+Kong Yu Han will be added to tutorial group G0001
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 [0mStudent added successfully to tutorial group G0001 Of Programme RDS
 Continue? (Y/Else): [34mMessage: Waiting list queue is empty.[0m
@@ -450,14 +450,14 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Student List :
 | Student Name         | Student ID | Programme  | Registered at        |
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
-| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
 | Sarah Lee            | S000011    | RDS        | 2024-03-06           |
-| Kong Jia Le          | S000007    | RDS        | 2024-03-06           |
+| Kong Yu Han          | S000007    | RDS        | 2024-03-06           |
 =========================================================================
 Enter Student ID (eg. S000001):                [Student Information]
 |=================================================\
-| Name                    : Chan Wei Xin          |
-| Email                   : chanwx123@gmail.com   |
+| Name                    : Chan Mun Kit          |
+| Email                   : chanmk1@example.com   |
 | Chosen Program          : RDS                   |
 | Registration Date       : 03-03-2024            |
 | Gender                  : M                     |
@@ -467,7 +467,7 @@ Enter Student ID (eg. S000001):                [Student Information]
 | Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
-Chan Wei Xin will be removed from tutorial group G0001
+Chan Mun Kit will be removed from tutorial group G0001
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 [0mStudent is removed successfully from tutorial group G0001 Of Programme RDS
 
@@ -495,7 +495,7 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Student List :
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
 | Sarah Lee            | S000011    | RDS        | 2024-03-06           |
-| Kong Jia Le          | S000007    | RDS        | 2024-03-06           |
+| Kong Yu Han          | S000007    | RDS        | 2024-03-06           |
 =========================================================================
 Enter Student ID (eg. S000001):                [Student Information]
 |=================================================\
@@ -537,7 +537,7 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Student List :
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
 | Sarah Lee            | S000011    | RDS        | 2024-03-06           |
-| Kong Jia Le          | S000007    | RDS        | 2024-03-06           |
+| Kong Yu Han          | S000007    | RDS        | 2024-03-06           |
 =========================================================================
 Enter Student ID (eg. S000001): [34mMessage: Student not found.[0m
 
@@ -647,7 +647,7 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Student List :
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
 | Sarah Lee            | S000011    | RDS        | 2024-03-06           |
-| Kong Jia Le          | S000007    | RDS        | 2024-03-06           |
+| Kong Yu Han          | S000007    | RDS        | 2024-03-06           |
 =========================================================================
 [34mMessage: Press Enter to continue...[0m
 
@@ -691,8 +691,8 @@ Enter your option:
 
 Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Enter Student ID (eg. S000001):                [Student Information]
 |=================================================\
-| Name                    : Kong Jia Le           |
-| Email                   : kongjl123@gmail.com   |
+| Name                    : Kong Yu Han           |
+| Email                   : kongyh1@example.com   |
 | Chosen Program          : RDS                   |
 | Registration Date       : 06-03-2024            |
 | Gender                  : M                     |

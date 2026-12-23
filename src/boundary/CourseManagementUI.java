@@ -2,10 +2,6 @@ package boundary;
 
 import utility.Menu;
 
-/**
- *
- * @author jerry
- */
 public class CourseManagementUI {
 
     private final Menu menu = new Menu("Course Management Option List");

@@ -21,7 +21,7 @@ public class Tester {
      */
     public static void main(String[] args) {
         // TODO code application logic here
-        // Kong Jia Le
+        // Student registration
         RegistrantInitializer initialRegistrant = new RegistrantInitializer();
         LinkedQueue<Registrant> registrantQueue = initialRegistrant.initializeRegistrant();
         StudentInitializer initialStudent = new StudentInitializer();
@@ -33,7 +33,7 @@ public class Tester {
         DoublyLinkedList<StudentCourseAssociation> studentCourseList = initialStudentCourse.initializeStudentCourse();
         DoublyLinkedList<StudentCourseAssociation> studentCourseHistory = new DoublyLinkedList<>();
 
-        // Jerry Tay Kien Hui
+        // Programmes and courses
         FacultyInitializer initialFaculty = new FacultyInitializer();
         DoublyLinkedList<Faculty> facultyList = initialFaculty.initializeFaculty();
         DoublyLinkedList<Course> courseList = new DoublyLinkedList<>();
@@ -45,7 +45,7 @@ public class Tester {
             programmeCourseList = DoublyLinkedList.combine(programmeCourseList, e.getProgrammeCourseList());
         }
 
-        // Tong Chun Mun
+        // Tutorial groups
         TutGroupInitializer initialTutGroup = new TutGroupInitializer();
         DoublyLinkedList<TutorialGroup> tutorialGroupList = initialTutGroup.initializeTutGroup(programmeList, studentList);
         DoublyLinkedList<Student> waitingListHistory = new DoublyLinkedList<>();
@@ -56,7 +56,7 @@ public class Tester {
             }
         }
 
-        // Chan Wei Xin
+        // Teaching assignment
         TutorInitializer initialTutor = new TutorInitializer();
         DoublyLinkedList<Tutor> tutorList = initialTutor.initializeTutor();
         TutorCourseInitializer initialTutorCourse = new TutorCourseInitializer();

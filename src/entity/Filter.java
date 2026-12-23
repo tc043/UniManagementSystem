@@ -6,10 +6,6 @@ package entity;
 
 import adt.DoublyLinkedList;
 
-/**
- *
- * @author Kong Jia Le
- */
 public class Filter {
     private final DoublyLinkedList<String> programmeFilter; // enter programme, if user not enter 0 then continue to receive programme
     private final double minFeeFilter; // negative value if no min fee filter

@@ -5,10 +5,6 @@
 package boundary;
 
 import utility.Menu;
-/**
- *
- * @author Tong Chun Mun
- */
 public class TutorialGroupManagementUI {
 
     private final Menu menu = new Menu("Tutorial Group Management");

@@ -10,10 +10,6 @@ import entity.Faculty;
 import entity.Programme;
 import entity.ProgrammeCourseAssociation;
 
-/**
- *
- * @author Kong Jia Le
- */
 public class FacultyInitializer {
 
     public DoublyLinkedList<Faculty> initializeFaculty() {

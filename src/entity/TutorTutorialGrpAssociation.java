@@ -4,10 +4,6 @@
  */
 package entity;
 
-/**
- *
- * @author Chan Wei Xin
- */
 public class TutorTutorialGrpAssociation {
     private String groupId;
     private String tutorId;

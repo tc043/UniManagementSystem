@@ -300,7 +300,7 @@ Continue? (Y/Else):
               [Registrant Information]
 |=================================================\
 | Name                    : Alex Chong            |
-| Email                   : jerrytay123@gmail...  |
+| Email                   : alexchong@example...  |
 | Chosen Program          : REE                   |
 | Registration Date       : 06-03-2024            |
 | Gender                  : M                     |
@@ -316,7 +316,7 @@ Approve registrant? (Y/Else):
                [Student Information]
 |=================================================\
 | Name                    : Alex Chong            |
-| Email                   : jerrytay123@gmail...  |
+| Email                   : alexchong@example...  |
 | Chosen Program          : REE                   |
 | Registration Date       : 06-03-2024            |
 | Gender                  : M                     |
@@ -489,7 +489,7 @@ Fail to pay tuition fee:
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
-| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
 | Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================
@@ -502,8 +502,8 @@ Enter student ID:
 
                [Student Information]
 |=================================================\
-| Name                    : Chan Wei Xin          |
-| Email                   : chanwx123@gmail.com   |
+| Name                    : Chan Mun Kit          |
+| Email                   : chanmk1@example.com   |
 | Chosen Program          : RDS                   |
 | Registration Date       : 03-03-2024            |
 | Gender                  : M                     |
@@ -571,7 +571,7 @@ Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else):
 | Name                    : ZED KOH               |
 | Email                   : zed@k.com             |
 | Chosen Program          : RDS                   |
-| Registration Date       : 22-12-2026            |
+| Registration Date       : 23-12-2026            |
 | Gender                  : M                     |
 | High School Result      : 3.1                   |
 | Registration Fee Payment: Paid                  |
@@ -588,7 +588,7 @@ Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 | Name                    : ZED KOH               |
 | Email                   : zed@k.com             |
 | Chosen Program          : RDS                   |
-| Registration Date       : 22-12-2026            |
+| Registration Date       : 23-12-2026            |
 | Gender                  : M                     |
 | High School Result      : 3.1                   |
 | Registration Fee Payment: Paid                  |
@@ -649,10 +649,10 @@ All Students:
 | Wong Kah Hui         | S000023    | RME        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 | Lewis Milton         | S000005    | RME        | 2024-03-04           |
-| Jerry Tay Kien Hui   | S000006    | RSW        | 2024-03-06           |
-| Kong Jia Le          | S000007    | RDS        | 2024-03-06           |
+| Jason Lau Meng Fai   | S000006    | RSW        | 2024-03-06           |
+| Kong Yu Han          | S000007    | RDS        | 2024-03-06           |
 | Wong Shi Lu          | S000008    | REE        | 2024-03-06           |
-| Tong Chun Mun        | S000009    | RSW        | 2024-03-06           |
+| Tong Kah Seng        | S000009    | RSW        | 2024-03-06           |
 | Johnny Pang          | S000010    | REE        | 2024-03-06           |
 | Sarah Lee            | S000011    | RDS        | 2024-03-06           |
 | Felicia Chin         | S000019    | REE        | 2024-03-06           |
@@ -666,7 +666,7 @@ All Students:
 | Mary Ng              | S000016    | RDS        | 2024-03-09           |
 | John Tay             | S000017    | REE        | 2024-03-10           |
 | Steven Chew          | S000018    | RSW        | 2024-03-10           |
-| ZED KOH              | S000024    | RDS        | 2026-12-22           |
+| ZED KOH              | S000024    | RDS        | 2026-12-23           |
 =========================================================================
 *Sorted by registered date*
 [1]All
@@ -772,7 +772,7 @@ Enter your option:
 =========================================================================
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
-| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================
 [34mMessage: Press Enter to continue...[0m

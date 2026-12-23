@@ -7,10 +7,6 @@ package dao;
 import adt.DoublyLinkedList;
 import entity.StudentCourseAssociation;
 
-/**
- *
- * @author Kong Jia Le
- */
 public class StudentCourseInitializer {
 
     public DoublyLinkedList<StudentCourseAssociation> initializeStudentCourse(){

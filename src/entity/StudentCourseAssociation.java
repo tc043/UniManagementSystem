@@ -6,10 +6,6 @@ package entity;
 
 import java.time.LocalDate;
 
-/**
- *
- * @author Kong Jia Le
- */
 public class StudentCourseAssociation implements Comparable<StudentCourseAssociation> {
 
     private String studentId;

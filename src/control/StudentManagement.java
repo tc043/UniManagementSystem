@@ -12,10 +12,6 @@ import entity.Registrant;
 import entity.Student;
 import utility.UI;
 
-/**
- *
- * @author Kong Jia Le
- */
 public class StudentManagement {
 
     private static final StudentManagementUI ui = new StudentManagementUI();

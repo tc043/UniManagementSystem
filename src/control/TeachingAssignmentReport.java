@@ -12,10 +12,6 @@ import entity.TutorTutorialGrpAssociation;
 
 import utility.UI;
 
-/**
- *
- * @author Chan Wei Xin
- */
 public class TeachingAssignmentReport {
 
     private static final TeachingAssignmentReportUI ui = new TeachingAssignmentReportUI();

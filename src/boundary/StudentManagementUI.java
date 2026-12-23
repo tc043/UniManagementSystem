@@ -15,10 +15,6 @@ import utility.Input;
 import utility.Menu;
 import utility.UI;
 
-/**
- *
- * @author Kong Jia Le
- */
 public class StudentManagementUI {
 
     private final Menu menu = new Menu("Student Registration Management | Student Management");

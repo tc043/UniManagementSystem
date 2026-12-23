@@ -111,8 +111,8 @@ pub fn initialize_registrant() -> Queue<R<Registrant>> {
             false,
         ),
         (
-            "Chan Wei Xin",
-            "chanwx123@gmail.com",
+            "Chan Mun Kit",
+            "chanmk1@example.com",
             "RDS",
             (3, 3),
             "M",
@@ -147,8 +147,8 @@ pub fn initialize_registrant() -> Queue<R<Registrant>> {
             true,
         ),
         (
-            "Jerry Tay Kien Hui",
-            "jerrytay123@gmail.com",
+            "Jason Lau Meng Fai",
+            "jasonlau1@example.com",
             "RSW",
             (6, 3),
             "M",
@@ -156,8 +156,8 @@ pub fn initialize_registrant() -> Queue<R<Registrant>> {
             true,
         ),
         (
-            "Kong Jia Le",
-            "kongjl123@gmail.com",
+            "Kong Yu Han",
+            "kongyh1@example.com",
             "RDS",
             (6, 3),
             "M",
@@ -174,8 +174,8 @@ pub fn initialize_registrant() -> Queue<R<Registrant>> {
             true,
         ),
         (
-            "Tong Chun Mun",
-            "tongcm123@gmail.com",
+            "Tong Kah Seng",
+            "tongks1@example.com",
             "RSW",
             (6, 3),
             "M",
@@ -274,7 +274,7 @@ pub fn initialize_registrant() -> Queue<R<Registrant>> {
         ),
         (
             "Alex Chong",
-            "jerrytay123@gmail.com",
+            "alexchong@example.com",
             "REE",
             (6, 3),
             "M",

@@ -2,10 +2,6 @@ package boundary;
 
 import utility.Menu;
 
-/**
- *
- * @author jerry
- */
 public class ProgrammeManagementUI {
 
     private final Menu menu = new Menu(" Programme Management Option");

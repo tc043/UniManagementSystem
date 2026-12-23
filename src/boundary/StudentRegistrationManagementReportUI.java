@@ -8,10 +8,6 @@ import adt.DoublyLinkedList;
 import utility.Menu;
 import utility.UI;
 
-/**
- *
- * @author Kong Jia Le
- */
 public class StudentRegistrationManagementReportUI {
 
     private final Menu menu = new Menu("Student Registration Management | Student Registration Management Report");

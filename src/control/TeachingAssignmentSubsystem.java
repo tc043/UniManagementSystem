@@ -15,10 +15,6 @@ import entity.TutorialGrpCourseAssociation;
 import utility.UI;
 
 
-/**
- *
- * @author Chan Wei Xin
- */
 public class TeachingAssignmentSubsystem {
     private static final TeachingAssignmentUI ui = new TeachingAssignmentUI();
     private final CourseTutorManagement courseTutorManagement;

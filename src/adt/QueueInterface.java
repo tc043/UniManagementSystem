@@ -5,8 +5,6 @@
 package adt;
 
 /**
- *
- * @author Kong Jia Le
  * @param <T>
  */
 public interface QueueInterface<T> {

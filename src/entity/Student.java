@@ -10,10 +10,6 @@ import java.util.Objects;
 import java.util.concurrent.atomic.AtomicInteger;
 import utility.UI;
 
-/**
- *
- * @author Kong Jia Le
- */
 public class Student extends Registrant {
 
     private static final AtomicInteger idGenerator = new AtomicInteger(0);

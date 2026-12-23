@@ -6,10 +6,6 @@ package entity;
 
 import adt.DoublyLinkedList;
 
-/**
- *
- * @author jerry
- */
 public class Faculty {
 
     private String facultyID;

@@ -13,10 +13,6 @@ import utility.Input;
 import utility.Menu;
 import utility.UI;
 
-/**
- *
- * @author Chan Wei Xin
- */
 public class TutorManagementUI {
 
     private final Menu menu = new Menu("Teaching Assignment Management | Tutor Management");
