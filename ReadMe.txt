@@ -35,3 +35,13 @@ To test it against recordings of the Java version:
     cd rust/app
     cargo test
 See rust/README.md for details.
+
+Rattle Port:
+A port to Rattle, Anthropic's Rust-like language, is in the rattle folder. It is meant to behave exactly like the Java version. Nothing about it is proved.
+It runs only on x86-64 Linux, and the Rattle compiler has to be built from source first, which takes hours.
+To build and start it, run from the project folder:
+    rattle/tools/build.sh PATH/TO/rattle/rattle
+    rattle/build/app
+To test it against recordings of the Java version:
+    python3 rattle/tools/check.py rattle/build/app
+See rattle/README.md for details.

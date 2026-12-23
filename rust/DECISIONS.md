@@ -119,7 +119,7 @@ These differences are known, judged unlikely to matter, and not covered by a cas
 
 ## D-13. Bugs are fixed in both programs
 
-**Decision.** A bug is fixed in the Java and in the Rust in one change, and the cases are re-recorded from the fixed Java. The Java stays the oracle. This replaces D-5. On 2026-12-22 every known bug was fixed:
+**Decision.** A bug is fixed in the Java and in the Rust (and, since it exists, in the [Rattle port](../rattle/README.md)) in one change, and the cases are re-recorded from the fixed Java. The Java stays the oracle. This replaces D-5. On 2026-12-22 every known bug was fixed:
 
 | Area | Fixed |
 |---|---|

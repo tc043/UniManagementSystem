@@ -1,6 +1,6 @@
 # University Management System, Rust port
 
-A port of the Java console program in [`../src`](../src) (entry point `tester.Tester`) to Rust. The port does what the Java program does: the same menus, prompts, output bytes and exit status. The Java program is the oracle, and bugs are fixed in both together ([DECISIONS D-13](DECISIONS.md)).
+A port of the Java console program in [`../src`](../src) (entry point `tester.Tester`) to Rust. The port does what the Java program does: the same menus, prompts, output bytes and exit status. The Java program is the oracle, and bugs are fixed in both together ([DECISIONS D-13](DECISIONS.md)). The [Rattle port](../rattle/README.md) follows this one.
 
 ## Run it
 

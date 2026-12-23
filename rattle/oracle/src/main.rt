@@ -1,0 +1,216 @@
+#![dialect(Rust)]
+#![targets("x86_64-linux")]
+
+//! Checks `ums::java`'s number, digit and letter-case helpers against
+//! `number_oracle.tsv`, which Java 21 itself wrote. Its path is the only
+//! argument. Each line is `kind TAB input TAB result`, with non-ASCII text
+//! written as `\uXXXX` UTF-16 escapes.
+//!
+//! These checks matter more here than in Rust, since Rattle brings its own
+//! float formatting and its own Unicode tables.
+//!
+//! With `--zones` it answers `rattle/tools/zones.py` instead, a line for each
+//! line of its input.
+
+use std::collections::HashMap;
+use std::io::BufRead;
+use ums::java::date::{civil_from_days, days_from_civil};
+use ums::java::num::{double_to_string, fixed, java_digit, parse_double, parse_int};
+use ums::java::text::{eq_ignore_case, lower, simple_lower, simple_upper, upper};
+use ums::java::zone::Zone;
+
+const LAST_CODE_POINT: u32 = 0x10_FFFF;
+
+/// Counts the checks, and prints the first failures of each kind.
+struct Report {
+    checked: usize,
+    failed: usize,
+}
+
+impl Report {
+    fn check(&mut self, what: &str, expected: &str, actual: &str) {
+        self.checked += 1;
+        if expected != actual {
+            self.failed += 1;
+            if self.failed <= 40 {
+                println!("{what}: java {expected:?}, rattle {actual:?}");
+            }
+        }
+    }
+}
+
+/// Undoes `NumberOracle.esc`: `\uXXXX` UTF-16 units, surrogate pairs joined.
+fn unescape(s: &str) -> String {
+    let mut units: Vec<u16> = Vec::new();
+    let b = s.as_bytes();
+    let mut i = 0;
+    while i < b.len() {
+        if b[i] == b'\\' && b.get(i + 1) == Some(&b'u') {
+            let hex = s.get(i + 2..i + 6).unwrap_or_default();
+            units.push(u16::from_str_radix(hex, 16).unwrap_or_default());
+            i += 6;
+        } else {
+            units.push(u16::from(b[i]));
+            i += 1;
+        }
+    }
+    String::from_utf16_lossy(&units)
+}
+
+fn double_from(input: &str) -> f64 {
+    if input == "NaN" {
+        return f64::NAN;
+    }
+    let bits = u64::from_str_radix(input.trim_start_matches("0x"), 16).unwrap_or_default();
+    f64::from_bits(bits)
+}
+
+fn or_error(result: Result<String, String>) -> String {
+    match result {
+        Ok(value) => value,
+        Err(error) => error,
+    }
+}
+
+fn result_of(kind: &str, input: &str) -> Option<String> {
+    Some(match kind {
+        "parseInt" => or_error(parse_int(input).map(|v| v.to_string())),
+        "parseDouble" => or_error(parse_double(input).map(double_to_string)),
+        "toString" => double_to_string(double_from(input)),
+        "format2" => fixed(double_from(input), 2),
+        "format1" => fixed(double_from(input), 1),
+        "format0" => fixed(double_from(input), 0),
+        "upper" => upper(input),
+        "lower" => lower(input),
+        _ => return None,
+    })
+}
+
+/// The text of space-separated hexadecimal code points.
+fn decode(s: &str) -> String {
+    let mut text = String::new();
+    for word in s.split(' ') {
+        if let Some(c) = u32::from_str_radix(word, 16).ok().and_then(char::from_u32) {
+            text.push(c);
+        }
+    }
+    text
+}
+
+/// Answers `day N` with the date N days after 1970-01-01, `zone TZ` with
+/// nothing, and `at SECONDS` with that zone's offset from UTC.
+fn answer_zones() {
+    let mut zone: Option<Zone> = None;
+    let stdin = std::io::stdin();
+    let mut lock = stdin.lock();
+    let mut line = String::new();
+    while lock.read_line(&mut line).is_ok_and(|n| n > 0) {
+        let (kind, value) = line.trim_end_matches('\n').split_once(' ').unwrap_or_default();
+        let number: i64 = value.parse().unwrap_or_default();
+        match kind {
+            "zone" => zone = Zone::named(value),
+            "at" => match &zone {
+                Some(zone) => println!("{}", zone.offset_at(number)),
+                None => println!("no such zone"),
+            },
+            _ => {
+                let (year, month, day) = civil_from_days(number);
+                let is_same = days_from_civil(year, month, day) == number;
+                println!("{year} {month} {day} {is_same}");
+            }
+        }
+        line.clear();
+    }
+}
+
+fn main() {
+    let path = std::env::args().nth(1).unwrap_or_default();
+    if path == "--zones" {
+        answer_zones();
+        return;
+    }
+    let Ok(oracle) = std::fs::read_to_string(&path) else {
+        println!("cannot read {path:?}");
+        std::process::exit(2);
+    };
+    let mut report = Report {
+        checked: 0,
+        failed: 0,
+    };
+    let mut digits: HashMap<u32, String> = HashMap::new();
+    let mut cases: HashMap<u32, String> = HashMap::new();
+
+    for line in oracle.lines() {
+        let Some((kind, rest)) = line.split_once('\t') else {
+            continue;
+        };
+        let Some((input, expected)) = rest.split_once('\t') else {
+            continue;
+        };
+        let code_point = u32::from_str_radix(input, 16).unwrap_or_default();
+        match kind {
+            "digit" => {
+                digits.insert(code_point, expected.to_string());
+            }
+            "case" => {
+                cases.insert(code_point, expected.to_string());
+            }
+            "eqic" => {
+                let Some(c) = char::from_u32(code_point) else {
+                    continue;
+                };
+                let equal = decode(expected);
+                let mut others: Vec<char> = ('A'..='Z').collect();
+                others.extend('a'..='z');
+                others.push(simple_upper(c));
+                others.push(simple_lower(c));
+                for other in others {
+                    if other != c {
+                        let java = equal.contains(other);
+                        let ours = eq_ignore_case(&c.to_string(), &other.to_string());
+                        let what = format!("equalsIgnoreCase {c:?} {other:?}");
+                        report.check(&what, &java.to_string(), &ours.to_string());
+                    }
+                }
+            }
+            _ => {
+                let input = unescape(input);
+                if let Some(actual) = result_of(kind, &input) {
+                    report.check(&format!("{kind} {input:?}"), &unescape(expected), &actual);
+                }
+            }
+        }
+    }
+
+    for code_point in 0..=LAST_CODE_POINT {
+        let Some(c) = char::from_u32(code_point) else {
+            continue;
+        };
+        let java = digits.get(&code_point).cloned().unwrap_or_default();
+        let ours = java_digit(c).map(|d| d.to_string()).unwrap_or_default();
+        report.check(&format!("digit U+{code_point:04X}"), &java, &ours);
+
+        let s = c.to_string();
+        let java = match cases.get(&code_point) {
+            Some(row) => {
+                let columns: Vec<String> = row.split(';').map(decode).collect();
+                columns.join(";")
+            }
+            None => format!("{s};{s};{s};{s}"),
+        };
+        let ours = format!(
+            "{};{};{};{}",
+            upper(&s),
+            lower(&s),
+            simple_upper(c),
+            simple_lower(c)
+        );
+        report.check(&format!("case U+{code_point:04X}"), &java, &ours);
+    }
+
+    println!("{} checks, {} failed", report.checked, report.failed);
+    let is_whole = digits.len() > 600 && cases.len() > 2000 && report.checked > 2_000_000;
+    if report.failed > 0 || !is_whole {
+        std::process::exit(1);
+    }
+}
