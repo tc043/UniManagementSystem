@@ -18,6 +18,8 @@ Rules for changing this repo, for people and agents. Read before editing.
 
 - Edit `src/` only to fix a bug or make a change the user asked for. When a port and the Java disagree, fix the port, unless the Java has the bug.
 - A change in behaviour goes to all three programs in one change: the Java first, then the Rust, then record again, then the Rattle. It comes with a recorded case. A fixed bug goes into the table in [DECISIONS D-13](rust/DECISIONS.md#d-13-bugs-are-fixed-in-all-programs).
+- A fix, or a feature that adds data, also gets a rule in `tools/rules.py`: what must be true of the data, whatever the programs do. It finds bugs that all three share, in the parts `rules` and `random` of the check.
+- A new menu option goes into `AREAS` in `rattle/tools/random_sessions.py`, or no random session gets there.
 - Never hand-edit `rust/app-cases/*.{out,exit,saved}` or `rust/app/src/java/number_oracle.tsv`. Make them again with `rust/tools/record.py` and `rust/tools/oracle/regen.sh`.
 - Look at a new recording: does it end where you meant it to? An input that goes astray still records something, but tests less than you think.
 - Ten files are the same text in `rust/app/src/NAME.rs` and `rattle/ums/src/NAME.rt` (`SHARED` in `tools/check.py`). Change both together, and keep the other `.rt` files close to their `.rs` twins.
@@ -28,6 +30,7 @@ Rules for changing this repo, for people and agents. Read before editing.
 ## Writing code
 
 - In the Java, read input only through `utility.Input`: a second `Scanner(System.in)` loses piped input. Read whole lines. The files use CRLF line endings.
+- Ask for a yes or no with `UI.yesOrNo` or `UI.confirmUI`. Their twins in the ports also want to know whether a yes takes something away.
 - In the ports, everything the program reads is the answer to a `Question` (`ui.rs`). Give it its real `Kind` and choices, since `rust/tui` makes its lists and buttons from them.
 - In the ports: no `unsafe`, and no `unwrap`, `expect` or `panic!` outside tests. Only the Rust's lints enforce it. A Java crash becomes `java::crash` or `java::npe`, never a friendly message.
 

@@ -31,7 +31,7 @@ cd rust/app && cargo test
 
 Three scripts compare any two builds, the Java included. Each says at its top how to use it:
 
-- `rattle/tools/random_sessions.py` plays random sessions. With `--restart` it cuts sessions of one build in two, to see that saving forgets nothing.
+- `rattle/tools/random_sessions.py` plays random sessions. With `--restart` it cuts sessions of one build in two, to see that saving forgets nothing. With `--rules` it checks the data that the sessions leave against [`tools/rules.py`](../tools/rules.py).
 - `rust/tools/damaged_files.py` damages data files.
 - `rust/tools/saving.py` tries two sessions at once, links and permissions.
 

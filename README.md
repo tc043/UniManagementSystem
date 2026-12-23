@@ -21,7 +21,7 @@ It is written in Java, on list and queue classes of its own ([`src/adt`](src/adt
 | **Student registration** | Take in applicants and accept or reject them, keep a blacklist, add students to courses, work out fees |
 | **Courses** | Add, edit and remove programmes and courses for two faculties, link them, print reports |
 | **Tutorial groups** | Create, merge and size groups, choose representatives, move students, manage the waiting list |
-| **Teaching assignment** | Assign tutors to courses and groups, filter tutors, see their workload |
+| **Teaching assignment** | Add and remove tutors, assign them to courses and groups, filter them, see their workload |
 
 ## Run it
 
@@ -34,7 +34,9 @@ java -cp out tester.Tester
 
 Or open the folder as a project in NetBeans, IntelliJ IDEA or Eclipse, and run the class `tester.Tester`.
 
-Type the number of a menu option and press Enter.
+Type the number of a menu option and press Enter. After `(Y/N)`, type `y` or `n`. Enter alone means no.
+
+A programme or course can't be removed while a student has it. Before a student, group or tutor is removed, the program says what goes too.
 
 ## Your data
 
@@ -56,7 +58,7 @@ cd rust/tui && cargo run --release
 
 ![A menu on the left and a table of tutors on the right](docs/images/tui-menu.png)
 
-It is the Rust version below with another screen in front, so it follows the same rules. [More about it](rust/tui/README.md).
+It is the Rust version below with [another screen in front](rust/tui/README.md).
 
 ## Three versions
 
@@ -74,6 +76,6 @@ To check everything, with JDK 21, Rust and Python 3.10 or later:
 python3 tools/check.py
 ```
 
-It takes about two minutes, and leaves out the Rattle version unless you name its compiler. GitHub runs the same on every pull request and on `main`, and the Rust versions also on macOS and Windows.
+It takes about two minutes, and leaves out the Rattle version unless you name its compiler. GitHub runs the same on every pull request and on `main`.
 
 Changing the code? Read [`AGENTS.md`](AGENTS.md) first: a fix has to go into all three versions. The [wiki](docs/agent/wiki/index.md) says where everything is.

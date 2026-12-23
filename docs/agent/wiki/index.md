@@ -6,12 +6,12 @@ okf_version: "0.2"
 
 > **This wiki is not evidence.** It points at things that live elsewhere. When a page disagrees with the source or with a run of the Java program, they win and the page gets fixed.
 
-A university management console program in Java, and two ports of it that must behave exactly the same. The Rust port has a full-screen interface over it. The Rattle port is proved to have no undefined behavior, which says nothing about its output.
+A university management console program in Java, and [two ports](../../../AGENTS.md#the-three-programs) of it that must behave exactly the same.
 
 | Page | What it tells |
 |---|---|
 | [code-map.md](code-map.md) | Where things are, and which Java class is where in the ports |
-| [subsystems.md](subsystems.md) | The four subsystems, their recorded cases, and the program's own words |
+| [subsystems.md](subsystems.md) | The four subsystems, their recorded cases, what a removal takes along, and the program's own words |
 | [port-status.md](port-status.md) | What the last checks gave |
 | [log.md](log.md) | Changes to the wiki |
 
