@@ -6,10 +6,6 @@ package utility;
 
 import adt.ArrayList;
 
-/**
- *
- * @author Kong Jia Le
- */
 public class Menu {
     private final String title;
     private final ArrayList<String> options;

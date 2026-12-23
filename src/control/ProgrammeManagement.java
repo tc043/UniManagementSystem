@@ -10,10 +10,6 @@ import entity.ProgrammeCourseAssociation;
 import utility.Input;
 import utility.UI;
 
-/**
- *
- * @author jerry
- */
 public class ProgrammeManagement {
 
     private final ProgrammeManagementUI ui = new ProgrammeManagementUI();

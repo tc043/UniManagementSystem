@@ -14,10 +14,6 @@ import entity.StudentCourseAssociation;
 import java.time.LocalDate;
 import utility.UI;
 
-/**
- *
- * @author Kong Jia Le
- */
 public class StudentCoursesManagement {
 
     private static final StudentCoursesManagementUI ui = new StudentCoursesManagementUI();

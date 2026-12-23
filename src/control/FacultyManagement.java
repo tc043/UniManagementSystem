@@ -5,10 +5,6 @@ import boundary.FacultyManagementUI;
 import entity.Faculty;
 import utility.UI;
 
-/**
- *
- * @author jerry
- */
 public class FacultyManagement {
 
     private static final FacultyManagementUI ui = new FacultyManagementUI();

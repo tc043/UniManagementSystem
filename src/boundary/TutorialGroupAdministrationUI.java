@@ -12,10 +12,6 @@ import utility.Input;
 import utility.Menu;
 import utility.UI;
 
-/**
- *
- * @author Tong Chun Mun
- */
 public class TutorialGroupAdministrationUI {
 
     private final Menu menu = new Menu("Tutorial Group Management | Tutorial Group Administration");

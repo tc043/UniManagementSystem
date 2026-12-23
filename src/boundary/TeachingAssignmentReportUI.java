@@ -10,10 +10,6 @@ import entity.TutorCourseAssociation;
 import entity.TutorTutorialGrpAssociation;
 import utility.Menu;
 
-/**
- *
- * @author Chan Wei Xin
- */
 public class TeachingAssignmentReportUI {
 
     private final Menu menu = new Menu("Teaching Assignment Management | Teaching Assignment Management Report");

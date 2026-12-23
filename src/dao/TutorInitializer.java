@@ -7,10 +7,6 @@ package dao;
 import adt.DoublyLinkedList;
 import entity.Tutor;
 
-/**
- *
- * @author Kong Jia Le
- */
 public class TutorInitializer {
 
     public DoublyLinkedList<Tutor> initializeTutor() {

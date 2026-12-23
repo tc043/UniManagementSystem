@@ -52,7 +52,7 @@ Student List :
 | Student Name         | Student ID | Programme  | Registered at        |
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
-| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
 =========================================================================
 Enter Student ID (eg. S000001): 
 
@@ -99,7 +99,7 @@ Student List :
 | Student Name         | Student ID | Programme  | Registered at        |
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
-| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
 =========================================================================
 Enter Student ID (eg. S000001): [34mMessage: Student not found.[0m
 
@@ -195,7 +195,7 @@ Student List :
 | Student Name         | Student ID | Programme  | Registered at        |
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
-| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
 =========================================================================
 Enter Student ID (eg. S000001): [34mMessage: Student not found or duplicate student.[0m
 
@@ -249,7 +249,7 @@ Student List :
 | Student Name         | Student ID | Programme  | Registered at        |
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
-| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
 =========================================================================
 Enter Student ID (eg. S000001): 
 
@@ -258,8 +258,8 @@ Enter Student ID (eg. S000001):
 
                [Student Information]
 |=================================================\
-| Name                    : Chan Wei Xin          |
-| Email                   : chanwx123@gmail.com   |
+| Name                    : Chan Mun Kit          |
+| Email                   : chanmk1@example.com   |
 | Chosen Program          : RDS                   |
 | Registration Date       : 03-03-2024            |
 | Gender                  : M                     |
@@ -269,7 +269,7 @@ Enter Student ID (eg. S000001):
 | Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
-Chan Wei Xin will be assigned as new group representative of G0001
+Chan Mun Kit will be assigned as new group representative of G0001
 Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 [0m[34mMessage:  New group representative of G0001 is assigned successfully.[0m
 
@@ -314,8 +314,8 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :
 
                [Student Information]
 |=================================================\
-| Name                    : Chan Wei Xin          |
-| Email                   : chanwx123@gmail.com   |
+| Name                    : Chan Mun Kit          |
+| Email                   : chanmk1@example.com   |
 | Chosen Program          : RDS                   |
 | Registration Date       : 03-03-2024            |
 | Gender                  : M                     |
@@ -351,8 +351,8 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :
 
                [Student Information]
 |=================================================\
-| Name                    : Chan Wei Xin          |
-| Email                   : chanwx123@gmail.com   |
+| Name                    : Chan Mun Kit          |
+| Email                   : chanmk1@example.com   |
 | Chosen Program          : RDS                   |
 | Registration Date       : 03-03-2024            |
 | Gender                  : M                     |

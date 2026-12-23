@@ -7,10 +7,6 @@ package entity;
 import adt.DoublyLinkedList;
 import java.util.concurrent.atomic.AtomicInteger;
 
-/**
- *
- * @author Tong Chun Mun
- */
 public class TutorialGroup implements Comparable<TutorialGroup> {
 
     private static final AtomicInteger noGenerator = new AtomicInteger(0);

@@ -7,10 +7,6 @@ package boundary;
 import entity.Programme;
 import utility.Menu;
 
-/**
- *
- * @author Tong Chun Mun
- */
 public class TutorialGroupManagementReportUI {
 
     private final Menu menu = new Menu("Tutorial Group Management Reports");

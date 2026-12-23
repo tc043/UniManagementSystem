@@ -5,10 +5,6 @@
 package utility;
 
 
-/**
- *
- * @author Kong Jia Le
- */
 public class UI {
 
     public static void title(String title) {

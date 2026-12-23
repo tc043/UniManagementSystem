@@ -5,10 +5,6 @@
 package entity;
 
 
-/**
- *
- * @author jerry
- */
 public class Course {
 
     private String courseCode;

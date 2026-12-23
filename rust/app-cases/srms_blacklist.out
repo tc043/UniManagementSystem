@@ -58,7 +58,7 @@ Fail to pay tuition fee:
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
-| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
 | Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================
@@ -111,7 +111,7 @@ Fail to pay tuition fee:
 =========================================================================
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
-| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
 | Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================
@@ -163,7 +163,7 @@ Fail to pay tuition fee:
 =========================================================================
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
-| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
 | Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================
@@ -215,7 +215,7 @@ Fail to pay tuition fee:
 =========================================================================
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
-| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
 | Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================
@@ -465,14 +465,14 @@ All Students:
 =========================================================================
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
-| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
 | Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 | Lewis Milton         | S000005    | RME        | 2024-03-04           |
-| Jerry Tay Kien Hui   | S000006    | RSW        | 2024-03-06           |
-| Kong Jia Le          | S000007    | RDS        | 2024-03-06           |
+| Jason Lau Meng Fai   | S000006    | RSW        | 2024-03-06           |
+| Kong Yu Han          | S000007    | RDS        | 2024-03-06           |
 | Wong Shi Lu          | S000008    | REE        | 2024-03-06           |
-| Tong Chun Mun        | S000009    | RSW        | 2024-03-06           |
+| Tong Kah Seng        | S000009    | RSW        | 2024-03-06           |
 | Johnny Pang          | S000010    | REE        | 2024-03-06           |
 | Sarah Lee            | S000011    | RDS        | 2024-03-06           |
 | David Lim            | S000012    | RSW        | 2024-03-07           |

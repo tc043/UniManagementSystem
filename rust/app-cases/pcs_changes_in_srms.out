@@ -412,7 +412,7 @@ Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else):
 | Name                    : NEW KID               |
 | Email                   : n@k.com               |
 | Chosen Program          : ABC                   |
-| Registration Date       : 22-12-2026            |
+| Registration Date       : 23-12-2026            |
 | Gender                  : F                     |
 | High School Result      : 3.0                   |
 | Registration Fee Payment: Paid                  |
@@ -429,7 +429,7 @@ Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
 | Name                    : NEW KID               |
 | Email                   : n@k.com               |
 | Chosen Program          : ABC                   |
-| Registration Date       : 22-12-2026            |
+| Registration Date       : 23-12-2026            |
 | Gender                  : F                     |
 | High School Result      : 3.0                   |
 | Registration Fee Payment: Paid                  |
@@ -486,18 +486,18 @@ All Students:
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
 | Emily Wong           | S000001    | RDX        | 2024-03-03           |
-| Chan Wei Xin         | S000002    | RDX        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDX        | 2024-03-03           |
 | Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 | Lewis Milton         | S000005    | RME        | 2024-03-04           |
-| Jerry Tay Kien Hui   | S000006    | RSW        | 2024-03-06           |
-| Kong Jia Le          | S000007    | RDX        | 2024-03-06           |
+| Jason Lau Meng Fai   | S000006    | RSW        | 2024-03-06           |
+| Kong Yu Han          | S000007    | RDX        | 2024-03-06           |
 | Wong Shi Lu          | S000008    | REE        | 2024-03-06           |
-| Tong Chun Mun        | S000009    | RSW        | 2024-03-06           |
+| Tong Kah Seng        | S000009    | RSW        | 2024-03-06           |
 | Johnny Pang          | S000010    | REE        | 2024-03-06           |
 | Sarah Lee            | S000011    | RDX        | 2024-03-06           |
 | David Lim            | S000012    | RSW        | 2024-03-07           |
-| NEW KID              | S000013    | ABC        | 2026-12-22           |
+| NEW KID              | S000013    | ABC        | 2026-12-23           |
 =========================================================================
 *Sorted by registered date*
 [1]All
@@ -690,14 +690,14 @@ Course BACS1112($777.00) :
 | Student ID | Name                      | Programme | Tuition Fee | Status |
 =============================================================================
 | S000001    | Emily Wong                | RDX       | 2634.00     | Unpaid |
-| S000002    | Chan Wei Xin              | RDX       | 2634.00     | Unpaid |
+| S000002    | Chan Mun Kit              | RDX       | 2634.00     | Unpaid |
 =============================================================================
 Course BACS2222($777.00) :
 =============================================================================
 | Student ID | Name                      | Programme | Tuition Fee | Status |
 =============================================================================
 | S000001    | Emily Wong                | RDX       | 2634.00     | Unpaid |
-| S000002    | Chan Wei Xin              | RDX       | 2634.00     | Unpaid |
+| S000002    | Chan Mun Kit              | RDX       | 2634.00     | Unpaid |
 =============================================================================
 
 

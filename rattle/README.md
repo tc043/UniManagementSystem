@@ -85,19 +85,19 @@ python3 rattle/tools/random_sessions.py rattle/build/app rust/app/target/release
 
 ### Results
 
-On 2026-12-22, built by the stage 1 compiler from Rattle commit `3237c1496`:
+On 2026-12-23, built by the stage 2 compiler from Rattle commit `3237c1496`:
 
 | Check | Result |
 |---|---|
 | Recorded cases | 38 of 38 match |
 | Number and text oracle | 2,385,951 checks, 0 failed |
 | Calendar and time zones | 499 zones, 11 rules, 596,986 questions, 0 wrong |
-| Random sessions against the Rust port | 8,440 of 8,440 the same |
-| Random sessions against the Java program | 896 of 896 the same |
+| Random sessions against the Rust port | 812 of 812 the same |
+| Random sessions against the Java program | 168 of 168 the same |
 
 No case or random session ends in a Java exception, so none of these checks tests a crash.
 
-The proved program, `app-proved`, also matches all 38 cases, and it gave the same as the Java in 132 of 132 random sessions and as the Rust in 1,044 of 1,044.
+The proved program, `app-proved`, also matches all 38 cases, and it gave the same as the Java in 288 of 288 random sessions and as the Rust in 1,792 of 1,792.
 
 The proof was tested with two planted faults, each in a copy of `java/date.rt`: a false claim about leap years, and a read past the end of a table. A trial refused both and named the line.
 

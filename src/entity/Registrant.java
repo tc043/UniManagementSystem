@@ -9,10 +9,6 @@ import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 import utility.UI;
 
-/**
- *
- * @author Kong Jia Le
- */
 public class Registrant implements Comparable<Registrant> {
 
     private static double defaultRegisFee = 60.00;

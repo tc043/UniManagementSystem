@@ -7,10 +7,6 @@ package dao;
 import adt.DoublyLinkedList;
 import entity.TutorTutorialGrpAssociation;
 
-/**
- *
- * @author Kong Jia Le
- */
 public class TutorTutGroupInitializer {
 
     public DoublyLinkedList<TutorTutorialGrpAssociation> initializeTutorTutGroup() {

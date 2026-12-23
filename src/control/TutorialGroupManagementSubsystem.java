@@ -11,10 +11,6 @@ import entity.Student;
 import entity.TutorialGroup;
 import utility.UI;
 
-/**
- *
- * @author Tong Chun Mun
- */
 public class TutorialGroupManagementSubsystem {
 
     private static final TutorialGroupManagementUI ui = new TutorialGroupManagementUI();

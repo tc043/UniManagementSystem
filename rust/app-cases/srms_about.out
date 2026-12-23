@@ -56,14 +56,14 @@ All Students:
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
-| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
 | Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 | Lewis Milton         | S000005    | RME        | 2024-03-04           |
-| Jerry Tay Kien Hui   | S000006    | RSW        | 2024-03-06           |
-| Kong Jia Le          | S000007    | RDS        | 2024-03-06           |
+| Jason Lau Meng Fai   | S000006    | RSW        | 2024-03-06           |
+| Kong Yu Han          | S000007    | RDS        | 2024-03-06           |
 | Wong Shi Lu          | S000008    | REE        | 2024-03-06           |
-| Tong Chun Mun        | S000009    | RSW        | 2024-03-06           |
+| Tong Kah Seng        | S000009    | RSW        | 2024-03-06           |
 | Johnny Pang          | S000010    | REE        | 2024-03-06           |
 | Sarah Lee            | S000011    | RDS        | 2024-03-06           |
 | David Lim            | S000012    | RSW        | 2024-03-07           |
@@ -87,10 +87,10 @@ Recent Ten Students:
 | David Lim            | S000012    | RSW        | 2024-03-07           |
 | Sarah Lee            | S000011    | RDS        | 2024-03-06           |
 | Johnny Pang          | S000010    | REE        | 2024-03-06           |
-| Tong Chun Mun        | S000009    | RSW        | 2024-03-06           |
+| Tong Kah Seng        | S000009    | RSW        | 2024-03-06           |
 | Wong Shi Lu          | S000008    | REE        | 2024-03-06           |
-| Kong Jia Le          | S000007    | RDS        | 2024-03-06           |
-| Jerry Tay Kien Hui   | S000006    | RSW        | 2024-03-06           |
+| Kong Yu Han          | S000007    | RDS        | 2024-03-06           |
+| Jason Lau Meng Fai   | S000006    | RSW        | 2024-03-06           |
 | Lewis Milton         | S000005    | RME        | 2024-03-04           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 | Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
@@ -112,15 +112,15 @@ Oldest Ten Students:
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
 | Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
-| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
 | Lewis Milton         | S000005    | RME        | 2024-03-04           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 | Sarah Lee            | S000011    | RDS        | 2024-03-06           |
 | Johnny Pang          | S000010    | REE        | 2024-03-06           |
-| Tong Chun Mun        | S000009    | RSW        | 2024-03-06           |
+| Tong Kah Seng        | S000009    | RSW        | 2024-03-06           |
 | Wong Shi Lu          | S000008    | REE        | 2024-03-06           |
-| Kong Jia Le          | S000007    | RDS        | 2024-03-06           |
+| Kong Yu Han          | S000007    | RDS        | 2024-03-06           |
 =========================================================================
 *Sorted by registered date*
 [1]All
@@ -159,7 +159,7 @@ Students who Fail Tuition Fee Payment:
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
 | Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
-| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================
@@ -445,8 +445,8 @@ Enter your option: Enter student ID:
 
                [Student Information]
 |=================================================\
-| Name                    : Chan Wei Xin          |
-| Email                   : chanwx123@gmail.com   |
+| Name                    : Chan Mun Kit          |
+| Email                   : chanmk1@example.com   |
 | Chosen Program          : RDS                   |
 | Registration Date       : 03-03-2024            |
 | Gender                  : M                     |
@@ -474,14 +474,14 @@ Enter your selection:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Original Name: Chan Wei Xin
+Original Name: Chan Mun Kit
 Enter new name for student: [34mMessage: Invalid name format.[0m
 Press 'R' to retry or ELSE to quit: Enter new name for student: 
 
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Original: Chan Wei Xin
+Original: Chan Mun Kit
 New     : GOOD NAME
 Confirm modification? (Y/Else): [34mMessage: Student amend cancelled.[0m
 
@@ -501,8 +501,8 @@ Enter your option: Enter student ID:
 
                [Student Information]
 |=================================================\
-| Name                    : Chan Wei Xin          |
-| Email                   : chanwx123@gmail.com   |
+| Name                    : Chan Mun Kit          |
+| Email                   : chanmk1@example.com   |
 | Chosen Program          : RDS                   |
 | Registration Date       : 03-03-2024            |
 | Gender                  : M                     |
@@ -530,7 +530,7 @@ Enter your selection:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Original Name: Chan Wei Xin
+Original Name: Chan Mun Kit
 Enter new name for student: [34mMessage: Invalid name format.[0m
 Press 'R' to retry or ELSE to quit: [34mMessage: Student amend cancelled.[0m
 
@@ -550,8 +550,8 @@ Enter your option: Enter student ID:
 
                [Student Information]
 |=================================================\
-| Name                    : Chan Wei Xin          |
-| Email                   : chanwx123@gmail.com   |
+| Name                    : Chan Mun Kit          |
+| Email                   : chanmk1@example.com   |
 | Chosen Program          : RDS                   |
 | Registration Date       : 03-03-2024            |
 | Gender                  : M                     |
@@ -581,8 +581,8 @@ Enter your selection:
 
                [Student Information]
 |=================================================\
-| Name                    : Chan Wei Xin          |
-| Email                   : chanwx123@gmail.com   |
+| Name                    : Chan Mun Kit          |
+| Email                   : chanmk1@example.com   |
 | Chosen Program          : RDS                   |
 | Registration Date       : 03-03-2024            |
 | Gender                  : M                     |
@@ -612,8 +612,8 @@ Enter your selection:
 
                [Student Information]
 |=================================================\
-| Name                    : Chan Wei Xin          |
-| Email                   : chanwx123@gmail.com   |
+| Name                    : Chan Mun Kit          |
+| Email                   : chanmk1@example.com   |
 | Chosen Program          : RDS                   |
 | Registration Date       : 03-03-2024            |
 | Gender                  : M                     |
@@ -709,7 +709,7 @@ Students who Fail Tuition Fee Payment:
 =========================================================================
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
-| Chan Wei Xin         | S000002    | RDS        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
 | Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================

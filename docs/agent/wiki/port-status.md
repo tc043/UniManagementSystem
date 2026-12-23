@@ -8,14 +8,14 @@ sources:
   - resource: ../../../rust/app/tests/app_cases.rs
   - resource: ../../../rust/app/src/java/oracle.rs
   - resource: ../../../rust/app-cases/
-  - resource: "cargo fmt --check; cargo clippy --all-targets -- -D warnings; cargo test (run in rust/app, 2026-12-22)"
+  - resource: "cargo fmt --check; cargo clippy --all-targets -- -D warnings; cargo test (run in rust/app, 2026-12-23)"
   - resource: "python3 rust/tools/record.py, full re-record then git status (run 2026-12-22)"
   - resource: "cargo 1.97.0; openjdk 21.0.13.1 (checked 2026-12-22)"
   - resource: ../../../rattle/README.md
   - resource: ../../../rattle/tools/check.py
   - resource: ../../../rattle/tools/prove.sh
   - resource: ../../../rattle/oracle/src/main.rt
-  - resource: "rattle/tools/check.py, zones.py, random_sessions.py and the oracle program on a build of rattle/ by Rattle's stage 1 compiler (run 2026-12-22)"
+  - resource: "rattle/tools/check.py, zones.py, random_sessions.py and the oracle program on a build of rattle/ by Rattle's stage 2 compiler (run 2026-12-23)"
   - resource: "rattle/tools/prove.sh with Rattle's stage 2 compiler (run 2026-12-23)"
 generated:
   by: "claude-code"
@@ -36,7 +36,7 @@ Every Java class in `src/` is ported to Rust ([rust/MAP.md](../../../rust/MAP.md
 
 The [Rattle port](#rattle-port) has the same code, file by file. It is proved to have no undefined behavior, and nothing more.
 
-## Rust checks, last run 2026-12-22
+## Rust checks, last run 2026-12-23
 
 | Check | Command (in `rust/app`) | Result |
 |---|---|---|
@@ -47,20 +47,20 @@ The [Rattle port](#rattle-port) has the same code, file by file. It is proved to
 | Recordings are reproducible | `python3 rust/tools/record.py` from the repo root, then `git status rust/app-cases` | no file changed |
 | Oracle is reproducible | `rust/tools/oracle/regen.sh`, then `git status` | no file changed |
 
-Toolchain: cargo 1.97.0 (the crate needs 1.87 or later), OpenJDK 21.0.13 for recording, Linux x86_64. The cases were recorded on 2026-12-22; `UMS_TODAY` pins the replay to that date.
+Toolchain: cargo 1.97.0 (the crate needs 1.87 or later), OpenJDK 21.0.13 for recording, Linux x86_64. 15 cases were recorded on 2026-12-23 and the rest, like the last full re-record, on 2026-12-22; `UMS_TODAY` pins the replay of each to its date.
 
 ## Rattle port
 
 The sources in [`rattle/`](../../../rattle/README.md) cover everything the Rust port does. They are written against Rattle commit `3237c1496`. `prove.sh` proves that a run has **no undefined behavior**, for any input, if what Rattle trusts is right ([rattle/README.md](../../../rattle/README.md#what-it-is-and-isnt)). It proves nothing about the output, so the evidence for that is the checks below. A build by `build.sh` has no proof.
 
-| Check | Result, 2026-12-22, and the proof 2026-12-23 |
+| Check | Result, 2026-12-23 |
 |---|---|
-| Compiles with the stage 1 compiler: `rattle/tools/build.sh PATH/TO/rattle/rattle` | yes |
+| Compiles, with the compiler from stage 1 or 2: `rattle/tools/build.sh PATH/TO/rattle/rattle` | yes |
 | Proof of no undefined behavior: `rattle/tools/prove.sh PATH/TO/rattle/rattle` | proved, with no axioms; two runs gave the same program, byte for byte |
 | Recorded cases: `python3 rattle/tools/check.py rattle/build/app` | 38 of 38 match, and with `app-proved` too |
 | Number and text oracle: `rattle/build/oracle rust/app/src/java/number_oracle.tsv` | 2,385,951 checks, 0 failed |
 | Calendar and time zones: `python3 rattle/tools/zones.py rattle/build/oracle` | 499 zones, 11 rules, 596,986 questions, 0 wrong |
-| Random sessions: `python3 rattle/tools/random_sessions.py rattle/build/app OTHER` | 8,440 of 8,440 the same as the Rust, and 896 of 896 as the Java |
+| Random sessions: `python3 rattle/tools/random_sessions.py rattle/build/app OTHER` | 812 of 812 the same as the Rust, and 168 of 168 as the Java; with `app-proved`, 1,792 and 288 |
 
 No recorded case reaches the time zone code, since `UMS_TODAY` pins the date, so `zones.py` checks it. No case or random session ends in a Java exception. `java::crash` and `java::npe` were tried once in a separate program: the right message on stderr, and exit status 1.
 

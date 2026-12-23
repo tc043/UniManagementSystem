@@ -9,10 +9,6 @@ import entity.Programme;
 import entity.Student;
 import entity.TutorialGroup;
 
-/**
- *
- * @author Kong Jia Le
- */
 public class TutGroupInitializer {
 
     public DoublyLinkedList<TutorialGroup> initializeTutGroup(DoublyLinkedList<Programme> programmeList, DoublyLinkedList<Student> studentList) {

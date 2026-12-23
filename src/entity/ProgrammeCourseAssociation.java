@@ -4,10 +4,6 @@
  */
 package entity;
 
-/**
- *
- * @author jerry
- */
 public class ProgrammeCourseAssociation {
 
     private String programmeId;

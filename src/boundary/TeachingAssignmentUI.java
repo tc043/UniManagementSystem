@@ -6,10 +6,6 @@ package boundary;
 
 import utility.Menu;
 
-/**
- *
- * @author Chan Wei Xin
- */
 public class TeachingAssignmentUI {
     private final Menu menu = new Menu("Teaching Assignment Management");
     

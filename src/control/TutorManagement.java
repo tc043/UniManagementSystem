@@ -14,10 +14,6 @@ import entity.TutorTutorialGrpAssociation;
 import entity.TutorialGroup;
 import utility.UI;
 
-/**
- *
- * @author Chan Wei Xin
- */
 public class TutorManagement {
 
     private static final TutorManagementUI ui = new TutorManagementUI();
