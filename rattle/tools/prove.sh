@@ -30,16 +30,18 @@ threads=${THREADS:-4}
 die() { echo "prove.sh: $*" >&2; exit 1; }
 [ "$mode" = verdict ] || [ "$mode" = trial ] || die "the second word is \`trial\` or nothing, not $mode"
 
-# Every step has to name a root file in the same way, so all run from here.
-cd "$rattle_root"
 if [ -z "${COMPILER:-}" ]; then
   for stage in build/rattle build/stage2/rattle; do
-    [ -x "$stage" ] && COMPILER=$stage && break
+    [ -x "$rattle_root/$stage" ] && COMPILER=$rattle_root/$stage && break
   done
 fi
 : "${COMPILER:?no compiler with a prover in $rattle_root/build: run its bootstrap.sh to the end of stage 2}"
+[ -f "$COMPILER" ] && [ -x "$COMPILER" ] || die "there is no compiler at $COMPILER"
 compiler=$(realpath "$COMPILER")
 echo "compiler: $compiler"
+
+# Every step has to name a root file in the same way, so all run from here.
+cd "$rattle_root"
 [ -d build/call-table/src ] || die "build/call-table is missing; Rattle's bootstrap writes it"
 
 mkdir -p "$state"
