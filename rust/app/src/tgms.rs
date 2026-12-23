@@ -366,6 +366,39 @@ impl TutorialGroupAdministration {
         }
     }
 
+    /// What the second group loses in a merge, because the first group has its own.
+    fn describe_losses(&self, group1: &R<TutorialGroup>, group2: &R<TutorialGroup>) -> String {
+        let mut losses = String::new();
+        for e in self.tutorial_grp_course_list.iter() {
+            let e = e.borrow();
+            if e.group_id != group_id(group2) {
+                continue;
+            }
+            let Some(same) = self.find_course(&group_id(group1), &e.course_code) else {
+                continue;
+            };
+            let same = same.borrow();
+            if let (Some(tutor1), Some(tutor2)) = (&same.tutor_id, &e.tutor_id) {
+                if tutor1 != tutor2 {
+                    losses.push_str(&format!(
+                        "\nTutor {tutor1} keeps {}, and tutor {tutor2} loses it.",
+                        e.course_code
+                    ));
+                }
+            }
+        }
+        if let (Some(rep1), Some(rep2)) = (&group1.borrow().group_rep, &group2.borrow().group_rep) {
+            if !rep1.jeq(rep2) {
+                losses.push_str(&format!(
+                    "\nStudent {} stays representative, and student {} does not.",
+                    rep1.borrow().student_id,
+                    rep2.borrow().student_id
+                ));
+            }
+        }
+        losses
+    }
+
     /// Gives the courses and tutors of one group to another, each once.
     fn move_links(&self, from_id: &str, to_id: &str) {
         for e in self.tutorial_grp_course_list.iter() {
@@ -532,9 +565,10 @@ impl TutorialGroupAdministration {
             return;
         }
         if !ui::confirm_removal_ui(&format!(
-            "Tutorial Groups {} and {} will be merged. ",
+            "Tutorial Groups {} and {} will be merged. {}",
             group_id(&group1),
-            group_id(&group2)
+            group_id(&group2),
+            self.describe_losses(&group1, &group2)
         )) {
             ui::message("Merge cancelled. ");
             return;

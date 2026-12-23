@@ -84,7 +84,7 @@ A bug is fixed in the Java and in both ports in one change, and the cases are re
 | PCS | Material counts never went down. A material could be added twice, and outlive or lose its course. | `pcs_material_counts`, `pcs_programme_course_fixes` |
 | TGMS | Numbers of 11 or more digits crashed. Any number of groups could be added at once, and large capacities added up to less than 0. Both have a limit now. | `tgms_big_numbers`, `data_older_places` |
 | TGMS | A capacity could go below the number enrolled, and the queue ignored it. A student could change to the same group, stay representative after leaving, never queue again, or be in two groups. Cancelling used up group IDs. | `tgms_group_fixes`, `tgms_admin_groups` |
-| TGMS | A removed or merged group left its courses and tutors behind. A merge lost the representative. | `tgms_group_links` |
+| TGMS | A removed or merged group left its courses and tutors behind. A merge lost the representative, and dropped the second group's tutor for a course that both had one for without a word. | `tgms_group_links` |
 | TGMS | A student whom an older data file marks as placed, without a group or a queue, was never offered for the waiting list. | `data_older_marks` |
 | TGMS | After a no, adding students to the waiting list went on to the next one, with no way out. | `tgms_students` |
 | TAS | An age that is not a number crashed. A missing tutor printed as `null`. The reports counted assignments, not courses, and a tutor with two roles in a course twice. | `tas_age_invalid`, `tas_course` |

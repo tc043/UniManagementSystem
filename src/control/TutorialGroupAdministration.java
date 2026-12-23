@@ -135,6 +135,28 @@ public class TutorialGroupAdministration {
         }
     }
 
+    /** What the second group loses in a merge, because the first group has its own. */
+    private String describeLosses(TutorialGroup group1, TutorialGroup group2) {
+        StringBuilder losses = new StringBuilder();
+        for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
+            if (!e.getGroupId().equals(group2.getGroupId()) || e.getTutorid() == null) {
+                continue;
+            }
+            TutorialGrpCourseAssociation same = findCourse(group1.getGroupId(), e.getCourseCode());
+            if (same != null && same.getTutorid() != null && !same.getTutorid().equals(e.getTutorid())) {
+                losses.append("\nTutor ").append(same.getTutorid()).append(" keeps ").append(e.getCourseCode())
+                        .append(", and tutor ").append(e.getTutorid()).append(" loses it.");
+            }
+        }
+        Student rep1 = group1.getGroupRep();
+        Student rep2 = group2.getGroupRep();
+        if (rep1 != null && rep2 != null && !rep1.equals(rep2)) {
+            losses.append("\nStudent ").append(rep1.getStudentId()).append(" stays representative, and student ")
+                    .append(rep2.getStudentId()).append(" does not.");
+        }
+        return losses.toString();
+    }
+
     /** Gives the courses and tutors of one group to another, each once. */
     private void moveLinks(String fromId, String toId) {
         for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
@@ -258,7 +280,7 @@ public class TutorialGroupAdministration {
         }
 
         if (!UI.confirmUI("Tutorial Groups " + group1.getGroupId() + " and " + group2.getGroupId()
-                + " will be merged. ")) {
+                + " will be merged. " + describeLosses(group1, group2))) {
             UI.message("Merge cancelled. ");
             return;
         }
