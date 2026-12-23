@@ -1,0 +1,512 @@
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: ------------------------------------------------------------------
+Faculty: FACULTY OF COMPUTING AND INFORMATION TECHNOLOGY
+------------------------------------------------------------------
+Programme ID   : RDS
+Programme Name : Data Science
+ == Courses for this Programme == 
+
+    - Course Code : BACS1111
+    - Name        : DATA SCIENCE
+    - Course Type : MAIN
+
+    - Course Code : BACS2222
+    - Name        : ARTIFICIAL INTELLIGENCE
+    - Course Type : ELECTIVE
+
+    - Course Code : BACS4444
+    - Name        : DATABASE MANAGEMENT
+    - Course Type : MAIN
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Programme ID   : RSW
+Programme Name : Software Engineering
+ == Courses for this Programme == 
+
+    - Course Code : BACS3333
+    - Name        : STATISTICS FOR DATA SCIENCE
+    - Course Type : ELECTIVE
+
+    - Course Code : BACS5555
+    - Name        : CYBER SECURITY
+    - Course Type : REPEAT
+
+    - Course Code : BACS6666
+    - Name        : NATURAL LANGUAGE PROCESSING
+    - Course Type : MAIN
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS1111            DATA SCIENCE
+BACS2222            ARTIFICIAL INTELLIGENCE
+BACS3333            STATISTICS FOR DATA SCIENCE
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code of the course to edit: Editing course: BACS3333 - STATISTICS FOR DATA SCIENCE
+Enter new course code (current: BACS3333): Enter new course name (current: STATISTICS FOR DATA SCIENCE): Enter new course type (current: REPEAT): Enter new fee (current: 777.0): Enter new credit hour (current: 3): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to save changes? (Y/N): [34mMessage: Course details updated successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS1111            DATA SCIENCE
+BACS2222            ARTIFICIAL INTELLIGENCE
+BACS3333            STATISTICS
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code of the course to edit: Editing course: BACS1111 - DATA SCIENCE
+Enter new course code (current: BACS1111): Enter new course name (current: DATA SCIENCE): Enter new course type (current: MAIN): Enter new fee (current: 777.0): Enter new credit hour (current: 3): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to save changes? (Y/N): [34mMessage: Course details updated successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: ------------------------------------------------------------------
+Faculty: FACULTY OF COMPUTING AND INFORMATION TECHNOLOGY
+------------------------------------------------------------------
+Programme ID   : RDS
+Programme Name : Data Science
+ == Courses for this Programme == 
+
+    - Course Code : BACS1111
+    - Name        : DATA SCIENCE
+    - Course Type : REPEAT
+
+    - Course Code : BACS2222
+    - Name        : ARTIFICIAL INTELLIGENCE
+    - Course Type : ELECTIVE
+
+    - Course Code : BACS4444
+    - Name        : DATABASE MANAGEMENT
+    - Course Type : MAIN
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Programme ID   : RSW
+Programme Name : Software Engineering
+ == Courses for this Programme == 
+
+    - Course Code : BACS3333
+    - Name        : STATISTICS
+    - Course Type : ELECTIVE
+
+    - Course Code : BACS5555
+    - Name        : CYBER SECURITY
+    - Course Type : REPEAT
+
+    - Course Code : BACS6666
+    - Name        : NATURAL LANGUAGE PROCESSING
+    - Course Type : MAIN
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Programme Course List ::
+
+Programme ID        Course ID          Course Type
+------------------------------------------------------------
+RDS                 BACS1111           REPEAT
+RDS                 BACS2222           ELECTIVE
+RDS                 BACS4444           MAIN
+RSW                 BACS3333           ELECTIVE
+RSW                 BACS5555           REPEAT
+RSW                 BACS6666           MAIN
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Programme-Course Association Summary Report ::
+
+--  List of programmes Details  --
+
+------------------------------------------------------------
+
+Total number of programmes: 2
+Programme ID   : RDS
+Programme Name : Data Science
+Number of courses associated with this programme: 3
+
+------------------------------------------------------------
+
+Programme ID   : RSW
+Programme Name : Software Engineering
+Number of courses associated with this programme: 3
+
+------------------------------------------------------------
+
+:: List of associations with programme Details ::
+
+------------------------------------------------------------
+    Total number of associations: 6                       
+------------------------------------------------------------
+    Programme ID    |    Course Code    |    Course Type    
+--------------------|-------------------|-------------------
+    RDS             |    BACS1111       |    REPEAT
+--------------------|-------------------|-------------------
+    RDS             |    BACS2222       |    ELECTIVE
+--------------------|-------------------|-------------------
+    RDS             |    BACS4444       |    MAIN
+--------------------|-------------------|-------------------
+    RSW             |    BACS3333       |    ELECTIVE
+--------------------|-------------------|-------------------
+    RSW             |    BACS5555       |    REPEAT
+--------------------|-------------------|-------------------
+    RSW             |    BACS6666       |    MAIN
+--------------------|-------------------|-------------------
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Applicable Courses =
+Programme   : RSW
+Student ID  : S000006
+
+Main Courses:
+- BACS6666
+Tuition Fee : $7777.00
+
+Elective Courses:
+- BACS3333
+- BACS5555
+Enter the number of elective courses you want to select: Enter course code: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+[Student Enrollment Summary]
+Programme        : RSW
+Student ID       : S000006
+Total Tuition Fee: $8554.00
+Selected Courses :
+- BACS6666 main
+- BACS3333 elective
+
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Applicable Courses =
+Programme   : RDS
+Student ID  : S000007
+
+Main Courses:
+- BACS4444
+Tuition Fee : $1080.00
+
+Elective Courses:
+- BACS2222
+Enter the number of elective courses you want to select: Enter course code: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+[Student Enrollment Summary]
+Programme        : RDS
+Student ID       : S000007
+Total Tuition Fee: $1857.00
+Selected Courses :
+- BACS4444 main
+- BACS2222 elective
+
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m[34mMessage: Your changes are saved in ums-data.txt.[0m

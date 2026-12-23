@@ -569,8 +569,9 @@ Enter the Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove the course BACS1111 - DATA SCIENCE? (Y/N): [34mMessage: Please answer y or n.[0m
-Are you sure you want to remove the course BACS1111 - DATA SCIENCE? (Y/N): [34mMessage: Course removed successfully.[0m
+[34mMessage: Its 2 assignment(s) to tutors and tutorial groups will go too.[0m
+Are you sure you want to remove the course BACS6666 - NATURAL LANGUAGE PROCESSING? (Y/N): [34mMessage: Please answer y or n.[0m
+Are you sure you want to remove the course BACS6666 - NATURAL LANGUAGE PROCESSING? (Y/N): [34mMessage: Course removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -793,11 +794,11 @@ Enter tutor Id :
 
 :: Course List Contents: ::
 
+BACS1111
 BACS2222
 BACS3333
 BACS4444
 BACS5555
-BACS6666
 BAET1111
 BAET2222
 BAET3333
@@ -849,11 +850,11 @@ Enter tutor Id :
 
 :: Course List Contents: ::
 
+BACS1111
 BACS2222
 BACS3333
 BACS4444
 BACS5555
-BACS6666
 BAET1111
 BAET2222
 BAET3333

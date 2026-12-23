@@ -382,7 +382,7 @@ impl ProgrammeManagement {
                 return;
             }
         }
-        let name = upper(&ui::ask("Enter Programme Name", ": ", Kind::Text));
+        let name = upper(&trim(&ui::ask("Enter Programme Name", ": ", Kind::Text)));
         if name.is_empty() {
             ui::message("Programme Name cannot be empty.");
             return;
@@ -419,6 +419,12 @@ impl ProgrammeManagement {
         if !programme_found {
             ui::message(&format!("Programme with ID '{id_to_remove}' not found.\n"));
             ui::next_slide();
+            return;
+        }
+        if let Some(has) = self.references.what_programme_has(&id_to_remove) {
+            ui::message(&format!(
+                "Programme '{id_to_remove}' cannot be removed: it has {has}."
+            ));
             return;
         }
         ui::next_slide();
@@ -491,7 +497,7 @@ impl ProgrammeManagement {
             Kind::Text,
         )
         .current(&current);
-        let new_programme_name = upper(&question.ask());
+        let new_programme_name = upper(&trim(&question.ask()));
         if new_programme_name.is_empty() {
             ui::message("Programme Name cannot be empty.\n");
             return;
@@ -902,6 +908,11 @@ impl CourseManagement {
         ui::exit();
     }
 
+    fn has_course(&self, course_code: &str) -> bool {
+        let mut courses = self.course_list.iter();
+        courses.any(|c| c.borrow().course_code == course_code)
+    }
+
     fn add_course(&self) {
         let mut course_code;
         loop {
@@ -918,15 +929,22 @@ impl CourseManagement {
                 "Course Code must be in the format of 4 letters with 4 digits without spaces.",
             );
         }
-        for course in self.course_list.iter() {
-            if course.borrow().course_code == course_code {
-                ui::message(&format!("Course Code '{course_code}' already exists."));
-                return;
-            }
+        if self.has_course(&course_code) {
+            ui::message(&format!("Course Code '{course_code}' already exists."));
+            return;
+        }
+        if self
+            .references
+            .is_course_elsewhere(&self.faculty, &course_code)
+        {
+            ui::message(&format!(
+                "Course Code '{course_code}' already exists in another faculty."
+            ));
+            return;
         }
         let mut course_name;
         loop {
-            course_name = upper(&ui::ask("Enter Course Name", ": \n", Kind::Text));
+            course_name = upper(&trim(&ui::ask("Enter Course Name", ": \n", Kind::Text)));
             if !course_name.is_empty() {
                 break;
             }
@@ -988,10 +1006,32 @@ impl CourseManagement {
             ));
             return;
         }
+        let enrolments = self.references.count_enrolments(&course_id_to_remove);
+        if enrolments > 0 {
+            ui::message(&format!(
+                "Course '{course_id_to_remove}' cannot be removed: it has {enrolments} student(s)."
+            ));
+            return;
+        }
         let Some(course_to_remove) = self.course_list.get(course_index_to_remove) else {
             return;
         };
+        // In an older data file the other faculty may use the code too. Then the assignments stay
+        // with its course.
+        let is_elsewhere = self
+            .references
+            .is_course_elsewhere(&self.faculty, &course_id_to_remove);
+        let assignments = if is_elsewhere {
+            0
+        } else {
+            self.references.count_assignments(&course_id_to_remove)
+        };
         ui::next_slide();
+        if assignments > 0 {
+            ui::message(&format!(
+                "Its {assignments} assignment(s) to tutors and tutorial groups will go too."
+            ));
+        }
         let sure = {
             let c = course_to_remove.borrow();
             format!(
@@ -1022,6 +1062,9 @@ impl CourseManagement {
                     }
                 }
                 i += 1;
+            }
+            if assignments > 0 {
+                self.references.remove_assignments(&course_id_to_remove);
             }
             ui::message("Course removed successfully.");
         } else {
@@ -1063,27 +1106,22 @@ impl CourseManagement {
         let question = change_question("Enter new course code", &course_code_to_edit, Kind::Text);
         loop {
             new_course_code = upper(&trim(&question.ask()));
-            let mut valid = is_course_code(&new_course_code);
-            if !valid {
+            if !is_course_code(&new_course_code) {
                 ui::message(
                     "Course Code must be in the format of 4 letters followed by 4 digits without spaces. \n",
                 );
+            } else if new_course_code == course_code_to_edit {
+                break;
+            } else if self.has_course(&new_course_code) {
+                ui::message(&format!("Course ID '{new_course_code}' already exists."));
+            } else if self
+                .references
+                .is_course_elsewhere(&self.faculty, &new_course_code)
+            {
+                ui::message(&format!(
+                    "Course ID '{new_course_code}' already exists in another faculty."
+                ));
             } else {
-                let mut exists = false;
-                for course in self.course_list.iter() {
-                    if course.borrow().course_code == new_course_code
-                        && new_course_code != course_code_to_edit
-                    {
-                        exists = true;
-                        break;
-                    }
-                }
-                if exists {
-                    ui::message(&format!("Course ID '{new_course_code}' already exists."));
-                    valid = false;
-                }
-            }
-            if valid {
                 break;
             }
         }
@@ -1091,7 +1129,7 @@ impl CourseManagement {
         let current = course_to_edit.borrow().course_name.clone();
         let question = change_question("Enter new course name", &current, Kind::Text);
         loop {
-            new_course_name = upper(&question.ask());
+            new_course_name = upper(&trim(&question.ask()));
             if !new_course_name.is_empty() {
                 break;
             }

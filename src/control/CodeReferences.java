@@ -2,6 +2,8 @@ package control;
 
 import adt.DoublyLinkedList;
 import adt.LinkedQueue;
+import entity.Course;
+import entity.Faculty;
 import entity.Programme;
 import entity.Registrant;
 import entity.Student;
@@ -10,8 +12,8 @@ import entity.TutorCourseAssociation;
 import entity.TutorialGroup;
 import entity.TutorialGrpCourseAssociation;
 import entity.University;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.HashSet;
+import java.util.Set;
 
 /**
  * Everything outside the faculties that stores a programme ID or a course code,
@@ -29,6 +31,7 @@ public class CodeReferences {
     private final DoublyLinkedList<TutorCourseAssociation> tutorCourseList;
     private final DoublyLinkedList<TutorialGrpCourseAssociation> tutorialGrpCourseList;
     private final DoublyLinkedList<Student> waitingListHistory;
+    private final DoublyLinkedList<Faculty> facultyList;
 
     public CodeReferences(University university) {
         this.registrantQueue = university.getRegistrantQueue();
@@ -41,6 +44,85 @@ public class CodeReferences {
         this.tutorCourseList = university.getTutorCourseList();
         this.tutorialGrpCourseList = university.getTutorialGrpCourseList();
         this.waitingListHistory = university.getWaitingListHistory();
+        this.facultyList = university.getFacultyList();
+    }
+
+    /** Whether a faculty other than this one has a course with this code. */
+    public boolean isCourseElsewhere(Faculty faculty, String courseCode) {
+        for (Faculty other : facultyList) {
+            if (other == faculty) {
+                continue;
+            }
+            for (Course course : other.getCourseList()) {
+                if (course.getCourseCode().equals(courseCode)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
+    /** Who and what belongs to a programme, or null if there is nothing. It has to stay then. */
+    public String whatProgrammeHas(String programmeId) {
+        int students = 0;
+        for (Student student : studentList) {
+            students += student.getChosenProgramme().equals(programmeId) ? 1 : 0;
+        }
+        for (Student student : blackList) {
+            students += student.getChosenProgramme().equals(programmeId) ? 1 : 0;
+        }
+        int registrants = 0;
+        for (Registrant registrant : registrantQueue) {
+            registrants += registrant.getChosenProgramme().equals(programmeId) ? 1 : 0;
+        }
+        int groups = 0;
+        for (TutorialGroup group : tutorialGroupList) {
+            groups += group.getProgrammeId().equals(programmeId) ? 1 : 0;
+        }
+        if (students + registrants + groups == 0) {
+            return null;
+        }
+        return students + " student(s), " + registrants + " registrant(s) and " + groups + " tutorial group(s)";
+    }
+
+    /** How many times someone is enrolled in a course. Those of removed students don't count. */
+    public int countEnrolments(String courseCode) {
+        Set<String> removed = new HashSet<>();
+        for (Student student : removedList) {
+            removed.add(student.getStudentId());
+        }
+        int count = 0;
+        for (StudentCourseAssociation e : studentCourseList) {
+            if (e.getCourseCode().equals(courseCode) && !removed.contains(e.getStudentId())) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    /** How many times a course is assigned to a tutor or a tutorial group. */
+    public int countAssignments(String courseCode) {
+        int count = 0;
+        for (TutorCourseAssociation e : tutorCourseList) {
+            count += e.getCourseCode().equals(courseCode) ? 1 : 0;
+        }
+        for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
+            count += e.getCourseCode().equals(courseCode) ? 1 : 0;
+        }
+        return count;
+    }
+
+    public void removeAssignments(String courseCode) {
+        for (TutorCourseAssociation e : tutorCourseList) {
+            if (e.getCourseCode().equals(courseCode)) {
+                tutorCourseList.remove(tutorCourseList.positionOf(e));
+            }
+        }
+        for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
+            if (e.getCourseCode().equals(courseCode)) {
+                tutorialGrpCourseList.remove(tutorialGrpCourseList.positionOf(e));
+            }
+        }
     }
 
     public void renameProgramme(String oldId, String newId) {
@@ -74,23 +156,9 @@ public class CodeReferences {
 
     /** Before a programme is removed: the students in its queue can be queued again. */
     public void clearQueue(Programme programme) {
-        // How often each one is in the queue: more than once only in an edited data file.
-        Map<Student, Integer> leaving = new HashMap<>();
         while (!programme.getWaitingListQueue().isEmpty()) {
-            leaving.merge(programme.getWaitingListQueue().dequeue(), 1, Integer::sum);
-        }
-        DoublyLinkedList<Student> staying = new DoublyLinkedList<>();
-        for (Student student : waitingListHistory) {
-            int times = leaving.getOrDefault(student, 0);
-            if (times == 0) {
-                staying.add(student);
-            } else {
-                leaving.put(student, times - 1);
-            }
-        }
-        waitingListHistory.clear();
-        for (Student student : staying) {
-            waitingListHistory.add(student);
+            waitingListHistory.remove(
+                    waitingListHistory.positionOf(programme.getWaitingListQueue().dequeue()));
         }
     }
 

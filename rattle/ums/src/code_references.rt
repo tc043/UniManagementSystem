@@ -2,9 +2,9 @@
 //! programme ID or a course code, or that depends on a programme. These
 //! records follow a change to one.
 
-use crate::entity::{Programme, R};
+use crate::entity::{ids_of, Faculty, Programme, R};
 use crate::university::University;
-use std::collections::HashMap;
+use std::rc::Rc;
 
 pub struct CodeReferences {
     university: University,
@@ -20,6 +20,101 @@ fn rename(field: &mut String, old: &str, new: &str) {
 impl CodeReferences {
     pub fn new(university: University) -> Self {
         Self { university }
+    }
+
+    /// Whether a faculty other than this one has a course with this code.
+    pub fn is_course_elsewhere(&self, faculty: &R<Faculty>, course_code: &str) -> bool {
+        for other in self.university.faculty_list.iter() {
+            if Rc::ptr_eq(&other, faculty) {
+                continue;
+            }
+            let courses = other.borrow().course_list.clone();
+            if courses
+                .iter()
+                .any(|c| c.borrow().course_code == course_code)
+            {
+                return true;
+            }
+        }
+        false
+    }
+
+    /// Who and what belongs to a programme, or `None` if there is nothing. It
+    /// has to stay then.
+    pub fn what_programme_has(&self, programme_id: &str) -> Option<String> {
+        let u = &self.university;
+        let mut students = 0;
+        for list in [&u.student_list, &u.black_list] {
+            for student in list.iter() {
+                if student.borrow().reg.chosen_programme == programme_id {
+                    students += 1;
+                }
+            }
+        }
+        let mut registrants = 0;
+        for registrant in u.registrant_queue.iter() {
+            if registrant.borrow().chosen_programme == programme_id {
+                registrants += 1;
+            }
+        }
+        let mut groups = 0;
+        for group in u.tutorial_group_list.iter() {
+            if group.borrow().programme_id == programme_id {
+                groups += 1;
+            }
+        }
+        if students == 0 && registrants == 0 && groups == 0 {
+            return None;
+        }
+        Some(format!(
+            "{students} student(s), {registrants} registrant(s) and {groups} tutorial group(s)"
+        ))
+    }
+
+    /// How many times someone is enrolled in a course. Those of removed
+    /// students don't count.
+    pub fn count_enrolments(&self, course_code: &str) -> i32 {
+        let removed = ids_of(&self.university.removed_list);
+        let mut count = 0;
+        for e in self.university.student_course_list.iter() {
+            let e = e.borrow();
+            if e.course_code == course_code && !removed.contains(&e.student_id) {
+                count += 1;
+            }
+        }
+        count
+    }
+
+    /// How many times a course is assigned to a tutor or a tutorial group.
+    pub fn count_assignments(&self, course_code: &str) -> i32 {
+        let u = &self.university;
+        let mut count = 0;
+        for e in u.tutor_course_list.iter() {
+            if e.borrow().course_code == course_code {
+                count += 1;
+            }
+        }
+        for e in u.tutorial_grp_course_list.iter() {
+            if e.borrow().course_code == course_code {
+                count += 1;
+            }
+        }
+        count
+    }
+
+    pub fn remove_assignments(&self, course_code: &str) {
+        let tutor_courses = &self.university.tutor_course_list;
+        for e in tutor_courses.iter() {
+            if e.borrow().course_code == course_code {
+                tutor_courses.remove(tutor_courses.position_of(&e));
+            }
+        }
+        let group_courses = &self.university.tutorial_grp_course_list;
+        for e in group_courses.iter() {
+            if e.borrow().course_code == course_code {
+                group_courses.remove(group_courses.position_of(&e));
+            }
+        }
     }
 
     pub fn rename_programme(&self, old_id: &str, new_id: &str) {
@@ -55,28 +150,9 @@ impl CodeReferences {
     /// Before a programme is removed: the students in its queue can be queued
     /// again.
     pub fn clear_queue(&self, programme: &R<Programme>) {
-        // How often each one is in the queue: more than once only in an edited
-        // data file.
-        let mut leaving: HashMap<String, i32> = HashMap::new();
-        while let Some(student) = programme.borrow().waiting_list_queue.dequeue() {
-            let id = student.borrow().student_id.clone();
-            let times = leaving.get(&id).copied().unwrap_or(0);
-            leaving.insert(id, times.wrapping_add(1));
-        }
         let history = &self.university.waiting_list_history;
-        let mut staying = Vec::new();
-        for student in history.iter() {
-            let id = student.borrow().student_id.clone();
-            let times = leaving.get(&id).copied().unwrap_or(0);
-            if times == 0 {
-                staying.push(student);
-            } else {
-                leaving.insert(id, times.wrapping_sub(1));
-            }
-        }
-        history.clear();
-        for student in staying {
-            history.add(student);
+        while let Some(student) = programme.borrow().waiting_list_queue.dequeue() {
+            history.remove(history.position_of(&student));
         }
     }
 

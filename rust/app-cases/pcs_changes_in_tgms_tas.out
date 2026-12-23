@@ -142,7 +142,8 @@ Enter the Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove the course BACS2222 - ARTIFICIAL INTELLIGENCE? (Y/N): [34mMessage: Course removed successfully.[0m
+[34mMessage: Its 2 assignment(s) to tutors and tutorial groups will go too.[0m
+Are you sure you want to remove the course BACS3333 - STATISTICS FOR DATA SCIENCE? (Y/N): [34mMessage: Course removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -225,7 +226,7 @@ Enter Programme ID to add course:
 Course Code          Course Type     
 -----------------------------------------------
 BACS1112              MAIN
-BACS3333              REPEAT
+BACS2222              ELECTIVE
 BACS4444              MAIN
 BACS5555              ELECTIVE
 BACS6666              MAIN
@@ -291,6 +292,194 @@ Enter your option:
 ----------------------------------------------------------------------------------------------------------------------
 
 
+Enter Programme ID (Format: XXX): Enter Programme Name: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to add this programme? (Y/N): [34mMessage: Programme added successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Create Tutorial Group ::
+
+Enter Programme ID (eg. RDS) : Number of group to add : 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+1 new tutorial group(s) will be created.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Group creation cancelled.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Creation And Modification ::
+
+ 1. Add New Tutorial Group                         2. Remove Tutorial Group
+ 3. Merge Tutorial Groups                          4. Set Group Capacity
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
 :: List of Programmes ::
 
 Programme ID          Programme Name
@@ -298,6 +487,7 @@ Programme ID          Programme Name
 RDX                   DATA SCIENCE
 RSW                   Software Engineering
 ABC                   APPLIED COMPUTING
+TMP                   TEMPORARY
 Enter Programme ID to remove: 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -734,7 +924,7 @@ Enter tutor Id :
 :: Course List Contents: ::
 
 BACS1112
-BACS3333
+BACS2222
 BACS4444
 BACS5555
 BACS6666
@@ -790,7 +980,7 @@ Enter tutor Id :
 :: Course List Contents: ::
 
 BACS1112
-BACS3333
+BACS2222
 BACS4444
 BACS5555
 BACS6666
@@ -828,7 +1018,6 @@ Enter your option:
 Course          Tutorial Group       Tutor Id
 BACS1112             G0001                   -
 BAET4444             G0001                   -
-BACS3333             G0002                   -
 BAET4444             G0002                   -
 BACS6666             G0003                   -
 BAET6666             G0003                   -
@@ -849,12 +1038,22 @@ T0002               BACS1112
 T0002               BAET2222
 T0002               BACS6666
 T0003               BAET4444
-T0004               BACS3333
 T0004               BAET1111
 T0005               BACS5555
 T0005               BACS5555
 T0006               BACS5555
 T0003               BACS9999
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Courses of G0001 without a tutor ::
+
+BACS1112
+BAET4444
+BACS2222
+BACS4444
 Enter Course Code: Enter Tutor Id: 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -896,7 +1095,6 @@ BAET1111
 BAET4444
 BAET2222
 BACS6666
-BACS3333
 BACS5555
 BACS9999
 Enter Course Code: 
@@ -931,7 +1129,7 @@ Tutor ID    Course Codes
 T0001       BACS1112, BAET1111, BAET4444
 T0002       BACS1112, BAET2222, BACS6666
 T0003       BAET4444, BACS9999
-T0004       BACS3333, BAET1111
+T0004       BAET1111
 T0005       BACS5555, BACS5555
 T0006       BACS5555
 
@@ -965,7 +1163,6 @@ Enter your option:
 
 Course          Tutorial Group       Tutor Id
 BAET4444             G0001                   -
-BACS3333             G0002                   -
 BAET4444             G0002                   -
 BACS6666             G0003                   -
 BAET6666             G0003                   -

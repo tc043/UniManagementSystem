@@ -13,7 +13,7 @@ public class TeachingAssignmentSubsystem {
     public TeachingAssignmentSubsystem(University university) {
         courseTutorManagement = new CourseTutorManagement(
                 university.getTutorList(), university.getTutorCourseList(), university.getTutorialGrpCourseList(),
-                university.getTutorialGroupList(), university.getCourseList());
+                university.getTutorialGroupList(), university.getCourseList(), university.getFacultyList());
         tutorManagement = new TutorManagement(
                 university.getTutorList(), university.getTutorialGroupList(), university.getTutorialGrpsTutorList(),
                 university.getTutorCourseList(), university.getTutorialGrpCourseList());

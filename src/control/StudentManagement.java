@@ -82,7 +82,7 @@ public class StudentManagement {
     private void addNewRegistrant() {
         UI.nextSlide();
         if (university.getRegisStatus()) {
-            Registrant newRegistrant = ui.inputRegistrantDetails(programmeList);
+            Registrant newRegistrant = ui.inputRegistrantDetails(programmeList, everyoneBut(null));
             if (newRegistrant == null) {
                 UI.message("Invalid new registrant.");
             } else {
@@ -97,6 +97,20 @@ public class StudentManagement {
             ui.showRegisStatus(false);
         }
 
+    }
+
+    /** The registrants in the queue and the students on the roll and on the blacklist, without one of them. */
+    private DoublyLinkedList<Registrant> everyoneBut(Student one) {
+        DoublyLinkedList<Registrant> others = new DoublyLinkedList<>();
+        for (Registrant registrant : registrantQueue) {
+            others.add(registrant);
+        }
+        for (Student student : DoublyLinkedList.combine(studentList, blackList)) {
+            if (student != one) {
+                others.add(student);
+            }
+        }
+        return others;
     }
 
     private void addNewStudent(boolean manual) {
@@ -119,7 +133,7 @@ public class StudentManagement {
 
         } else {
             UI.nextSlide();
-            Registrant newRegistrant = ui.inputRegistrantDetails(programmeList);
+            Registrant newRegistrant = ui.inputRegistrantDetails(programmeList, everyoneBut(null));
             if (newRegistrant == null) {
                 UI.message("Invalid new registrant.");
             } else {
@@ -175,7 +189,7 @@ public class StudentManagement {
     private void amendStudentDetails() {
         Student getStudent = ui.getStudent(studentList);
         if (getStudent != null) {
-            if (ui.amendStudentDetails(getStudent)) {
+            if (ui.amendStudentDetails(getStudent, everyoneBut(getStudent))) {
                 UI.message("Student amend successful.");
             } else {
                 UI.message("Student amend cancelled.");

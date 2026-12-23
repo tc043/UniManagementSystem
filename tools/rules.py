@@ -471,8 +471,9 @@ def names(data: Data) -> Found:
     named = [(who, person.name) for who, person in data.people()]
     named += [(thing.id, thing.name) for thing in data.tutors + data.programmes]
     named += [(course.code, course.name) for faculty in data.faculties for course in faculty.courses]
+    blanks = "".join(map(chr, range(33)))  # what the programs take off, as Java's trim does
     for who, name in named:
-        if not name or name != name.strip():
+        if not name or name != name.strip(blanks):
             yield who, f"{who} has the name {name!r}"
 
 
@@ -486,9 +487,9 @@ def people(data: Data) -> Found:
             yield t.id, f"{t.id} is {t.gender}, {t.age}, {t.level}"
 
 
-@rule("one-person", "No one is registered twice, with the same name and email address.")
+@rule("one-person", "No one is registered twice, with the same name and email address. A removed student can come back.")
 def one_person(data: Data) -> Found:
-    there = data.registrants + [student.person for student in data.students.values()]
+    there = data.registrants + [s.person for s in data.students.values() if s.id not in data.removed]
     for name, email in repeated([(person.name.upper(), person.email.lower()) for person in there]):
         yield name, f"{name}, {email} is there more than once"
 
@@ -633,10 +634,7 @@ SAMPLE = {
 }
 # Not kept yet. Fix the programs, then take the rule out of here. The group-courses
 # are open because of the sample data: a merge gives its mistakes to the new group.
-OPEN = set(
-    "enrolled-once own-courses unique programme-exists group-exists links "
-    "group-courses names people one-person reports".split()
-)
+OPEN = {"group-courses"}
 
 
 def in_sample(found: Break) -> bool:
