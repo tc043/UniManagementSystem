@@ -3,6 +3,8 @@ package control;
 import adt.DoublyLinkedList;
 import boundary.CourseTutorManagementUI;
 import entity.Course;
+import entity.Faculty;
+import entity.ProgrammeCourseAssociation;
 import entity.Tutor;
 import entity.TutorCourseAssociation;
 import entity.TutorialGroup;
@@ -17,17 +19,20 @@ public class CourseTutorManagement {
     private final DoublyLinkedList<TutorialGrpCourseAssociation> tutorialGrpCourseList;
     private final DoublyLinkedList<TutorialGroup> tutorialGroupList;
     private final DoublyLinkedList<Course> courseList;
+    private final DoublyLinkedList<Faculty> facultyList;
 
     public CourseTutorManagement(DoublyLinkedList<Tutor> tutorList,
             DoublyLinkedList<TutorCourseAssociation> tutorCourseList,
             DoublyLinkedList<TutorialGrpCourseAssociation> tutorialGrpCourseList,
             DoublyLinkedList<TutorialGroup> tutorialGroupList,
-            DoublyLinkedList<Course> courseList) {
+            DoublyLinkedList<Course> courseList,
+            DoublyLinkedList<Faculty> facultyList) {
         this.tutorList = tutorList;
         this.tutorCourseList = tutorCourseList;
         this.tutorialGrpCourseList = tutorialGrpCourseList;
         this.tutorialGroupList = tutorialGroupList;
         this.courseList = courseList;
+        this.facultyList = facultyList;
     }
 
     public void run() {
@@ -115,7 +120,7 @@ public class CourseTutorManagement {
             messageOnNextSlide("No tutors in the list.");
             return;
         }
-        if (tutorialGrpCourseList.isEmpty()) {
+        if (tutorialGroupList.isEmpty()) {
             messageOnNextSlide("No tutorial group in the list.");
             return;
         }
@@ -127,6 +132,14 @@ public class CourseTutorManagement {
             messageOnNextSlide("Tutorial group not found.");
             return;
         }
+        DoublyLinkedList<String> programmeCourses = coursesOf(group.getProgrammeId());
+        DoublyLinkedList<String> withoutTutor = coursesWithoutTutor(group, programmeCourses);
+        if (withoutTutor.isEmpty()) {
+            messageOnNextSlide(programmeCourses.isEmpty()
+                    ? "Programme " + group.getProgrammeId() + " has no courses yet."
+                    : "Every course of this group has a tutor.");
+            return;
+        }
 
         UI.nextSlide();
         UI.title("List tutor course Contents:");
@@ -134,37 +147,88 @@ public class CourseTutorManagement {
         for (TutorCourseAssociation e : tutorCourseList) {
             System.out.println(e.getTutorId() + "               " + e.getCourseCode());
         }
-        // The courses of the group that have no tutor yet.
-        DoublyLinkedList<TutorialGrpCourseAssociation> withoutTutor
-                = ui.getTutorialGrpTutor(tutorialGrpCourseList, group.getGroupId());
-        if (withoutTutor.isEmpty()) {
-            messageOnNextSlide("Invalid tutor to tutorial group assignment.");
+        UI.nextSlide();
+        UI.title("Courses of " + group.getGroupId() + " without a tutor");
+        for (String code : withoutTutor) {
+            System.out.println(code);
+        }
+        String courseCode = ui.inputCourseCode();
+        if (!withoutTutor.contains(courseCode)) {
+            messageOnNextSlide(whyNot(courseCode, group));
             return;
         }
-        TutorialGrpCourseAssociation withTutor = ui.inputTutorsTutorialGrp(group.getGroupId());
-        if (!teaches(withTutor.getTutorid(), withTutor.getCourseCode())) {
+        String tutorId = ui.inputTutorId();
+        if (!teaches(tutorId, courseCode)) {
             messageOnNextSlide("This tutor is invalid for this course.");
             return;
         }
 
-        for (TutorialGrpCourseAssociation e : withoutTutor) {
-            if (e.getCourseCode().equals(withTutor.getCourseCode())) {
-                confirmTutorOfTutGrp(e, withTutor);
-                return;
-            }
-        }
-        messageOnNextSlide("Invalid tutor to tutorial group assignment.");
-    }
-
-    private void confirmTutorOfTutGrp(TutorialGrpCourseAssociation withoutTutor,
-            TutorialGrpCourseAssociation withTutor) {
+        TutorialGrpCourseAssociation withTutor
+                = new TutorialGrpCourseAssociation(group.getGroupId(), courseCode, tutorId);
         UI.nextSlide();
         if (!UI.confirmUI(withTutor.details())) {
             UI.message("Assign tutor cancelled.");
             return;
         }
         tutorialGrpCourseList.add(withTutor);
-        tutorialGrpCourseList.remove(tutorialGrpCourseList.positionOf(withoutTutor));
+        removeRowWithoutTutor(group.getGroupId(), courseCode);
+    }
+
+    /** The codes of the courses that a programme has, each once. */
+    private DoublyLinkedList<String> coursesOf(String programmeId) {
+        DoublyLinkedList<String> codes = new DoublyLinkedList<>();
+        for (Faculty faculty : facultyList) {
+            for (ProgrammeCourseAssociation e : faculty.getProgrammeCourseList()) {
+                if (e.getProgrammeId().equals(programmeId) && !codes.contains(e.getCourseCode())) {
+                    codes.add(e.getCourseCode());
+                }
+            }
+        }
+        return codes;
+    }
+
+    /**
+     * The codes of the courses that a group needs a tutor for: its rows without
+     * one, then the courses of its programme that it has no row for.
+     */
+    private DoublyLinkedList<String> coursesWithoutTutor(TutorialGroup group,
+            DoublyLinkedList<String> programmeCourses) {
+        DoublyLinkedList<String> withoutTutor = new DoublyLinkedList<>();
+        DoublyLinkedList<String> withTutor = new DoublyLinkedList<>();
+        for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
+            if (!e.getGroupId().equals(group.getGroupId())) {
+                continue;
+            }
+            DoublyLinkedList<String> codes = e.getTutorid() == null ? withoutTutor : withTutor;
+            if (!codes.contains(e.getCourseCode())) {
+                codes.add(e.getCourseCode());
+            }
+        }
+        for (String code : programmeCourses) {
+            if (!withoutTutor.contains(code) && !withTutor.contains(code)) {
+                withoutTutor.add(code);
+            }
+        }
+        return withoutTutor;
+    }
+
+    /** Why a course that is not among those without a tutor can't get one. */
+    private String whyNot(String courseCode, TutorialGroup group) {
+        for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
+            if (e.getGroupId().equals(group.getGroupId()) && e.getCourseCode().equals(courseCode)) {
+                return "This course already has a tutor in this group: " + e.getTutorid() + ".";
+            }
+        }
+        return "This course is not in programme " + group.getProgrammeId() + ".";
+    }
+
+    private void removeRowWithoutTutor(String groupId, String courseCode) {
+        for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
+            if (e.getTutorid() == null && e.getGroupId().equals(groupId) && e.getCourseCode().equals(courseCode)) {
+                tutorialGrpCourseList.remove(tutorialGrpCourseList.positionOf(e));
+                return;
+            }
+        }
     }
 
     private void SearchTutorCourse() {

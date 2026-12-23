@@ -207,7 +207,10 @@ AREAS = [
         "3 1 1",
         "5 4 4",
         "1 PROG COUNT YN; 2 PLACE YN; 3 PLACE GROUP COUNT YN; 4 PLACE COUNT YN; "
-        "1 RDS 2 y 3 RDS G0001 G0005 COUNT YN",
+        "1 RDS 2 y 3 RDS G0001 G0005 COUNT YN; "
+        # A tutor for each course of a new group
+        "1 RDS 1 y 5 4 4 4 2 2 G0005 BACS1111 T0001 y 2 G0005 BACS1111 1 T0003 BACS2222 lecture y "
+        "2 G0005 COURSE TUTOR YN 2 G0005 BACS2222 T0003 YN 2 GROUP COURSE TUTOR YN 5 4 3 1 1",
     ),
     Area(
         "3 1 2",

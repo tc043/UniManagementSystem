@@ -85,23 +85,9 @@ public class CourseTutorManagementUI {
         return Input.nextLine().trim().toUpperCase();
     }
 
-    /** The rows of the group that have no tutor yet. */
-    public DoublyLinkedList<TutorialGrpCourseAssociation> getTutorialGrpTutor(
-            DoublyLinkedList<TutorialGrpCourseAssociation> tutorialGrpCourseList, String tutorialGrp) {
-        DoublyLinkedList<TutorialGrpCourseAssociation> withoutTutor = new DoublyLinkedList<>();
-        for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
-            if (e.getTutorid() == null && e.getGroupId().equals(tutorialGrp)) {
-                withoutTutor.add(e);
-            }
-        }
-        return withoutTutor;
-    }
-
-    public TutorialGrpCourseAssociation inputTutorsTutorialGrp(String tutorialGrp) {
-        String courseCode = inputCourseCode();
+    public String inputTutorId() {
         System.out.print("Enter Tutor Id: ");
-        String tutorId = Input.nextLine().trim().toUpperCase();
-        return new TutorialGrpCourseAssociation(tutorialGrp, courseCode, tutorId);
+        return Input.nextLine().trim().toUpperCase();
     }
 
     public int SearchTutorCourseMenu() {
