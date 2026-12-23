@@ -19,6 +19,7 @@ status: draft
 - `ReadMe.txt` became [`README.md`](../../../README.md), rewritten in Markdown. Updated [code-map.md](code-map.md).
 - Removed the four contributors' names: the `@author` lines in `src/`, and four sample applicants, who have made-up names and `example.com` addresses now, in all three programs. Re-recorded the 15 cases that show them, regenerated `RegistrantInitializer.class` in `build/`, proved the Rattle port again and refreshed [port-status.md](port-status.md).
 - Added the full-screen interface [`rust/tui/`](../../../rust/tui/README.md). For it, `rust/app` became a library, `ums` (`lib.rs`), with a small console program (`main.rs`), and got `FrontEnd` and `records.rs` ([DECISIONS D-16](../../../rust/DECISIONS.md)). The console output did not change. Updated [index.md](index.md), [code-map.md](code-map.md), [port-status.md](port-status.md) and [AGENTS.md](../../../AGENTS.md).
+- Deleted `build/`, the compiled Java from 2025, and gitignored it. It still had the bugs that were fixed in `src/`. Updated [code-map.md](code-map.md) and [AGENTS.md](../../../AGENTS.md).
 
 ## 2026-12-22
 
