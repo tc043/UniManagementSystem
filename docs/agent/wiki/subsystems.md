@@ -32,7 +32,7 @@ Cases: `main_exit`, `main_invalid_then_exit`, `main_grouping_number`, `main_eof_
 
 ## Shared data
 
-`entity.University` holds every list once, and the subsystems share it, so a change made in one subsystem shows in another. The combined course, programme and link lists are refilled from the faculties whenever PCS exits, and renames follow through to every record ([DECISIONS D-15](../../../rust/DECISIONS.md)). Cases: `pcs_changes_in_srms`, `pcs_changes_in_tgms_tas`.
+`entity.University` holds every list once, and the subsystems share it, so a change made in one subsystem shows in another. The combined course and programme lists are refilled from the faculties whenever PCS exits, and renames follow through to every record ([DECISIONS D-15](../../../rust/DECISIONS.md)). Cases: `pcs_changes_in_srms`, `pcs_changes_in_tgms_tas`.
 
 Everything in the table below, whether registration is open, and the last student, tutor and group numbers are kept in `ums-data.txt` ([DECISIONS D-17](../../../rust/DECISIONS.md)). Cases: `data_save`, then `data_load` from the file it leaves, and the other `data_...` cases, which start from odd or damaged files.
 
@@ -42,7 +42,7 @@ Everything in the table below, whether registration is open, and the last studen
 | student list | `StudentInitializer` (from the queue) | SRMS, TGMS |
 | rejected, black, removed lists | empty | SRMS |
 | student course list, course history | `StudentCourseInitializer`, empty | SRMS |
-| faculty list (FOCS, FOET) with their programmes, courses and programme-course links | `FacultyInitializer` | PCS; the combined course, programme and programme-course lists also go to SRMS, TGMS and TAS |
+| faculty list (FOCS, FOET) with their programmes, courses and programme-course links | `FacultyInitializer` | PCS, and SRMS for a programme's courses; the combined course and programme lists also go to SRMS, TGMS and TAS |
 | tutorial group list | `TutGroupInitializer` | TGMS, TAS |
 | waiting list history | the seeded members of the tutorial groups | TGMS |
 | tutor list and tutor links | `TutorInitializer`, `TutorCourseInitializer`, `TutGrpCourseInitializer`, `TutorTutGroupInitializer` | TAS |
@@ -73,7 +73,8 @@ All known bugs were fixed in both programs on 2026-12-22. [DECISIONS D-13](../..
 | Capacity, representative, queue and group change rules were not kept. | `control/TutorialGroupAdministration.java`, `control/TutorialGroupStudentManagement.java` | `tgms_group_fixes` |
 | A tutor age that is not a number crashed. | `boundary/TutorManagementUI.java` | `tas_age_invalid` |
 | End of input crashed, and piped input was lost. | `utility/Input.java` replaces 40 scanners | `main_eof_immediately`, `smoke_eof`, `pcs_eof_in_course_add`, `tas_age_eof`; every case is piped |
-| A student enrolled twice in one course code stayed enrolled once after its removal (found on 2026-12-23). | `control/StudentCoursesManagement.java` | `srms_same_course_twice` |
+| A course code that both faculties use enrolled a student twice, charged for both courses, or left no way out of the electives form (found on 2026-12-23). | `control/StudentCoursesManagement.java` | `srms_same_main`, `srms_same_elective`, `srms_enrolled_twice` |
+| Students in the queue of a removed programme were never offered again (found on 2026-12-23). | `control/ProgrammeManagement.java` | `pcs_remove_programme_with_queue` |
 | Course and programme changes stayed inside PCS. | `control/UniSystem.java`, `control/CodeReferences.java` | `pcs_changes_in_srms`, `pcs_changes_in_tgms_tas` |
 
 To add a case: write the `.in`, record it with `rust/tools/record.py`, check the `.out` ends where you meant, and update this page.

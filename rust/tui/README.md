@@ -49,7 +49,7 @@ The port can run with a `FrontEnd` in place of the console ([DECISIONS D-16](../
 cd rust/tui && cargo test
 ```
 
-- **Recorded sessions.** Every session in [`../app-cases`](../app-cases) is played with key presses, and the program must print what the Java printed, byte for byte. Of the 1,690 lines, 1,650 can be given with keys. The rest are mistakes that the interface doesn't let you make, such as `x` in a menu, and go to the program directly.
+- **Recorded sessions.** Every session in [`../app-cases`](../app-cases) is played with key presses, and the program must print what the Java printed, byte for byte. Of the 2,359 lines, 2,338 can be given with keys. The rest are mistakes that the interface doesn't let you make, such as `x` in a menu, and go to the program directly.
 - **Random keys.** 40 sessions of 150 answers each must not crash or get stuck. `UMS_TUI_SEED=1000 cargo test random` tries others.
 
-Both draw each screen at sizes from 20 by 5 to 150 by 45.
+Both draw each screen at sizes from 20 by 5 to 150 by 45. A third test checks what 16 of the questions offer.

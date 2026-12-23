@@ -28,7 +28,7 @@ The three main kinds of check:
 - **Number and text oracle** (`src/java/oracle.rs`). `tools/oracle/NumberOracle.java` asks Java 21 how it parses and prints numbers, which characters are digits and how case mapping works. It writes the answers to `src/java/number_oracle.tsv`, and the unit tests check the Rust helpers against every line and every code point.
 - **The data file** (`src/data_file_tests.rs`, `tests/saving.rs`). Every kind of damage gets the right line number, and a file that was changed at random is refused or kept whole.
 
-Two scripts compare any two builds, the Java included: `../rattle/tools/random_sessions.py` on random sessions, and `tools/damaged_files.py` on damaged data files. With `--restart`, the first cuts sessions in two, to see that saving forgets nothing. `python3 tools/check.py` in the root runs all of this.
+Three scripts compare any two builds, the Java included: `../rattle/tools/random_sessions.py` on random sessions, `tools/damaged_files.py` on damaged data files, and `tools/saving.py` on two sessions at once, links and permissions. With `--restart`, the first script cuts sessions in two, to see that saving forgets nothing. `python3 tools/check.py` in the root runs all of this.
 
 `cargo clippy --all-targets -- -D warnings` and `cargo fmt --check` are clean and should stay that way, here and in `rust/tui`, which has [its own tests](tui/README.md#test-it).
 
@@ -63,7 +63,7 @@ rust/tools/oracle/regen.sh
 | `tui/` | The [full-screen interface](tui/README.md). |
 | `app-cases/` | Recorded sessions: `.in`, `.today`, `.data`, and `.out`, `.exit`, `.saved`. |
 | `tools/record.py` | Records cases from the Java program. |
-| `tools/damaged_files.py` | Compares two builds on damaged data files. |
+| `tools/damaged_files.py`, `tools/saving.py` | Compare what two builds do with their data file. |
 | `tools/oracle/` | Generates the number and text oracle table. |
 
 Read next: [RULES.md](RULES.md) before changing anything, [DECISIONS.md](DECISIONS.md) for why it is built this way, [MAP.md](MAP.md) to find the Rust for a Java class, [GLOSSARY.md](GLOSSARY.md) for terms.

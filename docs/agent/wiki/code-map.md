@@ -65,7 +65,7 @@ tags: [code, layout, port]
 | [`rust/app/tests/app_cases.rs`](../../../rust/app/tests/app_cases.rs) | Replays every recorded case against the Rust binary. |
 | [`rust/app-cases/`](../../../rust/app-cases/) | Recorded Java sessions. By hand: `NAME.in`, `.today`, `.data`. **Generated, never edit: `.out`, `.exit`, `.saved`.** |
 | [`rust/tools/record.py`](../../../rust/tools/record.py) | Records cases by running the Java program on them. Needs JDK 21. |
-| [`rust/tools/damaged_files.py`](../../../rust/tools/damaged_files.py) | Compares two builds on damaged data files. |
+| [`rust/tools/damaged_files.py`](../../../rust/tools/damaged_files.py), [`saving.py`](../../../rust/tools/saving.py) | Compare two builds on damaged data files, and on two sessions at once, links and permissions. |
 | [`rust/tools/oracle/`](../../../rust/tools/oracle/) | `NumberOracle.java` and `regen.sh`, which regenerate `number_oracle.tsv`. |
 | [`rust/README.md`](../../../rust/README.md), [`RULES.md`](../../../rust/RULES.md), [`DECISIONS.md`](../../../rust/DECISIONS.md), [`MAP.md`](../../../rust/MAP.md), [`GLOSSARY.md`](../../../rust/GLOSSARY.md) | The port's own docs: how to run and test, rules, design decisions, the Java-to-Rust map, terms. |
 | [`rust/app/src/university.rs`](../../../rust/app/src/university.rs), [`data_file.rs`](../../../rust/app/src/data_file.rs) | All the data, and the file it is kept in ([DECISIONS D-17](../../../rust/DECISIONS.md)). |

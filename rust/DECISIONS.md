@@ -126,7 +126,7 @@ These differences are known, judged unlikely to matter, and not covered by a cas
 | Area | Fixed |
 |---|---|
 | List | `DoublyLinkedList.sort()` lost elements: it kept the old head and tail and split odd sizes wrongly. |
-| SRMS | Blacklisting a student with no tuition due date crashed. Listing the top or bottom ten of a short list crashed. The minimum fee filter did nothing without a maximum, and the "paid" filter let unpaid students through. Repeated codes in a filter repeated the rows. Removing all courses left an unpaid $0 fee. The reports divided by zero. "Appove". Found on 2026-12-23: a student who was enrolled twice in one course code, which both faculties can use, stayed enrolled once after its removal. |
+| SRMS | Blacklisting a student with no tuition due date crashed. Listing the top or bottom ten of a short list crashed. The minimum fee filter did nothing without a maximum, and the "paid" filter let unpaid students through. Repeated codes in a filter repeated the rows. Removing all courses left an unpaid $0 fee. The reports divided by zero. "Appove". Found on 2026-12-23: with a course code that both faculties use, a student was enrolled twice or charged for both courses, and the electives form could have no way out. A programme's course is now the one of its own faculty. Removing a programme left the students of its queue marked as waiting, so they were never offered again. |
 | PCS | A programme's course links were dropped before the removal was confirmed. A programme could be renamed to an ID in use. Adding a course refused decimal prices; editing one accepted `NaN` and negative values. Material counts never went down, the same material could be added twice, and materials outlived or lost their course. Course search did not trim. "Serach". |
 | TGMS | Numbers of 11 or more digits crashed. Capacity could go below the number enrolled, and adding from the queue ignored it. A student could change to the group they were in. A removed student stayed representative and could never queue again, and seeded members could be queued into a second group. Cancelling used up group IDs and said "Programme not found." Up to 2 billion groups could be added at once; the limit is 100. |
 | TAS | A tutor age that was not a number crashed. "Total Courses" counted assignments. A missing tutor printed as "null". Several prompts did not trim, and two messages named the wrong thing. |
@@ -138,7 +138,7 @@ These differences are known, judged unlikely to matter, and not covered by a cas
 
 ## D-14. One reader for all input, one line per prompt
 
-**Decision.** `utility.Input` owns the only `Scanner` on `System.in`. Every prompt reads a whole line through it and parses that. When there is no line left, it prints `End of input.` and exits with status 0. The Rust has the same reader in `java::io::next_line`. The recorder pipes the case file in. This replaces D-2 and D-7.
+**Decision.** `utility.Input` owns the only `Scanner` on `System.in`. Every prompt reads a whole line through it and parses that. When there is no line left, it prints `End of input.` and exits with status 0. The Rust has the same reader in `java::io::ask`. The recorder pipes the case file in. This replaces D-2 and D-7.
 
 **Why.** The Java used to open 40 scanners. Each reads ahead into its own buffer, so with piped input the first one swallowed everything and the rest saw end of input, which crashed. Token reads (`nextInt`, `next`) also left the rest of the line for some later prompt, so `1 2` at a menu answered two prompts.
 
@@ -148,9 +148,11 @@ Small changes that follow: a blank line at a menu is an invalid choice instead o
 
 ## D-15. PCS changes reach the other subsystems
 
-**Decision.** The faculties own the programmes and courses. When PCS returns to the top menu, `UniSystem` refills the combined course, programme and link lists in place, since the other subsystems hold those same lists. A rename also goes through `control.CodeReferences`, which updates the ID or code in students, registrants, tutorial groups, enrolments and tutor links.
+**Decision.** The faculties own the programmes and courses. When PCS returns to the top menu, `entity.University` refills the combined course and programme lists in place, since the other subsystems hold those same lists. A rename also goes through `control.CodeReferences`, which updates the ID or code in students, registrants, tutorial groups, enrolments and tutor links.
 
-Removing a programme or course does not touch those records. A student stays in a removed programme and keeps the enrolments and fee, and the course can still be filtered on.
+Removing a programme or course does not touch those records. A student stays in a removed programme and keeps the enrolments and fee, and the course can still be filtered on. Only its queue goes: those students can queue again.
+
+**Known limit.** Both faculties can use one course code, and an enrolment or tutor link holds only the code. So a rename in one faculty also renames the enrolments and tutor links that belong to the other's course.
 
 **Why.** The combined lists were built once at start-up, so a new programme could not be chosen when registering a student. Once the lists are refreshed, a rename that left the old code in other records would orphan them. Deleting people's records because a course was withdrawn would lose history nobody asked to lose.
 
@@ -174,8 +176,12 @@ The first version read the questions back out of the printed text. A changed pro
 
 **Why at menus.** A menu is only shown between operations, so what is saved is never half-done. What was typed since the last menu is lost if the program ends there.
 
+**Other sessions.** Before it saves, the program reads the file again. If it is not as this session left it, someone else changed it: the program leaves it alone and says that the changes are not saved. There is no lock, so two saves in the same instant can still clash.
+
+**Links and permissions.** A link stays a link, a new file gets the permissions of the old one, and a write-protected file is not replaced.
+
 **Why so strict.** After loading, the program makes the text again and compares it with the file. So nothing in a file is dropped without a word, and an ID can't be given out twice.
 
 **No login.** Anyone who can start the program can open the file, so a password would protect nothing.
 
-**Cost.** A file from a changed format needs a new version number in its first line, and code to read the old one. Two sessions on one file overwrite each other: the last to save wins.
+**Cost.** A file from a changed format needs a new version number in its first line, and code to read the old one. Two sessions can't both save to one file.

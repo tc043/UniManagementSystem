@@ -44,7 +44,7 @@ The program saves what you did every time it shows a menu, in `ums-data.txt` in 
 - To keep the file elsewhere, set the environment variable `UMS_DATA` to its name. Set it to nothing and the program saves nothing.
 - If the program ends in the middle of a form, what you typed since the last menu is lost.
 - The file is plain text and not encrypted. Anyone who can open it can read it.
-- Don't run the program twice on the same file: the last one to save wins.
+- If you run the program twice on the same file, only the first one to save can go on saving. The other says that its changes are not saved.
 
 ## Full-screen version
 
