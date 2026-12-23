@@ -26,6 +26,7 @@ public class CodeReferences {
     private final DoublyLinkedList<Student> removedList;
     private final DoublyLinkedList<TutorialGroup> tutorialGroupList;
     private final DoublyLinkedList<StudentCourseAssociation> studentCourseList;
+    private final DoublyLinkedList<StudentCourseAssociation> studentCourseHistory;
     private final DoublyLinkedList<TutorCourseAssociation> tutorCourseList;
     private final DoublyLinkedList<TutorialGrpCourseAssociation> tutorialGrpCourseList;
     private final DoublyLinkedList<Student> waitingListHistory;
@@ -39,6 +40,7 @@ public class CodeReferences {
         this.removedList = university.getRemovedList();
         this.tutorialGroupList = university.getTutorialGroupList();
         this.studentCourseList = university.getStudentCourseList();
+        this.studentCourseHistory = university.getStudentCourseHistory();
         this.tutorCourseList = university.getTutorCourseList();
         this.tutorialGrpCourseList = university.getTutorialGrpCourseList();
         this.waitingListHistory = university.getWaitingListHistory();
@@ -48,13 +50,26 @@ public class CodeReferences {
     /** Whether a faculty other than this one has a course with this code. */
     public boolean isCourseElsewhere(Faculty faculty, String courseCode) {
         for (Faculty other : facultyList) {
-            if (other == faculty) {
-                continue;
+            if (other != faculty && hasCourse(other, courseCode)) {
+                return true;
             }
-            for (Course course : other.getCourseList()) {
-                if (course.getCourseCode().equals(courseCode)) {
-                    return true;
-                }
+        }
+        return false;
+    }
+
+    private static boolean hasCourse(Faculty faculty, String courseCode) {
+        for (Course course : faculty.getCourseList()) {
+            if (course.getCourseCode().equals(courseCode)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static boolean hasProgramme(Faculty faculty, String programmeId) {
+        for (Programme programme : faculty.getProgrammeList()) {
+            if (programme.getProgrammeId().equals(programmeId)) {
+                return true;
             }
         }
         return false;
@@ -83,20 +98,30 @@ public class CodeReferences {
         return students + " student(s), " + registrants + " registrant(s) and " + groups + " tutorial group(s)";
     }
 
-    /** How many times someone is enrolled in a course. Those of removed students don't count. */
-    public int countEnrolments(String courseCode) {
+    /** How many students on the roll and on the blacklist take a course of this faculty. */
+    public int countStudents(Faculty faculty, String courseCode) {
         int count = 0;
-        for (StudentCourseAssociation e : studentCourseList) {
-            if (e.getCourseCode().equals(courseCode) && !isRemoved(e.getStudentId())) {
+        for (Student student : DoublyLinkedList.combine(studentList, blackList)) {
+            if (takes(student, courseCode) && !takesElsewhere(student, faculty, courseCode)) {
                 count++;
             }
         }
         return count;
     }
 
-    private boolean isRemoved(String studentId) {
-        for (Student student : removedList) {
-            if (student.getStudentId().equals(studentId)) {
+    private boolean takes(Student student, String courseCode) {
+        for (StudentCourseAssociation e : studentCourseList) {
+            if (e.getCourseCode().equals(courseCode) && e.getStudentId().equals(student.getStudentId())) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** In an older data file both faculties may use a code. It means the course of the student's own faculty. */
+    private boolean takesElsewhere(Student student, Faculty faculty, String courseCode) {
+        for (Faculty other : facultyList) {
+            if (other != faculty && hasCourse(other, courseCode) && hasProgramme(other, student.getChosenProgramme())) {
                 return true;
             }
         }
@@ -167,6 +192,11 @@ public class CodeReferences {
 
     public void renameCourse(String oldCode, String newCode) {
         for (StudentCourseAssociation e : studentCourseList) {
+            if (e.getCourseCode().equals(oldCode)) {
+                e.setCourseCode(newCode);
+            }
+        }
+        for (StudentCourseAssociation e : studentCourseHistory) {
             if (e.getCourseCode().equals(oldCode)) {
                 e.setCourseCode(newCode);
             }

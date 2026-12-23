@@ -380,26 +380,7 @@ Continue? (Y/N):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/N): 
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-               [Student Information]
-|=================================================\
-| Name                    : Johnny Pang           |
-| Email                   : johnnyp123@gmail.com  |
-| Chosen Program          : REE                   |
-| Registration Date       : 06-03-2024            |
-| Gender                  : M                     |
-| High School Result      : 3.5                   |
-| Registration Fee Payment: Paid                  |
-| Student ID              : S000022               |
-| Tuition Fee             : $0.00                 |
-| Tuition Fee Payment     : Paid                  |
-\=================================================|
-
-[34mMessage: Registrant Approved.[0m
+[34mMessage: Already registered as S000010. Registrant Rejected.[0m
 Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -430,13 +411,26 @@ Approve registrant? (Y/N):
 | Gender                  : F                     |
 | High School Result      : 4.0                   |
 | Registration Fee Payment: Unpaid                |
-| Student ID              : S000023               |
+| Student ID              : S000022               |
 | Tuition Fee             : $0.00                 |
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/N): 
+Continue? (Y/N): [34mMessage: No registrant in the system.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Registration ::
+
+ 1. Add New Registrant                             2. Add New Student From Registrant Queue
+ 3. Add New Student Manually                       4. Rejected Registrant
+ 5. Set Registration Status                        6. Exit
+
+Enter your option: [34mMessage: Invalid input, please enter a number.[0m
+
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -479,7 +473,7 @@ Fail to pay registration fee:
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
-| Wong Kah Hui         | S000023    | RME        | 2024-03-03           |
+| Wong Kah Hui         | S000022    | RME        | 2024-03-03           |
 | Sarah Lee            | S000011    | RDS        | 2024-03-06           |
 | Felicia Chin         | S000019    | REE        | 2024-03-06           |
 | David Lim            | S000012    | RSW        | 2024-03-07           |
@@ -595,7 +589,7 @@ Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 | Gender                  : M                     |
 | High School Result      : 3.1                   |
 | Registration Fee Payment: Paid                  |
-| Student ID              : S000024               |
+| Student ID              : S000023               |
 | Tuition Fee             : $0.00                 |
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
@@ -649,7 +643,7 @@ All Students:
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
 | Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
-| Wong Kah Hui         | S000023    | RME        | 2024-03-03           |
+| Wong Kah Hui         | S000022    | RME        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 | Lewis Milton         | S000005    | RME        | 2024-03-04           |
 | Jason Lau Meng Fai   | S000006    | RSW        | 2024-03-06           |
@@ -661,7 +655,6 @@ All Students:
 | Felicia Chin         | S000019    | REE        | 2024-03-06           |
 | Alex Chong           | S000020    | REE        | 2024-03-06           |
 | John Lim             | S000021    | RSW        | 2024-03-06           |
-| Johnny Pang          | S000022    | REE        | 2024-03-06           |
 | David Lim            | S000012    | RSW        | 2024-03-07           |
 | Liew Jia Jia         | S000013    | RME        | 2024-03-08           |
 | Linda Tan            | S000014    | RDS        | 2024-03-08           |
@@ -669,7 +662,7 @@ All Students:
 | Mary Ng              | S000016    | RDS        | 2024-03-09           |
 | John Tay             | S000017    | REE        | 2024-03-10           |
 | Steven Chew          | S000018    | RSW        | 2024-03-10           |
-| ZED KOH              | S000024    | RDS        | 2026-12-23           |
+| ZED KOH              | S000023    | RDS        | 2026-12-23           |
 =========================================================================
 *Sorted by registered date*
 [1]All
@@ -721,7 +714,7 @@ Fail to pay registration fee:
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
-| Wong Kah Hui         | S000023    | RME        | 2024-03-03           |
+| Wong Kah Hui         | S000022    | RME        | 2024-03-03           |
 | Sarah Lee            | S000011    | RDS        | 2024-03-06           |
 | Felicia Chin         | S000019    | REE        | 2024-03-06           |
 | David Lim            | S000012    | RSW        | 2024-03-07           |
@@ -831,14 +824,14 @@ Enter your option:
 
 [========================= Student Roster Report =========================]
 
-Number of Admission => 22 (100%)        Number of Rejection => 0 (0%)
+Number of Admission => 21 (95%)         Number of Rejection => 1 (4%)
 
 Gender Distribution:
-Male Admission      => 14 (63%)         Male Rejection      => 0 (0%)
-Female Admission    => 8 (36%)          Female Rejection    => 0 (0%)
+Male Admission      => 13 (61%)         Male Rejection      => 1 (100%)
+Female Admission    => 8 (38%)          Female Rejection    => 0 (0%)
 
 Registrant Highschool CGPA: Average = 3.75
-Avg Admission CGPA  => 3.75             Avg Rejection CGPA  => 0.00
+Avg Admission CGPA  => 3.76             Avg Rejection CGPA  => 3.50
 
 Programme Summary:
 --------------------------------------
@@ -850,10 +843,10 @@ Programme Summary:
 
 Registration Fee Payment Summary:
 --------------------------------------
-  Amount of Paid         : 1020.00
+  Amount of Paid         : 960.00
   Amount of Unpaid       : 300.00
 --------------------------------------
-  Total Registration Fee : 1320.00
+  Total Registration Fee : 1260.00
 
 [============================= END of Report =============================]
 
@@ -874,9 +867,9 @@ Enter your option:
 [===================== Courses Registration Report =====================]
 
 Number of Courses               => 12
-Number of Student               => 22
+Number of Student               => 21
 Number of Student Registered    => 2 (9%)
-Number of Student No Registered => 20 (90%)
+Number of Student No Registered => 19 (90%)
 
 Course Apply Summary:
 -------------------------------------------------------------------------

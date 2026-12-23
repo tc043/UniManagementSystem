@@ -38,9 +38,11 @@ const TAKEN: &str = "Someone with this name and email is already registered.";
 type Known = (String, String);
 
 fn is_taken(name: &str, email: &str, others: &[Known]) -> bool {
-    others
-        .iter()
-        .any(|other| eq_ignore_case(&other.0, name) && eq_ignore_case(&other.1, email))
+    others.iter().any(|other| is_same(other, name, email))
+}
+
+fn is_same(person: &Known, name: &str, email: &str) -> bool {
+    eq_ignore_case(&person.0, name) && eq_ignore_case(&person.1, email)
 }
 
 /// `percent(part, whole)`: `part * 100 / whole` in `int`, or 0 for an
@@ -240,9 +242,27 @@ impl StudentManagementUi {
         ))
     }
 
-    fn approve_registrant(&mut self, registrant: &R<Registrant>) -> Option<R<Student>> {
+    /// `None` when the registrant is rejected, as one of these students always
+    /// is.
+    fn approve_registrant(
+        &mut self,
+        registrant: &R<Registrant>,
+        students: &DList<R<Student>>,
+    ) -> Option<R<Student>> {
         ui::next_slide();
         println(&registrant.borrow().details());
+        for student in students.iter() {
+            let student = student.borrow();
+            let registrant = registrant.borrow();
+            let known = (student.reg.name.clone(), student.reg.email.clone());
+            if is_same(&known, &registrant.name, &registrant.email) {
+                ui::message(&format!(
+                    "Already registered as {}. Registrant Rejected.",
+                    student.student_id
+                ));
+                return None;
+            }
+        }
         // Any answer takes the registrant out of the queue, so none of them is a way back.
         let approved = ui::either("Approve registrant?", "Approve", "Reject");
         ui::next_slide();
@@ -679,7 +699,10 @@ impl StudentManagement {
         } else {
             loop {
                 match self.registrant_queue.dequeue() {
-                    Some(coming) => match self.ui.approve_registrant(&coming) {
+                    Some(coming) => match self.ui.approve_registrant(
+                        &coming,
+                        &DList::combine(&self.student_list, &self.black_list),
+                    ) {
                         Some(s) => {
                             self.student_list.add(s);
                         }

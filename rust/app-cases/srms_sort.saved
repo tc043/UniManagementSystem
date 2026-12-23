@@ -1,9 +1,10 @@
 university	1
-counters	24	6	4
+counters	23	6	4
 registration	open
+rejected	Johnny Pang	johnnyp123@gmail.com	REE	2024-03-06	M	3.5	60.0	yes	2024-03-20
 student	S000001	Emily Wong	emilywong123@gmail.com	RDS	2024-03-03	F	4.0	60.0	no	2024-03-17	2026-12-23	2634.0	no	2024-03-31
 student	S000003	Lim Jia Cheng	limjc123@gmail.com	REE	2024-03-03	M	3.7	60.0	yes	2024-03-17	2026-12-23	1857.0	no	2024-05-12
-student	S000023	Wong Kah Hui	emilywong123@gmail.com	RME	2024-03-03	F	4.0	60.0	no	2024-03-17	2026-12-23	0.0	yes	\-
+student	S000022	Wong Kah Hui	emilywong123@gmail.com	RME	2024-03-03	F	4.0	60.0	no	2024-03-17	2026-12-23	0.0	yes	\-
 student	S000005	Lewis Milton	michaeltan123@gmail.com	RME	2024-03-04	M	3.5	60.0	yes	2024-03-18	2026-12-23	0.0	yes	\-
 student	S000006	Jason Lau Meng Fai	jasonlau1@example.com	RSW	2024-03-06	M	4.0	60.0	yes	2024-03-20	2026-12-23	0.0	yes	\-
 student	S000007	Kong Yu Han	kongyh1@example.com	RDS	2024-03-06	M	3.5	60.0	yes	2024-03-20	2026-12-23	0.0	yes	\-
@@ -14,7 +15,6 @@ student	S000011	Sarah Lee	sarahlee123@gmail.com	RDS	2024-03-06	F	3.9	60.0	no	202
 student	S000019	Felicia Chin	sarahlee123@gmail.com	REE	2024-03-06	F	3.9	60.0	no	2024-03-20	2026-12-23	0.0	yes	\-
 student	S000020	Alex Chong	alexchong@example.com	REE	2024-03-06	M	4.0	60.0	yes	2024-03-20	2026-12-23	0.0	yes	\-
 student	S000021	John Lim	johnlim123@gmail.com	RSW	2024-03-06	M	3.9	60.0	yes	2024-03-20	2026-12-23	0.0	yes	\-
-student	S000022	Johnny Pang	johnnyp123@gmail.com	REE	2024-03-06	M	3.5	60.0	yes	2024-03-20	2026-12-23	0.0	yes	\-
 student	S000012	David Lim	davidlim123@gmail.com	RSW	2024-03-07	M	3.27	60.0	no	2024-03-21	2026-12-23	0.0	yes	\-
 student	S000013	Liew Jia Jia	lindatan123@gmail.com	RME	2024-03-08	F	3.6	60.0	yes	2024-03-22	2026-12-23	0.0	yes	\-
 student	S000014	Linda Tan	lindatan123@gmail.com	RDS	2024-03-08	F	3.6	60.0	yes	2024-03-22	2026-12-23	0.0	yes	\-
@@ -22,10 +22,10 @@ student	S000015	Max Low	maryng123@gmail.com	RME	2024-03-09	M	4.0	60.0	yes	2024-0
 student	S000016	Mary Ng	maryng123@gmail.com	RDS	2024-03-09	F	4.0	60.0	yes	2024-03-23	2026-12-23	0.0	yes	\-
 student	S000017	John Tay	stevenchew123@gmail.com	REE	2024-03-10	M	3.8	60.0	yes	2024-03-24	2026-12-23	0.0	yes	\-
 student	S000018	Steven Chew	stevenchew123@gmail.com	RSW	2024-03-10	M	3.8	60.0	yes	2024-03-24	2026-12-23	0.0	yes	\-
-student	S000024	ZED KOH	zed@k.com	RDS	2026-12-23	M	3.1	60.0	yes	2027-01-06	2026-12-23	0.0	yes	\-
+student	S000023	ZED KOH	zed@k.com	RDS	2026-12-23	M	3.1	60.0	yes	2027-01-06	2026-12-23	0.0	yes	\-
 student	S000002	Chan Mun Kit	chanmk1@example.com	RDS	2024-03-03	M	3.7	60.0	yes	2024-03-17	2026-12-23	2634.0	no	2024-04-28
 student	S000004	Michael Tan	michaeltan123@gmail.com	RSW	2024-03-04	M	3.5	60.0	yes	2024-03-18	2026-12-23	1857.0	no	2024-05-23
-students	S000001	S000003	S000023	S000005	S000006	S000007	S000008	S000009	S000010	S000011	S000019	S000020	S000021	S000022	S000012	S000013	S000014	S000015	S000016	S000017	S000018	S000024
+students	S000001	S000003	S000022	S000005	S000006	S000007	S000008	S000009	S000010	S000011	S000019	S000020	S000021	S000012	S000013	S000014	S000015	S000016	S000017	S000018	S000023
 blacklist	S000002	S000004
 removed
 waited	S000001	S000003
