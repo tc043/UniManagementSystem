@@ -314,7 +314,7 @@ verdict() {
 
   echo "$(date +%T) the verdict"
   fresh_cache app.verdict
-  rattle verdict --crate-name app --output "$state/app.verdict" --threads "$threads" --baseline \
+  rattle verdict --crate-name app --output "$state/app.verdict" --threads "$threads" \
     --logic-hashes "$state/linux.hashes" --checked-logic "$state/checked_linux_logic" "${linux_words[@]}" \
     "${theorems[@]}" "$state/ums.theorem" "$state/app.theorem"
   [ "$(python3 "$port/tools/proof_stamp.py" hash)" = "$sources" ] ||
