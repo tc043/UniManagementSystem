@@ -8,8 +8,8 @@ The original splits each feature into a `control` class and a `boundary` (UI) cl
 
 | Java | Rust |
 |---|---|
-| `tester.Tester` | `lib.rs` `run()`, which `main.rs` calls: builds the lists, as `Tester.main` does |
-| `control.UniSystem` | `lib.rs` `run()`: creates the four subsystems, runs the top menu and refills the combined lists after PCS |
+| `tester.Tester` | `lib.rs` `run()`, which `main.rs` calls: opens the data and runs the program |
+| `control.UniSystem` | `lib.rs` `run()`: creates the four subsystems and runs the top menu |
 | `control.CodeReferences` | `code_references.rs` `CodeReferences` |
 | `boundary.UniSystemUI` | `lib.rs` `run()`: the top `ui::Menu` |
 
@@ -18,14 +18,13 @@ The original splits each feature into a `control` class and a `boundary` (UI) cl
 | Java | Rust |
 |---|---|
 | `DoublyLinkedList` | `java/list.rs` `DList` (arena of nodes, see DECISIONS D-6) |
-| `ArrayList` | `java/list.rs` `AList` |
 | `LinkedQueue` | `java/list.rs` `Queue` |
 | `ListInterface`, `QueueInterface` | not ported: the Rust types have the methods directly |
 | element `equals`/`toString`/`compareTo` | `java/list.rs` trait `JObj` (`jeq`, `jstr`, `jcmp`) |
 
 ## `entity`
 
-All in `entity.rs`. Each is `R<T>` (`Rc<RefCell<T>>`) with a `JObj` impl.
+All in `entity.rs`, except `University`, which is in `university.rs`. Each is `R<T>` (`Rc<RefCell<T>>`) with a `JObj` impl.
 
 | Java | Rust |
 |---|---|
@@ -46,10 +45,13 @@ All in `entity.rs`. Each is `R<T>` (`Rc<RefCell<T>>`) with a `JObj` impl.
 
 ## `dao`
 
-All in `dao.rs`, one function per initializer.
+The sample data is in `dao.rs`, one function per initializer. The data file is in `data_file.rs`.
 
 | Java | Rust |
 |---|---|
+| `DataFile` | `data_file.rs` `open`, `save`, `report` and `java/file.rs` `DataFile` |
+| `DataReader`, `DataWriter` | `data_file.rs` |
+| `SampleData` | `dao.rs` |
 | `FacultyInitializer.initializeFaculty` | `initialize_faculty` |
 | `RegistrantInitializer.initializeRegistrant` | `initialize_registrant` (seed rows typed as `RegistrantSeed`) |
 | `StudentInitializer.initializeStudent` | `initialize_student` |
@@ -66,13 +68,14 @@ All in `dao.rs`, one function per initializer.
 |---|---|
 | `UI` (static helpers) | `ui.rs` `title`, `next_slide`, `exit`, `truncate_string`, `confirm_ui`, `message`, `press_to_cont` |
 | `Menu` | `ui.rs` `Menu` |
-| `Input` | `java/io.rs` `next_line` |
+| `Input` | `ui.rs` `Question::ask`, over `java/io.rs` `ask` |
+| `Dates` | `java/date.rs` `LocalDate::now` and its parser |
 
 ## Student Registration Management Subsystem: `srms.rs`
 
 | Java | Rust |
 |---|---|
-| `control.StudentRegistrationManagementSubsystem` | `StudentRegistrationManagementSubsystem` (input lists in `SrmsData`) |
+| `control.StudentRegistrationManagementSubsystem` | `StudentRegistrationManagementSubsystem` |
 | `boundary.StudentRegistrationManagementUI` | the menus built in `StudentRegistrationManagementSubsystem::new` |
 | `control.StudentManagement` | `StudentManagement` |
 | `boundary.StudentManagementUI` | `StudentManagementUi` |
@@ -111,7 +114,7 @@ All in `dao.rs`, one function per initializer.
 
 | Java | Rust |
 |---|---|
-| `control.TeachingAssignmentSubsystem` | `TeachingAssignmentSubsystem` (input lists in `TasData`) |
+| `control.TeachingAssignmentSubsystem` | `TeachingAssignmentSubsystem` |
 | `boundary.TeachingAssignmentUI` | the menus built in `TeachingAssignmentSubsystem` |
 | `control.TutorManagement` | `TutorManagement` |
 | `boundary.TutorManagementUI` | `TutorManagement` methods and `display_filter_tutor` |
@@ -125,8 +128,9 @@ All in `dao.rs`, one function per initializer.
 | Java | Rust |
 |---|---|
 | `System.out.print`/`println`, flushing | `java/io.rs` `print`, `println`, `flush` |
-| `java.util.Scanner.nextLine` on `System.in` | `java/io.rs` `Scanner`, private to `next_line` |
-| nothing | `java/io.rs` `FrontEnd` and `records.rs`, for the [full-screen interface](tui/README.md) |
+| `java.util.Scanner.nextLine` on `System.in` | `java/io.rs` `Scanner`, private to `ask` |
+| `java.nio.file.Files`, `System.getenv("UMS_DATA")` | `java/file.rs` |
+| nothing | `java/io.rs` `FrontEnd`, `ui.rs` `Show`, `Question` and `Kind`, `choices.rs` and `records.rs`, for the [full-screen interface](tui/README.md) |
 | uncaught exception in `main` | `java/mod.rs` `crash`, `npe` |
 | `Double.toString`, `String.valueOf(double)` | `java/num.rs` `double_to_string` |
 | `String.format("%.Nf")` | `java/num.rs` `fixed` |

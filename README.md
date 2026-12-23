@@ -12,7 +12,7 @@ A console program for the paperwork of a university. It registers students, mana
 Enter your option:
 ```
 
-It is written in Java, on list and queue classes of its own ([`src/adt`](src/adt)). It starts with sample data, so there is something to try right away. Nothing is saved when you exit.
+It is written in Java, on list and queue classes of its own ([`src/adt`](src/adt)). It starts with sample data, so there is something to try right away, and it [remembers what you change](#your-data).
 
 ## What it does
 
@@ -36,6 +36,16 @@ Or open the folder as a project in NetBeans, IntelliJ IDEA or Eclipse, and run t
 
 Type the number of a menu option and press Enter.
 
+## Your data
+
+The program saves what you did every time it shows a menu, in `ums-data.txt` in the folder you start it from. The next time, it goes on from there. All three versions use the same file.
+
+- To begin again with the sample data, delete or move the file.
+- To keep the file elsewhere, set the environment variable `UMS_DATA` to its name. Set it to nothing and the program saves nothing.
+- If the program ends in the middle of a form, what you typed since the last menu is lost.
+- The file is plain text and not encrypted. Anyone who can open it can read it.
+- Don't run the program twice on the same file: the last one to save wins.
+
 ## Full-screen version
 
 Arrow keys, lists to pick from and scrolling, in the terminal. It needs [Rust](https://rustup.rs) 1.88 or later:
@@ -58,10 +68,12 @@ The same program is here in three languages. The Java is the original, and the o
 | Rust | [`rust`](rust/README.md) | `cd rust/app && cargo run --release` | Needs Rust 1.87 or later |
 | Rattle | [`rattle`](rattle/README.md) | `rattle/build/app`, once built | [Proved](rattle/README.md#what-it-is-and-isnt) free of memory errors. Only for x86-64 Linux, and its compiler takes hours to build |
 
-To test the Rust version against recordings of the Java one:
+To check everything, with JDK 21, Rust and Python 3.10 or later:
 
 ```bash
-cd rust/app && cargo test
+python3 tools/check.py
 ```
+
+It takes about two minutes. GitHub runs the same checks on every push, and the Rust versions also on macOS and Windows.
 
 Changing the code? Read [`AGENTS.md`](AGENTS.md) first: a fix has to go into all three versions. The [wiki](docs/agent/wiki/index.md) has a map of the code.

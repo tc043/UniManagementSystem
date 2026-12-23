@@ -25,23 +25,23 @@ cd rust/tui && cargo run --release
 
 Where the program wants an ID, start typing a name or a part of the ID, and pick from the list. If the program has just listed what it will take, the list starts with only that. Where you change something, the old value is filled in.
 
-As in the console program, nothing is saved, and some forms can't be left halfway: finish them and answer No at the end.
+Your changes are saved each time a menu is shown, in `ums-data.txt` in the folder you start it from ([more](../../README.md#your-data)). The quit window says what would be lost.
+
+Some forms can't be left halfway, as in the console program: finish them and answer No at the end.
 
 ## How it works
 
-The port can run with a `FrontEnd` in place of the console ([DECISIONS D-16](../DECISIONS.md)). It gives the front end the text it would print, and asks it for each line it would read.
+The port can run with a `FrontEnd` in place of the console ([DECISIONS D-16](../DECISIONS.md)). It tells the front end what it shows, and for each line it would read, what kind of question that is, what it takes and what the old value was.
 
 | File | What |
 |---|---|
-| `src/output.rs` | Reads the printed text back: screens, menus, messages, and the question at the end. |
-| `src/control.rs` | Picks a control for the question: a list, buttons, or a field with suggestions. |
+| `src/page.rs` | What the program has shown since the last screen. |
+| `src/control.rs` | The control for each kind of question: a list, buttons, or a field with suggestions. |
 | `src/field.rs` | The text field. |
 | `src/app.rs` | What is on screen, and what each key does. Knows nothing of the terminal. |
 | `src/view.rs` | Draws it. |
 | `src/main.rs` | The terminal, and the `FrontEnd`. |
 | `src/replay.rs` | The tests below. |
-
-A question that nothing here recognises gets a plain text field, so a new prompt in the program works without a change here. It is only less comfortable.
 
 ## Test it
 

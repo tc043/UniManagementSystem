@@ -32,7 +32,9 @@ Cases: `main_exit`, `main_invalid_then_exit`, `main_grouping_number`, `main_eof_
 
 ## Shared data
 
-`Tester.main` builds every list once and hands the same references to several subsystems, so a change made in one subsystem shows in another. The combined course, programme and link lists are refilled from the faculties whenever PCS exits, and renames follow through to every record ([DECISIONS D-15](../../../rust/DECISIONS.md)). Cases: `pcs_changes_in_srms`, `pcs_changes_in_tgms_tas`.
+`entity.University` holds every list once, and the subsystems share it, so a change made in one subsystem shows in another. The combined course, programme and link lists are refilled from the faculties whenever PCS exits, and renames follow through to every record ([DECISIONS D-15](../../../rust/DECISIONS.md)). Cases: `pcs_changes_in_srms`, `pcs_changes_in_tgms_tas`.
+
+Everything in the table below, whether registration is open, and the last student, tutor and group numbers are kept in `ums-data.txt` ([DECISIONS D-17](../../../rust/DECISIONS.md)). Cases: `data_save`, then `data_load` from the file it leaves, and the other `data_...` cases, which start from odd or damaged files.
 
 | List | Built by | Used by |
 |---|---|---|
@@ -71,6 +73,7 @@ All known bugs were fixed in both programs on 2026-12-22. [DECISIONS D-13](../..
 | Capacity, representative, queue and group change rules were not kept. | `control/TutorialGroupAdministration.java`, `control/TutorialGroupStudentManagement.java` | `tgms_group_fixes` |
 | A tutor age that is not a number crashed. | `boundary/TutorManagementUI.java` | `tas_age_invalid` |
 | End of input crashed, and piped input was lost. | `utility/Input.java` replaces 40 scanners | `main_eof_immediately`, `smoke_eof`, `pcs_eof_in_course_add`, `tas_age_eof`; every case is piped |
+| A student enrolled twice in one course code stayed enrolled once after its removal (found on 2026-12-23). | `control/StudentCoursesManagement.java` | `srms_same_course_twice` |
 | Course and programme changes stayed inside PCS. | `control/UniSystem.java`, `control/CodeReferences.java` | `pcs_changes_in_srms`, `pcs_changes_in_tgms_tas` |
 
 To add a case: write the `.in`, record it with `rust/tools/record.py`, check the `.out` ends where you meant, and update this page.

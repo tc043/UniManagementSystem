@@ -41,6 +41,8 @@ rattle/tools/prove.sh PATH/TO/rattle/rattle
 
 This proves Rattle's standard library, the port and the program, and then checks the machine code against those proofs. It ends with `PROVED` and writes `rattle/build/app-proved`. On 4 cores the first run took about 25 minutes, up to 8 GB of memory and about 7 GB of disk. The library's part is kept in `rattle/build/proof`, so the next run takes about two minutes.
 
+It also writes [`PROVED`](PROVED), a checksum of what was proved. Commit it. GitHub can't run the proof, since the compiler takes hours to build, but it fails when the sources and `PROVED` don't match, so an edit without a new proof shows.
+
 After an edit, a trial shows in about a minute what the port leaves open. It is no proof. `--only java-date-` narrows it to one module:
 
 ```bash
@@ -55,11 +57,11 @@ The script runs the steps of Rattle's Bazel rules by hand. Rattle's threat model
 rattle/build/app
 ```
 
-Input, end of input and `UMS_TODAY` work as in the [Rust port](../rust/README.md#run-it).
+Input, end of input, `UMS_TODAY` and the data file work as in the [Rust port](../rust/README.md#run-it).
 
 ## Test it
 
-From the root of this repository. The first check replays the Rust port's [recorded cases](../rust/app-cases) and compares stdout byte for byte, the exit status and the first stderr line with what the Java program gave. Names after the binary run only those cases.
+From the root of this repository. The first check replays the Rust port's [recorded cases](../rust/app-cases) and compares stdout byte for byte, the exit status, the first stderr line and the data file with what the Java program gave. Names after the binary run only those cases.
 
 ```bash
 python3 rattle/tools/check.py rattle/build/app
@@ -112,17 +114,20 @@ The proof was tested with two planted faults, each in a copy of `java/date.rt`: 
 | `oracle/src/main.rt` | The number and text check, which is `java/oracle.rs` in the Rust. It also answers `zones.py`. |
 | `tools/build.sh` | Builds it, with no proof. |
 | `tools/prove.sh` | Proves it safe, and builds it with that proof. |
+| `PROVED` | What was proved last: a checksum of the sources, and Rattle's commit. `tools/prove.sh` writes it. |
+| `tools/proof_stamp.py` | Tells whether the sources are still the ones in `PROVED`. |
 | `tools/check.py`, `tools/zones.py`, `tools/random_sessions.py` | The checks above. |
 | `build/` | What the tools write. Not in git. |
 
 ## Where it differs from the Rust
 
-`code_references`, `dao`, `pcs`, `srms`, `tas`, `tgms` and `ui` are the same text in both ports. Keep them so: `diff rust/app/src/srms.rs rattle/ums/src/srms.rt` should print nothing. The rest differ in this:
+Ten files are the same text in both ports: `choices`, `code_references`, `dao`, `data_file`, `pcs`, `srms`, `tas`, `tgms`, `ui` and `university`. `python3 tools/check.py shared` checks that they still are. The rest differ in this:
 
 - **Dates.** Rattle has no date library, so `java/date.rt` holds the calendar and `java/zone.rt` finds the time zone from `TZ`, else `/etc/localtime`, else UTC. The Rust uses `chrono`.
 - **Static counters** in `entity.rt` are fields of one thread-local. In Rattle each thread-local has a type of its own, so one plain function can't take any of them, as the Rust's `increment` does.
-- **Console output** in `java/io.rt` waits in a plain list of bytes, which `flush` writes out. The Rust uses a `BufWriter`.
-- **Small rewordings** that Rattle takes more surely: closures for method names such as `str::to_string`, written-out types, and a `static` for the letter-case table, in `entity.rt` and `java/{io,list,num,text}.rt`.
+- **Console output** in `java/io.rt` waits in a plain list of bytes, which `flush` writes out. The Rust uses a `BufWriter`. It asks a question by printing its text; what the question is for goes unused.
+- **Files** in `java/file.rt` go through Rattle's own `std::fs`, and `UMS_DATA` is read as bytes.
+- **Small rewordings** that Rattle takes more surely: closures for method names such as `str::to_string`, written-out types, and a `static` for the letter-case table, in `entity.rt` and `java/{io,list,num,text}.rt`. A function pointer or a `dyn` in a thread-local compiles, but the prover does not take it.
 - **No `FrontEnd` and no `records.rs`.** They serve the Rust's [full-screen interface](../rust/tui/README.md), which has no Rattle version.
 - **Unit tests** stay in the Rust port. The oracle's checks are a program here.
 
