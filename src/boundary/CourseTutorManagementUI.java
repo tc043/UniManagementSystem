@@ -9,6 +9,7 @@ import entity.TutorialGrpCourseAssociation;
 import utility.Input;
 import utility.Menu;
 import utility.UI;
+import java.util.StringJoiner;
 
 public class CourseTutorManagementUI {
 
@@ -32,88 +33,74 @@ public class CourseTutorManagementUI {
         return menu.displayAndGetChoice();
     }
 
+    /** The tutor with the ID that the user types, or null. */
     public Tutor getTutorId(DoublyLinkedList<Tutor> tutorList) {
-        Tutor tg = null;
-        //search tutor
         System.out.print("Enter tutor Id :");
         String tutorId = Input.nextLine().trim().toUpperCase();
-        if (!tutorList.isEmpty()) {
-            for (Tutor e : tutorList) {
-                if (e.getTutorId().equals(tutorId)) {
-                    tg = e;
-                    break;
-                }
+        for (Tutor e : tutorList) {
+            if (e.getTutorId().equals(tutorId)) {
+                return e;
             }
         }
-        return tg;
+        return null;
     }
 
+    /** The course with the code that the user types, or null. */
     public Course getCourseId(DoublyLinkedList<Course> courseList) {
-        Course tg = null;
-        //search course
         System.out.print("Enter course Id :");
         String course = Input.nextLine().trim().toUpperCase();
-        if (!courseList.isEmpty()) {
-            for (Course e : courseList) {
-                if (e.getCourseCode().equals(course)) {
-                    tg = e;
-                    break;
-                }
+        for (Course e : courseList) {
+            if (e.getCourseCode().equals(course)) {
+                return e;
             }
         }
-        return tg;
+        return null;
     }
 
     public TutorCourseAssociation inputTutorCourse(String tutor, String courseId) {
-        String tutorType;
         while (true) {
             System.out.print("Enter Tutor Type (Lecture/Tutorial/Practical): ");
-            tutorType = Input.nextLine().trim().toUpperCase();
+            String tutorType = Input.nextLine().trim().toUpperCase();
             if (tutorType.equals("LECTURE") || tutorType.equals("TUTORIAL") || tutorType.equals("PRACTICAL")) {
-                break;
-            } else {
-                System.out.println("Invalid tutor type. Please enter either 'Lecture', 'Tutorial', or 'Practical'.");
+                return new TutorCourseAssociation(tutor, courseId, tutorType);
             }
+            System.out.println("Invalid tutor type. Please enter either 'Lecture', 'Tutorial', or 'Practical'.");
         }
-
-        return new TutorCourseAssociation(tutor, courseId, tutorType);
     }
 
+    /** The group with the ID that the user types, or null. */
     public TutorialGroup getTutorialGroup(DoublyLinkedList<TutorialGroup> tutorialList) {
-        TutorialGroup tg = null;
-        //search tutorial group
         System.out.print("Enter Tutorial group No :");
         String groupId = Input.nextLine().trim().toUpperCase();
-        if (!tutorialList.isEmpty()) {
-            for (TutorialGroup e : tutorialList) {
-                if (e.getGroupId().equals(groupId)) {
-                    tg = e;
-                    break;
-                }
+        for (TutorialGroup e : tutorialList) {
+            if (e.getGroupId().equals(groupId)) {
+                return e;
             }
         }
-        return tg;
+        return null;
     }
 
-    public DoublyLinkedList<TutorialGrpCourseAssociation> getTutorialGrpTutor(DoublyLinkedList<TutorialGrpCourseAssociation> tutorialGrpCourseList, String tutorialGrp) {
-        DoublyLinkedList<TutorialGrpCourseAssociation> tutorialGrpWithoutTutor = new DoublyLinkedList<>();
-        if (!tutorialGrpCourseList.isEmpty()) {
-            for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
-                if (e.getTutorid() == null && e.getGroupId().equals(tutorialGrp)) {
-                    tutorialGrpWithoutTutor.add(e);
-                }
+    public String inputCourseCode() {
+        System.out.print("Enter Course Code: ");
+        return Input.nextLine().trim().toUpperCase();
+    }
+
+    /** The rows of the group that have no tutor yet. */
+    public DoublyLinkedList<TutorialGrpCourseAssociation> getTutorialGrpTutor(
+            DoublyLinkedList<TutorialGrpCourseAssociation> tutorialGrpCourseList, String tutorialGrp) {
+        DoublyLinkedList<TutorialGrpCourseAssociation> withoutTutor = new DoublyLinkedList<>();
+        for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
+            if (e.getTutorid() == null && e.getGroupId().equals(tutorialGrp)) {
+                withoutTutor.add(e);
             }
         }
-        return tutorialGrpWithoutTutor;
+        return withoutTutor;
     }
 
     public TutorialGrpCourseAssociation inputTutorsTutorialGrp(String tutorialGrp) {
-
-        System.out.print("Enter Course Code: ");
-        String courseCode = Input.nextLine().trim().toUpperCase();
+        String courseCode = inputCourseCode();
         System.out.print("Enter Tutor Id: ");
         String tutorId = Input.nextLine().trim().toUpperCase();
-
         return new TutorialGrpCourseAssociation(tutorialGrp, courseCode, tutorId);
     }
 
@@ -121,71 +108,56 @@ public class CourseTutorManagementUI {
         return subMenu.displayAndGetChoice();
     }
 
-    public DoublyLinkedList<TutorCourseAssociation> getTutorsFromCourse(DoublyLinkedList<TutorCourseAssociation> tutorCourseList) {
-        DoublyLinkedList<TutorCourseAssociation> tutorCourse = new DoublyLinkedList<>();
-
-        System.out.print("Enter Course Code: ");
-        String courseCode = Input.nextLine().trim().toUpperCase();
-        if (!tutorCourseList.isEmpty()) {
-            for (TutorCourseAssociation tutor : tutorCourseList) {
-                if (tutor.getCourseCode().equals(courseCode)) {
-                    tutorCourse.add(tutor);
-                }
+    /** The tutors of the course with the code that the user types. */
+    public DoublyLinkedList<TutorCourseAssociation> getTutorsFromCourse(
+            DoublyLinkedList<TutorCourseAssociation> tutorCourseList) {
+        String courseCode = inputCourseCode();
+        DoublyLinkedList<TutorCourseAssociation> found = new DoublyLinkedList<>();
+        for (TutorCourseAssociation e : tutorCourseList) {
+            if (e.getCourseCode().equals(courseCode)) {
+                found.add(e);
             }
         }
-        return tutorCourse;
+        return found;
     }
 
+    /** Each tutor once, with the codes of the tutor's courses. */
     public void displayTutorCourseList(DoublyLinkedList<TutorCourseAssociation> tutorCourseList) {
-        if (!tutorCourseList.isEmpty()) {
-            UI.title("List of tutors added to courses");
-            System.out.println("Tutor ID    Course Codes");
-
-            // Iterate through the list of tutor-course associations
-            for (int i = 0; i < tutorCourseList.size(); i++) {
-                TutorCourseAssociation current = tutorCourseList.get(i);
-                String tutorId = current.getTutorId();
-
-                // Check if this tutor ID has already been printed
-                boolean alreadyPrinted = false;
-                for (int j = 0; j < i; j++) {
-                    if (tutorCourseList.get(j).getTutorId().equals(tutorId)) {
-                        alreadyPrinted = true;
-                        break;
-                    }
-                }
-
-                // If the tutor ID has not been printed yet, print it along with its course codes
-                if (!alreadyPrinted) {
-                    System.out.print(tutorId + "       ");
-                    StringBuilder courseCodes = new StringBuilder();
-                    for (TutorCourseAssociation tutorCourse : tutorCourseList) {
-                        if (tutorCourse.getTutorId().equals(tutorId)) {
-                            courseCodes.append(tutorCourse.getCourseCode()).append(", ");
-                        }
-                    }
-                    // Remove the trailing comma and space if there are course codes
-                    if (courseCodes.length() > 0) {
-                        courseCodes.setLength(courseCodes.length() - 2); // Remove the last two characters
-                    }
-                    System.out.println(courseCodes);
-                }
-            }
-        } else {
+        if (tutorCourseList.isEmpty()) {
             UI.message("No tutors added to courses.");
+            return;
         }
+        UI.title("List of tutors added to courses");
+        System.out.println("Tutor ID    Course Codes");
+        DoublyLinkedList<String> printed = new DoublyLinkedList<>();
+        for (TutorCourseAssociation e : tutorCourseList) {
+            if (!printed.contains(e.getTutorId())) {
+                printed.add(e.getTutorId());
+                System.out.println(e.getTutorId() + "       " + courseCodesOf(e.getTutorId(), tutorCourseList));
+            }
+        }
+    }
+
+    private static String courseCodesOf(String tutorId, DoublyLinkedList<TutorCourseAssociation> tutorCourseList) {
+        StringJoiner codes = new StringJoiner(", ");
+        for (TutorCourseAssociation e : tutorCourseList) {
+            if (e.getTutorId().equals(tutorId)) {
+                codes.add(e.getCourseCode());
+            }
+        }
+        return codes.toString();
     }
 
     public void displayTutorialGrpCourseList(DoublyLinkedList<TutorialGrpCourseAssociation> tutorialGrpCourseList) {
-        if (!tutorialGrpCourseList.isEmpty()) {
-            UI.title("List of tutor added in courses");
-            System.out.println("Course          Tutorial Group       Tutor Id");
-            for (TutorialGrpCourseAssociation TutorTutGrp : tutorialGrpCourseList) {
-                String tutorId = TutorTutGrp.getTutorid() == null ? "-" : TutorTutGrp.getTutorid();
-                System.out.println(TutorTutGrp.getCourseCode() + "             " + TutorTutGrp.getGroupId() + "                   " + tutorId);
-            }
-        } else {
+        if (tutorialGrpCourseList.isEmpty()) {
             UI.message("No tutor added in a courses.");
+            return;
+        }
+        UI.title("List of tutor added in courses");
+        System.out.println("Course          Tutorial Group       Tutor Id");
+        for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
+            String tutorId = e.getTutorid() == null ? "-" : e.getTutorid();
+            System.out.println(e.getCourseCode() + "             " + e.getGroupId() + "                   " + tutorId);
         }
     }
 }

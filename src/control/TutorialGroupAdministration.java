@@ -66,7 +66,7 @@ public class TutorialGroupAdministration {
             UI.message("No group in the List.");
             return null;
         }
-        TutorialGroup group = ui.getTutorialGroup(programme.getProgrammeId(), groups);
+        TutorialGroup group = ui.getTutorialGroup(groups);
         if (group == null) {
             UI.message("Group not found.");
         }
@@ -157,7 +157,7 @@ public class TutorialGroupAdministration {
         if (group1 == null) {
             return;
         }
-        TutorialGroup group2 = ui.getTutorialGroup(programme.getProgrammeId(), programme.getTutorialGroupList());
+        TutorialGroup group2 = ui.getTutorialGroup(programme.getTutorialGroupList());
         if (group2 == null || group2 == group1) {
             UI.message("Group not found or duplicate group.");
             return;
