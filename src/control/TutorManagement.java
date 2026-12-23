@@ -6,6 +6,7 @@ import entity.Tutor;
 import entity.TutorCourseAssociation;
 import entity.TutorTutorialGrpAssociation;
 import entity.TutorialGroup;
+import entity.TutorialGrpCourseAssociation;
 import utility.UI;
 
 public class TutorManagement {
@@ -15,39 +16,69 @@ public class TutorManagement {
     private final DoublyLinkedList<TutorialGroup> tutorialGroupList;
     private final DoublyLinkedList<TutorTutorialGrpAssociation> tutorialGrpsTutorList;
     private final DoublyLinkedList<TutorCourseAssociation> tutorCourseList;
+    private final DoublyLinkedList<TutorialGrpCourseAssociation> tutorialGrpCourseList;
 
     public TutorManagement(DoublyLinkedList<Tutor> tutorList, 
             DoublyLinkedList<TutorialGroup> tutorialGroupList,
             DoublyLinkedList<TutorTutorialGrpAssociation> tutorialGrpsTutorList,
-            DoublyLinkedList<TutorCourseAssociation> tutorCourseList) {
+            DoublyLinkedList<TutorCourseAssociation> tutorCourseList,
+            DoublyLinkedList<TutorialGrpCourseAssociation> tutorialGrpCourseList) {
         this.tutorList = tutorList;
         this.tutorialGroupList = tutorialGroupList;
         this.tutorialGrpsTutorList = tutorialGrpsTutorList;
         this.tutorCourseList = tutorCourseList;
-
+        this.tutorialGrpCourseList = tutorialGrpCourseList;
     }
 
     public void run() {
         boolean exit = false;
         while (!exit) {
             switch (ui.TutorManagementMenu()) {
-                case 1 ->
-                    AssignTutorialGrpsTutor();
+                case 1 -> {
+                    if (hasTutors()) {
+                        AssignTutorialGrpsTutor();
+                    }
+                }
 
                 case 2 ->
                     ListTutorialGrpsTutor();
 
-                case 3 ->
-                    SearchCourses();
+                case 3 -> {
+                    if (hasTutors()) {
+                        SearchCourses();
+                    }
+                }
 
-                case 4 ->
-                    FilterTutor();
+                case 4 -> {
+                    if (hasTutors()) {
+                        FilterTutor();
+                    }
+                }
 
                 case 5 ->
+                    addTutor();
+
+                case 6 -> {
+                    if (hasTutors()) {
+                        removeTutor();
+                    }
+                }
+
+                case 7 ->
                     exit = true;
             }
         }
         UI.exit();
+    }
+
+    /** Says so if there are no tutors. */
+    private boolean hasTutors() {
+        if (tutorList.isEmpty()) {
+            UI.nextSlide();
+            UI.message("No tutors in the list.");
+            return false;
+        }
+        return true;
     }
 
     private void AssignTutorialGrpsTutor() {
@@ -57,59 +88,53 @@ public class TutorManagement {
             System.out.println(tutor.getTutorId());
         }
         Tutor checkTutor = ui.getTutor(tutorList);
-        
-        if (checkTutor != null) {
-            boolean exit = false;
-            while (!exit) {
-                System.out.println("\nList tutorial group Contents:");
-                for (TutorialGroup tutorialGroup : tutorialGroupList) {
-                    System.out.println(tutorialGroup.getGroupId());
-                }
-                TutorialGroup checkTutorialGrp = ui.getTutorialGroup(tutorialGroupList);
-                if (checkTutorialGrp != null) {
-                    boolean alreadyAssigned = false;
-                    for (TutorTutorialGrpAssociation association : tutorialGrpsTutorList) {
-                        if (association.getTutorId().equals(checkTutor.getTutorId())
-                                && association.getGroupId().equals(checkTutorialGrp.getGroupId())) {
-                            alreadyAssigned = true;
-                            break;
-                        }
-                    }
-                    if (alreadyAssigned) {
-                        UI.nextSlide();
-                        UI.message("This tutor is already assigned to this tutorial group.");
-                        UI.nextSlide();
-                    } else {
-                        TutorTutorialGrpAssociation addTutorialGrpsToTutor = 
-                                ui.inputTutorialGrpsTutor(checkTutorialGrp.getGroupId(), 
-                                        checkTutor.getTutorId());
-                        if (addTutorialGrpsToTutor == null) {
-                            UI.nextSlide();
-                            UI.message("Invalid add tutor.");
-                            UI.nextSlide();
-                        } else {
-                            UI.nextSlide();
-                            if (UI.confirmUI(addTutorialGrpsToTutor.details())) {
-                                tutorialGrpsTutorList.add(addTutorialGrpsToTutor);
-                                exit = !UI.confirmUI("Do you want to assign more"
-                                        + " tutorial groups to this tutor?");
-                            } else {
-                                UI.message("Assign tutor cancelled.");
-                                exit = true;
-                            }
-                        }
-                    }
-                } else {
-                    UI.nextSlide();
-                    UI.message("This Tutorial Group does not exist.");
-                    exit = true;
-                }
-            }
-        } else {
+        if (checkTutor == null) {
             UI.nextSlide();
-            
             UI.message("This tutor does not exist.");
+            return;
         }
+
+        boolean assignMore = true;
+        while (assignMore) {
+            System.out.println("\nList tutorial group Contents:");
+            for (TutorialGroup tutorialGroup : tutorialGroupList) {
+                System.out.println(tutorialGroup.getGroupId());
+            }
+            TutorialGroup checkTutorialGrp = ui.getTutorialGroup(tutorialGroupList);
+            if (checkTutorialGrp == null) {
+                UI.nextSlide();
+                UI.message("This Tutorial Group does not exist.");
+                return;
+            }
+            assignMore = assignTutorialGrp(checkTutorialGrp.getGroupId(), checkTutor.getTutorId());
+        }
+    }
+
+    /** Assigns one group, after a yes. Returns whether to ask for another. */
+    private boolean assignTutorialGrp(String groupId, String tutorId) {
+        if (isAssigned(groupId, tutorId)) {
+            UI.nextSlide();
+            UI.message("This tutor is already assigned to this tutorial group.");
+            UI.nextSlide();
+            return true;
+        }
+        TutorTutorialGrpAssociation association = new TutorTutorialGrpAssociation(groupId, tutorId);
+        UI.nextSlide();
+        if (!UI.confirmUI(association.details())) {
+            UI.message("Assign tutor cancelled.");
+            return false;
+        }
+        tutorialGrpsTutorList.add(association);
+        return UI.confirmUI("Do you want to assign more tutorial groups to this tutor?");
+    }
+
+    private boolean isAssigned(String groupId, String tutorId) {
+        for (TutorTutorialGrpAssociation association : tutorialGrpsTutorList) {
+            if (association.getTutorId().equals(tutorId) && association.getGroupId().equals(groupId)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private void ListTutorialGrpsTutor() {
@@ -195,5 +220,84 @@ public class TutorManagement {
             }
         }
         UI.exit();
+    }
+
+    private void addTutor() {
+        UI.nextSlide();
+        Tutor tutor = ui.inputTutor();
+        if (tutor == null) {
+            UI.message("Add tutor cancelled.");
+            return;
+        }
+        tutorList.add(tutor);
+        UI.message("Tutor " + tutor.getTutorId() + " added.");
+    }
+
+    private void removeTutor() {
+        UI.nextSlide();
+        ui.displayFilterTutor(tutorList);
+        Tutor tutor = ui.getTutor(tutorList);
+        UI.nextSlide();
+        if (tutor == null) {
+            UI.message("This tutor does not exist.");
+            return;
+        }
+        String tutorId = tutor.getTutorId();
+        String question = "Tutor " + tutorId + ", " + tutor.getTutorName() + ", will be removed.\n"
+                + countCourses(tutorId) + " course(s) and " + countGroups(tutorId)
+                + " tutorial group(s) will lose this tutor.";
+        if (!UI.confirmUI(question)) {
+            UI.message("Remove tutor cancelled.");
+            return;
+        }
+        removeLinks(tutorId);
+        tutorList.remove(tutorList.positionOf(tutor));
+        UI.message("Tutor " + tutorId + " removed.");
+    }
+
+    /** A tutor can have one course twice, with another tutor type. */
+    private int countCourses(String tutorId) {
+        DoublyLinkedList<String> codes = new DoublyLinkedList<>();
+        for (TutorCourseAssociation e : tutorCourseList) {
+            if (tutorId.equals(e.getTutorId()) && !codes.contains(e.getCourseCode())) {
+                codes.add(e.getCourseCode());
+            }
+        }
+        return codes.size();
+    }
+
+    /** The groups that have the tutor, for a course or without one. */
+    private int countGroups(String tutorId) {
+        DoublyLinkedList<String> groupIds = new DoublyLinkedList<>();
+        for (TutorTutorialGrpAssociation e : tutorialGrpsTutorList) {
+            if (tutorId.equals(e.getTutorId()) && !groupIds.contains(e.getGroupId())) {
+                groupIds.add(e.getGroupId());
+            }
+        }
+        for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
+            if (tutorId.equals(e.getTutorid()) && !groupIds.contains(e.getGroupId())) {
+                groupIds.add(e.getGroupId());
+            }
+        }
+        return groupIds.size();
+    }
+
+    /** A group keeps its courses, and can get another tutor for them. */
+    private void removeLinks(String tutorId) {
+        for (TutorCourseAssociation e : tutorCourseList) {
+            if (tutorId.equals(e.getTutorId())) {
+                tutorCourseList.remove(tutorCourseList.positionOf(e));
+            }
+        }
+        for (TutorTutorialGrpAssociation e : tutorialGrpsTutorList) {
+            if (tutorId.equals(e.getTutorId())) {
+                tutorialGrpsTutorList.remove(tutorialGrpsTutorList.positionOf(e));
+            }
+        }
+        for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
+            if (tutorId.equals(e.getTutorid())) {
+                e.setTutorid(null);
+            }
+        }
     }
 }

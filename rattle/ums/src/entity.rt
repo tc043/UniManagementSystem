@@ -454,6 +454,19 @@ impl Tutor {
             education_level: education_level.to_string(),
         })
     }
+
+    /// `details(...)`: of someone who may become a tutor, and so has no ID yet.
+    pub fn details(name: &str, age: i32, gender: &str, education_level: &str) -> String {
+        let mut sb = String::new();
+        sb.push_str("                Tutor Information\n");
+        sb.push_str("/-------------------------------------------------\\\n");
+        sb.push_str(&row22(" Tutor Name", &truncate_string(name, 22)));
+        sb.push_str(&row22(" Age", &age.to_string()));
+        sb.push_str(&row22(" Gender", gender));
+        sb.push_str(&row22(" Education Level", education_level));
+        sb.push_str("\\-------------------------------------------------/\n");
+        sb
+    }
 }
 
 impl JObj for R<Tutor> {

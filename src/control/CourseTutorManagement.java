@@ -38,8 +38,14 @@ public class CourseTutorManagement {
                     AssignTutorToCourse();
                 case 2 ->
                     AssignTutorToTutGrp();
-                case 3 ->
-                    SearchTutorCourse();
+                case 3 -> {
+                    if (tutorCourseList.isEmpty()) {
+                        UI.nextSlide();
+                        UI.message("No tutors added to courses.");
+                    } else {
+                        SearchTutorCourse();
+                    }
+                }
                 case 4 ->
                     ListTutorsAndTutorialGrp();
                 case 5 ->
