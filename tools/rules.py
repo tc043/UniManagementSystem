@@ -514,6 +514,7 @@ def from_reports(shown: str) -> dict[str, list[float]]:
         "Waiting for {}": rf"^Programme +(\w+) +{NUMBER}$",
         "Tutors of {}": rf"^-> (\w+), Tutors Assigned: {NUMBER}$",
         "Enrolled in {}": rf"^(\w+) +\| {NUMBER} +\| [^|\n]+\| [^|\n]+$",
+        "Price of {}": rf"^(\w+) +\| \d+ +\| {NUMBER} *\| [^|\n]+$",
         "Subtotal of {}": rf"^(\w+) +\| \d+ +\| [^|\n]+\| {NUMBER} *$",
     }
     numbers: dict[str, list[float]] = {}
@@ -582,6 +583,7 @@ def from_data(data: Data) -> dict[str, list[float]]:
         prices = [e.price for e in enrolments if e.course == code]
         result[f"Enrolled in {code}"] = [len(prices)]
         result[f"Subtotal of {code}"] = [total_of(prices)]
+        result[f"Price of {code}"] = [course.price for f in data.faculties for course in f.courses if course.code == code][:1]
     return result
 
 

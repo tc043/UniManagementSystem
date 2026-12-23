@@ -12,6 +12,7 @@ use crate::java::text::{eq_ignore_case, jlen, left, lower, right, split, trim, u
 use crate::java::{npe, print, println, DList, LocalDate, Queue};
 use crate::ui::{self, Choice, Kind, Menu, Question};
 use crate::university::University;
+use std::collections::{HashMap, HashSet};
 
 fn student_header() -> String {
     format!(
@@ -1670,45 +1671,46 @@ impl Report {
     fn financial_summary_report(&self) {
         let num_courses = self.course_list.size();
         let num_students = self.student_list.size();
-        let mut num_registered = 0;
-        for e in self.student_list.iter() {
-            if e.borrow().tuition_fee != 0.0 {
-                num_registered += 1;
-            }
+        let mut on_roll = HashMap::new();
+        for s in self.student_list.iter() {
+            let s = s.borrow();
+            on_roll.insert(s.student_id.clone(), s.tuition_fee_status);
         }
-        let num_unregistered = num_students - num_registered;
+        let mut registered = HashSet::new();
+        let mut num_registered = 0;
         let codes: DList<String> = DList::new();
         let regs: DList<i32> = DList::new();
-        let prices: DList<f64> = DList::new();
+        let subtotals: DList<f64> = DList::new();
+        let (mut paid_amount, mut unpaid_amount) = (0.0, 0.0);
         for e in self.student_course_list.iter() {
-            let (code, price) = {
-                let a = e.borrow();
-                (a.course_code.clone(), a.price)
-            };
-            let index = codes.position_of(&code);
-            if index == -1 {
-                codes.add(code);
-                regs.add(1);
-                prices.add(price);
-            } else {
-                let v = regs.get(index).unwrap_or(0);
-                regs.set(index, v.wrapping_add(1));
-            }
-        }
-        let mut paid_amount = 0.0;
-        for e in self.student_list.iter() {
             let e = e.borrow();
-            if e.tuition_fee_status {
-                paid_amount += e.tuition_fee;
+            let Some(paid) = on_roll.get(&e.student_id) else {
+                continue;
+            };
+            if registered.insert(e.student_id.clone()) {
+                num_registered += 1;
+            }
+            // The price of a course can change, so each enrolment has its own.
+            if *paid {
+                paid_amount += e.price;
+            } else {
+                unpaid_amount += e.price;
+            }
+            let index = codes.position_of(&e.course_code);
+            if index == -1 {
+                codes.add(e.course_code.clone());
+                regs.add(1);
+                subtotals.add(e.price);
+            } else {
+                regs.set(index, regs.get(index).unwrap_or(0).wrapping_add(1));
+                subtotals.set(index, subtotals.get(index).unwrap_or(0.0) + e.price);
             }
         }
 
         // StudentRegistrationManagementReportUI.generateRegistrationReport
         ui::next_slide();
-        let mut total_tuition = 0.0;
-        for i in 0..codes.size() {
-            total_tuition += f64::from(regs.get(i).unwrap_or(0)) * prices.get(i).unwrap_or(0.0);
-        }
+        let num_unregistered = num_students - num_registered;
+        let total_tuition = paid_amount + unpaid_amount;
         let average = average(total_tuition, num_registered);
         let dash = "-------------------------------------------------------------------------";
         println("[===================== Courses Registration Report =====================]\n");
@@ -1735,22 +1737,22 @@ impl Report {
             left("Subtotal", 8)
         ));
         println(dash);
-        let mut total = 0.0;
         for i in 0..codes.size() {
-            let n = regs.get(i).unwrap_or(0);
-            let price = prices.get(i).unwrap_or(0.0);
-            let subtotal = f64::from(n) * price;
+            let code = codes.get(i).unwrap_or_default();
             print(&format!(
                 "{} | {} | {} | {}\n",
-                left(&codes.get(i).unwrap_or_default(), 12),
-                left(&n.to_string(), 18),
-                left(&fixed(price, 2), 12),
-                left(&fixed(subtotal, 2), 8)
+                left(&code, 12),
+                left(&regs.get(i).unwrap_or(0).to_string(), 18),
+                left(&self.price_now(&code), 12),
+                left(&fixed(subtotals.get(i).unwrap_or(0.0), 2), 8)
             ));
-            total += subtotal;
         }
         println(dash);
-        print(&format!("{} {}\n", right("Total:", 50), fixed(total, 2)));
+        print(&format!(
+            "{} {}\n",
+            right("Total:", 50),
+            fixed(total_tuition, 2)
+        ));
         println(dash);
         println("");
         println("Tuition Fee Summary:");
@@ -1765,7 +1767,7 @@ impl Report {
         ));
         println(&format!(
             "  Amount of Unpaid       : ${}",
-            fixed(total_tuition - paid_amount, 2)
+            fixed(unpaid_amount, 2)
         ));
         println("----------------------------------------------");
         println(&format!(
@@ -1774,6 +1776,16 @@ impl Report {
         ));
         println("");
         println("[============================= END of Report =============================]");
+    }
+
+    /// The price of a course, or `-` for one that is not there any more.
+    fn price_now(&self, course_code: &str) -> String {
+        for c in self.course_list.iter() {
+            if c.borrow().course_code == course_code {
+                return fixed(c.borrow().price, 2);
+            }
+        }
+        "-".to_string()
     }
 }
 

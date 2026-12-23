@@ -16,11 +16,14 @@ public class StudentRegistrationManagementReportUI {
             DoublyLinkedList<String> programCodes, DoublyLinkedList<Integer> programApplications) {
     }
 
-    /** The numbers in the registration report. The three lists go together: a course, its registrations and its price. */
-    public record Registrations(int numCourses, int numStudents,
-            int numRegisteredStudents, int numUnregisteredStudents,
+    /**
+     * The numbers in the registration report. The four lists go together: a course, its
+     * registrations, its price now, and the sum of the prices at which it was taken.
+     */
+    public record Registrations(int numCourses, int numStudents, int numRegisteredStudents,
             DoublyLinkedList<String> courseCodes, DoublyLinkedList<Integer> numRegistrations,
-            DoublyLinkedList<Double> coursePrices, double paidAmount) {
+            DoublyLinkedList<String> coursePrices, DoublyLinkedList<Double> subtotals,
+            double paidAmount, double unpaidAmount) {
     }
 
     public StudentRegistrationManagementReportUI() {
@@ -80,11 +83,8 @@ public class StudentRegistrationManagementReportUI {
     public void generateRegistrationReport(Registrations registrations) {
         UI.nextSlide();
 
-        double totalTuitionFee = 0;
-        for (int i = 0; i < registrations.courseCodes().size(); i++) {
-            totalTuitionFee += registrations.numRegistrations().get(i) * registrations.coursePrices().get(i);
-        }
-
+        int numUnregisteredStudents = registrations.numStudents() - registrations.numRegisteredStudents();
+        double totalTuitionFee = registrations.paidAmount() + registrations.unpaidAmount();
         double averageTuitionFeePerStudent = registrations.numRegisteredStudents() == 0
                 ? 0 : totalTuitionFee / registrations.numRegisteredStudents();
 
@@ -93,7 +93,7 @@ public class StudentRegistrationManagementReportUI {
         System.out.println("Number of Courses               => " + registrations.numCourses());
         System.out.println("Number of Student               => " + registrations.numStudents());
         System.out.println("Number of Student Registered    => " + registrations.numRegisteredStudents() + " (" + percent(registrations.numRegisteredStudents(), registrations.numStudents()) + "%)");
-        System.out.println("Number of Student No Registered => " + registrations.numUnregisteredStudents() + " (" + percent(registrations.numUnregisteredStudents(), registrations.numStudents()) + "%)");
+        System.out.println("Number of Student No Registered => " + numUnregisteredStudents + " (" + percent(numUnregisteredStudents, registrations.numStudents()) + "%)");
         System.out.println();
 
         // Print course apply summary
@@ -101,14 +101,13 @@ public class StudentRegistrationManagementReportUI {
         System.out.println("-------------------------------------------------------------------------");
         System.out.printf("%-12s | %-18s | %-12s | %-8s%n", "Course Code", "Number of Register", "Course Price", "Subtotal");
         System.out.println("-------------------------------------------------------------------------");
-        double total = 0;
         for (int i = 0; i < registrations.courseCodes().size(); i++) {
-            double subtotal = registrations.numRegistrations().get(i) * registrations.coursePrices().get(i);
-            System.out.printf("%-12s | %-18d | %-12.2f | %-8.2f%n", registrations.courseCodes().get(i), registrations.numRegistrations().get(i), registrations.coursePrices().get(i), subtotal);
-            total += subtotal;
+            System.out.printf("%-12s | %-18d | %-12s | %-8.2f%n", registrations.courseCodes().get(i),
+                    registrations.numRegistrations().get(i), registrations.coursePrices().get(i),
+                    registrations.subtotals().get(i));
         }
         System.out.println("-------------------------------------------------------------------------");
-        System.out.printf("%50s %.2f%n", "Total:", total);
+        System.out.printf("%50s %.2f%n", "Total:", totalTuitionFee);
         System.out.println("-------------------------------------------------------------------------");
         System.out.println();
 
@@ -117,7 +116,7 @@ public class StudentRegistrationManagementReportUI {
         System.out.printf("Average Tuition Fee per Student => $%.2f%n", averageTuitionFeePerStudent);
         System.out.println("----------------------------------------------");
         System.out.println("  Amount of Paid         : $" + String.format("%.2f", registrations.paidAmount()));
-        System.out.println("  Amount of Unpaid       : $" + String.format("%.2f", (totalTuitionFee - registrations.paidAmount())));
+        System.out.println("  Amount of Unpaid       : $" + String.format("%.2f", registrations.unpaidAmount()));
         System.out.println("----------------------------------------------");
         System.out.println("  Total Tuition Fee      : $" + String.format("%.2f", totalTuitionFee));
         System.out.println();
