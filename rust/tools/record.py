@@ -61,6 +61,8 @@ def record(name: str, build: str, target: Path) -> str:
         result = subprocess.run(
             [
                 "java",
+                # Or Java may warn on stdout that another Java holds the file for it.
+                "-XX:-UsePerfData",
                 "-Dstdout.encoding=UTF-8",
                 "-Duser.language=en",
                 "-Duser.country=US",

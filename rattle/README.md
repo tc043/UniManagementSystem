@@ -61,7 +61,9 @@ Input, end of input, `UMS_TODAY` and the data file work as in the [Rust port](..
 
 ## Test it
 
-From the root of this repository. The first check replays the Rust port's [recorded cases](../rust/app-cases) and compares stdout byte for byte, the exit status, the first stderr line and the data file with what the Java program gave. Names after the binary run only those cases.
+`python3 tools/check.py --rattle PATH/TO/rattle/rattle` builds the port, runs the four checks below and proves it. To run them one by one, from the root of this repository:
+
+The first check replays the Rust port's [recorded cases](../rust/app-cases) and compares stdout byte for byte, the exit status, the first stderr line and the data file with what the Java program gave. Names after the binary run only those cases.
 
 ```bash
 python3 rattle/tools/check.py rattle/build/app
@@ -79,7 +81,7 @@ The third checks the calendar and time zone code against Python and the C librar
 python3 rattle/tools/zones.py rattle/build/oracle
 ```
 
-The fourth plays random sessions on two builds and stops if they differ. The second can be the Rust port or the Java program; the script's first lines show both.
+The fourth plays random sessions on two builds and stops if they differ, in what they print or in the data file they leave. Then both start again from that file, whole or damaged. The second build can be the Rust port or the Java program; the script's first lines show both. With `--restart` and one build, it cuts sessions in two, to see that saving forgets nothing.
 
 ```bash
 python3 rattle/tools/random_sessions.py rattle/build/app rust/app/target/release/uni-management-system

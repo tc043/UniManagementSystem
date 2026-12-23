@@ -35,8 +35,9 @@ SESSIONS = ROOT / "rattle" / "tools" / "random_sessions.py"
 SHARED = "choices code_references dao data_file pcs srms tas tgms ui university".split()
 # README.md says that the Java needs this version or a later one.
 OLDEST_JAVA = "20"
+# UsePerfData: with many Javas at once, one may print on stdout that another holds the file.
 JAVA = (
-    "java -XX:TieredStopAtLevel=1 -XX:+UseSerialGC -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 "
+    "java -XX:-UsePerfData -XX:TieredStopAtLevel=1 -XX:+UseSerialGC -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 "
     "-Duser.language=en -Duser.country=US"
 )
 # These would change what the programs print, or where they save.

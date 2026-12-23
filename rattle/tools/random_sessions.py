@@ -8,8 +8,8 @@
 A and B are each a binary or a quoted command line, such as the Java program:
 
     python3 rattle/tools/random_sessions.py rattle/build/app \\
-        "java -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Duser.language=en
-         -Duser.country=US -cp CLASSES tester.Tester"
+        "java -XX:-UsePerfData -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+         -Duser.language=en -Duser.country=US -cp CLASSES tester.Tester"
 
 Each session is made from its seed alone. The seeds count up from --seed, or
 from a random number. Every run has an empty directory of its own. The run stops

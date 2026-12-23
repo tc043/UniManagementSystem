@@ -6,8 +6,8 @@
 
 A and B are each a binary or a quoted command line. The Java program is
 
-    "java -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 -Duser.language=en
-     -Duser.country=US -cp CLASSES tester.Tester"
+    "java -XX:-UsePerfData -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8
+     -Duser.language=en -Duser.country=US -cp CLASSES tester.Tester"
 
 with CLASSES as an absolute path, since each trial runs in a folder of its own.
 
