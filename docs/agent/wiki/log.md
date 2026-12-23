@@ -25,6 +25,7 @@ status: draft
 - Tidied the Java: no `ArrayList` of its own, records in place of 14 parameters, no dead code. The recordings did not change by it.
 - Added [`tools/check.py`](../../../tools/check.py), which runs every check, a GitHub workflow that runs it on each push, and [`rattle/PROVED`](../../../rattle/PROVED), which tells whether the Rattle port is still the one that was proved. Updated the rules in [index.md](index.md) and [AGENTS.md](../../../AGENTS.md).
 - Two reviews found the course and queue bugs above, and more in the new code: a session could save over what another had saved, saving dropped the file's permissions, and `rust/tui` offered choices that the program refuses. All fixed. Proved the Rattle port again and refreshed [port-status.md](port-status.md).
+- The GitHub workflow no longer runs twice for a push to a branch with a pull request: only for pull requests, for `main`, and by hand.
 - Deleted `build/`, the compiled Java from 2025, and gitignored it. It still had the bugs that were fixed in `src/`. Updated [code-map.md](code-map.md) and [AGENTS.md](../../../AGENTS.md).
 
 ## 2026-12-22
