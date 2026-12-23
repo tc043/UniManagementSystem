@@ -76,6 +76,7 @@ A bug is fixed in the Java and in both ports in one change, and the cases are re
 | TAS | An age that is not a number crashed. "Total Courses" counted assignments. A missing tutor printed as `null`. | `tas_age_invalid` |
 | SRMS | Dropping a course took its price off the fee: a price like 1e20 could leave a fee below 0. A price is 100,000 at most now, and the fee is summed again. Dropping one also gave two more weeks to pay. | `srms_fee_sum`, `pcs_course_fee_edge` |
 | SRMS | The registration report took the price of a course's first enrolment for all of them, counted a student with a free course as not registered, and added up the courses of blacklisted students. | `srms_report_prices`, `srms_sort` |
+| SRMS | A fee of 0 stood for "not enrolled". A form with free courses only was cancelled, and a student with one could enrol again and be in a course twice. | `srms_free_course` |
 | All | Piped input was lost, and the end of input crashed (D-14). | `main_eof_immediately`, `tas_age_eof` |
 | All | Changes in PCS did not show in the other subsystems (D-15). | `pcs_changes_in_srms`, `pcs_changes_in_tgms_tas` |
 

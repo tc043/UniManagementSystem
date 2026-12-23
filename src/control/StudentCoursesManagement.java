@@ -8,6 +8,7 @@ import entity.Filter;
 import entity.ProgrammeCourseAssociation;
 import entity.Student;
 import entity.StudentCourseAssociation;
+import java.time.LocalDate;
 import utility.Dates;
 import utility.UI;
 
@@ -54,7 +55,7 @@ public class StudentCoursesManagement {
             UI.message("Student not found.");
             return;
         }
-        if (student.getTuitionFee() != 0) {
+        if (!getEnrolledCourses(student.getStudentId()).isEmpty()) {
             UI.message("Student already registered for courses, any addition are not allowed.");
             return;
         }
@@ -144,13 +145,11 @@ public class StudentCoursesManagement {
         }
 
         UI.nextSlide();
-        if (fee == 0) {
+        if (selectedCourses.isEmpty()) {
             return null;
         }
         if (ui.showSelectedCourses(student, selectedCourses, fee)) {
-            student.setTuitionFee(fee);
-            student.setTuitionFeeStatus(false);
-            student.setTuitionFeeDueDate(Dates.today().plusWeeks(2));
+            setFee(student, fee, Dates.today().plusWeeks(2));
             return selectedCourses;
         }
         return null;
@@ -163,7 +162,7 @@ public class StudentCoursesManagement {
             UI.message("Student not found.");
             return;
         }
-        if (student.getTuitionFeeStatus()) {
+        if (student.getTuitionFeeStatus() && student.getTuitionFee() > 0) {
             UI.message("Student paid tuition fee any modification are not allowed.");
             return;
         }
@@ -229,12 +228,15 @@ public class StudentCoursesManagement {
         for (StudentCourseAssociation e : getEnrolledCourses(student.getStudentId())) {
             fee += e.getPrice();
         }
+        // Dropping a course gives no extra time to pay.
+        setFee(student, fee, student.getTuitionFeeDueDate());
+    }
+
+    /** A fee that is still to pay. Nothing to pay, as with free courses only, counts as paid. */
+    private static void setFee(Student student, double fee, LocalDate dueDate) {
         student.setTuitionFee(fee);
-        // The due date stays, unless there is nothing left to pay.
-        if (fee == 0) {
-            student.setTuitionFeeStatus(true);
-            student.setTuitionFeeDueDate(null);
-        }
+        student.setTuitionFeeStatus(fee == 0);
+        student.setTuitionFeeDueDate(fee == 0 ? null : dueDate);
     }
 
     private void searchStudentCourse() {

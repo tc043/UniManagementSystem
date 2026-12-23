@@ -1097,6 +1097,15 @@ impl StudentCoursesManagementUi {
 
 // ======================================================= StudentCoursesManagement
 
+/// A fee that is still to pay. Nothing to pay, as with free courses only,
+/// counts as paid.
+fn set_fee(student: &R<Student>, fee: f64, due_date: Option<LocalDate>) {
+    let mut s = student.borrow_mut();
+    s.tuition_fee = fee;
+    s.tuition_fee_status = fee == 0.0;
+    s.tuition_fee_due_date = if fee == 0.0 { None } else { due_date };
+}
+
 struct StudentCoursesManagement {
     ui: StudentCoursesManagementUi,
     student_list: DList<R<Student>>,
@@ -1132,9 +1141,13 @@ impl StudentCoursesManagement {
     }
 
     fn course_application(&mut self) {
+        let mut enrolled = HashSet::new();
+        for e in self.student_course_list.iter() {
+            enrolled.insert(e.borrow().student_id.clone());
+        }
         let without_courses = DList::new();
         for s in self.student_list.iter() {
-            if s.borrow().tuition_fee == 0.0 {
+            if !enrolled.contains(&s.borrow().student_id) {
                 without_courses.add(s);
             }
         }
@@ -1144,7 +1157,7 @@ impl StudentCoursesManagement {
             ui::message("Student not found.");
             return;
         };
-        if student.borrow().tuition_fee != 0.0 {
+        if enrolled.contains(&student.borrow().student_id) {
             ui::message("Student already registered for courses, any addition are not allowed.");
             return;
         }
@@ -1227,7 +1240,7 @@ impl StudentCoursesManagement {
             }
         }
         ui::next_slide();
-        if fee == 0.0 {
+        if main_courses.is_empty() && picked.is_empty() {
             return None;
         }
         let id = student.borrow().student_id.clone();
@@ -1244,10 +1257,7 @@ impl StudentCoursesManagement {
             }
         }
         if StudentCoursesManagementUi::show_selected_courses(student, &enrolments, fee) {
-            let mut s = student.borrow_mut();
-            s.tuition_fee = fee;
-            s.tuition_fee_status = false;
-            s.tuition_fee_due_date = Some(LocalDate::now().plus_weeks(2));
+            set_fee(student, fee, Some(LocalDate::now().plus_weeks(2)));
             return Some(enrolments);
         }
         None
@@ -1270,7 +1280,11 @@ impl StudentCoursesManagement {
             ui::message("Student not found.");
             return;
         };
-        if student.borrow().tuition_fee_status {
+        let has_paid = {
+            let s = student.borrow();
+            s.tuition_fee_status && s.tuition_fee > 0.0
+        };
+        if has_paid {
             ui::message("Student paid tuition fee any modification are not allowed.");
             return;
         }
@@ -1334,13 +1348,9 @@ impl StudentCoursesManagement {
         for e in self.enrolled_courses(&id).iter() {
             fee += e.borrow().price;
         }
-        let mut s = student.borrow_mut();
-        s.tuition_fee = fee;
-        // The due date stays, unless there is nothing left to pay.
-        if fee == 0.0 {
-            s.tuition_fee_status = true;
-            s.tuition_fee_due_date = None;
-        }
+        // Dropping a course gives no extra time to pay.
+        let due_date = student.borrow().tuition_fee_due_date;
+        set_fee(student, fee, due_date);
     }
 
     fn search_student_course(&mut self) {
