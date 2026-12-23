@@ -50,7 +50,7 @@ public class TutorialGroupStudentManagement {
 
     /** Asks for a group of the programme. Says so and returns null when there is none with that ID. */
     private TutorialGroup askGroup(Programme programme) {
-        TutorialGroup group = ui.getTutorialGroup(programme.getProgrammeId(), programme.getTutorialGroupList());
+        TutorialGroup group = ui.getTutorialGroup(programme.getTutorialGroupList());
         if (group == null) {
             UI.message("Tutorial Group not found.");
         }
