@@ -77,9 +77,9 @@ Enter Tutorial group No :
 | Tutorial Group No:      : G0002                 |
 \-------------------------------------------------/
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mDo you want to assign more tutorial groups to this tutor?
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 List tutorial group Contents:
 G0001
@@ -97,9 +97,9 @@ Enter Tutorial group No :
 | Tutorial Group No:      : G0003                 |
 \-------------------------------------------------/
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mDo you want to assign more tutorial groups to this tutor?
-Please confirm your action. Proceed? (Y/Else): 
+Please confirm your action. Proceed? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -140,7 +140,7 @@ Enter Tutorial group No :
 | Tutorial Group No:      : G0004                 |
 \-------------------------------------------------/
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Assign tutor cancelled.[0m
+Please confirm your action. Proceed? (Y/N): [34mMessage: Assign tutor cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------

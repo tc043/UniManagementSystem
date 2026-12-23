@@ -179,8 +179,7 @@ Enter Credit Hour(s):
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to save this course? (Yes/No)
-[34mMessage: Course added to list.[0m
+Are you sure you want to save this course? (Y/N): [34mMessage: Course added to list.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -243,8 +242,7 @@ Enter new course code (current: BAET7777): Enter new course name (current: NAME 
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to save changes? (Yes/No)
-[34mMessage: Course details updated successfully.[0m
+Are you sure you want to save changes? (Y/N): [34mMessage: Course details updated successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -323,8 +321,7 @@ Enter the Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove the course BAET8888 - NEW NAME? (Yes/No)
-[34mMessage: Course removed successfully.[0m
+Are you sure you want to remove the course BAET8888 - NEW NAME? (Y/N): [34mMessage: Course removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -407,8 +404,7 @@ Enter the Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove the course BAET4444 - DIGITAL LOGIC DESIGN? (Yes/No)
-[34mMessage: Removal cancelled.[0m
+Are you sure you want to remove the course BAET4444 - DIGITAL LOGIC DESIGN? (Y/N): [34mMessage: Removal cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------

@@ -59,8 +59,7 @@ Enter Programme ID to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove this programme? (Yes/No)
-[34mMessage: Programme removed successfully.[0m
+Are you sure you want to remove this programme? (Y/N): [34mMessage: Programme removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -89,8 +88,7 @@ Enter Programme ID to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove this programme? (Yes/No)
-[34mMessage: Programme removed successfully.[0m
+Are you sure you want to remove this programme? (Y/N): [34mMessage: Programme removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------

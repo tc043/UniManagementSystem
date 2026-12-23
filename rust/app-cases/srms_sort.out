@@ -56,7 +56,7 @@ Enter your option:
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -76,7 +76,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -92,7 +92,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -112,7 +112,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -128,7 +128,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -148,7 +148,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -164,7 +164,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -184,7 +184,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -200,7 +200,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -220,7 +220,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -236,7 +236,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -256,7 +256,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -272,7 +272,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Unpaid                |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -292,7 +292,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -308,7 +308,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -328,7 +328,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -344,7 +344,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -364,7 +364,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -380,7 +380,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -400,7 +400,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -416,7 +416,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Unpaid                |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -436,7 +436,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -514,7 +514,7 @@ Enter student ID:
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -561,7 +561,7 @@ Programme List   :
 - REE: Electrical And Electronics Engineering
 - RME: Mechanical Engineering
 Chosen Program ID: 
-Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else): 
+Gender (M/F)     : High School CGPA : Registration Fee Paid (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -577,7 +577,7 @@ Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -752,7 +752,7 @@ Enter student ID:
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------

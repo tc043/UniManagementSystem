@@ -47,7 +47,7 @@ Enter the course code to remove (0 to remove all):
 
 Removing Courses for Student ID: S000002
 - BACS1111
-Confirm removal? (Y/Else): [34mMessage: Courses removed successfully.[0m
+Confirm removal? (Y/N): [34mMessage: Courses removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------

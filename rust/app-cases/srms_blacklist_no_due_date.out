@@ -56,7 +56,7 @@ Enter your option:
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -76,7 +76,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -145,7 +145,7 @@ Enter your selection:
 
 
 Tuition Fee Payment Status: Paid
-Switch this payment status? (Y/Else): [34mMessage: Student amend successful.[0m
+Switch this payment status? (Y/N): [34mMessage: Student amend successful.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------

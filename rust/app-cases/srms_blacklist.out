@@ -83,7 +83,7 @@ Enter student ID:
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -136,7 +136,7 @@ Enter student ID:
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -188,7 +188,7 @@ Enter student ID:
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Add student to blacklist cancelled.[0m
+Please confirm your action. Proceed? (Y/N): [34mMessage: Add student to blacklist cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -275,7 +275,7 @@ Enter your option: Enter student ID:
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Student move cancelled.[0m
+Please confirm your action. Proceed? (Y/N): [34mMessage: Student move cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -306,7 +306,7 @@ Enter your option: Enter student ID:
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -337,7 +337,7 @@ Enter your option: Enter student ID:
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Student remove cancelled.[0m
+Please confirm your action. Proceed? (Y/N): [34mMessage: Student remove cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -368,7 +368,7 @@ Enter your option: Enter student ID:
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------

@@ -111,9 +111,7 @@ public class CourseManagement {
         Course newCourse = new Course(courseCode, courseName, courseType, price, creditHour);
 
         UI.nextSlide();
-        System.out.println("Are you sure you want to save this course? (Yes/No)");
-        String confirm = Input.nextLine();
-        if (confirm.equalsIgnoreCase("yes")) {
+        if (UI.yesOrNo("Are you sure you want to save this course?")) {
             courseList.add(newCourse);
             UI.message("Course added to list.");
         } else {
@@ -148,9 +146,8 @@ public class CourseManagement {
 
         Course courseToRemove = courseList.get(courseIndexToRemove);
         UI.nextSlide();
-        System.out.println("Are you sure you want to remove the course " + courseToRemove.getCourseCode() + " - " + courseToRemove.getCourseName() + "? (Yes/No)");
-        String confirm = Input.nextLine();
-        if (confirm.equalsIgnoreCase("yes")) {
+        if (UI.yesOrNo("Are you sure you want to remove the course "
+                + courseToRemove.getCourseCode() + " - " + courseToRemove.getCourseName() + "?")) {
             courseList.remove(courseIndexToRemove);
             for (int i = 0; i < faculty.getProgrammeCourseList().size(); i++) {
                 ProgrammeCourseAssociation association = faculty.getProgrammeCourseList().get(i);
@@ -260,9 +257,7 @@ public class CourseManagement {
         }
 
         UI.nextSlide();
-        System.out.println("Are you sure you want to save changes? (Yes/No)");
-        String confirm = Input.nextLine();
-        if (confirm.equalsIgnoreCase("yes")) {
+        if (UI.yesOrNo("Are you sure you want to save changes?")) {
             courseToEdit.setCourseCode(newCourseCode);
             courseToEdit.setCourseName(newCourseName);
             courseToEdit.setCourseType(newCourseType);

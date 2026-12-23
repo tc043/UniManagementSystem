@@ -192,7 +192,7 @@ impl StudentManagementUi {
             }
         };
         let registration_date = LocalDate::now();
-        let regis_fee_status = ui::ask_y("Registration Fee Paid ", false);
+        let regis_fee_status = ui::yes_or_no("Registration Fee Paid", false);
         Some(Registrant::new(
             &name,
             &email,
@@ -208,10 +208,7 @@ impl StudentManagementUi {
         ui::next_slide();
         println(&registrant.borrow().details());
         // Any answer takes the registrant out of the queue, so none of them is a way back.
-        let question = Question::new("Approve registrant?", " (Y/Else): ", Kind::Value)
-            .or("Y", "Approve")
-            .or("N", "Reject");
-        let approved = upper(&trim(&question.ask())) == "Y";
+        let approved = ui::either("Approve registrant?", "Approve", "Reject");
         ui::next_slide();
         if approved {
             let new_student = Student::from_registrant(&registrant.borrow());
@@ -225,7 +222,7 @@ impl StudentManagementUi {
     }
 
     fn next_student(&mut self) -> bool {
-        ui::ask_y("Continue?", false)
+        ui::yes_or_no("Continue?", false)
     }
 
     fn print_table(title: &str, body: &str) {
@@ -333,7 +330,7 @@ impl StudentManagementUi {
 
     fn set_to_reject(&mut self, regis_status: bool) -> bool {
         Self::show_regis_status(regis_status);
-        if ui::ask_y("Switch registration status?", false) {
+        if ui::yes_or_no("Switch registration status?", false) {
             !regis_status
         } else {
             regis_status
@@ -352,14 +349,14 @@ impl StudentManagementUi {
         ui::next_slide();
         println(&format!("Original: {original}"));
         println(&format!("New     : {new}"));
-        ui::ask_y("Confirm modification?", false)
+        ui::yes_or_no("Confirm modification?", false)
     }
 
     fn switch_status(&mut self, label: &str, paid: bool) -> bool {
         ui::next_slide();
         let paid = if paid { "Paid" } else { "Unpaid" };
         println(&format!("{label}: {paid}"));
-        ui::ask_y("Switch this payment status?", false)
+        ui::yes_or_no("Switch this payment status?", false)
     }
 
     fn amend_student_details(&mut self, s: &R<Student>) -> bool {
@@ -914,7 +911,7 @@ impl StudentCoursesManagementUi {
     }
 
     fn confirm_removal(&mut self) -> bool {
-        ui::ask_y("Confirm removal?", true)
+        ui::yes_or_no("Confirm removal?", true)
     }
 
     fn display_registered_courses(
