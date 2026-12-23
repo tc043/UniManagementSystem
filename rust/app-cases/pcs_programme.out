@@ -79,9 +79,9 @@ Programme ID        Course ID          Course Type
 RDS                 BACS1111           MAIN
 RDS                 BACS2222           ELECTIVE
 RDS                 BACS4444           MAIN
-RSW                 BACS3333           ELECTIVE
-RSW                 BACS5555           REPEAT
-RSW                 BACS6666           MAIN
+RSW                 BACS3333           REPEAT
+RSW                 BACS5555           ELECTIVE
+RSW                 BACS4444           MAIN
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -132,11 +132,11 @@ Number of courses associated with this programme: 3
 --------------------|-------------------|-------------------
     RDS             |    BACS4444       |    MAIN
 --------------------|-------------------|-------------------
-    RSW             |    BACS3333       |    ELECTIVE
+    RSW             |    BACS3333       |    REPEAT
 --------------------|-------------------|-------------------
-    RSW             |    BACS5555       |    REPEAT
+    RSW             |    BACS5555       |    ELECTIVE
 --------------------|-------------------|-------------------
-    RSW             |    BACS6666       |    MAIN
+    RSW             |    BACS4444       |    MAIN
 --------------------|-------------------|-------------------
 
 
@@ -455,9 +455,9 @@ Enter Programme ID to remove course: :: Programme - Software Engineering ::
 
 Course Code          Course Type
 -----------------------------------------------
-BACS3333             ELECTIVE
-BACS5555             REPEAT
-BACS6666             MAIN
+BACS3333             REPEAT
+BACS5555             ELECTIVE
+BACS4444             MAIN
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -552,9 +552,9 @@ Programme ID        Course ID          Course Type
 RDS                 BACS1111           MAIN
 RDS                 BACS2222           ELECTIVE
 RDS                 BACS4444           MAIN
-RSW                 BACS3333           ELECTIVE
-RSW                 BACS5555           REPEAT
-RSW                 BACS6666           MAIN
+RSW                 BACS3333           REPEAT
+RSW                 BACS5555           ELECTIVE
+RSW                 BACS4444           MAIN
 XYA                 BACS6666           MAIN
 
 
@@ -612,11 +612,11 @@ Number of courses associated with this programme: 1
 --------------------|-------------------|-------------------
     RDS             |    BACS4444       |    MAIN
 --------------------|-------------------|-------------------
-    RSW             |    BACS3333       |    ELECTIVE
+    RSW             |    BACS3333       |    REPEAT
 --------------------|-------------------|-------------------
-    RSW             |    BACS5555       |    REPEAT
+    RSW             |    BACS5555       |    ELECTIVE
 --------------------|-------------------|-------------------
-    RSW             |    BACS6666       |    MAIN
+    RSW             |    BACS4444       |    MAIN
 --------------------|-------------------|-------------------
     XYA             |    BACS6666       |    MAIN
 --------------------|-------------------|-------------------

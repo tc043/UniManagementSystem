@@ -259,11 +259,11 @@ def recorded_rules() -> str:
         data = saved.with_suffix(".data")
         before = {(one.rule, one.who) for one in rules.check(data.read_bytes(), program)} if data.exists() else set()
         for one in rules.check(saved.read_bytes(), program):
-            if not rules.known(one) and (one.rule, one.who) not in before:
+            if (one.rule, one.who) not in before:
                 problems.append(f"{saved.name}: {one.rule}: {one.text}")
     if problems:
         raise Failed("\n".join(problems))
-    return f"{checked} files, {len(rules.RULES)} rules" + (f", {len(rules.OPEN)} not kept yet" if rules.OPEN else "")
+    return f"{checked} files, {len(rules.RULES)} rules"
 
 
 @part("table", "the table of Java's numbers and text can be made again", "javac java sh")

@@ -88,6 +88,7 @@ A bug is fixed in the Java and in both ports in one change, and the cases are re
 | SRMS | The list of students by course showed the price that the first student paid as that of the course. | `srms_report_prices`, `pcs_changes_in_srms` |
 | TAS | A new or merged group could not get a tutor for any course. The refusal did not say why. | `tas_new_groups`, `tas_no_groups` |
 | PCS | A course that was removed from a programme stayed with the tutorial groups of the programme. | `pcs_remove_course_from_programme` |
+| Sample data | A student was in a group and in courses of another programme. Groups had courses of other programmes, and one tutor had a group that does not exist. Two courses had another type in their programme. One person was registered twice. | `data_save`, `tas_course` |
 | All | Piped input was lost, and the end of input crashed (D-14). | `main_eof_immediately`, `tas_age_eof` |
 | All | Changes in PCS did not show in the other subsystems (D-15). | `pcs_changes_in_srms`, `pcs_changes_in_tgms_tas` |
 

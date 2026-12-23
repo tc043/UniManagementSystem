@@ -82,14 +82,14 @@ enrolment	S000003	BACS5555	elective	777.0	2026-12-23	\-
 enrolment	S000004	BACS4444	main	1080.0	2026-12-23	\-
 enrolment	S000004	BACS5555	elective	777.0	2026-12-23	\-
 tutor	T0008	TEO HUI MIN	33	F	DOCTORATE
-tutor-course	T0008	BAET4444	LECTURE
-group-course	G0002	BACS3333	\-
+tutor-course	T0008	BACS3333	LECTURE
 group-course	G0003	BACS6666	\-
 group-course	G0003	BAET6666	\-
 group-course	G0004	BACS2222	\-
 group-course	G0004	BAET4444	\-
 group-course	G0001	BAET4444	\-
+group-course	G0002	BAET4444	\-
 group-course	G0001	BACS1111	\-
-group-course	G0002	BAET4444	T0008
+group-course	G0002	BACS3333	T0008
 group-tutor	G0002	T0008
 end

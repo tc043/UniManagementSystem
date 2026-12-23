@@ -371,8 +371,8 @@ Continue? (Y/N):
 
               [Registrant Information]
 |=================================================\
-| Name                    : Johnny Pang           |
-| Email                   : johnnyp123@gmail.com  |
+| Name                    : Jamie Pang            |
+| Email                   : jamiepang@example...  |
 | Chosen Program          : REE                   |
 | Registration Date       : 06-03-2024            |
 | Gender                  : M                     |
@@ -387,8 +387,8 @@ Approve registrant? (Y/N):
 
                [Student Information]
 |=================================================\
-| Name                    : Johnny Pang           |
-| Email                   : johnnyp123@gmail.com  |
+| Name                    : Jamie Pang            |
+| Email                   : jamiepang@example...  |
 | Chosen Program          : REE                   |
 | Registration Date       : 06-03-2024            |
 | Gender                  : M                     |
@@ -490,7 +490,7 @@ Fail to pay tuition fee:
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
 | Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
-| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | RSW        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================
 
@@ -648,7 +648,7 @@ All Students:
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
-| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | RSW        | 2024-03-03           |
 | Wong Kah Hui         | S000023    | RME        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 | Lewis Milton         | S000005    | RME        | 2024-03-04           |
@@ -661,7 +661,7 @@ All Students:
 | Felicia Chin         | S000019    | REE        | 2024-03-06           |
 | Alex Chong           | S000020    | REE        | 2024-03-06           |
 | John Lim             | S000021    | RSW        | 2024-03-06           |
-| Johnny Pang          | S000022    | REE        | 2024-03-06           |
+| Jamie Pang           | S000022    | REE        | 2024-03-06           |
 | David Lim            | S000012    | RSW        | 2024-03-07           |
 | Liew Jia Jia         | S000013    | RME        | 2024-03-08           |
 | Linda Tan            | S000014    | RDS        | 2024-03-08           |
@@ -731,7 +731,7 @@ Fail to pay tuition fee:
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
-| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | RSW        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================
 
@@ -843,9 +843,9 @@ Avg Admission CGPA  => 3.75             Avg Rejection CGPA  => 0.00
 Programme Summary:
 --------------------------------------
   RDS        | 6 (27%)
-  REE        | 7 (31%)
+  RSW        | 6 (27%)
   RME        | 4 (18%)
-  RSW        | 5 (22%)
+  REE        | 6 (27%)
 --------------------------------------
 
 Registration Fee Payment Summary:

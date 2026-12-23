@@ -10,11 +10,11 @@ registrant	Steven Chew	stevenchew123@gmail.com	RSW	2024-03-10	M	3.8	60.0	yes	202
 registrant	Felicia Chin	sarahlee123@gmail.com	REE	2024-03-06	F	3.9	60.0	no	2024-03-20
 registrant	Alex Chong	alexchong@example.com	REE	2024-03-06	M	4.0	60.0	yes	2024-03-20
 registrant	John Lim	johnlim123@gmail.com	RSW	2024-03-06	M	3.9	60.0	yes	2024-03-20
-registrant	Johnny Pang	johnnyp123@gmail.com	REE	2024-03-06	M	3.5	60.0	yes	2024-03-20
+registrant	Jamie Pang	jamiepang@example.com	REE	2024-03-06	M	3.5	60.0	yes	2024-03-20
 registrant	Wong Kah Hui	emilywong123@gmail.com	RME	2024-03-03	F	4.0	60.0	no	2024-03-17
 student	S000001	Emily Wong	emilywong123@gmail.com	RDS	2024-03-03	F	4.0	60.0	no	2024-03-17	2026-12-23	2634.0	no	2024-03-31
 student	S000002	Chan Mun Kit	chanmk1@example.com	RDS	2024-03-03	M	3.7	60.0	yes	2024-03-17	2026-12-23	2634.0	no	2024-04-28
-student	S000003	Lim Jia Cheng	limjc123@gmail.com	REE	2024-03-03	M	3.7	60.0	yes	2024-03-17	2026-12-23	1857.0	no	2024-05-12
+student	S000003	Lim Jia Cheng	limjc123@gmail.com	RSW	2024-03-03	M	3.7	60.0	yes	2024-03-17	2026-12-23	1857.0	no	2024-05-12
 student	S000004	Michael Tan	michaeltan123@gmail.com	RSW	2024-03-04	M	3.5	60.0	yes	2024-03-18	2026-12-23	1857.0	no	2024-05-23
 student	S000005	Lewis Milton	michaeltan123@gmail.com	RME	2024-03-04	M	3.5	60.0	yes	2024-03-18	2026-12-23	0.0	yes	\-
 student	S000006	Jason Lau Meng Fai	jasonlau1@example.com	RSW	2024-03-06	M	4.0	60.0	yes	2024-03-20	2026-12-23	0.0	yes	\-
@@ -49,15 +49,15 @@ programme-groups	G0002	G0005
 waiting
 link	RDS	BACS1111	MAIN
 link	RDS	BACS4444	MAIN
-link	RSW	BACS5555	REPEAT
-link	RSW	BACS6666	MAIN
+link	RSW	BACS5555	ELECTIVE
+link	RSW	BACS4444	MAIN
 faculty	FOET	FACULTY OF ENGINEERING AND TECHNOLOGY
 course	BAET1111	BASIC ELECTRONIC	MAIN	777.0	3
 course	BAET2222	ELECTRIC CIRCUITS	ELECTIVE	1080.0	4
 course	BAET3333	ENGINEERING MATHEMATICS	MAIN	777.0	3
 course	BAET4444	DIGITAL LOGIC DESIGN	MAIN	888.0	3
 course	BAET5555	MICROPROCESSOR SYSTEM	REPEAT	1080.0	3
-course	BAET6666	ELECTRICAL TECHNOLOGY 	ELECTIVE	777.0	3
+course	BAET6666	ELECTRICAL TECHNOLOGY	ELECTIVE	777.0	3
 programme	REE	Electrical And Electronics Engineering
 programme-groups	G0003
 waiting
@@ -99,14 +99,14 @@ tutor-course	T0005	BACS5555	PRACTICAL
 tutor-course	T0005	BACS5555	LECTURE
 tutor-course	T0006	BACS5555	LECTURE
 group-course	G0001	BACS1111	\-
-group-course	G0001	BAET4444	\-
-group-course	G0002	BAET4444	\-
-group-course	G0003	BACS6666	\-
-group-course	G0003	BAET6666	\-
-group-course	G0004	BACS2222	\-
+group-course	G0001	BACS4444	\-
+group-course	G0002	BACS4444	\-
+group-course	G0003	BAET1111	\-
+group-course	G0003	BAET3333	\-
+group-course	G0004	BAET2222	\-
 group-course	G0004	BAET4444	\-
 group-tutor	G0001	T0001
 group-tutor	G0002	T0002
 group-tutor	G0003	T0003
-group-tutor	G0005	T0005
+group-tutor	G0004	T0005
 end

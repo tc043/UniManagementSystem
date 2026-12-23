@@ -130,12 +130,12 @@ Enter your option:
 
 Course          Tutorial Group       Tutor Id
 BACS1111             G0001                   -
-BAET4444             G0001                   -
+BACS4444             G0001                   -
 BACS3333             G0002                   -
-BAET4444             G0002                   -
-BACS6666             G0003                   -
-BAET6666             G0003                   -
-BACS2222             G0004                   -
+BACS4444             G0002                   -
+BAET1111             G0003                   -
+BAET3333             G0003                   -
+BAET2222             G0004                   -
 BAET4444             G0004                   -
 Enter Tutorial group No :
 
@@ -166,7 +166,7 @@ T0006               BACS5555
 
 BACS3333
 BACS5555
-BACS6666
+BACS4444
 Enter Course Code: Enter Tutor Id: 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -263,9 +263,9 @@ Enter Programme ID to remove course: :: Programme - Software Engineering ::
 
 Course Code          Course Type
 -----------------------------------------------
-BACS3333             ELECTIVE
-BACS5555             REPEAT
-BACS6666             MAIN
+BACS3333             REPEAT
+BACS5555             ELECTIVE
+BACS4444             MAIN
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -306,9 +306,9 @@ Enter Programme ID to remove course: :: Programme - Software Engineering ::
 
 Course Code          Course Type
 -----------------------------------------------
-BACS3333             ELECTIVE
-BACS5555             REPEAT
-BACS6666             MAIN
+BACS3333             REPEAT
+BACS5555             ELECTIVE
+BACS4444             MAIN
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -441,11 +441,11 @@ Enter your option:
 
 Course          Tutorial Group       Tutor Id
 BACS1111             G0001                   -
-BAET4444             G0001                   -
-BAET4444             G0002                   -
-BACS6666             G0003                   -
-BAET6666             G0003                   -
-BACS2222             G0004                   -
+BACS4444             G0001                   -
+BACS4444             G0002                   -
+BAET1111             G0003                   -
+BAET3333             G0003                   -
+BAET2222             G0004                   -
 BAET4444             G0004                   -
 
 
@@ -467,11 +467,11 @@ Enter your option:
 
 Course          Tutorial Group       Tutor Id
 BACS1111             G0001                   -
-BAET4444             G0001                   -
-BAET4444             G0002                   -
-BACS6666             G0003                   -
-BAET6666             G0003                   -
-BACS2222             G0004                   -
+BACS4444             G0001                   -
+BACS4444             G0002                   -
+BAET1111             G0003                   -
+BAET3333             G0003                   -
+BAET2222             G0004                   -
 BAET4444             G0004                   -
 Enter Tutorial group No :
 
@@ -500,9 +500,8 @@ T0006               BACS5555
 
 :: Courses of G0002 without a tutor ::
 
-BAET4444
+BACS4444
 BACS5555
-BACS6666
 Enter Course Code: 
 
 ----------------------------------------------------------------------------------------------------------------------

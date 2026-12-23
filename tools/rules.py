@@ -11,9 +11,6 @@ programs do. This file reads the data on its own and takes nothing from them.
 
 --reports starts PROGRAM (a binary or a quoted command line) with each file, asks
 for all reports and compares their numbers with the file.
-
-SAMPLE below lists the breaks that the sample data starts with, and OPEN the rules
-that the programs do not keep yet. Neither makes this fail. --all shows them.
 """
 
 import argparse
@@ -219,7 +216,7 @@ def day_or_none(field: str) -> date | None:
 
 class Break(NamedTuple):
     rule: str
-    who: str  # what SAMPLE names
+    who: str
     text: str
 
 
@@ -616,35 +613,6 @@ def reports_of(program: list[str], saved: bytes) -> str:
     return done.stdout.decode("utf-8", errors="replace")
 
 
-# ---------------------------------------------------------------- what is known
-
-# What the sample data breaks. No session did that.
-SAMPLE = {
-    ("own-group", "S000003"),  # an REE student in G0002, a group of RSW
-    ("own-courses", "S000003"),  # and enrolled in two courses of the other faculty
-    ("links", "G0005"),  # T0005 is its tutor, and there is no G0005 until someone adds one
-    ("group-courses", "G0001"),  # BAET4444 for a group of RDS
-    ("group-courses", "G0002"),  # BAET4444 for a group of RSW
-    ("group-courses", "G0003"),  # BACS6666 and BAET6666 for a group of REE
-    ("group-courses", "G0004"),  # BACS2222 for a group of RME
-    ("course-type", "BACS3333"),  # REPEAT, but ELECTIVE in RSW
-    ("course-type", "BACS5555"),  # ELECTIVE, but REPEAT in RSW
-    ("names", "BAET6666"),  # "ELECTRICAL TECHNOLOGY "
-    ("one-person", "JOHNNY PANG"),  # S000010, and again in the queue
-}
-# Not kept yet. Fix the programs, then take the rule out of here. The group-courses
-# are open because of the sample data: a merge gives its mistakes to the new group.
-OPEN = {"group-courses"}
-
-
-def in_sample(found: Break) -> bool:
-    return (found.rule, found.who) in SAMPLE
-
-
-def known(found: Break) -> bool:
-    return found.rule in OPEN or in_sample(found)
-
-
 def check(saved: bytes, program: list[str] | None = None) -> list[Break]:
     """Every break in a data file, and with a program those in its reports."""
     data = Data(saved.decode())
@@ -658,11 +626,10 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("files", metavar="FILE", type=Path, nargs="*")
     parser.add_argument("--list", action="store_true", help="show the rules")
-    parser.add_argument("--all", action="store_true", help="show the known breaks too")
     parser.add_argument("--reports", metavar="PROGRAM", type=shlex.split, help="check its reports too")
     args = parser.parse_args()
     if args.list:
-        print(*(f"{name:<17}{words}{' (not kept yet)' * (name in OPEN)}" for name, words in RULES.items()), sep="\n")
+        print(*(f"{name:<17}{words}" for name, words in RULES.items()), sep="\n")
         return 0
     if not args.files:
         parser.error("give a data file")
@@ -676,9 +643,8 @@ def main() -> int:
             failed = True
             continue
         for one in found:
-            if args.all or not known(one):
-                print(f"{file}: {one.rule}: {one.text}{' (known)' * known(one)}")
-        failed |= any(not known(one) for one in found)
+            print(f"{file}: {one.rule}: {one.text}")
+            failed = True
     return 1 if failed else 0
 
 
