@@ -1,2 +1,4 @@
 # Where README.md has you compile the Java to.
 /out/
+# NetBeans's settings for one person's computer. It writes them again when needed.
+/nbproject/private/
