@@ -26,6 +26,10 @@ fn sci_digits(s: &str) -> (Vec<u8>, i32) {
 /// gives the shortest length but not always the closest digits, and stops
 /// at one digit (`5e-324` where Java prints `4.9E-324`).
 fn shortest_digits(abs: f64) -> (Vec<u8>, i32) {
+    thousandths(abs).unwrap_or_else(|| any_digits(abs))
+}
+
+fn any_digits(abs: f64) -> (Vec<u8>, i32) {
     let shortest = sci_digits(&format!("{abs:e}"));
     let n = shortest.0.len().max(2);
     // The decimal of length n closest to abs (Rust rounds exactly, ties even).
@@ -42,12 +46,28 @@ fn shortest_digits(abs: f64) -> (Vec<u8>, i32) {
     let Some(m) = chosen else {
         return shortest;
     };
+    digits_of(m, scale)
+}
+
+/// The digits of `m * 10^scale`.
+fn digits_of(m: u64, scale: i32) -> (Vec<u8>, i32) {
     let mut digits: Vec<u8> = m.to_string().bytes().map(|b| b - b'0').collect();
     let exp = scale + i32::try_from(digits.len()).unwrap_or(0) - 1;
     while digits.len() > 1 && digits.last() == Some(&0) {
         digits.pop();
     }
     (digits, exp)
+}
+
+/// The same for whole thousandths, as nearly all amounts are, and much faster:
+/// each time the data is saved, every amount is written. Two decimals of up to
+/// 15 digits are never the same double, so no others would do.
+fn thousandths(abs: f64) -> Option<(Vec<u8>, i32)> {
+    if !(1e-3..4e6).contains(&abs) {
+        return None;
+    }
+    let m = (abs * 1000.0 + 0.5) as u32;
+    (f64::from(m) / 1000.0 == abs).then(|| digits_of(u64::from(m), -3))
 }
 
 /// `Double.toString(d)` / `String.valueOf(d)` / `"" + d`.
@@ -418,6 +438,24 @@ mod tests {
         assert_eq!(double_to_string(1234567.0), "1234567.0");
         assert_eq!(double_to_string(-0.0), "-0.0");
         assert_eq!(double_to_string(1.5e300), "1.5E300");
+    }
+
+    /// The fast way gives what the slow one gives.
+    #[test]
+    fn thousandths_are_written_like_the_rest() {
+        let mut found = 0;
+        for i in 1..400_000_u32 {
+            // Whole thousandths, the doubles next to them, and quotients.
+            let amount = f64::from(i.wrapping_mul(2_654_435_761) >> (i % 32)) / 1000.0;
+            let next = f64::from_bits(amount.to_bits() + 1);
+            for abs in [amount, next, f64::from(i) / 7.0] {
+                if let Some(fast) = thousandths(abs) {
+                    assert_eq!(fast, any_digits(abs), "{abs}");
+                    found += 1;
+                }
+            }
+        }
+        assert!(found > 300_000, "only {found}");
     }
 
     #[test]
