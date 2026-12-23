@@ -386,6 +386,10 @@ public class StudentManagementUI {
     }
 
     private boolean amendTuitionFeeStatus(Student s) {
+        if (s.getTuitionFeeStatus() && s.getTuitionFee() == 0) {
+            UI.message("This student has no tuition fee to pay.");
+            return false;
+        }
         boolean switched = confirmSwitch("Tuition Fee Payment Status", s.getTuitionFeeStatus());
         if (switched) {
             s.setTuitionFeeStatus(!s.getTuitionFeeStatus());

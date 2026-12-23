@@ -441,6 +441,10 @@ impl StudentManagementUi {
                         }
                         "2" => {
                             let paid = s.borrow().tuition_fee_status;
+                            if paid && s.borrow().tuition_fee == 0.0 {
+                                ui::message("This student has no tuition fee to pay.");
+                                return false;
+                            }
                             if self.switch_status("Tuition Fee Payment Status", paid) {
                                 s.borrow_mut().tuition_fee_status = !paid;
                                 edited = true;

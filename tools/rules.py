@@ -631,7 +631,7 @@ SAMPLE = {
 }
 # Not kept yet. Fix the programs, then take the rule out of here.
 OPEN = set(
-    "unpaid gone enrolled-once own-courses unique programme-exists group-exists links "
+    "gone enrolled-once own-courses unique programme-exists group-exists links "
     "names people one-person reports".split()
 )
 
