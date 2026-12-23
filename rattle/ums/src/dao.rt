@@ -71,7 +71,7 @@ fn initialize_faculty() -> DList<R<Faculty>> {
             ("BAET3333", "ENGINEERING MATHEMATICS", "MAIN", 777.0, 3),
             ("BAET4444", "DIGITAL LOGIC DESIGN", "MAIN", 888.0, 3),
             ("BAET5555", "MICROPROCESSOR SYSTEM", "REPEAT", 1080.0, 3),
-            ("BAET6666", "ELECTRICAL TECHNOLOGY ", "ELECTIVE", 777.0, 3),
+            ("BAET6666", "ELECTRICAL TECHNOLOGY", "ELECTIVE", 777.0, 3),
         ];
         for (code, name, kind, price, hours) in focs {
             f1.course_list
@@ -85,9 +85,9 @@ fn initialize_faculty() -> DList<R<Faculty>> {
             ("RDS", "BACS1111", "MAIN"),
             ("RDS", "BACS2222", "ELECTIVE"),
             ("RDS", "BACS4444", "MAIN"),
-            ("RSW", "BACS3333", "ELECTIVE"),
-            ("RSW", "BACS5555", "REPEAT"),
-            ("RSW", "BACS6666", "MAIN"),
+            ("RSW", "BACS3333", "REPEAT"),
+            ("RSW", "BACS5555", "ELECTIVE"),
+            ("RSW", "BACS4444", "MAIN"),
         ];
         let foet_pc = [
             ("REE", "BAET1111", "MAIN"),
@@ -146,7 +146,7 @@ fn initialize_registrant() -> Queue<R<Registrant>> {
         (
             "Lim Jia Cheng",
             "limjc123@gmail.com",
-            "REE",
+            "RSW",
             (3, 3),
             "M",
             3.7,
@@ -315,8 +315,8 @@ fn initialize_registrant() -> Queue<R<Registrant>> {
             true,
         ),
         (
-            "Johnny Pang",
-            "johnnyp123@gmail.com",
+            "Jamie Pang",
+            "jamiepang@example.com",
             "REE",
             (6, 3),
             "M",
@@ -466,12 +466,12 @@ fn initialize_tut_grp_course() -> DList<R<TutorialGrpCourseAssociation>> {
     let list = DList::new();
     let seed = [
         ("G0001", "BACS1111"),
-        ("G0001", "BAET4444"),
+        ("G0001", "BACS4444"),
         ("G0002", "BACS3333"),
-        ("G0002", "BAET4444"),
-        ("G0003", "BACS6666"),
-        ("G0003", "BAET6666"),
-        ("G0004", "BACS2222"),
+        ("G0002", "BACS4444"),
+        ("G0003", "BAET1111"),
+        ("G0003", "BAET3333"),
+        ("G0004", "BAET2222"),
         ("G0004", "BAET4444"),
     ];
     for (g, c) in seed {
@@ -487,7 +487,7 @@ fn initialize_tutor_tut_group() -> DList<R<TutorTutorialGrpAssociation>> {
         ("G0001", "T0001"),
         ("G0002", "T0002"),
         ("G0003", "T0003"),
-        ("G0005", "T0005"),
+        ("G0004", "T0005"),
     ] {
         list.add(TutorTutorialGrpAssociation::new(g, t));
     }

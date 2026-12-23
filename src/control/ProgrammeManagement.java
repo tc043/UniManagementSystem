@@ -6,6 +6,7 @@ import entity.Course;
 import entity.Faculty;
 import entity.Programme;
 import entity.ProgrammeCourseAssociation;
+import entity.TutorialGrpCourseAssociation;
 import utility.Input;
 import utility.UI;
 
@@ -389,7 +390,11 @@ public class ProgrammeManagement {
             return;
         }
 
+        DoublyLinkedList<TutorialGrpCourseAssociation> groups = references.groupsWithCourse(programmeID, courseCode);
         UI.nextSlide();
+        if (!groups.isEmpty()) {
+            UI.message(groups.size() + " tutorial group(s) of the programme will lose this course too.");
+        }
         if (UI.yesOrNo("Are you sure you want to remove this course from the programme?")) {
             int indexToRemove = -1;
             for (int i = 0; i < faculty.getProgrammeCourseList().size(); i++) {
@@ -406,6 +411,7 @@ public class ProgrammeManagement {
             }
 
             faculty.getProgrammeCourseList().remove(indexToRemove);
+            references.removeFromGroups(groups);
             UI.message("Course removed successfully from the programme.");
         } else {
             UI.message("Course removal cancelled.");

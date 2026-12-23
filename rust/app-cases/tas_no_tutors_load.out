@@ -219,7 +219,7 @@ Enter course Id :Enter Tutor Type (Lecture/Tutorial/Practical):
           Add tutor to courses Information
 /-------------------------------------------------\
 | Tutor Id                : T0008                 |
-| Course Code             : BAET4444              |
+| Course Code             : BACS3333              |
 | Tutor Type              : LECTURE               |
 \-------------------------------------------------/
 
@@ -259,7 +259,7 @@ Enter Tutorial group No :
 :: List tutor course Contents: ::
 
 Tutor id         Course code
-T0008               BAET4444
+T0008               BACS3333
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -279,7 +279,7 @@ Enter Course Code: Enter Tutor Id:
        Add tutor to tutorial Group Information
 /-------------------------------------------------\
 | Tutorial Group No:      : G0002                 |
-| Course Code:            : BAET4444              |
+| Course Code:            : BACS3333              |
 | Tutor Id                : T0008                 |
 \-------------------------------------------------/
 
@@ -313,7 +313,7 @@ Enter your option:
 :: List of tutors added to courses ::
 
 Tutor ID    Course Codes
-T0008       BAET4444
+T0008       BACS3333
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -344,14 +344,14 @@ Enter your option:
 :: List of tutor added in courses ::
 
 Course          Tutorial Group       Tutor Id
-BACS3333             G0002                   -
 BACS6666             G0003                   -
 BAET6666             G0003                   -
 BACS2222             G0004                   -
 BAET4444             G0004                   -
 BAET4444             G0001                   -
+BAET4444             G0002                   -
 BACS1111             G0001                   -
-BAET4444             G0002                   T0008
+BACS3333             G0002                   T0008
 
 
 ----------------------------------------------------------------------------------------------------------------------

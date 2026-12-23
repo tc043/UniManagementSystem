@@ -287,7 +287,7 @@ Fail to pay tuition fee:
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
 | Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
-| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | RSW        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================
 
@@ -345,7 +345,7 @@ Fail to pay tuition fee:
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
 | Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
-| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | RSW        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================
 
@@ -401,7 +401,7 @@ Fail to pay tuition fee:
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
 | Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
-| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | RSW        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================
 
@@ -1064,7 +1064,7 @@ Fail to pay tuition fee:
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
 | Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
-| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | RSW        | 2024-03-03           |
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================
@@ -1189,7 +1189,7 @@ Fail to pay tuition fee:
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
 | Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
-| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | RSW        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================
 
@@ -1357,9 +1357,9 @@ Avg Admission CGPA  => 3.66             Avg Rejection CGPA  => 0.00
 Programme Summary:
 --------------------------------------
   RDS        | 2 (20%)
-  REE        | 3 (30%)
-  RSW        | 4 (40%)
+  RSW        | 5 (50%)
   RME        | 1 (10%)
+  REE        | 2 (20%)
 --------------------------------------
 
 Registration Fee Payment Summary:
