@@ -68,7 +68,7 @@ A bug is fixed in the Java and in both ports in one change, and the cases are re
 | SRMS | The minimum fee did nothing without a maximum. "Paid" let unpaid students through. A repeated code repeated the rows. Removing all courses left an unpaid $0 fee. | `srms_fee_filter_min`, `srms_course_filters` |
 | SRMS | The reports divided by zero. | |
 | SRMS | A course code that both faculties use enrolled a student twice, charged for both courses, or left no way out of the electives form. A programme's course is now the one of its own faculty. | `srms_same_main`, `srms_same_elective`, `srms_enrolled_twice` |
-| SRMS | A blacklisted student stayed in the tutorial group and in the queue, and counted there. One removed for good kept the courses. | `srms_blacklist_places`, `srms_blacklist_old_data` |
+| SRMS | A blacklisted student stayed in the tutorial group and in the queue, and counted there. One removed for good kept the courses. The place in the queue in an older data file could then be filled, or offered for ever. | `srms_blacklist_places`, `srms_blacklist_old_data`, `data_older_places` |
 | PCS | Removing a programme dropped its course links before it was confirmed, and its queue stayed marked as waiting. A programme could be renamed to an ID in use. | `pcs_programme_course_fixes`, `pcs_remove_programme_with_queue` |
 | PCS | Adding a course refused decimal prices. Editing one took `NaN` and negative prices. | `pcs_course_fee_edge` |
 | PCS | Material counts never went down. A material could be added twice, and outlive or lose its course. | `pcs_material_counts`, `pcs_programme_course_fixes` |
@@ -124,6 +124,7 @@ All programs load `ums-data.txt` from the working directory, or the file that `U
 - **Why a file.** It is for one person at a console. A database would add a dependency in three languages. Text needs no library, and the recordings can compare it.
 - **Saved when a menu is shown**, if something changed. A menu only comes between operations, so nothing half-done is saved. What was typed since the last one is lost if the program ends.
 - **Strict.** After loading, the program makes the text again and compares. A file that it would not write itself is refused, with the number of the first wrong line, and stays as it is. So nothing is dropped without a word.
+- **Older files.** One can have students in a tutorial group or in the queue who are not on the roll. They leave it on loading, and the program says how many. That comes after the comparison, so it is saved like any other change.
 - **Other sessions.** If the file is not as this session left it, the program leaves it alone and says that the changes are not saved. There is no lock, so two saves in the same instant can still clash.
 - **Writing.** The new file is written next to the old one and renamed over it. A link stays a link, permissions stay, and a write-protected file is not replaced.
 - **No login.** Anyone who can start the program can open the file.

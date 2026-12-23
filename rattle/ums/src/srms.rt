@@ -573,10 +573,10 @@ struct StudentManagement {
     removed_list: DList<R<Student>>,
     programme_list: DList<R<Programme>>,
     tutorial_group_list: DList<R<TutorialGroup>>,
-    waiting_list_history: DList<R<Student>>,
     student_course_list: DList<R<StudentCourseAssociation>>,
     student_course_history: DList<R<StudentCourseAssociation>>,
     regis_status: R<bool>,
+    university: University,
 }
 
 impl StudentManagement {
@@ -770,7 +770,7 @@ impl StudentManagement {
                     "{details}This student will be moved to the blacklist.\n{}Courses and fees stay.\n",
                     self.describe_places(&s)
                 )) {
-                    self.leave_places(&s);
+                    self.university.leave_places(&s);
                     self.black_list.add(s.clone());
                     self.student_list.remove(self.student_list.position_of(&s));
                 } else {
@@ -815,7 +815,7 @@ impl StudentManagement {
                     self.describe_places(&s),
                     self.describe_courses(&s)
                 )) {
-                    self.leave_places(&s);
+                    self.university.leave_places(&s);
                     self.drop_courses(&s);
                     self.removed_list.add(s.clone());
                     self.black_list.remove(self.black_list.position_of(&s));
@@ -853,31 +853,6 @@ impl StudentManagement {
             }
         }
         places
-    }
-
-    /// Takes the student out of the tutorial group and the waiting list.
-    fn leave_places(&self, student: &R<Student>) {
-        for group in self.tutorial_group_list.iter() {
-            let students = group.borrow().enrolled_students.clone();
-            students.remove(students.position_of(student));
-            if is_rep(&group, student) {
-                group.borrow_mut().group_rep = None;
-            }
-        }
-        for programme in self.programme_list.iter() {
-            let queue = programme.borrow().waiting_list_queue.clone();
-            // Once around, without the student.
-            for _ in 0..queue.size() {
-                if let Some(first) = queue.dequeue() {
-                    if !first.jeq(student) {
-                        queue.enqueue(first);
-                    }
-                }
-            }
-        }
-        // Back on the roll, the student can be queued again.
-        self.waiting_list_history
-            .remove(self.waiting_list_history.position_of(student));
     }
 
     fn describe_courses(&self, student: &R<Student>) -> String {
@@ -1995,6 +1970,7 @@ impl StudentRegistrationManagementSubsystem {
             ),
             student_management: StudentManagement {
                 ui: StudentManagementUi::new(),
+                university: d.clone(),
                 registrant_queue: d.registrant_queue,
                 student_list: d.student_list.clone(),
                 rejected_list: d.rejected_list.clone(),
@@ -2002,7 +1978,6 @@ impl StudentRegistrationManagementSubsystem {
                 removed_list: d.removed_list,
                 programme_list: d.programme_list.clone(),
                 tutorial_group_list: d.tutorial_group_list,
-                waiting_list_history: d.waiting_list_history,
                 student_course_list: d.student_course_list.clone(),
                 student_course_history: d.student_course_history.clone(),
                 regis_status: d.regis_status,

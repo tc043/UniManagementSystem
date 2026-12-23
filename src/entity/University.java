@@ -52,6 +52,53 @@ public class University {
         }
     }
 
+    /**
+     * Takes a student out of the tutorial group, also as its representative,
+     * and out of the waiting list. Returns whether there was a place to lose.
+     */
+    public boolean leavePlaces(Student student) {
+        boolean hadPlace = false;
+        for (TutorialGroup group : tutorialGroupList) {
+            DoublyLinkedList<Student> students = group.getEnrolledStudents();
+            if (students.remove(students.positionOf(student)) != null) {
+                hadPlace = true;
+            }
+            if (student.equals(group.getGroupRep())) {
+                group.setGroupRep(null);
+                hadPlace = true;
+            }
+        }
+        for (Programme programme : programmeList) {
+            LinkedQueue<Student> queue = programme.getWaitingListQueue();
+            // Once around, without the student.
+            for (int i = queue.size(); i > 0; i--) {
+                Student first = queue.dequeue();
+                if (first.equals(student)) {
+                    hadPlace = true;
+                } else {
+                    queue.enqueue(first);
+                }
+            }
+        }
+        // Back on the roll, the student can be queued again.
+        waitingListHistory.remove(waitingListHistory.positionOf(student));
+        return hadPlace;
+    }
+
+    /**
+     * Takes out everyone who is not on the roll. Only an older data file has
+     * such students. Returns how many lost a place.
+     */
+    public int clearPlaces() {
+        int count = 0;
+        for (Student student : DoublyLinkedList.combine(blackList, removedList)) {
+            if (leavePlaces(student)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
     /** True while registration is open. */
     public boolean getRegisStatus() {
         return regisStatus;

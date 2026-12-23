@@ -22,7 +22,6 @@ public class StudentManagement {
     private final DoublyLinkedList<Student> removedList;
     private final DoublyLinkedList<Programme> programmeList;
     private final DoublyLinkedList<TutorialGroup> tutorialGroupList;
-    private final DoublyLinkedList<Student> waitingListHistory;
     private final DoublyLinkedList<StudentCourseAssociation> studentCourseList;
     private final DoublyLinkedList<StudentCourseAssociation> studentCourseHistory;
     private final University university;
@@ -36,7 +35,6 @@ public class StudentManagement {
         this.removedList = university.getRemovedList();
         this.programmeList = university.getProgrammeList();
         this.tutorialGroupList = university.getTutorialGroupList();
-        this.waitingListHistory = university.getWaitingListHistory();
         this.studentCourseList = university.getStudentCourseList();
         this.studentCourseHistory = university.getStudentCourseHistory();
     }
@@ -236,7 +234,7 @@ public class StudentManagement {
             UI.nextSlide();
             if (UI.confirmUI(blackListStudent.details() + "This student will be moved to the blacklist.\n"
                     + describePlaces(blackListStudent) + "Courses and fees stay.\n")) {
-                leavePlaces(blackListStudent);
+                university.leavePlaces(blackListStudent);
                 blackList.add(blackListStudent);
                 studentList.remove(studentList.positionOf(blackListStudent));
             } else {
@@ -274,7 +272,7 @@ public class StudentManagement {
                 UI.nextSlide();
                 if (UI.confirmUI(blackListStudent.details() + "This student will be removed for good.\n"
                         + describePlaces(blackListStudent) + describeCourses(blackListStudent))) {
-                    leavePlaces(blackListStudent);
+                    university.leavePlaces(blackListStudent);
                     dropCourses(blackListStudent);
                     removedList.add(blackListStudent);
                     blackList.remove(blackList.positionOf(blackListStudent));
@@ -314,29 +312,6 @@ public class StudentManagement {
             }
         }
         return false;
-    }
-
-    /** Takes the student out of the tutorial group and the waiting list. */
-    private void leavePlaces(Student student) {
-        for (TutorialGroup group : tutorialGroupList) {
-            DoublyLinkedList<Student> students = group.getEnrolledStudents();
-            students.remove(students.positionOf(student));
-            if (student.equals(group.getGroupRep())) {
-                group.setGroupRep(null);
-            }
-        }
-        for (Programme programme : programmeList) {
-            LinkedQueue<Student> queue = programme.getWaitingListQueue();
-            // Once around, without the student.
-            for (int i = queue.size(); i > 0; i--) {
-                Student first = queue.dequeue();
-                if (!first.equals(student)) {
-                    queue.enqueue(first);
-                }
-            }
-        }
-        // Back on the roll, the student can be queued again.
-        waitingListHistory.remove(waitingListHistory.positionOf(student));
     }
 
     private String describeCourses(Student student) {
