@@ -92,6 +92,12 @@ pub fn open() -> University {
             "{count} student(s) who are not on the roll left their tutorial group or waiting list."
         ));
     }
+    let count = university.clear_history();
+    if count > 0 {
+        ui::message(&format!(
+            "{count} student(s) were marked as placed, but are in no tutorial group or waiting list. The mark is gone."
+        ));
+    }
     university
 }
 

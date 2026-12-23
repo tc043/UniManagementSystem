@@ -92,15 +92,10 @@ public class University {
      * such students. Returns how many lost a place.
      */
     public int clearPlaces() {
-        Set<Student> placed = new HashSet<>();
+        Set<Student> placed = inGroupOrQueue();
         for (TutorialGroup group : tutorialGroupList) {
             placed.add(group.getGroupRep());
-            group.getEnrolledStudents().forEach(placed::add);
         }
-        for (Programme programme : programmeList) {
-            programme.getWaitingListQueue().forEach(placed::add);
-        }
-        waitingListHistory.forEach(placed::add);
 
         int count = 0;
         for (Student student : DoublyLinkedList.combine(blackList, removedList)) {
@@ -110,6 +105,36 @@ public class University {
             }
         }
         return count;
+    }
+
+    /**
+     * Keeps only those who are in a group or a queue in the waiting list
+     * history. An older data file can have others, whom nobody could queue
+     * again. Returns how many that were.
+     */
+    public int clearHistory() {
+        Set<Student> placed = inGroupOrQueue();
+        DoublyLinkedList<Student> kept = new DoublyLinkedList<>();
+        for (Student student : waitingListHistory) {
+            if (placed.contains(student)) {
+                kept.add(student);
+            }
+        }
+        int count = waitingListHistory.size() - kept.size();
+        waitingListHistory.clear();
+        kept.forEach(waitingListHistory::add);
+        return count;
+    }
+
+    private Set<Student> inGroupOrQueue() {
+        Set<Student> placed = new HashSet<>();
+        for (TutorialGroup group : tutorialGroupList) {
+            group.getEnrolledStudents().forEach(placed::add);
+        }
+        for (Programme programme : programmeList) {
+            programme.getWaitingListQueue().forEach(placed::add);
+        }
+        return placed;
     }
 
     /** True while registration is open. */
