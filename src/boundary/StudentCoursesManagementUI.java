@@ -222,10 +222,12 @@ public class StudentCoursesManagementUI {
         return new Filter(programmeFilter, minFeeFilter, maxFeeFilter, paymentStatusFilter, courseFilter);
     }
 
-    public void displayFilterStudent(DoublyLinkedList<StudentCourseAssociation> filterStudentCourse, DoublyLinkedList<Student> filterStudents, DoublyLinkedList<String> filterCourse) {
-        for (String s : filterCourse) {
-            if (getCurrentPrice(filterStudentCourse, s) != -1) {
-                System.out.println("Course " + s + "($" + String.format("%.2f", getCurrentPrice(filterStudentCourse, s)) + ") :");
+    public void displayFilterStudent(DoublyLinkedList<StudentCourseAssociation> filterStudentCourse, DoublyLinkedList<Student> filterStudents, DoublyLinkedList<String> filterCourse, DoublyLinkedList<String> prices) {
+        for (int i = 0; i < filterCourse.size(); i++) {
+            String s = filterCourse.get(i);
+            if (hasRecord(filterStudentCourse, s)) {
+                String price = prices.get(i).equals("-") ? "-" : "$" + prices.get(i);
+                System.out.println("Course " + s + "(" + price + ") :");
                 System.out.println("=============================================================================");
                 System.out.println("| Student ID | Name                      | Programme | Tuition Fee | Status |");
                 System.out.println("=============================================================================");
@@ -254,13 +256,13 @@ public class StudentCoursesManagementUI {
         }
     }
 
-    private double getCurrentPrice(DoublyLinkedList<StudentCourseAssociation> filterStudentCourse, String courseCode) {
+    private boolean hasRecord(DoublyLinkedList<StudentCourseAssociation> filterStudentCourse, String courseCode) {
         for (StudentCourseAssociation e : filterStudentCourse) {
             if (e.getCourseCode().equals(courseCode)) {
-                return e.getPrice();
+                return true;
             }
         }
-        return -1;
+        return false;
     }
 
     private boolean studentHasCourse(DoublyLinkedList<StudentCourseAssociation> filterStudentCourse, Student student, String courseCode) {

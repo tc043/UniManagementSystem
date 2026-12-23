@@ -695,7 +695,16 @@ impl ProgrammeManagement {
             ));
             return;
         };
+        let groups = self
+            .references
+            .groups_with_course(&programme_id, &course_code);
         ui::next_slide();
+        if !groups.is_empty() {
+            ui::message(&format!(
+                "{} tutorial group(s) of the programme will lose this course too.",
+                groups.size()
+            ));
+        }
         if ui::yes_or_no(
             "Are you sure you want to remove this course from the programme?",
             true,
@@ -717,6 +726,7 @@ impl ProgrammeManagement {
                 return;
             }
             associations.remove(index_to_remove);
+            self.references.remove_from_groups(&groups);
             ui::message("Course removed successfully from the programme.");
         } else {
             ui::message("Course removal cancelled.");

@@ -10,7 +10,7 @@ public class TutorTutGroupInitializer {
         tutorialGrpsTutorList.add(new TutorTutorialGrpAssociation("G0001", "T0001"));
         tutorialGrpsTutorList.add(new TutorTutorialGrpAssociation("G0002", "T0002"));
         tutorialGrpsTutorList.add(new TutorTutorialGrpAssociation("G0003", "T0003"));
-        tutorialGrpsTutorList.add(new TutorTutorialGrpAssociation("G0005", "T0005"));
+        tutorialGrpsTutorList.add(new TutorTutorialGrpAssociation("G0004", "T0005"));
 
         return tutorialGrpsTutorList;
     }

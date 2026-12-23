@@ -155,21 +155,11 @@ public class StudentRegistrationManagementReport {
         }
         DoublyLinkedList<String> coursePrices = new DoublyLinkedList<>();
         for (String code : courseCodes) {
-            coursePrices.add(priceNow(code));
+            coursePrices.add(StudentCoursesManagement.priceNow(courseList, code));
         }
 
         ui.generateRegistrationReport(new Registrations(courseList.size(), studentList.size(), registered.size(),
                 courseCodes, numRegistrations, coursePrices, subtotals, paidAmount, unpaidAmount));
-    }
-
-    /** The price of a course, or "-" for one that is not there any more. */
-    private String priceNow(String courseCode) {
-        for (Course c : courseList) {
-            if (c.getCourseCode().equals(courseCode)) {
-                return String.format("%.2f", c.getPrice());
-            }
-        }
-        return "-";
     }
 
     private static double average(double total, int count) {

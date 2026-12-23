@@ -1161,17 +1161,24 @@ impl StudentCoursesManagementUi {
         filter_student_course: &DList<R<StudentCourseAssociation>>,
         filter_students: &DList<R<Student>>,
         filter_course: &DList<String>,
+        course_list: &DList<R<Course>>,
     ) {
         for s in filter_course.iter() {
-            let price = Self::current_price(filter_student_course, &s);
-            if price == -1.0 {
+            let has_record = filter_student_course
+                .iter()
+                .any(|e| e.borrow().course_code == s);
+            if !has_record {
                 println("");
                 ui::message(&format!("No record in course {s}.\n\n"));
                 continue;
             }
             let bar =
                 "=============================================================================";
-            println(&format!("Course {s}(${}) :", fixed(price, 2)));
+            let mut price = price_now(course_list, &s);
+            if price != "-" {
+                price.insert(0, '$');
+            }
+            println(&format!("Course {s}({price}) :"));
             println(bar);
             println(
                 "| Student ID | Name                      | Programme | Tuition Fee | Status |",
@@ -1199,15 +1206,6 @@ impl StudentCoursesManagementUi {
             }
             println(bar);
         }
-    }
-
-    fn current_price(list: &DList<R<StudentCourseAssociation>>, code: &str) -> f64 {
-        for e in list.iter() {
-            if e.borrow().course_code == code {
-                return e.borrow().price;
-            }
-        }
-        -1.0
     }
 
     fn student_has_course(
@@ -1244,6 +1242,16 @@ impl StudentCoursesManagementUi {
 }
 
 // ======================================================= StudentCoursesManagement
+
+/// The price of a course, or `-` for one that is not there any more.
+fn price_now(course_list: &DList<R<Course>>, course_code: &str) -> String {
+    for c in course_list.iter() {
+        if c.borrow().course_code == course_code {
+            return fixed(c.borrow().price, 2);
+        }
+    }
+    "-".to_string()
+}
 
 /// A fee that is still to pay. Nothing to pay, as with free courses only,
 /// counts as paid.
@@ -1543,6 +1551,7 @@ impl StudentCoursesManagement {
                 &filter_student_course,
                 &filter_student,
                 &filter_course,
+                &self.course_list,
             );
         }
     }
@@ -1901,7 +1910,7 @@ impl Report {
                 "{} | {} | {} | {}\n",
                 left(&code, 12),
                 left(&regs.get(i).unwrap_or(0).to_string(), 18),
-                left(&self.price_now(&code), 12),
+                left(&price_now(&self.course_list, &code), 12),
                 left(&fixed(subtotals.get(i).unwrap_or(0.0), 2), 8)
             ));
         }
@@ -1934,16 +1943,6 @@ impl Report {
         ));
         println("");
         println("[============================= END of Report =============================]");
-    }
-
-    /// The price of a course, or `-` for one that is not there any more.
-    fn price_now(&self, course_code: &str) -> String {
-        for c in self.course_list.iter() {
-            if c.borrow().course_code == course_code {
-                return fixed(c.borrow().price, 2);
-            }
-        }
-        "-".to_string()
     }
 }
 

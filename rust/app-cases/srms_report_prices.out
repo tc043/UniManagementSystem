@@ -181,6 +181,45 @@ Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
  3. Search Student Registered Course(s)            4. List Student for Course(s)
  5. Course Registration History                    6. Exit
 
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Set Filters or Criteria: 
+Enter programme code (or 0 to finish): Enter minimum fee (or 0/- for no minimum): Enter maximum fee (or 0/- for no maximum): Enter payment status ([1]paid, [2]unpaid, [Else]no filter): Enter course codes (separated by commas) to filter: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Course BACS1111($900.00) :
+=============================================================================
+| Student ID | Name                      | Programme | Tuition Fee | Status |
+=============================================================================
+| S000001    | Emily Wong                | RDS       | 2634.00     | Unpaid |
+| S000002    | Chan Mun Kit              | RDS       | 2634.00     | Unpaid |
+| S000007    | Kong Yu Han               | RDS       | 2757.00     | Unpaid |
+=============================================================================
+
+[34mMessage: No record in course BACS3333.
+
+[0mCourse BACS9999(-) :
+=============================================================================
+| Student ID | Name                      | Programme | Tuition Fee | Status |
+=============================================================================
+| S000004    | Michael Tan               | RSW       | 1857.00     | Unpaid |
+=============================================================================
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
 Enter your option: [34mMessage: Exit...
 [0m
 
