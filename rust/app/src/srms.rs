@@ -8,10 +8,11 @@ use crate::entity::{
     Course, Faculty, Filter, Programme, Registrant, Student, StudentCourseAssociation, R,
 };
 use crate::java::num::{fixed, parse_double, parse_int};
-use crate::java::text::{eq_ignore_case, jlen, left, lower, right, split, trim, upper};
+use crate::java::text::{eq_ignore_case, is_email, jlen, left, lower, right, split, trim, upper};
 use crate::java::{npe, print, println, DList, LocalDate, Queue};
 use crate::ui::{self, Choice, Kind, Menu, Question};
 use crate::university::University;
+use std::rc::Rc;
 
 fn student_header() -> String {
     format!(
@@ -26,6 +27,17 @@ fn student_header() -> String {
 /// `name.matches("^[a-zA-Z ]+$") && name.length() < 25`.
 fn valid_name(name: &str) -> bool {
     !name.is_empty() && name.chars().all(|c| c.is_ascii_alphabetic() || c == ' ') && jlen(name) < 25
+}
+
+const TAKEN: &str = "Someone with this name and email is already registered.";
+
+/// The name and email of someone who is in the university.
+type Known = (String, String);
+
+fn is_taken(name: &str, email: &str, others: &[Known]) -> bool {
+    others
+        .iter()
+        .any(|other| eq_ignore_case(&other.0, name) && eq_ignore_case(&other.1, email))
 }
 
 /// `percent(part, whole)`: `part * 100 / whole` in `int`, or 0 for an
@@ -118,31 +130,52 @@ impl StudentManagementUi {
         decision == "R"
     }
 
+    /// `askName`: `None` when the user gives up.
+    fn ask_name(&mut self, question: &Question, email: &str, others: &[Known]) -> Option<String> {
+        loop {
+            let name = upper(&trim(&question.ask()));
+            if !valid_name(&name) {
+                ui::message("Invalid name format.");
+            } else if is_taken(&name, email, others) {
+                ui::message(TAKEN);
+            } else {
+                return Some(name);
+            }
+            if !self.retry() {
+                return None;
+            }
+        }
+    }
+
+    /// `askEmail`: `None` when the user gives up.
+    fn ask_email(&mut self, question: &Question, name: &str, others: &[Known]) -> Option<String> {
+        loop {
+            let email = trim(&question.ask());
+            if !is_email(&email) {
+                ui::message("Invalid email format.");
+            } else if is_taken(name, &email, others) {
+                ui::message(TAKEN);
+            } else {
+                return Some(email);
+            }
+            if !self.retry() {
+                return None;
+            }
+        }
+    }
+
+    /// `None` when the user gives up. No one in `others` may have the same
+    /// name and email.
     fn input_registrant_details(
         &mut self,
         programme_list: &DList<R<Programme>>,
+        others: &[Known],
     ) -> Option<Registrant> {
         ui::heading("Registrant Details");
-        let name = loop {
-            let name = upper(&trim(&ui::ask("Registrant Name", "  : ", Kind::Text)));
-            if valid_name(&name) {
-                break name;
-            }
-            ui::message("Invalid name format.");
-            if !self.retry() {
-                return None;
-            }
-        };
-        let email = loop {
-            let email = trim(&ui::ask("Registrant Email", " : ", Kind::Text));
-            if crate::java::text::is_email(&email) {
-                break email;
-            }
-            ui::message("Invalid email format.");
-            if !self.retry() {
-                return None;
-            }
-        };
+        let question = Question::new("Registrant Name", "  : ", Kind::Text);
+        let name = self.ask_name(&question, "", others)?;
+        let question = Question::new("Registrant Email", " : ", Kind::Text);
+        let email = self.ask_email(&question, &name, others)?;
         println("\nProgramme List   :");
         for e in programme_list.iter() {
             let e = e.borrow();
@@ -359,7 +392,9 @@ impl StudentManagementUi {
         ui::yes_or_no("Switch this payment status?", false)
     }
 
-    fn amend_student_details(&mut self, s: &R<Student>) -> bool {
+    /// Whether the student was changed. No one in `others` may have the same
+    /// name and email.
+    fn amend_student_details(&mut self, s: &R<Student>, others: &[Known]) -> bool {
         let mut edited = false;
         let mut exit = false;
         while !exit {
@@ -379,15 +414,9 @@ impl StudentManagementUi {
                             let question =
                                 Question::new("Enter new name for student", ": ", Kind::Text)
                                     .current(&original);
-                            let new_name = loop {
-                                let n = upper(&trim(&question.ask()));
-                                if valid_name(&n) {
-                                    break n;
-                                }
-                                ui::message("Invalid name format.");
-                                if !self.retry() {
-                                    return false;
-                                }
+                            let email = s.borrow().reg.email.clone();
+                            let Some(new_name) = self.ask_name(&question, &email, others) else {
+                                return false;
                             };
                             if self.confirm_change(&original, &new_name) {
                                 s.borrow_mut().reg.name = new_name;
@@ -402,15 +431,9 @@ impl StudentManagementUi {
                             let question =
                                 Question::new("Enter new email for student", ": ", Kind::Text)
                                     .current(&original);
-                            let new_email = loop {
-                                let e = trim(&question.ask());
-                                if crate::java::text::is_email(&e) {
-                                    break e;
-                                }
-                                ui::message("Invalid email format.");
-                                if !self.retry() {
-                                    return false;
-                                }
+                            let name = s.borrow().reg.name.clone();
+                            let Some(new_email) = self.ask_email(&question, &name, others) else {
+                                return false;
                             };
                             if self.confirm_change(&original, &new_email) {
                                 s.borrow_mut().reg.email = new_email;
@@ -578,11 +601,34 @@ impl StudentManagement {
         ui::exit();
     }
 
+    /// `everyoneBut`: the registrants in the queue and the students on the
+    /// roll and on the blacklist, without one of them.
+    fn everyone_but(&self, one: Option<&R<Student>>) -> Vec<Known> {
+        let mut others = Vec::new();
+        for registrant in self.registrant_queue.iter() {
+            let registrant = registrant.borrow();
+            others.push((registrant.name.clone(), registrant.email.clone()));
+        }
+        for list in [&self.student_list, &self.black_list] {
+            for student in list.iter() {
+                if !one.is_some_and(|one| Rc::ptr_eq(one, &student)) {
+                    let student = student.borrow();
+                    others.push((student.reg.name.clone(), student.reg.email.clone()));
+                }
+            }
+        }
+        others
+    }
+
     fn add_new_registrant(&mut self) {
         ui::next_slide();
         let is_open = *self.regis_status.borrow();
         if is_open {
-            match self.ui.input_registrant_details(&self.programme_list) {
+            let others = self.everyone_but(None);
+            match self
+                .ui
+                .input_registrant_details(&self.programme_list, &others)
+            {
                 None => ui::message("Invalid new registrant."),
                 Some(new) => {
                     ui::next_slide();
@@ -601,7 +647,11 @@ impl StudentManagement {
     fn add_new_student(&mut self, manual: bool) {
         if manual {
             ui::next_slide();
-            match self.ui.input_registrant_details(&self.programme_list) {
+            let others = self.everyone_but(None);
+            match self
+                .ui
+                .input_registrant_details(&self.programme_list, &others)
+            {
                 None => ui::message("Invalid new registrant."),
                 Some(new) => {
                     ui::next_slide();
@@ -668,7 +718,8 @@ impl StudentManagement {
     fn amend_student_details(&mut self) {
         match get_student(&self.student_list) {
             Some(s) => {
-                if self.ui.amend_student_details(&s) {
+                let others = self.everyone_but(Some(&s));
+                if self.ui.amend_student_details(&s, &others) {
                     ui::message("Student amend successful.");
                 } else {
                     ui::message("Student amend cancelled.");

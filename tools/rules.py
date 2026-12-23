@@ -487,9 +487,9 @@ def people(data: Data) -> Found:
             yield t.id, f"{t.id} is {t.gender}, {t.age}, {t.level}"
 
 
-@rule("one-person", "No one is registered twice, with the same name and email address.")
+@rule("one-person", "No one is registered twice, with the same name and email address. A removed student can come back.")
 def one_person(data: Data) -> Found:
-    there = data.registrants + [student.person for student in data.students.values()]
+    there = data.registrants + [s.person for s in data.students.values() if s.id not in data.removed]
     for name, email in repeated([(person.name.upper(), person.email.lower()) for person in there]):
         yield name, f"{name}, {email} is there more than once"
 

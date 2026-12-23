@@ -13,6 +13,8 @@ import utility.UI;
 
 public class StudentManagementUI {
 
+    private static final String TAKEN = "Someone with this name and email is already registered.";
+
     private final Menu menu = new Menu("Student Registration Management | Student Management");
     private final Menu subMenu1 = new Menu("Student Registration Management | Student Management | Registration");
     private final Menu subMenu2 = new Menu("Student Registration Management | Student Management | About Student");
@@ -50,16 +52,18 @@ public class StudentManagementUI {
         return subMenu1.displayAndGetChoice();
     }
 
-    public Registrant inputRegistrantDetails(DoublyLinkedList<Programme> programmeList) {
+    /** Returns null when the user gives up. No one in others may have the same name and email. */
+    public Registrant inputRegistrantDetails(DoublyLinkedList<Programme> programmeList,
+            DoublyLinkedList<Registrant> others) {
         String chosenProgram, gender;
         double highSchoolResult;
 
         System.out.println("= Registrant Details =");
-        String name = askName("Registrant Name  : ");
+        String name = askName("Registrant Name  : ", "", others);
         if (name == null) {
             return null;
         }
-        String email = askEmail("Registrant Email : ");
+        String email = askEmail("Registrant Email : ", name, others);
         if (email == null) {
             return null;
         }
@@ -130,14 +134,17 @@ public class StudentManagementUI {
     }
 
     /** Returns null when the user gives up. */
-    private String askName(String prompt) {
+    private String askName(String prompt, String email, DoublyLinkedList<Registrant> others) {
         while (true) {
             System.out.print(prompt);
             String name = Input.nextLine().trim().toUpperCase();
-            if (name.matches("^[a-zA-Z ]+$") && name.length() < 25) {
+            if (!name.matches("^[a-zA-Z ]+$") || name.length() >= 25) {
+                UI.message("Invalid name format.");
+            } else if (isTaken(name, email, others)) {
+                UI.message(TAKEN);
+            } else {
                 return name;
             }
-            UI.message("Invalid name format.");
             if (!retry()) {
                 return null;
             }
@@ -145,18 +152,30 @@ public class StudentManagementUI {
     }
 
     /** Returns null when the user gives up. */
-    private String askEmail(String prompt) {
+    private String askEmail(String prompt, String name, DoublyLinkedList<Registrant> others) {
         while (true) {
             System.out.print(prompt);
             String email = Input.nextLine().trim();
-            if (isValidEmail(email)) {
+            if (!isValidEmail(email)) {
+                UI.message("Invalid email format.");
+            } else if (isTaken(name, email, others)) {
+                UI.message(TAKEN);
+            } else {
                 return email;
             }
-            UI.message("Invalid email format.");
             if (!retry()) {
                 return null;
             }
         }
+    }
+
+    private static boolean isTaken(String name, String email, DoublyLinkedList<Registrant> others) {
+        for (Registrant other : others) {
+            if (other.getName().equalsIgnoreCase(name) && other.getEmail().equalsIgnoreCase(email)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private boolean retry() {
@@ -311,8 +330,8 @@ public class StudentManagementUI {
         return s;
     }
 
-    /** Whether the student was changed. */
-    public boolean amendStudentDetails(Student s) {
+    /** Whether the student was changed. No one in others may have the same name and email. */
+    public boolean amendStudentDetails(Student s, DoublyLinkedList<Registrant> others) {
         while (true) {
             UI.nextSlide();
             System.out.println(s.details());
@@ -322,9 +341,9 @@ public class StudentManagementUI {
             if (section.equals("1")) {
                 String field = select("[1]Name\n[2]Email\n[Else]Back");
                 if (field.equals("1")) {
-                    return amendName(s);
+                    return amendName(s, others);
                 } else if (field.equals("2")) {
-                    return amendEmail(s);
+                    return amendEmail(s, others);
                 }
             } else if (section.equals("2")) {
                 String fee = select("[1]Registration Fee Payment Status\n[2]Tuition Fee Payment Status\n[Else]Back");
@@ -339,10 +358,10 @@ public class StudentManagementUI {
         }
     }
 
-    private boolean amendName(Student s) {
+    private boolean amendName(Student s, DoublyLinkedList<Registrant> others) {
         UI.nextSlide();
         System.out.println("Original Name: " + s.getName());
-        String newName = askName("Enter new name for student: ");
+        String newName = askName("Enter new name for student: ", s.getEmail(), others);
         if (newName == null || !confirmChange(s.getName(), newName)) {
             return false;
         }
@@ -350,10 +369,10 @@ public class StudentManagementUI {
         return true;
     }
 
-    private boolean amendEmail(Student s) {
+    private boolean amendEmail(Student s, DoublyLinkedList<Registrant> others) {
         UI.nextSlide();
         System.out.println("Original Email: " + s.getEmail());
-        String newEmail = askEmail("Enter new email for student: ");
+        String newEmail = askEmail("Enter new email for student: ", s.getName(), others);
         if (newEmail == null || !confirmChange(s.getEmail(), newEmail)) {
             return false;
         }
