@@ -75,7 +75,7 @@ Enter Tutor Type (Lecture/Tutorial/Practical):
 | Tutor Type              : LECTURE               |
 \-------------------------------------------------/
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -259,7 +259,7 @@ Enter course Id :Enter Tutor Type (Lecture/Tutorial/Practical):
 | Tutor Type              : PRACTICAL             |
 \-------------------------------------------------/
 
-Please confirm your action. Proceed? (Y/Else): 
+Please confirm your action. Proceed? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -325,7 +325,7 @@ Enter Course Code: Enter Tutor Id:
 | Tutor Id                : T0001                 |
 \-------------------------------------------------/
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -440,7 +440,7 @@ Enter Course Code: Enter Tutor Id:
 | Tutor Id                : T0003                 |
 \-------------------------------------------------/
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Assign tutor cancelled.[0m
+Please confirm your action. Proceed? (Y/N): [34mMessage: Assign tutor cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------

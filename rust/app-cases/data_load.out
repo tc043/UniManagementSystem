@@ -96,13 +96,13 @@ Enter your option:
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
 
 [34mMessage: Registrant Rejected.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -127,7 +127,7 @@ Programme List   :
 - RXX: RENAMED
 - RME: Mechanical Engineering
 Chosen Program ID: 
-Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else): 
+Gender (M/F)     : High School CGPA : Registration Fee Paid (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -143,7 +143,7 @@ Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -317,7 +317,7 @@ Enter your option: Enter student ID:
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -417,7 +417,7 @@ Enter the course code to remove (0 to remove all):
 
 Removing Courses for Student ID: S000003
 - BACS4444
-Confirm removal? (Y/Else): [34mMessage: Courses removed successfully.[0m
+Confirm removal? (Y/N): [34mMessage: Courses removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -1226,7 +1226,7 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
  will be removed as group representative of G0001
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage:  Group representative of G0001 is removed successfully. [0m
 
 
@@ -1273,7 +1273,7 @@ Enter Programme ID (eg. RDS) : Number of group to add :
 
 
 1 new tutorial group(s) will be created.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m1 Tutorial group(s) created successfully.
 
 
@@ -1404,9 +1404,9 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :                [Stud
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 Sarah Lee will be added to tutorial group G0006
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mStudent added successfully to tutorial group G0006 Of Programme RDS
-Continue? (Y/Else):                [Student Information]
+Continue? (Y/N):                [Student Information]
 |=================================================\
 | Name                    : BEN LEE               |
 | Email                   : ben@y.com             |
@@ -1420,9 +1420,9 @@ Continue? (Y/Else):                [Student Information]
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 BEN LEE will be added to tutorial group G0006
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mStudent added successfully to tutorial group G0006 Of Programme RDS
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 

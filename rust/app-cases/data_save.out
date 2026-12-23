@@ -56,7 +56,7 @@ Enter your option:
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -76,7 +76,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -92,13 +92,13 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
 
 [34mMessage: Registrant Rejected.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -122,7 +122,7 @@ Programme List   :
 - REE: Electrical And Electronics Engineering
 - RME: Mechanical Engineering
 Chosen Program ID: 
-Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else): 
+Gender (M/F)     : High School CGPA : Registration Fee Paid (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -138,7 +138,7 @@ Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -163,7 +163,7 @@ Programme List   :
 - REE: Electrical And Electronics Engineering
 - RME: Mechanical Engineering
 Chosen Program ID: 
-Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else): 
+Gender (M/F)     : High School CGPA : Registration Fee Paid (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -179,7 +179,7 @@ Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else):
 | Registration Fee Payment: Unpaid                |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -210,7 +210,7 @@ Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
  5. Set Registration Status                        6. Exit
 
 Enter your option: [34mMessage: Registration now is open.[0m
-Switch registration status? (Y/Else): 
+Switch registration status? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -286,7 +286,7 @@ Enter new email for student:
 
 Original: michaeltan123@gmail.com
 New     : lewis@new.com
-Confirm modification? (Y/Else): [34mMessage: Student amend successful.[0m
+Confirm modification? (Y/N): [34mMessage: Student amend successful.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -362,7 +362,7 @@ Enter student ID:
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -393,7 +393,7 @@ Enter your option: Enter student ID:
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -446,7 +446,7 @@ Enter student ID:
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -522,7 +522,7 @@ Selected Courses :
 - BACS4444 main
 - BACS2222 elective
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -549,7 +549,7 @@ Enter the course code to remove (0 to remove all):
 
 Removing Courses for Student ID: S000003
 - BACS5555
-Confirm removal? (Y/Else): [34mMessage: Courses removed successfully.[0m
+Confirm removal? (Y/N): [34mMessage: Courses removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -628,8 +628,7 @@ Enter Programme ID (Format: XXX): Enter Programme Name:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to add this programme? (Yes/No)
-[34mMessage: Programme added successfully.[0m
+Are you sure you want to add this programme? (Y/N): [34mMessage: Programme added successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -734,8 +733,7 @@ Enter Credit Hour(s):
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to save this course? (Yes/No)
-[34mMessage: Course added to list.[0m
+Are you sure you want to save this course? (Y/N): [34mMessage: Course added to list.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -895,7 +893,7 @@ Enter Programme ID to edit: Enter new Programme ID (Format: XXX, Current: REE): 
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to update the programme details? (Yes/No): [34mMessage: Programme details updated successfully.[0m
+Are you sure you want to update the programme details? (Y/N): [34mMessage: Programme details updated successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -988,7 +986,7 @@ Enter Programme ID (eg. RDS) : Number of group to add :
 
 
 2 new tutorial group(s) will be created.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m2 Tutorial group(s) created successfully.
 
 
@@ -1031,7 +1029,7 @@ Enter Group ID (eg. G0001) : Enter new capacity:
 | Program                 : RDS                      |
 \----------------------------------------------------/
 The capacity of tutorial Group G0005 will be customized.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mThe capacity of tutorial Group G0005 has been customized to 3.
 
 
@@ -1099,7 +1097,7 @@ Enter Student ID (eg. S000001):
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 Chan Mun Kit will be assigned as group representative of G0001
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage: 
 Group representative of G0001 is assigned successfully. [0m
 
@@ -1182,9 +1180,9 @@ Enter Programme ID (eg. RDS) :                [Student Information]
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 Kong Yu Han will be added to waiting list queue.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mStudent added to waiting list.
-Continue? (Y/Else):                [Student Information]
+Continue? (Y/N):                [Student Information]
 |=================================================\
 | Name                    : Sarah Lee             |
 | Email                   : sarahlee123@gmail...  |
@@ -1198,9 +1196,9 @@ Continue? (Y/Else):                [Student Information]
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 Sarah Lee will be added to waiting list queue.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mStudent added to waiting list.
-Continue? (Y/Else):                [Student Information]
+Continue? (Y/N):                [Student Information]
 |=================================================\
 | Name                    : BEN LEE               |
 | Email                   : ben@y.com             |
@@ -1214,9 +1212,9 @@ Continue? (Y/Else):                [Student Information]
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 BEN LEE will be added to waiting list queue.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mStudent added to waiting list.
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -1259,9 +1257,9 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :                [Stud
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 Kong Yu Han will be added to tutorial group G0005
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mStudent added successfully to tutorial group G0005 Of Programme RDS
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -1349,9 +1347,9 @@ Enter Tutorial group No :
 | Tutorial Group No:      : G0005                 |
 \-------------------------------------------------/
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mDo you want to assign more tutorial groups to this tutor?
-Please confirm your action. Proceed? (Y/Else): 
+Please confirm your action. Proceed? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -1429,7 +1427,7 @@ Enter course Id :Enter Tutor Type (Lecture/Tutorial/Practical):
 | Tutor Type              : LECTURE               |
 \-------------------------------------------------/
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -1490,7 +1488,7 @@ Enter Course Code: Enter Tutor Id:
 | Tutor Id                : T0001                 |
 \-------------------------------------------------/
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------

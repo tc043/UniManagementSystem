@@ -73,8 +73,7 @@ Enter the Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove the course BACS1111 - DATA SCIENCE? (Yes/No)
-[34mMessage: Course removed successfully.[0m
+Are you sure you want to remove the course BACS1111 - DATA SCIENCE? (Y/N): [34mMessage: Course removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -117,8 +116,7 @@ Enter the Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove the course BACS2222 - ARTIFICIAL INTELLIGENCE? (Yes/No)
-[34mMessage: Course removed successfully.[0m
+Are you sure you want to remove the course BACS2222 - ARTIFICIAL INTELLIGENCE? (Y/N): [34mMessage: Course removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -160,8 +158,7 @@ Enter the Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove the course BACS3333 - STATISTICS FOR DATA SCIENCE? (Yes/No)
-[34mMessage: Course removed successfully.[0m
+Are you sure you want to remove the course BACS3333 - STATISTICS FOR DATA SCIENCE? (Y/N): [34mMessage: Course removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -202,8 +199,7 @@ Enter the Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove the course BACS4444 - DATABASE MANAGEMENT? (Yes/No)
-[34mMessage: Course removed successfully.[0m
+Are you sure you want to remove the course BACS4444 - DATABASE MANAGEMENT? (Y/N): [34mMessage: Course removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -243,8 +239,7 @@ Enter the Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove the course BACS5555 - CYBER SECURITY? (Yes/No)
-[34mMessage: Course removed successfully.[0m
+Are you sure you want to remove the course BACS5555 - CYBER SECURITY? (Y/N): [34mMessage: Course removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -283,8 +278,7 @@ Enter the Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove the course BACS6666 - NATURAL LANGUAGE PROCESSING? (Yes/No)
-[34mMessage: Course removed successfully.[0m
+Are you sure you want to remove the course BACS6666 - NATURAL LANGUAGE PROCESSING? (Y/N): [34mMessage: Course removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------

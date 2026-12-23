@@ -88,8 +88,8 @@ impl Control {
         match &question.kind {
             Kind::Menu { options, .. } => Self::menu(options, is_top),
             Kind::Enter => Self::Buttons(pick(&[("Continue", "")], Some(0))),
-            Kind::YesNo { yes, removes } => {
-                let mut pick = pick(&[("Yes", yes), ("No", "")], Some(1));
+            Kind::YesNo { removes } => {
+                let mut pick = pick(&[("Yes", "y"), ("No", "n")], Some(1));
                 // Starts on No where Yes would take something away.
                 pick.at = usize::from(*removes);
                 Self::Buttons(pick)
@@ -384,17 +384,14 @@ mod tests {
 
     #[test]
     fn yes_and_no() {
-        let sure = |removes| {
-            let yes = "yes".to_string();
-            Control::new(&question(Kind::YesNo { yes, removes }), false)
-        };
+        let sure = |removes| Control::new(&question(Kind::YesNo { removes }), false);
         let mut c = sure(false);
-        assert_eq!(line(&mut c, KeyCode::Enter), "yes");
-        assert_eq!(line(&mut c, KeyCode::Char('n')), "");
-        assert_eq!(line(&mut c, KeyCode::Esc), "");
+        assert_eq!(line(&mut c, KeyCode::Enter), "y");
+        assert_eq!(line(&mut c, KeyCode::Char('n')), "n");
+        assert_eq!(line(&mut c, KeyCode::Esc), "n");
         let mut c = sure(true);
-        assert_eq!(line(&mut c, KeyCode::Enter), "");
-        assert_eq!(line(&mut c, KeyCode::Char('Y')), "yes");
+        assert_eq!(line(&mut c, KeyCode::Enter), "n");
+        assert_eq!(line(&mut c, KeyCode::Char('Y')), "y");
         let mut c = Control::new(&question(Kind::Retry), false);
         assert_eq!(line(&mut c, KeyCode::Char('g')), "");
         assert_eq!(line(&mut c, KeyCode::Char('t')), "R");

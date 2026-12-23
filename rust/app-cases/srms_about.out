@@ -225,7 +225,7 @@ Enter new name for student:
 
 Original: Emily Wong
 New     : EMILY WONGG
-Confirm modification? (Y/Else): [34mMessage: Student amend successful.[0m
+Confirm modification? (Y/N): [34mMessage: Student amend successful.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -281,7 +281,7 @@ Press 'R' to retry or ELSE to quit: Enter new email for student:
 
 Original: emilywong123@gmail.com
 New     : emily@new.com
-Confirm modification? (Y/Else): [34mMessage: Student amend successful.[0m
+Confirm modification? (Y/N): [34mMessage: Student amend successful.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -329,7 +329,7 @@ Enter your selection:
 
 
 Registration Fee Payment Status: Unpaid
-Switch this payment status? (Y/Else): [34mMessage: Student amend successful.[0m
+Switch this payment status? (Y/N): [34mMessage: Student amend successful.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -377,7 +377,7 @@ Enter your selection:
 
 
 Tuition Fee Payment Status: Unpaid
-Switch this payment status? (Y/Else): [34mMessage: Student amend successful.[0m
+Switch this payment status? (Y/N): [34mMessage: Student amend successful.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -483,7 +483,7 @@ Press 'R' to retry or ELSE to quit: Enter new name for student:
 
 Original: Chan Mun Kit
 New     : GOOD NAME
-Confirm modification? (Y/Else): [34mMessage: Student amend cancelled.[0m
+Confirm modification? (Y/N): [34mMessage: Student amend cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------

@@ -69,8 +69,7 @@ Enter new course code (current: BACS1111): Enter new course name (current: DATA 
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to save changes? (Yes/No)
-[34mMessage: Course details updated successfully.[0m
+Are you sure you want to save changes? (Y/N): [34mMessage: Course details updated successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -160,8 +159,7 @@ Enter new course code (current: BACS1111): Enter new course name (current: X): E
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to save changes? (Yes/No)
-[34mMessage: Course details updated successfully.[0m
+Are you sure you want to save changes? (Y/N): [34mMessage: Course details updated successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -253,8 +251,7 @@ Enter new course code (current: BACS1111): Enter new course name (current: X): E
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to save changes? (Yes/No)
-[34mMessage: Course details updated successfully.[0m
+Are you sure you want to save changes? (Y/N): [34mMessage: Course details updated successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -347,8 +344,7 @@ Enter new course code (current: BACS1111): Enter new course name (current: X): E
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to save changes? (Yes/No)
-[34mMessage: Course details updated successfully.[0m
+Are you sure you want to save changes? (Y/N): [34mMessage: Course details updated successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -427,8 +423,7 @@ Enter Credit Hour(s):
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to save this course? (Yes/No)
-[34mMessage: Course added to list.[0m
+Are you sure you want to save this course? (Y/N): [34mMessage: Course added to list.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------

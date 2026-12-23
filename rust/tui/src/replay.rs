@@ -209,11 +209,8 @@ impl Player {
 
     /// Gives `line` with key presses, if the control can.
     fn answer(&mut self, line: &str) -> Option<String> {
-        let is_menu = self.app.is_menu();
         let (at, target) = match &self.app.control {
-            Control::List(pick) | Control::Buttons(pick) => {
-                (pick.at, item_for(pick, is_menu, line)?)
-            }
+            Control::List(pick) | Control::Buttons(pick) => (pick.at, item_for(pick, line)?),
             Control::Entry(_) => {
                 self.app
                     .event(&Event::Key(KeyEvent::new(KeyCode::Esc, KeyModifiers::NONE)));
@@ -258,12 +255,16 @@ fn same(a: &str, b: &str) -> bool {
     a.trim().eq_ignore_ascii_case(b.trim())
 }
 
-/// The item that stands for `line`. Outside a menu, the one with no answer
-/// stands for all the rest, as it does for the program: anything but a yes is
-/// a no.
-fn item_for(pick: &Pick, is_menu: bool, line: &str) -> Option<usize> {
-    let exact = pick.items.iter().position(|i| same(&i.answer, line));
-    exact.or(pick.back.filter(|_| !is_menu))
+/// The item that stands for `line`. The one with no answer stands for all the
+/// rest, as it does for the program.
+fn item_for(pick: &Pick, line: &str) -> Option<usize> {
+    let find = |line: &str| pick.items.iter().position(|i| same(&i.answer, line));
+    let short = match line.trim().to_lowercase().as_str() {
+        "yes" => "y",
+        "no" | "" => "n",
+        _ => line,
+    };
+    find(line).or_else(|| find(short)).or_else(|| find(""))
 }
 
 /// The question, and what answers it. Of a field that is its text, or else

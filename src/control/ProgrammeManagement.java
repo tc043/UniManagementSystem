@@ -93,9 +93,7 @@ public class ProgrammeManagement {
         Programme newProgramme = new Programme(programmeID, name);
 
         UI.nextSlide();
-        System.out.println("Are you sure you want to add this programme? (Yes/No)");
-        String confirm = Input.nextLine();
-        if (confirm.equalsIgnoreCase("yes")) {
+        if (UI.yesOrNo("Are you sure you want to add this programme?")) {
             faculty.getProgrammeList().add(newProgramme);
             UI.message("Programme added successfully.");
         } else {
@@ -132,9 +130,7 @@ public class ProgrammeManagement {
         }
 
         UI.nextSlide();
-        System.out.println("Are you sure you want to remove this programme? (Yes/No)");
-        String confirm = Input.nextLine();
-        if (confirm.equalsIgnoreCase("yes")) {
+        if (UI.yesOrNo("Are you sure you want to remove this programme?")) {
             DoublyLinkedList<ProgrammeCourseAssociation> associationsToRemove = new DoublyLinkedList<>();
             for (ProgrammeCourseAssociation association : faculty.getProgrammeCourseList()) {
                 if (association.getProgrammeId().equals(idToRemove)) {
@@ -203,9 +199,7 @@ public class ProgrammeManagement {
         }
 
         UI.nextSlide();
-        System.out.print("Are you sure you want to update the programme details? (Yes/No): ");
-        String confirmUpdate = Input.nextLine();
-        if (confirmUpdate.equalsIgnoreCase("yes")) {
+        if (UI.yesOrNo("Are you sure you want to update the programme details?")) {
             programmeToEdit.setProgrammeId(newProgrammeID);
             programmeToEdit.setProgrammeName(newProgrammeName);
 
@@ -381,10 +375,7 @@ public class ProgrammeManagement {
         }
 
         UI.nextSlide();
-        System.out.print("Are you sure you want to "
-                + "remove this course from the programme? (Yes/No): ");
-        String confirmDelete = Input.nextLine();
-        if (confirmDelete.equalsIgnoreCase("yes")) {
+        if (UI.yesOrNo("Are you sure you want to remove this course from the programme?")) {
             int indexToRemove = -1;
             for (int i = 0; i < faculty.getProgrammeCourseList().size(); i++) {
                 ProgrammeCourseAssociation association = faculty.getProgrammeCourseList().get(i);

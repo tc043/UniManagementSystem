@@ -151,9 +151,7 @@ public class StudentCoursesManagementUI {
     }
 
     public boolean confirmRemoval() {
-        System.out.print("Confirm removal? (Y/Else): ");
-        String input = Input.nextLine().trim().toUpperCase();
-        return input.equals("Y");
+        return UI.yesOrNo("Confirm removal?");
     }
 
     public void displayRegisteredCourses(Student student, DoublyLinkedList<StudentCourseAssociation> registeredCourses) {

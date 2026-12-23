@@ -711,7 +711,7 @@ struct TutorialGroupStudentManagement {
 
 /// `TutorialGroupStudentManagementUI.nextStudent()`.
 fn next_student() -> bool {
-    ui::ask_y("Continue?", false)
+    ui::yes_or_no("Continue?", false)
 }
 
 impl TutorialGroupStudentManagement {
