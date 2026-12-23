@@ -3,6 +3,7 @@ package control;
 import adt.DoublyLinkedList;
 import boundary.TutorialGroupManagementReportUI;
 import entity.Programme;
+import entity.Student;
 import entity.TutorialGroup;
 import utility.UI;
 
@@ -12,12 +13,15 @@ public class TutorialGroupManagementReport {
             = new TutorialGroupManagementReportUI();
     private final DoublyLinkedList<TutorialGroup> tutorialGroupList;
     private final DoublyLinkedList<Programme> programmeList;
+    private final DoublyLinkedList<Student> studentList;
 
     public TutorialGroupManagementReport(
             DoublyLinkedList<TutorialGroup> tutorialGroupList,
-            DoublyLinkedList<Programme> programmeList) {
+            DoublyLinkedList<Programme> programmeList,
+            DoublyLinkedList<Student> studentList) {
         this.tutorialGroupList = tutorialGroupList;
         this.programmeList = programmeList;
+        this.studentList = studentList;
     }
 
     public void run() {
@@ -63,8 +67,7 @@ public class TutorialGroupManagementReport {
             for (TutorialGroup tutorialGroup : tutorialGroups) {
                 totalGroups++;
                 totalCapacity += tutorialGroup.getCapacity();
-                totalEnrolledStudents
-                        += tutorialGroup.getEnrolledStudents().size();
+                totalEnrolledStudents += countOnRoll(tutorialGroup);
             }
 
             System.out.println(String.format(" %-35s %-3d ",
@@ -102,6 +105,17 @@ public class TutorialGroupManagementReport {
         System.out.println("+--------------------------------- End Of Report "
                 + "---------------------------------+");
         UI.pressToCont();
+    }
+
+    /** An older data file can have blacklisted students in a group. They don't count. */
+    private int countOnRoll(TutorialGroup tutorialGroup) {
+        int count = 0;
+        for (Student student : tutorialGroup.getEnrolledStudents()) {
+            if (studentList.contains(student)) {
+                count++;
+            }
+        }
+        return count;
     }
 
     private void generateStudentWaitingListReport() {

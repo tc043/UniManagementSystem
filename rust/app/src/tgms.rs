@@ -116,7 +116,7 @@ fn read_count(question: &Question) -> i32 {
 }
 
 /// Whether `student` is the group's representative (`Student.equals`).
-fn is_rep(group: &R<TutorialGroup>, student: &R<Student>) -> bool {
+pub fn is_rep(group: &R<TutorialGroup>, student: &R<Student>) -> bool {
     group
         .borrow()
         .group_rep
@@ -193,7 +193,7 @@ impl TutorialGroupManagementSubsystem {
                         "Exit",
                     ],
                 ),
-                student_list: data.student_list,
+                student_list: data.student_list.clone(),
                 programme_list: data.programme_list.clone(),
                 waiting_list_history: data.waiting_list_history,
             },
@@ -208,6 +208,7 @@ impl TutorialGroupManagementSubsystem {
                 ),
                 tutorial_group_list: data.tutorial_group_list,
                 programme_list: data.programme_list,
+                student_list: data.student_list,
             },
         }
     }
@@ -1052,6 +1053,7 @@ struct TutorialGroupManagementReport {
     menu: Menu,
     tutorial_group_list: DList<R<TutorialGroup>>,
     programme_list: DList<R<Programme>>,
+    student_list: DList<R<Student>>,
 }
 
 /// `String.format(" %-35s %-3d ", label, n)`.
@@ -1094,11 +1096,10 @@ impl TutorialGroupManagementReport {
             ));
             println("===============");
             for group in groups_of(&programme).iter() {
-                let g = group.borrow();
                 total_groups = total_groups.wrapping_add(1);
-                total_capacity = total_capacity.wrapping_add(g.capacity);
+                total_capacity = total_capacity.wrapping_add(group.borrow().capacity);
                 total_enrolled_students =
-                    total_enrolled_students.wrapping_add(g.enrolled_students.size());
+                    total_enrolled_students.wrapping_add(self.count_on_roll(&group));
             }
             println(&report_row(
                 "Total Number of Tutorial Groups  : ",
@@ -1136,6 +1137,18 @@ impl TutorialGroupManagementReport {
             "+--------------------------------- End Of Report ---------------------------------+",
         );
         ui::press_to_cont();
+    }
+
+    /// An older data file can have blacklisted students in a group. They don't
+    /// count.
+    fn count_on_roll(&self, group: &R<TutorialGroup>) -> i32 {
+        let mut count: i32 = 0;
+        for student in enrolled(group).iter() {
+            if self.student_list.contains(&student) {
+                count = count.wrapping_add(1);
+            }
+        }
+        count
     }
 
     fn generate_student_waiting_list_report(&self) {

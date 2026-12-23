@@ -68,6 +68,7 @@ A bug is fixed in the Java and in both ports in one change, and the cases are re
 | SRMS | The minimum fee did nothing without a maximum. "Paid" let unpaid students through. A repeated code repeated the rows. Removing all courses left an unpaid $0 fee. | `srms_fee_filter_min`, `srms_course_filters` |
 | SRMS | The reports divided by zero. | |
 | SRMS | A course code that both faculties use enrolled a student twice, charged for both courses, or left no way out of the electives form. A programme's course is now the one of its own faculty. | `srms_same_main`, `srms_same_elective`, `srms_enrolled_twice` |
+| SRMS | A blacklisted student stayed in the tutorial group and in the queue, and counted there. One removed for good kept the courses. | `srms_blacklist_places`, `srms_blacklist_old_data` |
 | PCS | Removing a programme dropped its course links before it was confirmed, and its queue stayed marked as waiting. A programme could be renamed to an ID in use. | `pcs_programme_course_fixes`, `pcs_remove_programme_with_queue` |
 | PCS | Adding a course refused decimal prices. Editing one took `NaN` and negative prices. | `pcs_course_fee_edge` |
 | PCS | Material counts never went down. A material could be added twice, and outlive or lose its course. | `pcs_material_counts`, `pcs_programme_course_fixes` |
@@ -91,6 +92,8 @@ The faculties own the programmes and courses. The other subsystems hold combined
 Removing a programme or course leaves those records alone, since nobody asked to lose them: a student stays in a removed programme and keeps the enrolments and the fee. Only its queue goes, and those students can queue again.
 
 A removed tutorial group takes its links to courses and tutors with it. A merge gives them to the new group, each once. If both groups have a tutor for one course, the first group's stays.
+
+A blacklisted student leaves the tutorial group and the queue, and keeps the courses and the fee: one who comes back still owes them. Removing the student for good moves the courses to the history. An unpaid fee stays, as a debt.
 
 **Known limit.** Both faculties can use one course code, and an enrolment or tutor link holds only the code. So a rename in one faculty also renames the links to the other's course.
 

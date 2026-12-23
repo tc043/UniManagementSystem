@@ -5,11 +5,13 @@
 
 use crate::choices;
 use crate::entity::{
-    Course, Faculty, Filter, Programme, Registrant, Student, StudentCourseAssociation, R,
+    Course, Faculty, Filter, Programme, Registrant, Student, StudentCourseAssociation,
+    TutorialGroup, R,
 };
 use crate::java::num::{fixed, parse_double, parse_int};
 use crate::java::text::{eq_ignore_case, jlen, left, lower, right, split, trim, upper};
-use crate::java::{npe, print, println, DList, LocalDate, Queue};
+use crate::java::{npe, print, println, DList, JObj, LocalDate, Queue};
+use crate::tgms::is_rep;
 use crate::ui::{self, Choice, Kind, Menu, Question};
 use crate::university::University;
 
@@ -542,6 +544,10 @@ struct StudentManagement {
     black_list: DList<R<Student>>,
     removed_list: DList<R<Student>>,
     programme_list: DList<R<Programme>>,
+    tutorial_group_list: DList<R<TutorialGroup>>,
+    waiting_list_history: DList<R<Student>>,
+    student_course_list: DList<R<StudentCourseAssociation>>,
+    student_course_history: DList<R<StudentCourseAssociation>>,
     regis_status: R<bool>,
 }
 
@@ -689,11 +695,8 @@ impl StudentManagement {
                     }
                 }
                 2 => self.add_to_black_list(),
-                3 => {
-                    self.move_from_black_list(&self.student_list.clone(), "Student move cancelled.")
-                }
-                4 => self
-                    .move_from_black_list(&self.removed_list.clone(), "Student remove cancelled."),
+                3 => self.remove_from_black_list(),
+                4 => self.remove_student(),
                 5 => break,
                 _ => {}
             }
@@ -707,7 +710,11 @@ impl StudentManagement {
             Some(s) => {
                 ui::next_slide();
                 let details = s.borrow().details();
-                if ui::confirm_removal_ui(&details) {
+                if ui::confirm_removal_ui(&format!(
+                    "{details}This student will be moved to the blacklist.\n{}Courses and fees stay.\n",
+                    self.describe_places(&s)
+                )) {
+                    self.leave_places(&s);
                     self.black_list.add(s.clone());
                     self.student_list.remove(self.student_list.position_of(&s));
                 } else {
@@ -718,9 +725,7 @@ impl StudentManagement {
         }
     }
 
-    /// `removeFromBlackList()` (to `studentList`) and `removeStudent()`
-    /// (to `removedList`) share their shape.
-    fn move_from_black_list(&mut self, target: &DList<R<Student>>, cancelled: &str) {
+    fn remove_from_black_list(&mut self) {
         if self.black_list.is_empty() {
             ui::message("No student in blacklist.");
             return;
@@ -730,13 +735,126 @@ impl StudentManagement {
                 ui::next_slide();
                 let details = s.borrow().details();
                 if ui::confirm_removal_ui(&details) {
-                    target.add(s.clone());
+                    self.student_list.add(s.clone());
                     self.black_list.remove(self.black_list.position_of(&s));
                 } else {
-                    ui::message(cancelled);
+                    ui::message("Student move cancelled.");
                 }
             }
             None => ui::message("Student ID not found."),
+        }
+    }
+
+    fn remove_student(&mut self) {
+        if self.black_list.is_empty() {
+            ui::message("No student in blacklist.");
+            return;
+        }
+        match get_student(&self.black_list) {
+            Some(s) => {
+                ui::next_slide();
+                let details = s.borrow().details();
+                if ui::confirm_removal_ui(&format!(
+                    "{details}This student will be removed for good.\n{}{}",
+                    self.describe_places(&s),
+                    self.describe_courses(&s)
+                )) {
+                    self.leave_places(&s);
+                    self.drop_courses(&s);
+                    self.removed_list.add(s.clone());
+                    self.black_list.remove(self.black_list.position_of(&s));
+                } else {
+                    ui::message("Student remove cancelled.");
+                }
+            }
+            None => ui::message("Student ID not found."),
+        }
+    }
+
+    /// The places that the student will lose, a line for each.
+    fn describe_places(&self, student: &R<Student>) -> String {
+        let mut places = String::new();
+        for group in self.tutorial_group_list.iter() {
+            if group.borrow().enrolled_students.contains(student) {
+                let end = if is_rep(&group, student) {
+                    ", also as representative."
+                } else {
+                    "."
+                };
+                places.push_str(&format!(
+                    "The place in tutorial group {} will be lost{end}\n",
+                    group.borrow().group_id
+                ));
+            }
+        }
+        for programme in self.programme_list.iter() {
+            let programme = programme.borrow();
+            if programme.waiting_list_queue.iter().any(|e| e.jeq(student)) {
+                places.push_str(&format!(
+                    "The place in the waiting list of {} will be lost.\n",
+                    programme.programme_id
+                ));
+            }
+        }
+        places
+    }
+
+    /// Takes the student out of the tutorial group and the waiting list.
+    fn leave_places(&self, student: &R<Student>) {
+        for group in self.tutorial_group_list.iter() {
+            let students = group.borrow().enrolled_students.clone();
+            students.remove(students.position_of(student));
+            if is_rep(&group, student) {
+                group.borrow_mut().group_rep = None;
+            }
+        }
+        for programme in self.programme_list.iter() {
+            let queue = programme.borrow().waiting_list_queue.clone();
+            // Once around, without the student.
+            for _ in 0..queue.size() {
+                if let Some(first) = queue.dequeue() {
+                    if !first.jeq(student) {
+                        queue.enqueue(first);
+                    }
+                }
+            }
+        }
+        // Back on the roll, the student can be queued again.
+        self.waiting_list_history
+            .remove(self.waiting_list_history.position_of(student));
+    }
+
+    fn describe_courses(&self, student: &R<Student>) -> String {
+        let student = student.borrow();
+        let mut courses: i32 = 0;
+        for e in self.student_course_list.iter() {
+            if e.borrow().student_id == student.student_id {
+                courses = courses.wrapping_add(1);
+            }
+        }
+        let mut text = String::new();
+        if courses != 0 {
+            text.push_str(&format!("{courses} course(s) will be dropped.\n"));
+        }
+        if !student.tuition_fee_status && student.tuition_fee != 0.0 {
+            text.push_str(&format!(
+                "The tuition fee of ${} is still owed.\n",
+                fixed(student.tuition_fee, 2)
+            ));
+        }
+        text
+    }
+
+    /// Moves the courses to the history. The fee stays, as a debt.
+    fn drop_courses(&self, student: &R<Student>) {
+        let student_id = student.borrow().student_id.clone();
+        for e in self.student_course_list.iter() {
+            if e.borrow().student_id == student_id {
+                e.borrow_mut().removed_date = Some(LocalDate::now());
+                self.student_course_history.add(e.clone());
+                self.student_course_list
+                    .remove(self.student_course_list.position_of(&e));
+            }
         }
     }
 }
@@ -1812,6 +1930,10 @@ impl StudentRegistrationManagementSubsystem {
                 black_list: d.black_list,
                 removed_list: d.removed_list,
                 programme_list: d.programme_list.clone(),
+                tutorial_group_list: d.tutorial_group_list,
+                waiting_list_history: d.waiting_list_history,
+                student_course_list: d.student_course_list.clone(),
+                student_course_history: d.student_course_history.clone(),
                 regis_status: d.regis_status,
             },
             student_courses_management: StudentCoursesManagement {

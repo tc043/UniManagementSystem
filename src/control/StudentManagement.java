@@ -6,7 +6,10 @@ import boundary.StudentManagementUI;
 import entity.Programme;
 import entity.Registrant;
 import entity.Student;
+import entity.StudentCourseAssociation;
+import entity.TutorialGroup;
 import entity.University;
+import utility.Dates;
 import utility.UI;
 
 public class StudentManagement {
@@ -18,6 +21,10 @@ public class StudentManagement {
     private final DoublyLinkedList<Student> blackList;
     private final DoublyLinkedList<Student> removedList;
     private final DoublyLinkedList<Programme> programmeList;
+    private final DoublyLinkedList<TutorialGroup> tutorialGroupList;
+    private final DoublyLinkedList<Student> waitingListHistory;
+    private final DoublyLinkedList<StudentCourseAssociation> studentCourseList;
+    private final DoublyLinkedList<StudentCourseAssociation> studentCourseHistory;
     private final University university;
 
     public StudentManagement(University university) {
@@ -28,6 +35,10 @@ public class StudentManagement {
         this.blackList = university.getBlackList();
         this.removedList = university.getRemovedList();
         this.programmeList = university.getProgrammeList();
+        this.tutorialGroupList = university.getTutorialGroupList();
+        this.waitingListHistory = university.getWaitingListHistory();
+        this.studentCourseList = university.getStudentCourseList();
+        this.studentCourseHistory = university.getStudentCourseHistory();
     }
 
     public void run() {
@@ -209,7 +220,9 @@ public class StudentManagement {
         Student blackListStudent = ui.addToBlackList(studentList);
         if (blackListStudent != null) {
             UI.nextSlide();
-            if (UI.confirmUI(blackListStudent.details())) {
+            if (UI.confirmUI(blackListStudent.details() + "This student will be moved to the blacklist.\n"
+                    + describePlaces(blackListStudent) + "Courses and fees stay.\n")) {
+                leavePlaces(blackListStudent);
                 blackList.add(blackListStudent);
                 studentList.remove(studentList.positionOf(blackListStudent));
             } else {
@@ -245,7 +258,10 @@ public class StudentManagement {
             Student blackListStudent = ui.getStudent(blackList);
             if (blackListStudent != null) {
                 UI.nextSlide();
-                if (UI.confirmUI(blackListStudent.details())) {
+                if (UI.confirmUI(blackListStudent.details() + "This student will be removed for good.\n"
+                        + describePlaces(blackListStudent) + describeCourses(blackListStudent))) {
+                    leavePlaces(blackListStudent);
+                    dropCourses(blackListStudent);
                     removedList.add(blackListStudent);
                     blackList.remove(blackList.positionOf(blackListStudent));
                 } else {
@@ -256,6 +272,81 @@ public class StudentManagement {
             }
         } else {
             UI.message("No student in blacklist.");
+        }
+    }
+
+    /** The places that the student will lose, a line for each. */
+    private String describePlaces(Student student) {
+        StringBuilder places = new StringBuilder();
+        for (TutorialGroup group : tutorialGroupList) {
+            if (group.getEnrolledStudents().contains(student)) {
+                places.append("The place in tutorial group ").append(group.getGroupId()).append(" will be lost");
+                places.append(student.equals(group.getGroupRep()) ? ", also as representative.\n" : ".\n");
+            }
+        }
+        for (Programme programme : programmeList) {
+            if (isWaiting(student, programme)) {
+                places.append("The place in the waiting list of ").append(programme.getProgrammeId());
+                places.append(" will be lost.\n");
+            }
+        }
+        return places.toString();
+    }
+
+    private static boolean isWaiting(Student student, Programme programme) {
+        for (Student e : programme.getWaitingListQueue()) {
+            if (e.equals(student)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** Takes the student out of the tutorial group and the waiting list. */
+    private void leavePlaces(Student student) {
+        for (TutorialGroup group : tutorialGroupList) {
+            DoublyLinkedList<Student> students = group.getEnrolledStudents();
+            students.remove(students.positionOf(student));
+            if (student.equals(group.getGroupRep())) {
+                group.setGroupRep(null);
+            }
+        }
+        for (Programme programme : programmeList) {
+            LinkedQueue<Student> queue = programme.getWaitingListQueue();
+            // Once around, without the student.
+            for (int i = queue.size(); i > 0; i--) {
+                Student first = queue.dequeue();
+                if (!first.equals(student)) {
+                    queue.enqueue(first);
+                }
+            }
+        }
+        // Back on the roll, the student can be queued again.
+        waitingListHistory.remove(waitingListHistory.positionOf(student));
+    }
+
+    private String describeCourses(Student student) {
+        int courses = 0;
+        for (StudentCourseAssociation e : studentCourseList) {
+            if (e.getStudentId().equals(student.getStudentId())) {
+                courses++;
+            }
+        }
+        String lost = courses == 0 ? "" : courses + " course(s) will be dropped.\n";
+        if (student.getTuitionFeeStatus() || student.getTuitionFee() == 0) {
+            return lost;
+        }
+        return lost + "The tuition fee of $" + String.format("%.2f", student.getTuitionFee()) + " is still owed.\n";
+    }
+
+    /** Moves the courses to the history. The fee stays, as a debt. */
+    private void dropCourses(Student student) {
+        for (StudentCourseAssociation e : studentCourseList) {
+            if (e.getStudentId().equals(student.getStudentId())) {
+                e.setRemovedDate(Dates.today());
+                studentCourseHistory.add(e);
+                studentCourseList.remove(studentCourseList.positionOf(e));
+            }
         }
     }
 }
