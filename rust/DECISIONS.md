@@ -85,6 +85,7 @@ A bug is fixed in the Java and in both ports in one change, and the cases are re
 | SRMS | A fee of 0 stood for "not enrolled". A form with free courses only was cancelled, and a student with one could enrol again and be in a course twice. | `srms_free_course` |
 | SRMS | A student without a tuition fee could be switched to unpaid. | `srms_no_fee_to_pay` |
 | TAS | The reports counted a tutor who has a course as lecturer and for the tutorials twice. | `tas_course` |
+| SRMS | The list of students by course showed the price that the first student paid as that of the course. | `srms_report_prices`, `pcs_changes_in_srms` |
 | All | Piped input was lost, and the end of input crashed (D-14). | `main_eof_immediately`, `tas_age_eof` |
 | All | Changes in PCS did not show in the other subsystems (D-15). | `pcs_changes_in_srms`, `pcs_changes_in_tgms_tas` |
 
