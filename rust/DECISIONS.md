@@ -84,7 +84,8 @@ A bug is fixed in the Java and in both ports in one change, and the cases are re
 | PCS | Material counts never went down. A material could be added twice, and outlive or lose its course. | `pcs_material_counts`, `pcs_programme_course_fixes` |
 | TGMS | Numbers of 11 or more digits crashed. Any number of groups could be added at once, and large capacities added up to less than 0. Both have a limit now. | `tgms_big_numbers`, `data_older_places` |
 | TGMS | A capacity could go below the number enrolled, and the queue ignored it. A student could change to the same group, stay representative after leaving, never queue again, or be in two groups. Cancelling used up group IDs. | `tgms_group_fixes`, `tgms_admin_groups` |
-| TGMS | A removed or merged group left its courses and tutors behind. A merge lost the representative. | `tgms_group_links` |
+| TGMS | A removed or merged group left its courses and tutors behind. A merge lost the representative, and dropped the second group's tutor for a course that both had one for without a word. | `tgms_group_links` |
+| TGMS | A student whom an older data file marks as placed, without a group or a queue, was never offered for the waiting list. | `data_older_marks` |
 | TGMS | After a no, adding students to the waiting list went on to the next one, with no way out. | `tgms_students` |
 | TAS | An age that is not a number crashed. A missing tutor printed as `null`. The reports counted assignments, not courses, and a tutor with two roles in a course twice. | `tas_age_invalid`, `tas_course` |
 | TAS | A new or merged group could not get a tutor for any course, and the refusal did not say why. For a course that no tutor has, it asked for one and refused all. | `tas_new_groups`, `tas_no_groups`, `tas_course` |
@@ -131,7 +132,7 @@ All programs load `ums-data.txt` from the working directory, or the file that `U
 - **Why a file.** It is for one person at a console. A database would add a dependency in three languages. Text needs no library, and the recordings can compare it.
 - **Saved when a menu is shown**, if something changed. A menu only comes between operations, so nothing half-done is saved. What was typed since the last one is lost if the program ends.
 - **Strict.** After loading, the program makes the text again and compares. A file that it would not write itself is refused, with the number of the first wrong line, and stays as it is. So nothing is dropped without a word.
-- **Older files.** One can have students in a tutorial group or in the queue who are not on the roll. They leave it on loading, and the program says how many. That comes after the comparison, so it is saved like any other change.
+- **Older files.** One can have students in a tutorial group or in the queue who are not on the roll. They leave it on loading. One can also mark students as placed who are in no group or queue: the mark goes. The program says how many. That comes after the comparison, so it is saved like any other change.
 - **Other sessions.** If the file is not as this session left it, the program leaves it alone and says that the changes are not saved. There is no lock, so two saves in the same instant can still clash.
 - **Writing.** The new file is written next to the old one and renamed over it. A link stays a link, permissions stay, and a write-protected file is not replaced.
 - **No login.** Anyone who can start the program can open the file.

@@ -1,9 +1,11 @@
 //! `entity.University`: everything the program knows. The subsystems share
 //! its lists, and `data_file` keeps them between runs.
 
+use std::collections::HashSet;
+
 use crate::entity::{
-    combine, ids_of, r, Course, Faculty, Programme, Registrant, Student, StudentCourseAssociation,
-    Tutor, TutorCourseAssociation, TutorTutorialGrpAssociation, TutorialGroup,
+    combine, r, Course, Faculty, Programme, Registrant, Student, StudentCourseAssociation, Tutor,
+    TutorCourseAssociation, TutorTutorialGrpAssociation, TutorialGroup,
     TutorialGrpCourseAssociation, R,
 };
 use crate::java::{DList, JObj, Queue};
@@ -111,18 +113,9 @@ impl University {
     /// `clearPlaces()`: takes out everyone who is not on the roll. Only an
     /// older data file has such students. Returns how many lost a place.
     pub fn clear_places(&self) -> i32 {
-        let mut placed = ids_of(&self.waiting_list_history);
+        let mut placed = self.in_group_or_queue();
         for group in self.tutorial_group_list.iter() {
-            let g = group.borrow();
-            if let Some(student) = &g.group_rep {
-                placed.insert(student.borrow().student_id.clone());
-            }
-            for student in g.enrolled_students.iter() {
-                placed.insert(student.borrow().student_id.clone());
-            }
-        }
-        for programme in self.programme_list.iter() {
-            for student in programme.borrow().waiting_list_queue.iter() {
+            if let Some(student) = &group.borrow().group_rep {
                 placed.insert(student.borrow().student_id.clone());
             }
         }
@@ -136,5 +129,39 @@ impl University {
             }
         }
         count
+    }
+
+    /// `clearHistory()`: keeps only those who are in a group or a queue in the
+    /// waiting list history. An older data file can have others, whom nobody
+    /// could queue again. Returns how many that were.
+    pub fn clear_history(&self) -> i32 {
+        let placed = self.in_group_or_queue();
+        let kept = DList::new();
+        for student in self.waiting_list_history.iter() {
+            if placed.contains(&student.borrow().student_id) {
+                kept.add(student.clone());
+            }
+        }
+        let count = self.waiting_list_history.size().wrapping_sub(kept.size());
+        self.waiting_list_history.clear();
+        for student in kept.iter() {
+            self.waiting_list_history.add(student);
+        }
+        count
+    }
+
+    fn in_group_or_queue(&self) -> HashSet<String> {
+        let mut placed = HashSet::new();
+        for group in self.tutorial_group_list.iter() {
+            for student in group.borrow().enrolled_students.iter() {
+                placed.insert(student.borrow().student_id.clone());
+            }
+        }
+        for programme in self.programme_list.iter() {
+            for student in programme.borrow().waiting_list_queue.iter() {
+                placed.insert(student.borrow().student_id.clone());
+            }
+        }
+        placed
     }
 }

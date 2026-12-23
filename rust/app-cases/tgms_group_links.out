@@ -196,6 +196,7 @@ Group List :
 | G0006    | 24         | Kong Yu Han                    | 1                    | RDS        |
 ==============================================================================================
 Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : Tutorial Groups G0001 and G0005 will be merged. 
+Tutor T0001 keeps BACS4444, and tutor T0002 loses it.
 Please confirm your action. Proceed? (Y/N): [34mMessage: Merge cancelled. [0m
 
 
@@ -225,6 +226,7 @@ Group List :
 | G0006    | 24         | Kong Yu Han                    | 1                    | RDS        |
 ==============================================================================================
 Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : Tutorial Groups G0001 and G0005 will be merged. 
+Tutor T0001 keeps BACS4444, and tutor T0002 loses it.
 Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage: Merge failed: Total enrolled students exceed capacity.[0m
 
@@ -255,6 +257,7 @@ Group List :
 | G0006    | 24         | Kong Yu Han                    | 1                    | RDS        |
 ==============================================================================================
 Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : Tutorial Groups G0001 and G0005 will be merged. 
+Tutor T0001 keeps BACS4444, and tutor T0002 loses it.
 Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage:  Merge successful.[0m
 
@@ -284,6 +287,7 @@ Group List :
 | G0007    | 24         | Chan Mun Kit                   | 2                    | RDS        |
 ==============================================================================================
 Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : Tutorial Groups G0007 and G0006 will be merged. 
+Student S000002 stays representative, and student S000007 does not.
 Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage:  Merge successful.[0m
 
