@@ -324,7 +324,8 @@ Enter Group ID (eg. G0001) :
 | Students Enrolled       : 1                        |
 | Program                 : RSW                      |
 \----------------------------------------------------/
-Tutorial Group G0002 will be removed
+Tutorial Group G0002 will be removed.
+2 course(s) and 1 tutor(s) will lose this group.
 Please confirm your action. Proceed? (Y/N): [34mMessage: Group removal cancelled.[0m
 
 
@@ -364,7 +365,8 @@ Enter Group ID (eg. G0001) :
 | Students Enrolled       : 1                        |
 | Program                 : RSW                      |
 \----------------------------------------------------/
-Tutorial Group G0002 will be removed
+Tutorial Group G0002 will be removed.
+2 course(s) and 1 tutor(s) will lose this group.
 Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mTutorial Group G0002 is removed successfully. 
 

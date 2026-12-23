@@ -88,7 +88,39 @@ Enter Programme ID (eg. RDS) :                [Student Information]
 \=================================================|
 Kong Yu Han will be added to waiting list queue.
 Please confirm your action. Proceed? (Y/N): [34mMessage: Action cancelled.[0m
-               [Student Information]
+Continue? (Y/N): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Waiting List Queue Management ::
+
+ 1. Add Students to Waiting List Queue             2. View Waiting List Queue
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Add Students To Waiting List Queue ::
+
+Enter Programme ID (eg. RDS) :                [Student Information]
+|=================================================\
+| Name                    : Kong Yu Han           |
+| Email                   : kongyh1@example.com   |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.5                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000007               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+Kong Yu Han will be added to waiting list queue.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action cancelled.[0m
+Continue? (Y/N):                [Student Information]
 |=================================================\
 | Name                    : Sarah Lee             |
 | Email                   : sarahlee123@gmail...  |
@@ -289,7 +321,7 @@ Continue? (Y/N):                [Student Information]
 \=================================================|
 David Lim will be added to waiting list queue.
 Please confirm your action. Proceed? (Y/N): [34mMessage: Action cancelled.[0m
-
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 

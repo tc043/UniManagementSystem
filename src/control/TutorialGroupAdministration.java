@@ -14,6 +14,7 @@ public class TutorialGroupAdministration {
 
     private static final TutorialGroupAdministrationUI ui = new TutorialGroupAdministrationUI();
     private static final int MAX_GROUPS_TO_ADD = 100;
+    private static final int MAX_CAPACITY = 1000;
     private final DoublyLinkedList<TutorialGroup> tutorialGroupList;
     private final DoublyLinkedList<Programme> programmeList;
     private final DoublyLinkedList<Student> waitingListHistory;
@@ -92,6 +93,32 @@ public class TutorialGroupAdministration {
         DoublyLinkedList<TutorialGroup> groups = programme.getTutorialGroupList();
         groups.remove(groups.positionOf(group));
         tutorialGroupList.remove(tutorialGroupList.positionOf(group));
+    }
+
+    private int countCourses(String groupId) {
+        DoublyLinkedList<String> codes = new DoublyLinkedList<>();
+        for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
+            if (e.getGroupId().equals(groupId) && !codes.contains(e.getCourseCode())) {
+                codes.add(e.getCourseCode());
+            }
+        }
+        return codes.size();
+    }
+
+    /** The tutors of a group, for a course or without one. */
+    private int countTutors(String groupId) {
+        DoublyLinkedList<String> tutorIds = new DoublyLinkedList<>();
+        for (TutorTutorialGrpAssociation e : tutorialGrpsTutorList) {
+            if (e.getGroupId().equals(groupId) && !tutorIds.contains(e.getTutorId())) {
+                tutorIds.add(e.getTutorId());
+            }
+        }
+        for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
+            if (e.getGroupId().equals(groupId) && e.getTutorid() != null && !tutorIds.contains(e.getTutorid())) {
+                tutorIds.add(e.getTutorid());
+            }
+        }
+        return tutorIds.size();
     }
 
     /** The courses and tutors of a group go with it. */
@@ -188,17 +215,20 @@ public class TutorialGroupAdministration {
         }
 
         UI.nextSlide();
-        if (!UI.confirmUI(group.details() + "Tutorial Group " + group.getGroupId() + " will be removed")) {
+        String groupId = group.getGroupId();
+        if (!UI.confirmUI(group.details() + "Tutorial Group " + groupId + " will be removed.\n"
+                + countCourses(groupId) + " course(s) and " + countTutors(groupId)
+                + " tutor(s) will lose this group.")) {
             UI.message("Group removal cancelled.");
             return;
         }
         removeFromLists(group, programme);
-        removeLinks(group.getGroupId());
+        removeLinks(groupId);
         // Its students can be queued again.
         for (Student student : group.getEnrolledStudents()) {
             waitingListHistory.remove(waitingListHistory.positionOf(student));
         }
-        System.out.println("Tutorial Group " + group.getGroupId() + " is removed successfully. ");
+        System.out.println("Tutorial Group " + groupId + " is removed successfully. ");
     }
 
     private void mergeTutorialGroup() {
@@ -223,8 +253,7 @@ public class TutorialGroupAdministration {
             return;
         }
         int capacity = ui.enterNewCapacityForMergedGroup();
-        if (capacity == 0) {
-            UI.message("Invalid capacity.");
+        if (!isCapacity(capacity)) {
             return;
         }
 
@@ -251,6 +280,15 @@ public class TutorialGroupAdministration {
         UI.message(" Merge successful.");
     }
 
+    /** Says so if a group can't have this capacity. */
+    private static boolean isCapacity(int capacity) {
+        if (capacity < 1 || capacity > MAX_CAPACITY) {
+            UI.message("Capacity must be from 1 to " + MAX_CAPACITY + ".");
+            return false;
+        }
+        return true;
+    }
+
     private void customizeCapacity() {
         UI.nextSlide();
         UI.title("Set New Capacity");
@@ -264,8 +302,7 @@ public class TutorialGroupAdministration {
             return;
         }
         int capacity = ui.enterNewCapacity();
-        if (capacity == 0) {
-            UI.message("Invalid capacity.");
+        if (!isCapacity(capacity)) {
             return;
         }
         int enrolled = group.getEnrolledStudents().size();

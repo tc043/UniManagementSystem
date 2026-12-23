@@ -706,7 +706,8 @@ Enter Group ID (eg. G0001) :
 | Students Enrolled       : 0                        |
 | Program                 : RDS                      |
 \----------------------------------------------------/
-Tutorial Group G0005 will be removed
+Tutorial Group G0005 will be removed.
+0 course(s) and 1 tutor(s) will lose this group.
 Please confirm your action. Proceed? (Y/N): [34mMessage: Group removal cancelled.[0m
 
 

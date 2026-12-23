@@ -76,9 +76,10 @@ A bug is fixed in the Java and in both ports in one change, and the cases are re
 | PCS | A course could be given a code that the other faculty uses, and then enrolments and links could mean either. | `pcs_code_elsewhere` |
 | SRMS, PCS | A name could be blank or start and end with blanks. A CGPA of -0 was kept as -0.0. | `blank_names` |
 | SRMS | One person could be registered twice. The name and email of someone in the queue, on the roll or blacklisted are refused now, for a new registrant and for a change. A removed student can come back. | `srms_registered_twice` |
-| TGMS | Numbers of 11 or more digits crashed. Any number of groups could be added at once; the limit is 100 now. | `tgms_big_numbers` |
+| TGMS | Numbers of 11 or more digits crashed. Any number of groups could be added at once; the limit is 100 now. Large capacities added up to less than 0 in the report: one is 1 to 1000 now. | `tgms_big_numbers`, `data_older_places` |
 | TGMS | A capacity could go below the number enrolled, and the queue ignored it. A student could change to the same group, stay representative after leaving, never queue again, or be in two groups. Cancelling used up group IDs. | `tgms_group_fixes`, `tgms_admin_groups` |
 | TGMS | A removed or merged group left its courses and tutors to a group that was gone. A merge lost the representative. | `tgms_group_links` |
+| TGMS | After a no, adding students to the waiting list went on to the next one, with no way out. | `tgms_students` |
 | TAS | An age that is not a number crashed. "Total Courses" counted assignments. A missing tutor printed as `null`. | `tas_age_invalid` |
 | SRMS | Dropping a course took its price off the fee: a price like 1e20 could leave a fee below 0. A price is 100,000 at most now, and the fee is summed again. Dropping one also gave two more weeks to pay. | `srms_fee_sum`, `pcs_course_fee_edge` |
 | SRMS | The registration report took the price of a course's first enrolment for all of them, counted a student with a free course as not registered, and added up the courses of blacklisted students. | `srms_report_prices`, `srms_sort` |
