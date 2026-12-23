@@ -18,10 +18,10 @@ public class CourseTutorManagement {
     private final DoublyLinkedList<TutorialGroup> tutorialGroupList;
     private final DoublyLinkedList<Course> courseList;
 
-    public CourseTutorManagement(DoublyLinkedList<Tutor> tutorList, 
-            DoublyLinkedList<TutorCourseAssociation> tutorCourseList, 
-            DoublyLinkedList<TutorialGrpCourseAssociation> tutorialGrpCourseList, 
-            DoublyLinkedList<TutorialGroup> tutorialGroupList, 
+    public CourseTutorManagement(DoublyLinkedList<Tutor> tutorList,
+            DoublyLinkedList<TutorCourseAssociation> tutorCourseList,
+            DoublyLinkedList<TutorialGrpCourseAssociation> tutorialGrpCourseList,
+            DoublyLinkedList<TutorialGroup> tutorialGroupList,
             DoublyLinkedList<Course> courseList) {
         this.tutorList = tutorList;
         this.tutorCourseList = tutorCourseList;
@@ -49,184 +49,124 @@ public class CourseTutorManagement {
         UI.exit();
     }
 
-    private void AssignTutorToCourse() {
-        if (!tutorList.isEmpty() && !courseList.isEmpty()) {
-            UI.nextSlide();
-            UI.title("Tutor List Contents:");
-            for (Tutor tutor : tutorList) {
-                
-                System.out.println(tutor.getTutorId());
-            }
+    private static void messageOnNextSlide(String message) {
+        UI.nextSlide();
+        UI.message(message);
+    }
 
-            Tutor checkTutor = ui.getTutorId(tutorList);
-            if (checkTutor != null) {
-                // Print out course list contents
-                UI.nextSlide();
-                UI.title("Course List Contents:");
-                for (Course course : courseList) {
-                    System.out.println(course.getCourseCode());
-                }
-
-                Course checkCourse = ui.getCourseId(courseList);
-                if (checkCourse != null) {
-                    boolean alreadyAssigned = false;
-                    for (TutorCourseAssociation e : tutorCourseList) {
-                        if (e.getCourseCode().equals(checkCourse.getCourseCode())) {
-                            if (e.getTutorId().equals(checkTutor.getTutorId())) {
-                                alreadyAssigned = true;
-                                break;
-                            }
-                        }
-                    }
-                    if (alreadyAssigned) {
-                        UI.nextSlide();
-                        UI.message("This tutor is already assigned to this course.");
-                    } else {
-                        TutorCourseAssociation addTutorCourse = 
-                                ui.inputTutorCourse(checkTutor.getTutorId(), 
-                                        checkCourse.getCourseCode());
-                        if (addTutorCourse == null) {
-                            UI.nextSlide();
-                            UI.message("Invalid assign tutor."); 
-                        } else {
-                            UI.nextSlide();
-                            if (UI.confirmUI(addTutorCourse.details())) {
-                                tutorCourseList.add(addTutorCourse);
-                            } else {
-                                UI.nextSlide();
-                                UI.message("Assign tutor cancelled.");
-                            }
-                        }
-                    }
-                } else {
-                    UI.nextSlide();
-                    UI.message("This course does not exist.");
-                }
-            } else {
-                UI.nextSlide();
-                UI.message("Tutor not exist.");
+    private boolean teaches(String tutorId, String courseCode) {
+        for (TutorCourseAssociation e : tutorCourseList) {
+            if (e.getCourseCode().equals(courseCode) && e.getTutorId().equals(tutorId)) {
+                return true;
             }
-        } else {
-            UI.nextSlide();
-            UI.message("No tutor or course in the system.");
         }
+        return false;
+    }
+
+    private void AssignTutorToCourse() {
+        if (tutorList.isEmpty() || courseList.isEmpty()) {
+            messageOnNextSlide("No tutor or course in the system.");
+            return;
+        }
+
+        UI.nextSlide();
+        UI.title("Tutor List Contents:");
+        for (Tutor tutor : tutorList) {
+            System.out.println(tutor.getTutorId());
+        }
+        Tutor tutor = ui.getTutorId(tutorList);
+        if (tutor == null) {
+            messageOnNextSlide("Tutor not exist.");
+            return;
+        }
+
+        UI.nextSlide();
+        UI.title("Course List Contents:");
+        for (Course course : courseList) {
+            System.out.println(course.getCourseCode());
+        }
+        Course course = ui.getCourseId(courseList);
+        if (course == null) {
+            messageOnNextSlide("This course does not exist.");
+            return;
+        }
+        if (teaches(tutor.getTutorId(), course.getCourseCode())) {
+            messageOnNextSlide("This tutor is already assigned to this course.");
+            return;
+        }
+
+        TutorCourseAssociation tutorCourse = ui.inputTutorCourse(tutor.getTutorId(), course.getCourseCode());
+        UI.nextSlide();
+        if (!UI.confirmUI(tutorCourse.details())) {
+            messageOnNextSlide("Assign tutor cancelled.");
+            return;
+        }
+        tutorCourseList.add(tutorCourse);
     }
 
     private void AssignTutorToTutGrp() {
-        DoublyLinkedList<TutorialGrpCourseAssociation> tutorialGrpWithoutTutor;
-        if (!tutorList.isEmpty()) {
-            if (!tutorialGrpCourseList.isEmpty()) {
-                UI.nextSlide();
-                ui.displayTutorialGrpCourseList(tutorialGrpCourseList);
-                TutorialGroup selectedTutorialGroup = ui.getTutorialGroup(tutorialGroupList);
-
-                if (selectedTutorialGroup != null) {
-                    UI.nextSlide();
-                    UI.title("List tutor course Contents:");
-                    System.out.println("Tutor id         Course code");
-                    for (TutorCourseAssociation tutorCourse : tutorCourseList) {
-                        System.out.println(tutorCourse.getTutorId() + "               " + 
-                                tutorCourse.getCourseCode());
-                    }
-                    // check if tutorial group already has a tutor assigned
-                    tutorialGrpWithoutTutor = ui.getTutorialGrpTutor(tutorialGrpCourseList, 
-                            selectedTutorialGroup.getGroupId());
-                    if (!tutorialGrpWithoutTutor.isEmpty()) {
-                        // input course code and tutor type 
-                        TutorialGrpCourseAssociation addTutorToTutGrp =
-                                ui.inputTutorsTutorialGrp(selectedTutorialGroup.getGroupId());
-                        boolean validTutor = false;
-                        for (TutorCourseAssociation e : tutorCourseList) {
-                            if (e.getCourseCode().equals(addTutorToTutGrp.getCourseCode()) 
-                                    && e.getTutorId().equals(addTutorToTutGrp.getTutorid())) {
-                                validTutor = true;
-                                break;
-                            }
-                        }
-                        if (validTutor) {
-                            boolean addTutor = false;
-                            for (TutorialGrpCourseAssociation e : tutorialGrpWithoutTutor) {
-                                if (e.getCourseCode()
-                                        .equals(addTutorToTutGrp.getCourseCode()) 
-                                        && e.getGroupId()
-                                                .equals(addTutorToTutGrp.getGroupId())) {
-                                    UI.nextSlide();
-                                    if (UI.confirmUI(addTutorToTutGrp.details())) {
-                                        tutorialGrpCourseList
-                                                .add(addTutorToTutGrp);
-                                        tutorialGrpCourseList
-                                                .remove(tutorialGrpCourseList.positionOf(e));
-                                    } else {
-                                        UI.message("Assign tutor cancelled.");
-                                    }
-                                    addTutor = true;
-                                    break;
-                                }
-
-                            }
-                            if (!addTutor) {
-                                UI.nextSlide();
-                                UI.message("Invalid tutor to tutorial group assignment.");
-                            }
-                        } else {
-                            UI.nextSlide();
-                            UI.message("This tutor is invalid for this course.");
-                        }
-
-                    } else {
-                        UI.nextSlide();
-                        UI.message("Invalid tutor to tutorial group assignment.");
-                    }
-                } else {
-                    UI.nextSlide();
-                    UI.message("Tutorial group not found.");
-                }
-            } else {
-                UI.nextSlide();
-                UI.message("No tutorial group in the list.");
-            }
-        } else {
-            UI.nextSlide();
-            UI.message("No tutors in the list.");
+        if (tutorList.isEmpty()) {
+            messageOnNextSlide("No tutors in the list.");
+            return;
         }
+        if (tutorialGrpCourseList.isEmpty()) {
+            messageOnNextSlide("No tutorial group in the list.");
+            return;
+        }
+
+        UI.nextSlide();
+        ui.displayTutorialGrpCourseList(tutorialGrpCourseList);
+        TutorialGroup group = ui.getTutorialGroup(tutorialGroupList);
+        if (group == null) {
+            messageOnNextSlide("Tutorial group not found.");
+            return;
+        }
+
+        UI.nextSlide();
+        UI.title("List tutor course Contents:");
+        System.out.println("Tutor id         Course code");
+        for (TutorCourseAssociation e : tutorCourseList) {
+            System.out.println(e.getTutorId() + "               " + e.getCourseCode());
+        }
+        // The courses of the group that have no tutor yet.
+        DoublyLinkedList<TutorialGrpCourseAssociation> withoutTutor
+                = ui.getTutorialGrpTutor(tutorialGrpCourseList, group.getGroupId());
+        if (withoutTutor.isEmpty()) {
+            messageOnNextSlide("Invalid tutor to tutorial group assignment.");
+            return;
+        }
+        TutorialGrpCourseAssociation withTutor = ui.inputTutorsTutorialGrp(group.getGroupId());
+        if (!teaches(withTutor.getTutorid(), withTutor.getCourseCode())) {
+            messageOnNextSlide("This tutor is invalid for this course.");
+            return;
+        }
+
+        for (TutorialGrpCourseAssociation e : withoutTutor) {
+            if (e.getCourseCode().equals(withTutor.getCourseCode())) {
+                confirmTutorOfTutGrp(e, withTutor);
+                return;
+            }
+        }
+        messageOnNextSlide("Invalid tutor to tutorial group assignment.");
+    }
+
+    private void confirmTutorOfTutGrp(TutorialGrpCourseAssociation withoutTutor,
+            TutorialGrpCourseAssociation withTutor) {
+        UI.nextSlide();
+        if (!UI.confirmUI(withTutor.details())) {
+            UI.message("Assign tutor cancelled.");
+            return;
+        }
+        tutorialGrpCourseList.add(withTutor);
+        tutorialGrpCourseList.remove(tutorialGrpCourseList.positionOf(withoutTutor));
     }
 
     private void SearchTutorCourse() {
         boolean exit = false;
         while (!exit) {
             switch (ui.SearchTutorCourseMenu()) {
-                case 1 -> {
-                    UI.title("List course code contents:");
-                    for (int i = 0; i < tutorCourseList.size(); i++) {
-                        String currentCourseCode = tutorCourseList.get(i).getCourseCode();
-                        boolean alreadyPrinted = false;
-                        // check if the course code has already been printed
-                        for (int j = 0; j < i; j++) {
-                            if (tutorCourseList.get(j).getCourseCode()
-                                    .equals(currentCourseCode)) {
-                                alreadyPrinted = true;
-                                break;
-                            }
-                        }
-                        if (!alreadyPrinted) {
-                            System.out.println(currentCourseCode);
-                        }
-                    }
-
-                    DoublyLinkedList<TutorCourseAssociation> tutorCourse = 
-                            ui.getTutorsFromCourse(tutorCourseList);
-                    UI.nextSlide();
-                    if (!tutorCourse.isEmpty()) {
-                        for (TutorCourseAssociation tutor : tutorCourse) {
-                            // display course details including tutor ID and tutor type
-                            System.out.println("Tutor Id: " + tutor.getTutorId());
-                            System.out.println("Tutor Type: " + tutor.getTutorType());
-                            System.out.println();
-                        }
-                    } else {
-                        UI.message("No tutors found for the specified course.");
-                    }
-                }
+                case 1 ->
+                    showTutorsOfCourse();
                 case 2 -> {
                     UI.nextSlide();
                     ui.displayTutorCourseList(tutorCourseList);
@@ -236,6 +176,29 @@ public class CourseTutorManagement {
             }
         }
         UI.exit();
+    }
+
+    private void showTutorsOfCourse() {
+        UI.title("List course code contents:");
+        DoublyLinkedList<String> printed = new DoublyLinkedList<>();
+        for (TutorCourseAssociation e : tutorCourseList) {
+            if (!printed.contains(e.getCourseCode())) {
+                System.out.println(e.getCourseCode());
+                printed.add(e.getCourseCode());
+            }
+        }
+
+        DoublyLinkedList<TutorCourseAssociation> found = ui.getTutorsFromCourse(tutorCourseList);
+        UI.nextSlide();
+        if (found.isEmpty()) {
+            UI.message("No tutors found for the specified course.");
+            return;
+        }
+        for (TutorCourseAssociation e : found) {
+            System.out.println("Tutor Id: " + e.getTutorId());
+            System.out.println("Tutor Type: " + e.getTutorType());
+            System.out.println();
+        }
     }
 
     private void ListTutorsAndTutorialGrp() {
