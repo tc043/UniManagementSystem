@@ -53,7 +53,7 @@ Programme List   :
 - REE: Electrical And Electronics Engineering
 - RME: Mechanical Engineering
 Chosen Program ID: 
-Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else): 
+Gender (M/F)     : High School CGPA : Registration Fee Paid (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -69,7 +69,7 @@ Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -235,8 +235,7 @@ Enter new course code (current: BACS1111): Enter new course name (current: DATA 
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to save changes? (Yes/No)
-[34mMessage: Course details updated successfully.[0m
+Are you sure you want to save changes? (Y/N): [34mMessage: Course details updated successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -321,14 +320,13 @@ BACS6666            NATURAL LANGUAGE PROCESSING
 
 
 Enter the Course Code of the course to edit: Editing course: BACS1111 - X
-Enter new course code (current: BACS1111): Enter new course name (current: X): Enter new course type (current: MAIN): Enter new fee (current: 192.0): [34mMessage: Price must be a number, 0 or more.
+Enter new course code (current: BACS1111): Enter new course name (current: X): Enter new course type (current: MAIN): Enter new fee (current: 192.0): [34mMessage: Price must be a number from 0 to 100000.
 [0mEnter new fee (current: 192.0): Enter new credit hour (current: 3): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to save changes? (Yes/No)
-[34mMessage: Course details updated successfully.[0m
+Are you sure you want to save changes? (Y/N): [34mMessage: Course details updated successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -446,7 +444,8 @@ Enter your option:
 
  1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
  3. Search/List Courses by tutor Id                4. Filter Tutor
- 5. Exit                                          
+ 5. Add tutor                                      6. Remove tutor
+ 7. Exit                                          
 
 Enter your option: 
 
@@ -491,7 +490,8 @@ Enter your option: [34mMessage: Exit...
 
  1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
  3. Search/List Courses by tutor Id                4. Filter Tutor
- 5. Exit                                          
+ 5. Add tutor                                      6. Remove tutor
+ 7. Exit                                          
 
 Enter your option: [34mMessage: Exit...
 [0m

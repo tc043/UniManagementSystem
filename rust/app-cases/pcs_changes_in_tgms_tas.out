@@ -57,8 +57,7 @@ Enter Credit Hour(s):
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to save this course? (Yes/No)
-[34mMessage: Course added to list.[0m
+Are you sure you want to save this course? (Y/N): [34mMessage: Course added to list.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -98,8 +97,7 @@ Enter new course code (current: BACS1111): Enter new course name (current: DATA 
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to save changes? (Yes/No)
-[34mMessage: Course details updated successfully.[0m
+Are you sure you want to save changes? (Y/N): [34mMessage: Course details updated successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -144,8 +142,7 @@ Enter the Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove the course BACS2222 - ARTIFICIAL INTELLIGENCE? (Yes/No)
-[34mMessage: Course removed successfully.[0m
+Are you sure you want to remove the course BACS2222 - ARTIFICIAL INTELLIGENCE? (Y/N): [34mMessage: Course removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -192,8 +189,7 @@ Enter Programme ID (Format: XXX): Enter Programme Name:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to add this programme? (Yes/No)
-[34mMessage: Programme added successfully.[0m
+Are you sure you want to add this programme? (Y/N): [34mMessage: Programme added successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -276,7 +272,7 @@ Enter Programme ID to edit: Enter new Programme ID (Format: XXX, Current: RDS): 
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to update the programme details? (Yes/No): [34mMessage: Programme details updated successfully.[0m
+Are you sure you want to update the programme details? (Y/N): [34mMessage: Programme details updated successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -307,8 +303,7 @@ Enter Programme ID to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove this programme? (Yes/No)
-[34mMessage: Programme removed successfully.[0m
+Are you sure you want to remove this programme? (Y/N): [34mMessage: Programme removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -420,7 +415,7 @@ Enter Programme ID (eg. RDS) : Number of group to add :
 
 
 2 new tutorial group(s) will be created.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m2 Tutorial group(s) created successfully.
 
 
@@ -499,7 +494,7 @@ Enter Group ID (eg. G0001) : Enter new capacity:
 | Program                 : RDX                      |
 \----------------------------------------------------/
 The capacity of tutorial Group G0001 will be customized.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mThe capacity of tutorial Group G0001 has been customized to 11.
 
 
@@ -762,7 +757,7 @@ Enter course Id :Enter Tutor Type (Lecture/Tutorial/Practical):
 | Tutor Type              : PRACTICAL             |
 \-------------------------------------------------/
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -872,7 +867,7 @@ Enter Course Code: Enter Tutor Id:
 | Tutor Id                : T0001                 |
 \-------------------------------------------------/
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------

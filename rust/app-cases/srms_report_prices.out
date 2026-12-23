@@ -1,0 +1,439 @@
+[34mMessage: Loaded the data in ums-data.txt.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+BACS1111            DATA SCIENCE
+BACS2222            ARTIFICIAL INTELLIGENCE
+BACS3333            STATISTICS FOR DATA SCIENCE
+BACS4444            DATABASE MANAGEMENT
+BACS5555            CYBER SECURITY
+BACS6666            NATURAL LANGUAGE PROCESSING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code of the course to edit: Editing course: BACS1111 - DATA SCIENCE
+Enter new course code (current: BACS1111): Enter new course name (current: DATA SCIENCE): Enter new course type (current: MAIN): Enter new fee (current: 777.0): Enter new credit hour (current: 3): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to save changes? (Y/N): [34mMessage: Course details updated successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+= Applicable Courses =
+Programme   : RDS
+Student ID  : S000007
+
+Main Courses:
+- BACS1111
+- BACS4444
+Tuition Fee : $1980.00
+
+Elective Courses:
+- BACS2222
+Enter the number of elective courses you want to select: Enter course code: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+[Student Enrollment Summary]
+Programme        : RDS
+Student ID       : S000007
+Total Tuition Fee: $2757.00
+Selected Courses :
+- BACS1111 main
+- BACS4444 main
+- BACS2222 elective
+
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | About Student ::
+
+ 1. Show Student List                              2. Amend Student Details
+ 3. Exit                                          
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Chan Mun Kit          |
+| Email                   : chanmk1@example.com   |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.7                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000002               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+
+*Select edit section*
+[1]Personal Information
+[2]Fee Payment Status
+[Else]Exit
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[1]Registration Fee Payment Status
+[2]Tuition Fee Payment Status
+[Else]Back
+Enter your selection: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Tuition Fee Payment Status: Unpaid
+Switch this payment status? (Y/N): [34mMessage: Student amend successful.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | About Student ::
+
+ 1. Show Student List                              2. Amend Student Details
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Fail to pay registration fee: 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
+| David Lim            | S000012    | RSW        | 2024-03-07           |
+=========================================================================
+Fail to pay tuition fee: 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Michael Tan          | S000004    | RSW        | 2024-03-04           |
+=========================================================================
+
+*Search for adding to blacklist*
+Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Emily Wong            |
+| Email                   : emilywong123@gmai...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000001               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Registration Management Report ::
+
+ 1. Student Roster Report                          2. Courses Registration Report
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[===================== Courses Registration Report =====================]
+
+Number of Courses               => 12
+Number of Student               => 11
+Number of Student Registered    => 4 (36%)
+Number of Student No Registered => 7 (63%)
+
+Course Apply Summary:
+-------------------------------------------------------------------------
+Course Code  | Number of Register | Course Price | Subtotal
+-------------------------------------------------------------------------
+BACS1111     | 2                  | 900.00       | 1677.00 
+BACS2222     | 2                  | 777.00       | 1554.00 
+BACS4444     | 4                  | 1080.00      | 4320.00 
+BACS5555     | 1                  | 777.00       | 777.00  
+BACS9999     | 1                  | -            | 777.00  
+-------------------------------------------------------------------------
+                                            Total: 9105.00
+-------------------------------------------------------------------------
+
+Tuition Fee Summary:
+Average Tuition Fee per Student => $2276.25
+----------------------------------------------
+  Amount of Paid         : $2634.00
+  Amount of Unpaid       : $6471.00
+----------------------------------------------
+  Total Tuition Fee      : $9105.00
+
+[============================= END of Report =============================]
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Registration Management Report ::
+
+ 1. Student Roster Report                          2. Courses Registration Report
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m[34mMessage: Your changes are saved in ums-data.txt.[0m

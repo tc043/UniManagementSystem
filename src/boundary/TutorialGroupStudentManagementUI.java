@@ -6,6 +6,7 @@ import entity.Student;
 import entity.TutorialGroup;
 import utility.Input;
 import utility.Menu;
+import utility.UI;
 
 public class TutorialGroupStudentManagementUI {
 
@@ -36,9 +37,7 @@ public class TutorialGroupStudentManagementUI {
     }
 
     public boolean nextStudent() {
-        System.out.print("Continue? (Y/Else): ");
-        String confirm = Input.nextLine().trim().toUpperCase();
-        return confirm.equals("Y");
+        return UI.yesOrNo("Continue?");
     }
 
     public Programme getProgramme(DoublyLinkedList<Programme> programmeList) {

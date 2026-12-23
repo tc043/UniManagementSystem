@@ -12,11 +12,14 @@ use crate::ui::{self, Kind, Menu, Question};
 use crate::university::University;
 use std::rc::Rc;
 
-/// A finite price of 0 or more (`-0.0` becomes `0.0`).
+const MAX_PRICE: f64 = 100_000.0;
+const PRICE_LIMITS: &str = "Price must be a number from 0 to 100000.";
+
+/// A price from 0 to the highest one (`-0.0` becomes `0.0`).
 fn parse_price(input: &str) -> Option<f64> {
     parse_double(input)
         .ok()
-        .filter(|v| v.is_finite() && *v >= 0.0)
+        .filter(|v| (0.0..=MAX_PRICE).contains(v))
         .map(f64::abs)
 }
 
@@ -32,12 +35,6 @@ fn after_colon(material: &str) -> String {
         Some(i) => material[i + 1..].to_string(),
         None => material.to_string(),
     }
-}
-
-/// Asks a question that only `yes` answers with yes.
-fn ask_yes(text: &str, end: &str, removes: bool) -> bool {
-    let yes = "yes".to_string();
-    eq_ignore_case(&ui::ask(text, end, Kind::YesNo { yes, removes }), "yes")
 }
 
 /// A message that the console prints without the colour.
@@ -392,11 +389,7 @@ impl ProgrammeManagement {
         }
         let new_programme = Programme::new(&programme_id, &name);
         ui::next_slide();
-        if ask_yes(
-            "Are you sure you want to add this programme?",
-            " (Yes/No)\n",
-            false,
-        ) {
+        if ui::yes_or_no("Are you sure you want to add this programme?", false) {
             self.programmes().add(new_programme);
             ui::message("Programme added successfully.");
         } else {
@@ -429,11 +422,7 @@ impl ProgrammeManagement {
             return;
         }
         ui::next_slide();
-        if ask_yes(
-            "Are you sure you want to remove this programme?",
-            " (Yes/No)\n",
-            true,
-        ) {
+        if ui::yes_or_no("Are you sure you want to remove this programme?", true) {
             let associations_to_remove: DList<R<ProgrammeCourseAssociation>> = DList::new();
             for association in self.associations().iter() {
                 if association.borrow().programme_id == id_to_remove {
@@ -508,9 +497,8 @@ impl ProgrammeManagement {
             return;
         }
         ui::next_slide();
-        if ask_yes(
+        if ui::yes_or_no(
             "Are you sure you want to update the programme details?",
-            " (Yes/No): ",
             false,
         ) {
             {
@@ -702,9 +690,8 @@ impl ProgrammeManagement {
             return;
         };
         ui::next_slide();
-        if ask_yes(
+        if ui::yes_or_no(
             "Are you sure you want to remove this course from the programme?",
-            " (Yes/No): ",
             true,
         ) {
             let associations = self.associations();
@@ -959,7 +946,7 @@ impl CourseManagement {
             if let Some(v) = parse_price(&ui::ask("Enter Price(RM)", ": \n", Kind::Number)) {
                 break v;
             }
-            ui::message("Price must be a number, 0 or more.");
+            ui::message(PRICE_LIMITS);
         };
         let credit_hour = loop {
             let input = ui::ask("Enter Credit Hour(s)", ": \n", Kind::Number);
@@ -970,11 +957,7 @@ impl CourseManagement {
         };
         let new_course = Course::new(&course_code, &course_name, &course_type, price, credit_hour);
         ui::next_slide();
-        if ask_yes(
-            "Are you sure you want to save this course?",
-            " (Yes/No)\n",
-            false,
-        ) {
+        if ui::yes_or_no("Are you sure you want to save this course?", false) {
             self.course_list.add(new_course);
             ui::message("Course added to list.");
         } else {
@@ -1016,7 +999,7 @@ impl CourseManagement {
                 c.course_code, c.course_name
             )
         };
-        if ask_yes(&sure, " (Yes/No)\n", true) {
+        if ui::yes_or_no(&sure, true) {
             self.course_list.remove(course_index_to_remove);
             let associations = self.associations();
             let mut i: i32 = 0;
@@ -1132,7 +1115,7 @@ impl CourseManagement {
             if let Some(v) = parse_price(&question.ask()) {
                 break v;
             }
-            ui::message("Price must be a number, 0 or more.\n");
+            ui::message(&format!("{PRICE_LIMITS}\n"));
         };
         let current = course_to_edit.borrow().credit_hour.to_string();
         let question = change_question("Enter new credit hour", &current, Kind::Number);
@@ -1143,11 +1126,7 @@ impl CourseManagement {
             ui::message("Credit Hours must be a whole number, 1 or more.\n");
         };
         ui::next_slide();
-        if ask_yes(
-            "Are you sure you want to save changes?",
-            " (Yes/No)\n",
-            false,
-        ) {
+        if ui::yes_or_no("Are you sure you want to save changes?", false) {
             {
                 let mut c = course_to_edit.borrow_mut();
                 c.course_code = new_course_code.clone();

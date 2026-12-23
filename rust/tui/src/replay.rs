@@ -28,7 +28,8 @@ use ums::{FrontEnd, Kind, Question, Records, Saving, Show};
 const KEYED: usize = 98;
 /// The questions with nothing to offer: they want a new name, code or number.
 /// Any other gets a list, buttons, suggestions or the old value.
-const BARE: [&str; 13] = [
+const BARE: [&str; 15] = [
+    "Age (18 to 100)",
     "Enter Course Code (Format: XXXX1234)",
     "Enter Course Name",
     "Enter Credit Hour(s)",
@@ -42,13 +43,14 @@ const BARE: [&str; 13] = [
     "Number of group to add",
     "Registrant Email",
     "Registrant Name",
+    "Tutor Name",
 ];
 const SIZES: [(u16, u16); 5] = [(80, 24), (150, 45), (44, 12), (100, 30), (20, 5)];
 /// The smallest of them that has room for everything that matters.
 const SMALLEST: usize = 2;
 /// What the interface offers at the question after these lines. The choice
 /// that Enter gives is in brackets.
-const OFFERS: [(&str, &str); 16] = [
+const OFFERS: [(&str, &str); 19] = [
     // Not what the program would refuse.
     ("1 2 1", "Enter student ID: [S000005] S000006 S000007 S000008 S000009 S000010 S000011 S000012"),
     ("1 2 1 S000005 2 BAET6666", "Enter course code: [BAET2222]"),
@@ -59,10 +61,13 @@ const OFFERS: [(&str, &str); 16] = [
     ("3 1 2 1 RDS G0001 S000001 y 2 RDS G0001", "Enter Student ID: [S000002]"),
     ("4 1 1 T0001", "Enter Tutorial group No: [G0002] G0003 G0004"),
     ("4 2 1 T0001", "Enter course Id: [BACS2222] BACS3333 BACS4444 BACS5555 BACS6666 BAET2222 BAET3333 BAET5555 BAET6666"),
+    ("4 1 5 ANN 30 F", "Education Level: [Degree] Master Doctorate"),
+    ("4 1 6", "Enter Tutor Id: [T0001] T0002 T0003 T0004 T0005 T0006"),
     // Nothing goes, and nobody is rejected, unless the user says so.
     ("2 1 2 4 1 BACS1111 1 3 done 2 BACS1111", "Enter the number of the material to remove: [cancel] 1 2"),
     ("1 1 3 2 S000001", "Please confirm your action. Proceed?: Yes [No], Esc: No"),
     ("3 1 1 1 RDS 2 y 3 RDS G0001 G0005 30", "Please confirm your action. Proceed?: Yes [No], Esc: No"),
+    ("4 1 6 T0001", "Please confirm your action. Proceed?: Yes [No], Esc: No"),
     ("1 1 1 1 ALICE a@b.com RDS F 3.5 y y 2", "Approve registrant?: [Approve] Reject"),
     // Old values, and a removed course that still has students.
     ("2 1 1 3 RDS", "Enter new Programme ID (Format: XXX) (current: RDS): [RDS]"),
@@ -209,11 +214,8 @@ impl Player {
 
     /// Gives `line` with key presses, if the control can.
     fn answer(&mut self, line: &str) -> Option<String> {
-        let is_menu = self.app.is_menu();
         let (at, target) = match &self.app.control {
-            Control::List(pick) | Control::Buttons(pick) => {
-                (pick.at, item_for(pick, is_menu, line)?)
-            }
+            Control::List(pick) | Control::Buttons(pick) => (pick.at, item_for(pick, line)?),
             Control::Entry(_) => {
                 self.app
                     .event(&Event::Key(KeyEvent::new(KeyCode::Esc, KeyModifiers::NONE)));
@@ -258,12 +260,16 @@ fn same(a: &str, b: &str) -> bool {
     a.trim().eq_ignore_ascii_case(b.trim())
 }
 
-/// The item that stands for `line`. Outside a menu, the one with no answer
-/// stands for all the rest, as it does for the program: anything but a yes is
-/// a no.
-fn item_for(pick: &Pick, is_menu: bool, line: &str) -> Option<usize> {
-    let exact = pick.items.iter().position(|i| same(&i.answer, line));
-    exact.or(pick.back.filter(|_| !is_menu))
+/// The item that stands for `line`. The one with no answer stands for all the
+/// rest, as it does for the program.
+fn item_for(pick: &Pick, line: &str) -> Option<usize> {
+    let find = |line: &str| pick.items.iter().position(|i| same(&i.answer, line));
+    let short = match line.trim().to_lowercase().as_str() {
+        "yes" => "y",
+        "no" | "" => "n",
+        _ => line,
+    };
+    find(line).or_else(|| find(short)).or_else(|| find(""))
 }
 
 /// The question, and what answers it. Of a field that is its text, or else

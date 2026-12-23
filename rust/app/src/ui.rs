@@ -27,9 +27,8 @@ pub enum Kind {
     Menu { title: String, options: Vec<String> },
     /// Enter, to go on.
     Enter,
-    /// `yes`, or anything else for no.
+    /// `y` or `n`.
     YesNo {
-        yes: String,
         /// Whether yes takes something away.
         removes: bool,
     },
@@ -119,11 +118,30 @@ pub fn ask(text: &str, end: &str, kind: Kind) -> String {
     Question::new(text, end, kind).ask()
 }
 
-/// Asks a question that only `Y` answers with yes.
-pub fn ask_y(text: &str, removes: bool) -> bool {
-    let yes = "Y".to_string();
-    let line = ask(text, " (Y/Else): ", Kind::YesNo { yes, removes });
-    upper(&trim(&line)) == "Y"
+/// What the console prints after a question that takes yes or no.
+const YES_NO: &str = " (Y/N): ";
+
+/// `UI.yesOrNo(question)`. `removes` is whether yes takes something away.
+pub fn yes_or_no(text: &str, removes: bool) -> bool {
+    is_yes(&Question::new(text, YES_NO, Kind::YesNo { removes }))
+}
+
+/// The same, for a front end that shows the words `yes` and `no` instead, and
+/// no way back.
+pub fn either(text: &str, yes: &str, no: &str) -> bool {
+    let question = Question::new(text, YES_NO, Kind::Value);
+    is_yes(&question.or("Y", yes).or("N", no))
+}
+
+/// Asks until the answer is y or n. An empty line is a no.
+fn is_yes(question: &Question) -> bool {
+    loop {
+        match upper(&trim(&question.ask())).as_str() {
+            "Y" | "YES" => return true,
+            "N" | "NO" | "" => return false,
+            _ => message("Please answer y or n."),
+        }
+    }
 }
 
 /// Asks for one of `options` by its number: `[1]First`, `[2]Second` and so
@@ -192,7 +210,7 @@ pub fn confirm_removal_ui(s: &str) -> bool {
 
 fn confirm(s: &str, removes: bool) -> bool {
     io::println(s);
-    let confirmed = ask_y("Please confirm your action. Proceed?", removes);
+    let confirmed = yes_or_no("Please confirm your action. Proceed?", removes);
     if confirmed {
         message("Action Confirmed.\n");
     }

@@ -99,15 +99,12 @@ tutor-course	T0004	BAET1111	PRACTICAL
 tutor-course	T0005	BACS5555	PRACTICAL
 tutor-course	T0005	BACS5555	LECTURE
 tutor-course	T0006	BACS5555	LECTURE
-group-course	G0001	BACS1111	\-
-group-course	G0001	BAET4444	\-
 group-course	G0002	BACS3333	\-
 group-course	G0002	BAET4444	\-
 group-course	G0003	BACS6666	\-
 group-course	G0003	BAET6666	\-
 group-course	G0004	BACS2222	\-
 group-course	G0004	BAET4444	\-
-group-tutor	G0001	T0001
 group-tutor	G0002	T0002
 group-tutor	G0003	T0003
 group-tutor	G0005	T0005

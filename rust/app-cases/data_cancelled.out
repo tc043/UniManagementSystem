@@ -53,7 +53,7 @@ Programme List   :
 - REE: Electrical And Electronics Engineering
 - RME: Mechanical Engineering
 Chosen Program ID: 
-Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else): 
+Gender (M/F)     : High School CGPA : Registration Fee Paid (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -69,7 +69,7 @@ Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Add new student cancelled.[0m
+Please confirm your action. Proceed? (Y/N): [34mMessage: Add new student cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -82,7 +82,7 @@ Please confirm your action. Proceed? (Y/Else): [34mMessage: Add new student can
  5. Set Registration Status                        6. Exit
 
 Enter your option: [34mMessage: Registration now is open.[0m
-Switch registration status? (Y/Else): 
+Switch registration status? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -171,7 +171,7 @@ Enter Programme ID (eg. RDS) : Number of group to add :
 
 
 2 new tutorial group(s) will be created.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Group creation cancelled.[0m
+Please confirm your action. Proceed? (Y/N): [34mMessage: Group creation cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------

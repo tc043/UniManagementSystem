@@ -65,7 +65,7 @@ Selected Courses :
 - BAET4444 main
 - BAET2222 elective
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -106,7 +106,7 @@ Selected Courses :
 - BACS6666 main
 - BACS5555 elective
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -181,7 +181,7 @@ Selected Courses :
 - BACS6666 main
 - BACS5555 elective
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Student course registration cancelled.[0m
+Please confirm your action. Proceed? (Y/N): [34mMessage: Student course registration cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -208,7 +208,7 @@ Enter the course code to remove (0 to remove all):
 
 Removing Courses for Student ID: S000005
 - BAET2222
-Confirm removal? (Y/Else): [34mMessage: Courses removed successfully.[0m
+Confirm removal? (Y/N): [34mMessage: Courses removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -236,7 +236,7 @@ Enter the course code to remove (0 to remove all):
 Removing Courses for Student ID: S000006
 - BACS6666
 - BACS5555
-Confirm removal? (Y/Else): [34mMessage: Removal cancelled. No courses removed.[0m
+Confirm removal? (Y/N): [34mMessage: Removal cancelled. No courses removed.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -264,7 +264,7 @@ Enter the course code to remove (0 to remove all):
 Removing Courses for Student ID: S000006
 - BACS6666
 - BACS5555
-Confirm removal? (Y/Else): [34mMessage: Courses removed successfully.[0m
+Confirm removal? (Y/N): [34mMessage: Courses removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------

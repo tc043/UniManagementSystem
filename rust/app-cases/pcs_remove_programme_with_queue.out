@@ -67,9 +67,9 @@ Enter Programme ID (eg. RDS) :                [Student Information]
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 Kong Yu Han will be added to waiting list queue.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mStudent added to waiting list.
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -164,8 +164,7 @@ Enter Programme ID to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove this programme? (Yes/No)
-[34mMessage: Programme removal cancelled.[0m
+Are you sure you want to remove this programme? (Y/N): [34mMessage: Programme removal cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -354,8 +353,7 @@ Enter Programme ID to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove this programme? (Yes/No)
-[34mMessage: Programme removed successfully.[0m
+Are you sure you want to remove this programme? (Y/N): [34mMessage: Programme removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -379,8 +377,7 @@ Enter Programme ID (Format: XXX): Enter Programme Name:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to add this programme? (Yes/No)
-[34mMessage: Programme added successfully.[0m
+Are you sure you want to add this programme? (Y/N): [34mMessage: Programme added successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -505,9 +502,9 @@ Enter Programme ID (eg. RDS) :                [Student Information]
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 Kong Yu Han will be added to waiting list queue.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mStudent added to waiting list.
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -602,7 +599,7 @@ Enter Programme ID to edit: Enter new Programme ID (Format: XXX, Current: RDS): 
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to update the programme details? (Yes/No): [34mMessage: Programme details updated successfully.[0m
+Are you sure you want to update the programme details? (Y/N): [34mMessage: Programme details updated successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -727,7 +724,7 @@ Enter Programme ID (eg. RDS) :                [Student Information]
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 Sarah Lee will be added to waiting list queue.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action cancelled.[0m
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action cancelled.[0m
 [34mMessage: Student Not found.[0m
 
 

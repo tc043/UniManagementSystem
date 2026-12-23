@@ -192,8 +192,7 @@ Enter Programme ID (Format: XXX): Enter Programme Name:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to add this programme? (Yes/No)
-[34mMessage: Programme added successfully.[0m
+Are you sure you want to add this programme? (Y/N): [34mMessage: Programme added successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -236,8 +235,7 @@ Enter Programme ID (Format: XXX): Enter Programme Name:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to add this programme? (Yes/No)
-[34mMessage: Programme addition cancelled.[0m
+Are you sure you want to add this programme? (Y/N): [34mMessage: Programme addition cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -268,7 +266,7 @@ Enter Programme ID to edit: Enter new Programme ID (Format: XXX, Current: XYZ): 
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to update the programme details? (Yes/No): [34mMessage: Programme details updated successfully.[0m
+Are you sure you want to update the programme details? (Y/N): [34mMessage: Programme details updated successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -391,7 +389,7 @@ Enter Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove this course from the programme? (Yes/No): [34mMessage: Course removed successfully from the programme.[0m
+Are you sure you want to remove this course from the programme? (Y/N): [34mMessage: Course removed successfully from the programme.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -470,7 +468,7 @@ Enter Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove this course from the programme? (Yes/No): [34mMessage: Course removal cancelled.[0m
+Are you sure you want to remove this course from the programme? (Y/N): [34mMessage: Course removal cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -501,8 +499,7 @@ Enter Programme ID to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove this programme? (Yes/No)
-[34mMessage: Programme removal cancelled.[0m
+Are you sure you want to remove this programme? (Y/N): [34mMessage: Programme removal cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------

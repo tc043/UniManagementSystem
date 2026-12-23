@@ -56,7 +56,7 @@ Enter your option:
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -76,7 +76,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -92,7 +92,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -112,7 +112,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -128,7 +128,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -148,7 +148,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -164,7 +164,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -184,7 +184,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -200,7 +200,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -220,7 +220,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -236,7 +236,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -256,7 +256,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -272,7 +272,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Unpaid                |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -292,7 +292,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -308,7 +308,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -328,7 +328,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -344,7 +344,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -364,7 +364,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -380,7 +380,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -400,7 +400,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -416,7 +416,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Unpaid                |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -436,7 +436,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -513,8 +513,11 @@ Enter student ID:
 | Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
+This student will be moved to the blacklist.
+The place in tutorial group G0001 will be lost.
+Courses and fees stay.
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -561,7 +564,7 @@ Programme List   :
 - REE: Electrical And Electronics Engineering
 - RME: Mechanical Engineering
 Chosen Program ID: 
-Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else): 
+Gender (M/F)     : High School CGPA : Registration Fee Paid (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -577,7 +580,7 @@ Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -751,8 +754,10 @@ Enter student ID:
 | Tuition Fee             : $1857.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
+This student will be moved to the blacklist.
+Courses and fees stay.
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -877,21 +882,21 @@ Course Apply Summary:
 -------------------------------------------------------------------------
 Course Code  | Number of Register | Course Price | Subtotal
 -------------------------------------------------------------------------
-BACS1111     | 2                  | 777.00       | 1554.00 
-BACS2222     | 2                  | 777.00       | 1554.00 
-BACS4444     | 4                  | 1080.00      | 4320.00 
-BACS5555     | 2                  | 777.00       | 1554.00 
+BACS1111     | 1                  | 777.00       | 777.00  
+BACS2222     | 1                  | 777.00       | 777.00  
+BACS4444     | 2                  | 1080.00      | 2160.00 
+BACS5555     | 1                  | 777.00       | 777.00  
 -------------------------------------------------------------------------
-                                            Total: 8982.00
+                                            Total: 4491.00
 -------------------------------------------------------------------------
 
 Tuition Fee Summary:
-Average Tuition Fee per Student => $4491.00
+Average Tuition Fee per Student => $2245.50
 ----------------------------------------------
   Amount of Paid         : $0.00
-  Amount of Unpaid       : $8982.00
+  Amount of Unpaid       : $4491.00
 ----------------------------------------------
-  Total Tuition Fee      : $8982.00
+  Total Tuition Fee      : $4491.00
 
 [============================= END of Report =============================]
 

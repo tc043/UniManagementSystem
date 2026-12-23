@@ -16,7 +16,7 @@ public class TeachingAssignmentSubsystem {
                 university.getTutorialGroupList(), university.getCourseList());
         tutorManagement = new TutorManagement(
                 university.getTutorList(), university.getTutorialGroupList(), university.getTutorialGrpsTutorList(),
-                university.getTutorCourseList());
+                university.getTutorCourseList(), university.getTutorialGrpCourseList());
         teachingAssignmentReport = new TeachingAssignmentReport(
                 university.getTutorList(), university.getTutorCourseList(), university.getTutorialGrpsTutorList());
     }

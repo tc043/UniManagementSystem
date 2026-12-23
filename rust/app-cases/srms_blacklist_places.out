@@ -1,0 +1,1582 @@
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Representative ::
+
+ 1. Add Representative                             2. Change Representative
+ 3. Remove Representative                          4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Assign Group Representative ::
+
+Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : 
+Student List : 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registered at        |
+=========================================================================
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
+=========================================================================
+Enter Student ID (eg. S000001): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Emily Wong            |
+| Email                   : emilywong123@gmai...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000001               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+Emily Wong will be assigned as group representative of G0001
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0m[34mMessage: 
+Group representative of G0001 is assigned successfully. [0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Representative ::
+
+ 1. Add Representative                             2. Change Representative
+ 3. Remove Representative                          4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Waiting List Queue Management ::
+
+ 1. Add Students to Waiting List Queue             2. View Waiting List Queue
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Add Students To Waiting List Queue ::
+
+Enter Programme ID (eg. RDS) :                [Student Information]
+|=================================================\
+| Name                    : Kong Yu Han           |
+| Email                   : kongyh1@example.com   |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.5                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000007               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+Kong Yu Han will be added to waiting list queue.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0mStudent added to waiting list.
+Continue? (Y/N):                [Student Information]
+|=================================================\
+| Name                    : Sarah Lee             |
+| Email                   : sarahlee123@gmail...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 3.9                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000011               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+Sarah Lee will be added to waiting list queue.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0mStudent added to waiting list.
+Continue? (Y/N): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Waiting List Queue Management ::
+
+ 1. Add Students to Waiting List Queue             2. View Waiting List Queue
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: View Waiting List Queue ::
+
+Enter Programme ID (eg. RDS) : Waiting list queue: 2
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Waiting List Queue Management ::
+
+ 1. Add Students to Waiting List Queue             2. View Waiting List Queue
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Fail to pay registration fee: 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
+| David Lim            | S000012    | RSW        | 2024-03-07           |
+=========================================================================
+Fail to pay tuition fee: 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Michael Tan          | S000004    | RSW        | 2024-03-04           |
+=========================================================================
+
+*Search for adding to blacklist*
+Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Emily Wong            |
+| Email                   : emilywong123@gmai...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000001               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+This student will be moved to the blacklist.
+The place in tutorial group G0001 will be lost, also as representative.
+Courses and fees stay.
+
+Please confirm your action. Proceed? (Y/N): [34mMessage: Add student to blacklist cancelled.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Fail to pay registration fee: 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
+| David Lim            | S000012    | RSW        | 2024-03-07           |
+=========================================================================
+Fail to pay tuition fee: 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Michael Tan          | S000004    | RSW        | 2024-03-04           |
+=========================================================================
+
+*Search for adding to blacklist*
+Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Emily Wong            |
+| Email                   : emilywong123@gmai...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000001               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+This student will be moved to the blacklist.
+The place in tutorial group G0001 will be lost, also as representative.
+Courses and fees stay.
+
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Fail to pay registration fee: 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
+| David Lim            | S000012    | RSW        | 2024-03-07           |
+=========================================================================
+Fail to pay tuition fee: 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Michael Tan          | S000004    | RSW        | 2024-03-04           |
+=========================================================================
+
+*Search for adding to blacklist*
+Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Sarah Lee             |
+| Email                   : sarahlee123@gmail...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 3.9                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000011               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+This student will be moved to the blacklist.
+The place in the waiting list of RDS will be lost.
+Courses and fees stay.
+
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management Reports ::
+
+ 1. Generate Tutorial Group Summary Report         2. Generate Student Waiting List Report
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
++------------------------- Tutorial Group Summary Report -------------------------+
+
+Total Tutorial Groups : 4
+
+Tutorial Groups By Programme : 
+
+Programme  RDS        
+===============
+ Total Number of Tutorial Groups  :  1   
+ Total Capacity of Tutorial Groups:  24  
+ Total Number of Enrolled Students:  1   
+-------------------------------------------
+
+
+Programme  RSW        
+===============
+ Total Number of Tutorial Groups  :  1   
+ Total Capacity of Tutorial Groups:  24  
+ Total Number of Enrolled Students:  1   
+-------------------------------------------
+
+
+Programme  REE        
+===============
+ Total Number of Tutorial Groups  :  1   
+ Total Capacity of Tutorial Groups:  24  
+ Total Number of Enrolled Students:  0   
+-------------------------------------------
+
+
+Programme  RME        
+===============
+ Total Number of Tutorial Groups  :  1   
+ Total Capacity of Tutorial Groups:  24  
+ Total Number of Enrolled Students:  0   
+-------------------------------------------
+
+ Overall Summary    
+------------------------------------------------
+ Total Number of All Tutorial Groups   :  4   
+ Total Capacity of All Tutorial Groups :  96  
+ Total Number of All Enrolled Students :  2   
+------------------------------------------------
+
++--------------------------------- End Of Report ---------------------------------+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management Reports ::
+
+ 1. Generate Tutorial Group Summary Report         2. Generate Student Waiting List Report
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
++-------------------------- Student Waiting List Report --------------------------+
+
+Total Of Students In Waiting List Queue :
+
+Programme  RDS          1
+Programme  RSW          0
+Programme  REE          0
+Programme  RME          0
+---------------------------------------------
+Overall                 1
+
++--------------------------------- End Of Report ---------------------------------+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management Reports ::
+
+ 1. Generate Tutorial Group Summary Report         2. Generate Student Waiting List Report
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Representative ::
+
+ 1. Add Representative                             2. Change Representative
+ 3. Remove Representative                          4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Change Group Representative ::
+
+Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : [34mMessage: Group representative not found.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration | Representative ::
+
+ 1. Add Representative                             2. Change Representative
+ 3. Remove Representative                          4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Sarah Lee             |
+| Email                   : sarahlee123@gmail...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 3.9                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000011               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Emily Wong            |
+| Email                   : emilywong123@gmai...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000001               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Waiting List Queue Management ::
+
+ 1. Add Students to Waiting List Queue             2. View Waiting List Queue
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Add Students To Waiting List Queue ::
+
+Enter Programme ID (eg. RDS) :                [Student Information]
+|=================================================\
+| Name                    : Sarah Lee             |
+| Email                   : sarahlee123@gmail...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 3.9                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000011               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+Sarah Lee will be added to waiting list queue.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0mStudent added to waiting list.
+Continue? (Y/N):                [Student Information]
+|=================================================\
+| Name                    : Emily Wong            |
+| Email                   : emilywong123@gmai...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000001               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+Emily Wong will be added to waiting list queue.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0mStudent added to waiting list.
+Continue? (Y/N): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Waiting List Queue Management ::
+
+ 1. Add Students to Waiting List Queue             2. View Waiting List Queue
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Add Student To Tutorial Group ::
+
+Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :                [Student Information]
+|=================================================\
+| Name                    : Kong Yu Han           |
+| Email                   : kongyh1@example.com   |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.5                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000007               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+Kong Yu Han will be added to tutorial group G0001
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0mStudent added successfully to tutorial group G0001 Of Programme RDS
+Continue? (Y/N):                [Student Information]
+|=================================================\
+| Name                    : Sarah Lee             |
+| Email                   : sarahlee123@gmail...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 3.9                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000011               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+Sarah Lee will be added to tutorial group G0001
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0mStudent added successfully to tutorial group G0001 Of Programme RDS
+Continue? (Y/N):                [Student Information]
+|=================================================\
+| Name                    : Emily Wong            |
+| Email                   : emilywong123@gmai...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000001               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+Emily Wong will be added to tutorial group G0001
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0mStudent added successfully to tutorial group G0001 Of Programme RDS
+Continue? (Y/N): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Search Student ::
+
+Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) : Enter Student ID (eg. S000001):                [Student Information]
+|=================================================\
+| Name                    : Emily Wong            |
+| Email                   : emilywong123@gmai...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000001               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Student Management ::
+
+ 1. Add Student to Tutorial Group                  2. Remove Student from Tutorial Group
+ 3. Change Tutorial Group for Student              4. List All Students in Tutorial Group
+ 5. Search Student in Tutorial Group               6. Manage Waiting List Queue
+ 7. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Fail to pay registration fee: 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
+| David Lim            | S000012    | RSW        | 2024-03-07           |
+=========================================================================
+Fail to pay tuition fee: 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Emily Wong           | S000001    | RDS        | 2024-03-03           |
+| Michael Tan          | S000004    | RSW        | 2024-03-04           |
+=========================================================================
+
+*Search for adding to blacklist*
+Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Emily Wong            |
+| Email                   : emilywong123@gmai...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000001               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+This student will be moved to the blacklist.
+The place in tutorial group G0001 will be lost.
+Courses and fees stay.
+
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Emily Wong            |
+| Email                   : emilywong123@gmai...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000001               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+This student will be removed for good.
+3 course(s) will be dropped.
+The tuition fee of $2634.00 is still owed.
+
+Please confirm your action. Proceed? (Y/N): [34mMessage: Student remove cancelled.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Emily Wong            |
+| Email                   : emilywong123@gmai...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 4.0                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000001               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+This student will be removed for good.
+3 course(s) will be dropped.
+The tuition fee of $2634.00 is still owed.
+
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Fail to pay registration fee: 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Sarah Lee            | S000011    | RDS        | 2024-03-06           |
+| David Lim            | S000012    | RSW        | 2024-03-07           |
+=========================================================================
+Fail to pay tuition fee: 
+=========================================================================
+| Student Name         | Student ID | Programme  | Registration Date    |
+=========================================================================
+| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Michael Tan          | S000004    | RSW        | 2024-03-04           |
+=========================================================================
+
+*Search for adding to blacklist*
+Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Sarah Lee             |
+| Email                   : sarahlee123@gmail...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 3.9                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000011               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+This student will be moved to the blacklist.
+The place in tutorial group G0001 will be lost.
+Courses and fees stay.
+
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Sarah Lee             |
+| Email                   : sarahlee123@gmail...  |
+| Chosen Program          : RDS                   |
+| Registration Date       : 06-03-2024            |
+| Gender                  : F                     |
+| High School Result      : 3.9                   |
+| Registration Fee Payment: Unpaid                |
+| Student ID              : S000011               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
+\=================================================|
+This student will be removed for good.
+
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+==============================================================================================
+| Student ID | Course Code     | Type       | Price      | Register Date   | Removed Date    |
+==============================================================================================
+| S000001    | BACS1111        | main       | 777.0      | 2026-12-23      | 2026-12-23      |
+| S000001    | BACS2222        | elective   | 777.0      | 2026-12-23      | 2026-12-23      |
+| S000001    | BACS4444        | main       | 1080.0     | 2026-12-23      | 2026-12-23      |
+==============================================================================================
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Registration Management Report ::
+
+ 1. Student Roster Report                          2. Courses Registration Report
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[========================= Student Roster Report =========================]
+
+Number of Admission => 10 (100%)        Number of Rejection => 0 (0%)
+
+Gender Distribution:
+Male Admission      => 9 (90%)          Male Rejection      => 0 (0%)
+Female Admission    => 1 (10%)          Female Rejection    => 0 (0%)
+
+Registrant Highschool CGPA: Average = 3.66
+Avg Admission CGPA  => 3.66             Avg Rejection CGPA  => 0.00
+
+Programme Summary:
+--------------------------------------
+  RDS        | 2 (20%)
+  REE        | 3 (30%)
+  RSW        | 4 (40%)
+  RME        | 1 (10%)
+--------------------------------------
+
+Registration Fee Payment Summary:
+--------------------------------------
+  Amount of Paid         : 540.00
+  Amount of Unpaid       : 60.00
+--------------------------------------
+  Total Registration Fee : 600.00
+
+[============================= END of Report =============================]
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Registration Management Report ::
+
+ 1. Student Roster Report                          2. Courses Registration Report
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[===================== Courses Registration Report =====================]
+
+Number of Courses               => 12
+Number of Student               => 10
+Number of Student Registered    => 3 (30%)
+Number of Student No Registered => 7 (70%)
+
+Course Apply Summary:
+-------------------------------------------------------------------------
+Course Code  | Number of Register | Course Price | Subtotal
+-------------------------------------------------------------------------
+BACS1111     | 1                  | 777.00       | 777.00  
+BACS2222     | 1                  | 777.00       | 777.00  
+BACS4444     | 3                  | 1080.00      | 3240.00 
+BACS5555     | 2                  | 777.00       | 1554.00 
+-------------------------------------------------------------------------
+                                            Total: 6348.00
+-------------------------------------------------------------------------
+
+Tuition Fee Summary:
+Average Tuition Fee per Student => $2116.00
+----------------------------------------------
+  Amount of Paid         : $0.00
+  Amount of Unpaid       : $6348.00
+----------------------------------------------
+  Total Tuition Fee      : $6348.00
+
+[============================= END of Report =============================]
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Registration Management Report ::
+
+ 1. Student Roster Report                          2. Courses Registration Report
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management Reports ::
+
+ 1. Generate Tutorial Group Summary Report         2. Generate Student Waiting List Report
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
++------------------------- Tutorial Group Summary Report -------------------------+
+
+Total Tutorial Groups : 4
+
+Tutorial Groups By Programme : 
+
+Programme  RDS        
+===============
+ Total Number of Tutorial Groups  :  1   
+ Total Capacity of Tutorial Groups:  24  
+ Total Number of Enrolled Students:  2   
+-------------------------------------------
+
+
+Programme  RSW        
+===============
+ Total Number of Tutorial Groups  :  1   
+ Total Capacity of Tutorial Groups:  24  
+ Total Number of Enrolled Students:  1   
+-------------------------------------------
+
+
+Programme  REE        
+===============
+ Total Number of Tutorial Groups  :  1   
+ Total Capacity of Tutorial Groups:  24  
+ Total Number of Enrolled Students:  0   
+-------------------------------------------
+
+
+Programme  RME        
+===============
+ Total Number of Tutorial Groups  :  1   
+ Total Capacity of Tutorial Groups:  24  
+ Total Number of Enrolled Students:  0   
+-------------------------------------------
+
+ Overall Summary    
+------------------------------------------------
+ Total Number of All Tutorial Groups   :  4   
+ Total Capacity of All Tutorial Groups :  96  
+ Total Number of All Enrolled Students :  3   
+------------------------------------------------
+
++--------------------------------- End Of Report ---------------------------------+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management Reports ::
+
+ 1. Generate Tutorial Group Summary Report         2. Generate Student Waiting List Report
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
++-------------------------- Student Waiting List Report --------------------------+
+
+Total Of Students In Waiting List Queue :
+
+Programme  RDS          0
+Programme  RSW          0
+Programme  REE          0
+Programme  RME          0
+---------------------------------------------
+Overall                 0
+
++--------------------------------- End Of Report ---------------------------------+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management Reports ::
+
+ 1. Generate Tutorial Group Summary Report         2. Generate Student Waiting List Report
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m[34mMessage: Your changes are saved in ums-data.txt.[0m

@@ -48,7 +48,7 @@ Removing Courses for Student ID: S000001
 - BACS1111
 - BACS2222
 - BACS4444
-Confirm removal? (Y/Else): [34mMessage: Courses removed successfully.[0m
+Confirm removal? (Y/N): [34mMessage: Courses removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -165,7 +165,7 @@ Selected Courses :
 - BACS4444 main
 - BACS2222 elective
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------

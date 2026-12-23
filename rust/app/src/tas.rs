@@ -35,9 +35,87 @@ fn get_tutorial_group(
         .find(|g| g.borrow().group_id == group_id)
 }
 
+/// The courses of a tutor. One can be there twice, with another tutor type.
+fn count_courses(tutor_course_list: &DList<R<TutorCourseAssociation>>, tutor_id: &str) -> i32 {
+    let codes: DList<String> = DList::new();
+    for e in tutor_course_list.iter() {
+        let e = e.borrow();
+        if e.tutor_id == tutor_id && !codes.contains(&e.course_code) {
+            codes.add(e.course_code.clone());
+        }
+    }
+    codes.size()
+}
+
 fn print_tutor_ids(tutor_list: &DList<R<Tutor>>) {
     for tutor in tutor_list.iter() {
         println(&tutor.borrow().tutor_id);
+    }
+}
+
+/// `inputDetail`: asks until the answer is valid, and returns it in upper case.
+/// `None` if the user gives up.
+fn input_detail(
+    question: &Question,
+    invalid: &str,
+    is_valid: impl Fn(&str) -> bool,
+) -> Option<String> {
+    loop {
+        let answer = upper(&trim(&question.ask()));
+        if is_valid(&answer) {
+            return Some(answer);
+        }
+        ui::message(invalid);
+        let line = ui::ask("Press 'R' to retry or ELSE to quit", ": ", Kind::Retry);
+        if upper(&trim(&line)) != "R" {
+            return None;
+        }
+    }
+}
+
+fn is_age(answer: &str) -> bool {
+    parse_int(answer).is_ok_and(|age| (18..=100).contains(&age))
+}
+
+/// `TutorManagementUI.inputTutor`. `None` if the user gives up or says no.
+/// Only a yes uses up an ID.
+fn input_tutor() -> Option<R<Tutor>> {
+    ui::heading("Tutor Details");
+    let name = input_detail(
+        &Question::new("Tutor Name", ": ", Kind::Text),
+        "Invalid name. It can't be empty.",
+        |answer| !answer.is_empty(),
+    )?;
+    let age = input_detail(
+        &Question::new("Age (18 to 100)", ": ", Kind::Number),
+        "Invalid age. Please enter a whole number from 18 to 100.",
+        is_age,
+    )?;
+    let gender = input_detail(
+        &Question::new("Gender", " (M/F): ", Kind::Value)
+            .or("M", "Male")
+            .or("F", "Female"),
+        "Invalid gender. Please enter M or F.",
+        |answer| answer == "M" || answer == "F",
+    )?;
+    let level = input_detail(
+        &Question::new(
+            "Education Level",
+            " (Degree/Master/Doctorate): ",
+            Kind::Value,
+        )
+        .or("Degree", "Degree")
+        .or("Master", "Master")
+        .or("Doctorate", "Doctorate"),
+        "Invalid education level. Please enter Degree, Master or Doctorate.",
+        |answer| answer == "DEGREE" || answer == "MASTER" || answer == "DOCTORATE",
+    )?;
+    let years = parse_int(&age).ok()?;
+    ui::next_slide();
+    if ui::confirm_ui(&Tutor::details(&name, years, &gender, &level)) {
+        Some(Tutor::new(&name, years, &gender, &level))
+    } else {
+        None
     }
 }
 
@@ -78,7 +156,7 @@ impl TeachingAssignmentSubsystem {
                 ),
                 tutor_list: data.tutor_list.clone(),
                 tutor_course_list: data.tutor_course_list.clone(),
-                tutorial_grp_course_list: data.tutorial_grp_course_list,
+                tutorial_grp_course_list: data.tutorial_grp_course_list.clone(),
                 tutorial_group_list: data.tutorial_group_list.clone(),
                 course_list: data.course_list,
             },
@@ -90,6 +168,8 @@ impl TeachingAssignmentSubsystem {
                         "List tutorial Groups and tutor",
                         "Search/List Courses by tutor Id",
                         "Filter Tutor",
+                        "Add tutor",
+                        "Remove tutor",
                         "Exit",
                     ],
                 ),
@@ -117,6 +197,7 @@ impl TeachingAssignmentSubsystem {
                 tutorial_group_list: data.tutorial_group_list,
                 tutorial_grps_tutor_list: data.tutorial_grps_tutor_list.clone(),
                 tutor_course_list: data.tutor_course_list.clone(),
+                tutorial_grp_course_list: data.tutorial_grp_course_list,
             },
             report: TeachingAssignmentReport {
                 menu: Menu::of(
@@ -159,6 +240,7 @@ struct TutorManagement {
     tutorial_group_list: DList<R<TutorialGroup>>,
     tutorial_grps_tutor_list: DList<R<TutorTutorialGrpAssociation>>,
     tutor_course_list: DList<R<TutorCourseAssociation>>,
+    tutorial_grp_course_list: DList<R<TutorialGrpCourseAssociation>>,
 }
 
 impl TutorManagement {
@@ -166,18 +248,46 @@ impl TutorManagement {
         let mut exit = false;
         while !exit {
             match self.menu.display_and_get_choice() {
-                1 => self.assign_tutorial_grps_tutor(),
+                1 => {
+                    if self.has_tutors() {
+                        self.assign_tutorial_grps_tutor();
+                    }
+                }
                 2 => {
                     ui::next_slide();
                     self.display_tutorial_grp_tutor_list();
                 }
-                3 => self.search_courses(),
-                4 => self.filter_tutor(),
-                5 => exit = true,
+                3 => {
+                    if self.has_tutors() {
+                        self.search_courses();
+                    }
+                }
+                4 => {
+                    if self.has_tutors() {
+                        self.filter_tutor();
+                    }
+                }
+                5 => self.add_tutor(),
+                6 => {
+                    if self.has_tutors() {
+                        self.remove_tutor();
+                    }
+                }
+                7 => exit = true,
                 _ => {}
             }
         }
         ui::exit();
+    }
+
+    /// Says so if there are no tutors.
+    fn has_tutors(&self) -> bool {
+        if self.tutor_list.is_empty() {
+            ui::next_slide();
+            ui::message("No tutors in the list.");
+            return false;
+        }
+        true
     }
 
     fn assign_tutorial_grps_tutor(&self) {
@@ -386,6 +496,81 @@ impl TutorManagement {
         ui::next_slide();
         display_filter_tutor(&filtered);
     }
+
+    fn add_tutor(&self) {
+        ui::next_slide();
+        let Some(tutor) = input_tutor() else {
+            ui::message("Add tutor cancelled.");
+            return;
+        };
+        let tutor_id = tutor.borrow().tutor_id.clone();
+        self.tutor_list.add(tutor);
+        ui::message(&format!("Tutor {tutor_id} added."));
+    }
+
+    fn remove_tutor(&self) {
+        ui::next_slide();
+        display_filter_tutor(&self.tutor_list);
+        let tutor_id = ask_id("Enter Tutor Id", " :", choices::tutors(&self.tutor_list));
+        ui::next_slide();
+        let Some(tutor) = find_tutor(&self.tutor_list, &tutor_id) else {
+            ui::message("This tutor does not exist.");
+            return;
+        };
+        let question = format!(
+            "Tutor {tutor_id}, {}, will be removed.\n{} course(s) and {} tutorial group(s) will lose this tutor.",
+            tutor.borrow().tutor_name,
+            count_courses(&self.tutor_course_list, &tutor_id),
+            self.count_groups(&tutor_id)
+        );
+        if !ui::confirm_removal_ui(&question) {
+            ui::message("Remove tutor cancelled.");
+            return;
+        }
+        self.remove_links(&tutor_id);
+        self.tutor_list.remove(self.tutor_list.position_of(&tutor));
+        ui::message(&format!("Tutor {tutor_id} removed."));
+    }
+
+    /// The groups that have the tutor, for a course or without one.
+    fn count_groups(&self, tutor_id: &str) -> i32 {
+        let group_ids: DList<String> = DList::new();
+        for e in self.tutorial_grps_tutor_list.iter() {
+            let e = e.borrow();
+            if e.tutor_id == tutor_id && !group_ids.contains(&e.group_id) {
+                group_ids.add(e.group_id.clone());
+            }
+        }
+        for e in self.tutorial_grp_course_list.iter() {
+            let e = e.borrow();
+            if e.tutor_id.as_deref() == Some(tutor_id) && !group_ids.contains(&e.group_id) {
+                group_ids.add(e.group_id.clone());
+            }
+        }
+        group_ids.size()
+    }
+
+    /// A group keeps its courses, and can get another tutor for them.
+    fn remove_links(&self, tutor_id: &str) {
+        for e in self.tutor_course_list.iter() {
+            if e.borrow().tutor_id == tutor_id {
+                self.tutor_course_list
+                    .remove(self.tutor_course_list.position_of(&e));
+            }
+        }
+        for e in self.tutorial_grps_tutor_list.iter() {
+            if e.borrow().tutor_id == tutor_id {
+                self.tutorial_grps_tutor_list
+                    .remove(self.tutorial_grps_tutor_list.position_of(&e));
+            }
+        }
+        for e in self.tutorial_grp_course_list.iter() {
+            let mut e = e.borrow_mut();
+            if e.tutor_id.as_deref() == Some(tutor_id) {
+                e.tutor_id = None;
+            }
+        }
+    }
 }
 
 /// `TutorManagementUI.displayFilterTutor`.
@@ -401,7 +586,7 @@ fn display_filter_tutor(tutor_list: &DList<R<Tutor>>) {
         println(&format!(
             "| {} | {} | {} | {} | {} |",
             left(&t.tutor_id, 8),
-            left(&t.tutor_name, 25),
+            left(&ui::truncate_string(&t.tutor_name, 25), 25),
             left(&t.tutor_age.to_string(), 3),
             left(&t.gender, 6),
             left(&t.education_level, 15)
@@ -428,7 +613,14 @@ impl CourseTutorManagement {
             match self.menu.display_and_get_choice() {
                 1 => self.assign_tutor_to_course(),
                 2 => self.assign_tutor_to_tut_grp(),
-                3 => self.search_tutor_course(),
+                3 => {
+                    if self.tutor_course_list.is_empty() {
+                        ui::next_slide();
+                        ui::message("No tutors added to courses.");
+                    } else {
+                        self.search_tutor_course();
+                    }
+                }
                 4 => {
                     ui::next_slide();
                     self.display_tutorial_grp_course_list();
@@ -790,10 +982,14 @@ impl TeachingAssignmentReport {
                 .filter_map(|j| list.get(j))
                 .any(|a| a.borrow().course_code == course_code);
             if !already_printed {
-                let coverage = list
-                    .iter()
-                    .filter(|e| e.borrow().course_code == course_code)
-                    .count();
+                let tutors: DList<String> = DList::new();
+                for e in list.iter() {
+                    let e = e.borrow();
+                    if e.course_code == course_code && !tutors.contains(&e.tutor_id) {
+                        tutors.add(e.tutor_id.clone());
+                    }
+                }
+                let coverage = tutors.size();
                 println(&format!("-> {course_code}, Tutors Assigned: {coverage}"));
             }
         }
@@ -810,11 +1006,7 @@ impl TeachingAssignmentReport {
             };
             println(&format!("Tutor ID: {tutor_id}"));
             println(&format!("Tutor Name: {tutor_name}"));
-            let courses_assigned = self
-                .tutor_course_list
-                .iter()
-                .filter(|a| a.borrow().tutor_id == tutor_id)
-                .count();
+            let courses_assigned = count_courses(&self.tutor_course_list, &tutor_id);
             println(&format!("Number of Courses Assigned: {courses_assigned}"));
             let groups_assigned = self
                 .tutorial_grps_tutor_list

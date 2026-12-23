@@ -82,8 +82,11 @@ Enter student ID:
 | Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
+This student will be moved to the blacklist.
+The place in tutorial group G0001 will be lost.
+Courses and fees stay.
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -135,8 +138,10 @@ Enter student ID:
 | Tuition Fee             : $0.00                 |
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
+This student will be moved to the blacklist.
+Courses and fees stay.
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -187,8 +192,11 @@ Enter student ID:
 | Tuition Fee             : $1857.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
+This student will be moved to the blacklist.
+The place in tutorial group G0002 will be lost.
+Courses and fees stay.
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Add student to blacklist cancelled.[0m
+Please confirm your action. Proceed? (Y/N): [34mMessage: Add student to blacklist cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -275,7 +283,7 @@ Enter your option: Enter student ID:
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Student move cancelled.[0m
+Please confirm your action. Proceed? (Y/N): [34mMessage: Student move cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -306,7 +314,7 @@ Enter your option: Enter student ID:
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -336,8 +344,11 @@ Enter your option: Enter student ID:
 | Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
+This student will be removed for good.
+3 course(s) will be dropped.
+The tuition fee of $2634.00 is still owed.
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Student remove cancelled.[0m
+Please confirm your action. Proceed? (Y/N): [34mMessage: Student remove cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -367,8 +378,11 @@ Enter your option: Enter student ID:
 | Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
+This student will be removed for good.
+3 course(s) will be dropped.
+The tuition fee of $2634.00 is still owed.
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------

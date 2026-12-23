@@ -51,38 +51,17 @@ public class StudentManagementUI {
     }
 
     public Registrant inputRegistrantDetails(DoublyLinkedList<Programme> programmeList) {
-        String name, email, chosenProgram, gender;
+        String chosenProgram, gender;
         double highSchoolResult;
-        
-        System.out.println("= Registrant Details =");
-        while (true) {
-            System.out.print("Registrant Name  : ");
-            name = Input.nextLine().toUpperCase();
-            if (name.matches("^[a-zA-Z ]+$") && name.length() < 25) {
-                break;
-            } else {
-                UI.message("Invalid name format.");
-                System.out.print("Press 'R' to retry or ELSE to quit: ");
-                String decision = Input.nextLine().trim().toUpperCase();
-                if (!decision.equals("R")) {
-                    return null;
-                }
-            }
-        }
 
-        while (true) {
-            System.out.print("Registrant Email : ");
-            email = Input.nextLine().trim();
-            if (isValidEmail(email)) {
-                break;
-            } else {
-                UI.message("Invalid email format.");
-                System.out.print("Press 'R' to retry or ELSE to quit: ");
-                String decision = Input.nextLine().trim().toUpperCase();
-                if (!decision.equals("R")) {
-                    return null;
-                }
-            }
+        System.out.println("= Registrant Details =");
+        String name = askName("Registrant Name  : ");
+        if (name == null) {
+            return null;
+        }
+        String email = askEmail("Registrant Email : ");
+        if (email == null) {
+            return null;
         }
 
         System.out.println("\nProgramme List   :");
@@ -103,9 +82,7 @@ public class StudentManagementUI {
                 break;
             } else {
                 UI.message("Invalid program.");
-                System.out.print("Press 'R' to retry or ELSE to quit: ");
-                String decision = Input.nextLine().trim().toUpperCase();
-                if (!decision.equals("R")) {
+                if (!retry()) {
                     return null;
                 }
             }
@@ -118,9 +95,7 @@ public class StudentManagementUI {
                 break;
             } else {
                 UI.message("Invalid gender.");
-                System.out.print("Press 'R' to retry or ELSE to quit: ");
-                String decision = Input.nextLine().trim().toUpperCase();
-                if (!decision.equals("R")) {
+                if (!retry()) {
                     return null;
                 }
             }
@@ -134,17 +109,13 @@ public class StudentManagementUI {
                     break;
                 } else {
                     System.out.println("Invalid CGPA.");
-                    System.out.print("Press 'R' to retry or ELSE to quit: ");
-                    String decision = Input.nextLine().trim().toUpperCase();
-                    if (!decision.equals("R")) {
+                    if (!retry()) {
                         return null;
                     }
                 }
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input. Please enter a valid number.");
-                System.out.print("Press 'R' to retry or ELSE to quit: ");
-                String decision = Input.nextLine().trim().toUpperCase();
-                if (!decision.equals("R")) {
+                if (!retry()) {
                     return null;
                 }
             }
@@ -152,11 +123,50 @@ public class StudentManagementUI {
 
         LocalDate registrationDate = Dates.today();
 
-        System.out.print("Registration Fee Paid  (Y/Else): ");
-        String yes = Input.nextLine().trim().toUpperCase();
-        boolean regisFeeStatus = yes.equals("Y");
+        boolean regisFeeStatus = UI.yesOrNo("Registration Fee Paid");
 
         return new Registrant(name, email, chosenProgram, registrationDate, gender, highSchoolResult, regisFeeStatus);
+    }
+
+    /** Returns null when the user gives up. */
+    private String askName(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String name = Input.nextLine().toUpperCase();
+            if (name.matches("^[a-zA-Z ]+$") && name.length() < 25) {
+                return name;
+            }
+            UI.message("Invalid name format.");
+            if (!retry()) {
+                return null;
+            }
+        }
+    }
+
+    /** Returns null when the user gives up. */
+    private String askEmail(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String email = Input.nextLine().trim();
+            if (isValidEmail(email)) {
+                return email;
+            }
+            UI.message("Invalid email format.");
+            if (!retry()) {
+                return null;
+            }
+        }
+    }
+
+    private boolean retry() {
+        System.out.print("Press 'R' to retry or ELSE to quit: ");
+        return Input.nextLine().trim().toUpperCase().equals("R");
+    }
+
+    private String select(String options) {
+        System.out.println(options);
+        System.out.print("Enter your selection: ");
+        return Input.nextLine();
     }
 
     public static boolean isValidEmail(String email) {
@@ -170,10 +180,9 @@ public class StudentManagementUI {
         Student newStudent = null;
         UI.nextSlide();
         System.out.println(commingRegistrant.details());
-        System.out.print("Approve registrant? (Y/Else): ");
-        String confirm = Input.nextLine().trim().toUpperCase();
+        boolean approved = UI.yesOrNo("Approve registrant?");
         UI.nextSlide();
-        if (confirm.equals("Y")) {
+        if (approved) {
             newStudent = new Student(commingRegistrant);
             System.out.println(newStudent.details());
             UI.message("Registrant Approved.");
@@ -185,9 +194,7 @@ public class StudentManagementUI {
     }
 
     public boolean nextStudent() {
-        System.out.print("Continue? (Y/Else): ");
-        String confirm = Input.nextLine().trim().toUpperCase();
-        return confirm.equals("Y");
+        return UI.yesOrNo("Continue?");
     }
 
     public void showStudentList(DoublyLinkedList<Student> studentList) {
@@ -199,10 +206,8 @@ public class StudentManagementUI {
         while (!exit) {
             sortedStudentList.sort();
             System.out.println("*Sorted by registered date*");
-            System.out.println("[1]All\n[2]Recent Ten(10)\n[3]Oldest Ten(10)\n[4]Fail Registration Fee Payment\n[5]Fail Tuition Fee Payment\n[Else]Exit");
-            System.out.print("Enter your selection: ");
-            String select = Input.nextLine();
-            switch (select) {
+            switch (select("[1]All\n[2]Recent Ten(10)\n[3]Oldest Ten(10)\n[4]Fail Registration Fee Payment\n"
+                    + "[5]Fail Tuition Fee Payment\n[Else]Exit")) {
                 case "1" -> {
                     UI.nextSlide();
                     sortedStudentList.sort();
@@ -292,13 +297,7 @@ public class StudentManagementUI {
 
     public boolean setToReject(boolean regisStatus) {
         showRegisStatus(regisStatus);
-        System.out.print("Switch registration status? (Y/Else): ");
-        String newStatus = Input.nextLine().trim().toUpperCase();
-        if (newStatus.equals("Y")) {
-            return !regisStatus;
-        } else {
-            return regisStatus;
-        }
+        return UI.yesOrNo("Switch registration status?") ? !regisStatus : regisStatus;
     }
 
     public void showRegisStatus(boolean regisStatus) {
@@ -328,132 +327,87 @@ public class StudentManagementUI {
         return s;
     }
 
+    /** Whether the student was changed. */
     public boolean amendStudentDetails(Student s) {
-        boolean edited = false;
-        boolean exit = false;
-        while (!exit) {
+        while (true) {
             UI.nextSlide();
             System.out.println(s.details());
             System.out.println("*Select edit section*");
-            System.out.println("[1]Personal Information\n[2]Fee Payment Status\n[Else]Exit");
-            System.out.print("Enter your selection: ");
-            String select1 = Input.nextLine();
+            String section = select("[1]Personal Information\n[2]Fee Payment Status\n[Else]Exit");
             UI.nextSlide();
-            switch (select1) {
-                case "1" -> {
-                    System.out.println("[1]Name\n[2]Email\n[Else]Back");
-                    System.out.print("Enter your selection: ");
-                    String select2 = Input.nextLine();
-                    switch (select2) {
-                        case "1" -> {
-                            UI.nextSlide();
-                            System.out.println("Original Name: " + s.getName());
-                            String newName;
-                            while (true) {
-                                System.out.print("Enter new name for student: ");
-                                newName = Input.nextLine().toUpperCase();
-                                if (newName.matches("^[a-zA-Z ]+$") && newName.length() < 25) {
-                                    break;
-                                } else {
-                                    UI.message("Invalid name format.");
-                                    System.out.print("Press 'R' to retry or ELSE to quit: ");
-                                    String decision = Input.nextLine().trim().toUpperCase();
-                                    if (!decision.equals("R")) {
-                                        return false;
-                                    }
-                                }
-                            }
-                            UI.nextSlide();
-                            System.out.println("Original: " + s.getName());
-                            System.out.println("New     : " + newName);
-                            System.out.print("Confirm modification? (Y/Else): ");
-                            String confirm = Input.nextLine().trim().toUpperCase();
-                            if (confirm.equals("Y")) {
-                                s.setName(newName);
-                                edited = true;
-                            }
-                            exit = true;
-                        }
-                        case "2" -> {
-                            UI.nextSlide();
-                            System.out.println("Original Email: " + s.getEmail());
-                            String newEmail;
-                            while (true) {
-                                System.out.print("Enter new email for student: ");
-                                newEmail = Input.nextLine().trim();
-                                if (isValidEmail(newEmail)) {
-                                    break;
-                                } else {
-                                    UI.message("Invalid email format.");
-                                    System.out.print("Press 'R' to retry or ELSE to quit: ");
-                                    String decision = Input.nextLine().trim().toUpperCase();
-                                    if (!decision.equals("R")) {
-                                        return false;
-                                    }
-                                }
-                            }
-                            UI.nextSlide();
-                            System.out.println("Original: " + s.getEmail());
-                            System.out.println("New     : " + newEmail);
-                            System.out.print("Confirm modification? (Y/Else): ");
-                            String confirm = Input.nextLine().trim().toUpperCase();
-                            if (confirm.equals("Y")) {
-                                s.setEmail(newEmail);
-                                edited = true;
-                            }
-                            exit = true;
-                        }
-                    }
+            if (section.equals("1")) {
+                String field = select("[1]Name\n[2]Email\n[Else]Back");
+                if (field.equals("1")) {
+                    return amendName(s);
+                } else if (field.equals("2")) {
+                    return amendEmail(s);
                 }
-
-                case "2" -> {
-                    String paid;
-                    System.out.println("[1]Registration Fee Payment Status\n[2]Tuition Fee Payment Status\n[Else]Back");
-                    System.out.print("Enter your selection: ");
-                    String select2 = Input.nextLine();
-                    switch (select2) {
-                        case "1" -> {
-                            UI.nextSlide();
-                            if (s.getRegisFeeStatus()) {
-                                paid = "Paid";
-                            } else {
-                                paid = "Unpaid";
-                            }
-                            System.out.println("Registration Fee Payment Status: " + paid);
-                            System.out.print("Switch this payment status? (Y/Else): ");
-                            String yes = Input.nextLine().trim().toUpperCase();
-                            if (yes.equals("Y")) {
-                                s.setRegisFeeStatus(!s.getRegisFeeStatus());
-                                edited = true;
-                            }
-                            exit = true;
-                        }
-                        case "2" -> {
-                            UI.nextSlide();
-                            if (s.getTuitionFeeStatus()) {
-                                paid = "Paid";
-                            } else {
-                                paid = "Unpaid";
-                            }
-                            System.out.println("Tuition Fee Payment Status: " + paid);
-                            System.out.print("Switch this payment status? (Y/Else): ");
-                            String yes = Input.nextLine().trim().toUpperCase();
-                            if (yes.equals("Y")) {
-                                s.setTuitionFeeStatus(!s.getTuitionFeeStatus());
-                                edited = true;
-                            }
-                            exit = true;
-                        }
-                    }
+            } else if (section.equals("2")) {
+                String fee = select("[1]Registration Fee Payment Status\n[2]Tuition Fee Payment Status\n[Else]Back");
+                if (fee.equals("1")) {
+                    return amendRegisFeeStatus(s);
+                } else if (fee.equals("2")) {
+                    return amendTuitionFeeStatus(s);
                 }
-
-                default -> {
-                    exit = true;
-                }
+            } else {
+                return false;
             }
         }
+    }
 
-        return edited;
+    private boolean amendName(Student s) {
+        UI.nextSlide();
+        System.out.println("Original Name: " + s.getName());
+        String newName = askName("Enter new name for student: ");
+        if (newName == null || !confirmChange(s.getName(), newName)) {
+            return false;
+        }
+        s.setName(newName);
+        return true;
+    }
+
+    private boolean amendEmail(Student s) {
+        UI.nextSlide();
+        System.out.println("Original Email: " + s.getEmail());
+        String newEmail = askEmail("Enter new email for student: ");
+        if (newEmail == null || !confirmChange(s.getEmail(), newEmail)) {
+            return false;
+        }
+        s.setEmail(newEmail);
+        return true;
+    }
+
+    private boolean amendRegisFeeStatus(Student s) {
+        boolean switched = confirmSwitch("Registration Fee Payment Status", s.getRegisFeeStatus());
+        if (switched) {
+            s.setRegisFeeStatus(!s.getRegisFeeStatus());
+        }
+        return switched;
+    }
+
+    private boolean amendTuitionFeeStatus(Student s) {
+        if (s.getTuitionFeeStatus() && s.getTuitionFee() == 0) {
+            UI.message("This student has no tuition fee to pay.");
+            return false;
+        }
+        boolean switched = confirmSwitch("Tuition Fee Payment Status", s.getTuitionFeeStatus());
+        if (switched) {
+            s.setTuitionFeeStatus(!s.getTuitionFeeStatus());
+        }
+        return switched;
+    }
+
+    private boolean confirmChange(String original, String changed) {
+        UI.nextSlide();
+        System.out.println("Original: " + original);
+        System.out.println("New     : " + changed);
+        return UI.yesOrNo("Confirm modification?");
+    }
+
+    private boolean confirmSwitch(String label, boolean paid) {
+        UI.nextSlide();
+        System.out.println(label + ": " + (paid ? "Paid" : "Unpaid"));
+        return UI.yesOrNo("Switch this payment status?");
     }
 
     public int blackList() {

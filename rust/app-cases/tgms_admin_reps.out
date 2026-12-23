@@ -73,7 +73,7 @@ Enter Student ID (eg. S000001):
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 Emily Wong will be assigned as group representative of G0001
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage: 
 Group representative of G0001 is assigned successfully. [0m
 
@@ -270,7 +270,7 @@ Enter Student ID (eg. S000001):
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 Chan Mun Kit will be assigned as new group representative of G0001
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage:  New group representative of G0001 is assigned successfully.[0m
 
 
@@ -326,7 +326,7 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
  will be removed as group representative of G0001
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Group Representative removal cancelled.[0m
+Please confirm your action. Proceed? (Y/N): [34mMessage: Group Representative removal cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -363,7 +363,7 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
  will be removed as group representative of G0001
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage:  Group representative of G0001 is removed successfully. [0m
 
 

@@ -15,8 +15,17 @@ public class TutorialGrpCourseAssociation {
         return tutorid;
     }
 
+    /** Null when the group has no tutor for the course. */
+    public void setTutorid(String tutorid) {
+        this.tutorid = tutorid;
+    }
+
     public String getGroupId() {
         return groupId;
+    }
+
+    public void setGroupId(String groupId) {
+        this.groupId = groupId;
     }
 
     public String getCourseCode() {
