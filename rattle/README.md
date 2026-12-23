@@ -7,7 +7,10 @@ Rattle is a research preview. It isn't maintained, and it supports only x86-64 L
 ## What it is, and isn't
 
 - The code is in Rattle's **Rust dialect** (`#![dialect(Rust)]` at the top of each crate). An overflow, a division by zero or a bad index stops the program instead of needing a proof.
-- It is built with `--unproved`. **Nothing about it is proved**, not even memory safety, and it has no contracts. Rattle makes no guarantees for such a build. The only evidence for the port is the checks below.
+- **It is proved to have no undefined behavior**, such as a read of freed memory, for any input. `tools/prove.sh` checks that and writes the proved program, `build/app-proved`. The proof uses no axioms, and it needed no proof written by hand.
+- **The proof says nothing else.** It has no contracts, so a proved run may still stop with an error, use up its stack or memory, run forever or print something wrong. The [checks](#test-it) below are the evidence that it does what the Java does.
+- The proof counts only if what it rests on is right: Rattle's proof checker, its reading of the source, and its models of the processor and Linux. Rattle's `docs/THREAT_MODEL.md` lists all of that, and its known holes.
+- `tools/build.sh` is the quick way to build. It makes **no proof**, and Rattle makes no guarantees for its output.
 
 ## Build it
 
@@ -20,7 +23,7 @@ cd PATH/TO/rattle/rattle
 ./bootstrap.sh
 ```
 
-Rattle's README gives four to six hours for this, on 12 cores with 32 GiB of memory. This port needs only the compiler from stage 1, `build/stage1/bootstrap`, so you can stop the script once it prints `Stage 2`. Up to there it took 3 hours 20 minutes on 4 cores with 15 GiB. Stage 1 may use 4 GiB for each job, and runs fewer jobs when less memory is free. Starting the script again deletes the stages and begins anew.
+Rattle's README gives four to six hours for this, on 12 cores with 32 GiB of memory. You can stop the script early: `tools/build.sh` needs only the compiler from stage 1, so stop once it prints `Stage 2`, and `tools/prove.sh` needs the one from stage 2, so stop once it prints `Stage 3`. On 4 cores with 15 GiB, stage 1 was done after 3 hours 20 minutes, and stage 2 took 26 minutes more. That was with four compile jobs at a time in stage 2, where the script has no such limit. Stage 1 may use 4 GiB for each job, and runs fewer jobs when less memory is free. Starting the script again deletes the stages and begins anew.
 
 Then, from the root of this repository:
 
@@ -29,6 +32,22 @@ rattle/tools/build.sh PATH/TO/rattle/rattle
 ```
 
 This uses the finished compiler (`build/rattle`) if there is one, else the one from stage 2 or stage 1. It writes `rattle/build/app`, the program, and `rattle/build/oracle`, a check. The first run also compiles Rattle's standard library, into `rattle/build/library`, and takes about three minutes on 4 cores. Later runs take about 20 seconds.
+
+## Prove it
+
+```bash
+rattle/tools/prove.sh PATH/TO/rattle/rattle
+```
+
+This proves Rattle's standard library, the port and the program, and then checks the machine code against those proofs. It ends with `PROVED` and writes `rattle/build/app-proved`. On 4 cores the first run took about 25 minutes, and up to 8 GB. The library's part is kept in `rattle/build/proof`, so the next run takes about two minutes.
+
+After an edit, a trial shows in about a minute what the port leaves open. It is no proof. `--only java-date-` narrows it to one module:
+
+```bash
+rattle/tools/prove.sh PATH/TO/rattle/rattle trial
+```
+
+The script runs the steps of Rattle's Bazel rules by hand. Rattle's threat model warns that stale caches have let false claims through in such runs, so the script empties the cache of each step whose output counts.
 
 ## Run it
 
@@ -78,6 +97,10 @@ On 2026-12-22, built by the stage 1 compiler from Rattle commit `3237c1496`:
 
 No case or random session ends in a Java exception, so none of these checks tests a crash.
 
+The proved program, `app-proved`, also matches all 38 cases, and it gave the same as the Java in 132 of 132 random sessions and as the Rust in 1,044 of 1,044.
+
+The proof was tested with two planted faults, each in a copy of `java/date.rt`: a false claim about leap years, and a read past the end of a table. A trial refused both and named the line.
+
 ## Layout
 
 | Path | What |
@@ -87,9 +110,10 @@ No case or random session ends in a Java exception, so none of these checks test
 | `ums/src/java/zone.rt` | New: the system's time zone. |
 | `app/src/main.rt` | The program: calls `ums::run`. |
 | `oracle/src/main.rt` | The number and text check, which is `java/oracle.rs` in the Rust. It also answers `zones.py`. |
-| `tools/build.sh` | Builds it. |
+| `tools/build.sh` | Builds it, with no proof. |
+| `tools/prove.sh` | Proves it safe, and builds it with that proof. |
 | `tools/check.py`, `tools/zones.py`, `tools/random_sessions.py` | The checks above. |
-| `build/` | What `build.sh` writes. Not in git. |
+| `build/` | What the tools write. Not in git. |
 
 ## Where it differs from the Rust
 

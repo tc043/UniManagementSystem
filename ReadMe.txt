@@ -37,11 +37,13 @@ To test it against recordings of the Java version:
 See rust/README.md for details.
 
 Rattle Port:
-A port to Rattle, Anthropic's Rust-like language, is in the rattle folder. It is meant to behave exactly like the Java version. Nothing about it is proved.
+A port to Rattle, Anthropic's Rust-like language, is in the rattle folder. It is meant to behave exactly like the Java version. It can be proved free of memory errors, which says nothing about whether its output is right.
 It runs only on x86-64 Linux, and the Rattle compiler has to be built from source first, which takes hours.
 To build and start it, run from the project folder:
     rattle/tools/build.sh PATH/TO/rattle/rattle
     rattle/build/app
 To test it against recordings of the Java version:
     python3 rattle/tools/check.py rattle/build/app
+To prove it safe, which writes rattle/build/app-proved:
+    rattle/tools/prove.sh PATH/TO/rattle/rattle
 See rattle/README.md for details.

@@ -6,12 +6,16 @@ sources:
   - resource: index.md
 generated:
   by: "claude-code"
-  at: "2026-12-22T20:30:00+00:00"
+  at: "2026-12-23T02:50:00+00:00"
 verified: []
 status: draft
 ---
 
 # Wiki change log
+
+## 2026-12-23
+
+- Proved that the Rattle port has no undefined behavior, with the new `rattle/tools/prove.sh` and Rattle's stage 2 compiler. The port's code didn't change. [index.md](index.md), [code-map.md](code-map.md), [port-status.md](port-status.md) and [AGENTS.md](../../../AGENTS.md) no longer say that nothing is proved.
 
 ## 2026-12-22
 
