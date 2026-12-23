@@ -629,10 +629,11 @@ SAMPLE = {
     ("names", "BAET6666"),  # "ELECTRICAL TECHNOLOGY "
     ("one-person", "JOHNNY PANG"),  # S000010, and again in the queue
 }
-# Not kept yet. Fix the programs, then take the rule out of here.
+# Not kept yet. Fix the programs, then take the rule out of here. The group-courses
+# are open because of the sample data: a merge gives its mistakes to the new group.
 OPEN = set(
     "fee-is-the-sum money price unpaid enrolled-once own-courses unique programme-exists group-exists links "
-    "names people one-person reports".split()
+    "group-courses names people one-person reports".split()
 )
 
 
