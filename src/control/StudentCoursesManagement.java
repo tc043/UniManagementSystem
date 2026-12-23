@@ -37,50 +37,46 @@ public class StudentCoursesManagement {
         boolean exit = false;
         while (!exit) {
             switch (ui.studentCoursesManagementMenu()) {
-                case 1 ->
-                    courseApplication();
-                case 2 ->
-                    removeStudentCourse();
-                case 3 ->
-                    searchStudentCourse();
-                case 4 ->
-                    listStudentCourse();
-                case 5 ->
-                    courseRegistrationHistory();
-                case 6 ->
-                    exit = true;
+                case 1 -> courseApplication();
+                case 2 -> removeStudentCourse();
+                case 3 -> searchStudentCourse();
+                case 4 -> listStudentCourse();
+                case 5 -> courseRegistrationHistory();
+                case 6 -> exit = true;
             }
         }
         UI.exit();
     }
 
     private void courseApplication() {
-        Student selectedStudent = ui.getStudent(studentList);
+        Student student = ui.getStudent(studentList);
         UI.nextSlide();
-        if (selectedStudent != null) {
-            if (selectedStudent.getTuitionFee() == 0) {
-                DoublyLinkedList<Course> courses = getProgrammeCourses(selectedStudent.getChosenProgramme());
-                DoublyLinkedList<String> coursesApplied = selectCourse(selectedStudent, courses);
-                if (coursesApplied != null) {
-                    for (String s : coursesApplied) {
-                        for (Course c : courses) {
-                            if (s.equals(withType(c))) {
-                                studentCourseList.add(
-                                        new StudentCourseAssociation(
-                                                selectedStudent.getStudentId(), c.getCourseCode(),
-                                                typeOf(c), c.getPrice()));
-                            }
-                        }
-                    }
-                } else {
-                    UI.message("Student course registration cancelled.");
-                }
-            } else {
-                UI.message("Student already registered for courses, any addition are not allowed.");
-            }
-        } else {
+        if (student == null) {
             UI.message("Student not found.");
+            return;
         }
+        if (student.getTuitionFee() != 0) {
+            UI.message("Student already registered for courses, any addition are not allowed.");
+            return;
+        }
+        DoublyLinkedList<Course> courses = getProgrammeCourses(student.getChosenProgramme());
+        DoublyLinkedList<String> selectedCourses = selectCourse(student, courses);
+        if (selectedCourses == null) {
+            UI.message("Student course registration cancelled.");
+            return;
+        }
+        for (String selected : selectedCourses) {
+            for (Course c : courses) {
+                if (selected.equals(withType(c))) {
+                    studentCourseList.add(newEnrolment(student, c));
+                }
+            }
+        }
+    }
+
+    private static StudentCourseAssociation newEnrolment(Student student, Course course) {
+        return new StudentCourseAssociation(
+                student.getStudentId(), course.getCourseCode(), typeOf(course), course.getPrice());
     }
 
     /**
@@ -92,13 +88,13 @@ public class StudentCoursesManagement {
         DoublyLinkedList<String> codes = new DoublyLinkedList<>();
         for (Faculty faculty : facultyList) {
             for (ProgrammeCourseAssociation e : faculty.getProgrammeCourseList()) {
-                if (e.getProgrammeId().equals(programmeId)) {
-                    for (Course c : faculty.getCourseList()) {
-                        if (c.getCourseCode().equals(e.getCourseCode())
-                                && !codes.contains(c.getCourseCode())) {
-                            courses.add(c);
-                            codes.add(c.getCourseCode());
-                        }
+                if (!e.getProgrammeId().equals(programmeId)) {
+                    continue;
+                }
+                for (Course c : faculty.getCourseList()) {
+                    if (c.getCourseCode().equals(e.getCourseCode()) && !codes.contains(c.getCourseCode())) {
+                        courses.add(c);
+                        codes.add(c.getCourseCode());
                     }
                 }
             }
@@ -132,8 +128,8 @@ public class StudentCoursesManagement {
 
         ui.showApplicableCourses(student, mainCourses, electiveCourses, fee);
 
-        int numCourses;
-        if (electiveCourses.size() > 0) {
+        if (!electiveCourses.isEmpty()) {
+            int numCourses;
             do {
                 numCourses = ui.getNumberOfECourses(electiveCourses);
             } while (numCourses <= 0 || numCourses > electiveCourses.size());
@@ -164,47 +160,43 @@ public class StudentCoursesManagement {
     private void removeStudentCourse() {
         Student student = ui.getStudent(studentList);
         UI.nextSlide();
+        if (student == null) {
+            UI.message("Student not found.");
+            return;
+        }
+        if (student.getTuitionFeeStatus()) {
+            UI.message("Student paid tuition fee any modification are not allowed.");
+            return;
+        }
+        DoublyLinkedList<StudentCourseAssociation> enrolledCourses = getEnrolledCourses(student.getStudentId());
+        if (enrolledCourses.isEmpty()) {
+            UI.message("No courses to remove.");
+            return;
+        }
 
-        if (student != null) {
-            if (!student.getTuitionFeeStatus()) {
-                DoublyLinkedList<StudentCourseAssociation> enrolledCourses = 
-                        getEnrolledCourses(student.getStudentId());
-                if (!enrolledCourses.isEmpty()) {
-                    ui.displayEnrolledCourses(enrolledCourses);
-                    String option = ui.selectCoursesToRemove(enrolledCourses);
-                    UI.nextSlide();
-                    DoublyLinkedList<String> coursesToRemove = new DoublyLinkedList<>();
-                    if ("0".equals(option)) {
-                        for (StudentCourseAssociation course : enrolledCourses) {
-                            coursesToRemove.add(course.getCourseCode());
-                        }
-                    } else if (option != null) {
-                        for (StudentCourseAssociation e : enrolledCourses) {
-                            if (e.getCourseCode().equals(option)) {
-                                coursesToRemove.add(e.getCourseCode());
-                                break;
-                            }
-                        }
-                    } else {
-                        UI.message("Invalid option, no courses removed.");
-                        return;
-                    }
-                    ui.displayCoursesToRemove(student.getStudentId(), coursesToRemove);
-                    if (ui.confirmRemoval()) {
-                        removeCoursesFromStudent(student, coursesToRemove);
-                        UI.message("Courses removed successfully.");
-                    } else {
-                        UI.message("Removal cancelled. No courses removed.");
-                    }
-                } else {
-                    UI.message("No courses to remove.");
-                }
-            } else {
-                UI.message("Student paid tuition fee any modification are not allowed.");
+        ui.displayEnrolledCourses(enrolledCourses);
+        String option = ui.selectCoursesToRemove(enrolledCourses);
+        UI.nextSlide();
+        if (option == null) {
+            UI.message("Invalid option, no courses removed.");
+            return;
+        }
+        DoublyLinkedList<String> coursesToRemove = new DoublyLinkedList<>();
+        if (option.equals("0")) {
+            for (StudentCourseAssociation e : enrolledCourses) {
+                coursesToRemove.add(e.getCourseCode());
             }
         } else {
-            UI.message("Student not found.");
+            coursesToRemove.add(option);
         }
+
+        ui.displayCoursesToRemove(student.getStudentId(), coursesToRemove);
+        if (!ui.confirmRemoval()) {
+            UI.message("Removal cancelled. No courses removed.");
+            return;
+        }
+        removeCoursesFromStudent(student, coursesToRemove);
+        UI.message("Courses removed successfully.");
     }
 
     private DoublyLinkedList<StudentCourseAssociation> getEnrolledCourses(String studentId) {
@@ -221,13 +213,11 @@ public class StudentCoursesManagement {
         double fee = student.getTuitionFee();
         LocalDate dueDate = Dates.today().plusWeeks(2);
 
-        for (StudentCourseAssociation e : studentCourseList) {
-            if (e.getStudentId().equals(student.getStudentId())) {
-                if (coursesToRemove.contains(e.getCourseCode())) {
-                    fee -= e.getPrice();
-                    e.setRemovedDate(Dates.today());
-                    studentCourseHistory.add(e);
-                }
+        for (StudentCourseAssociation e : getEnrolledCourses(student.getStudentId())) {
+            if (coursesToRemove.contains(e.getCourseCode())) {
+                fee -= e.getPrice();
+                e.setRemovedDate(Dates.today());
+                studentCourseHistory.add(e);
             }
         }
 
@@ -239,14 +229,7 @@ public class StudentCoursesManagement {
             }
         }
 
-        boolean hasCourses = false;
-        for (StudentCourseAssociation e : studentCourseList) {
-            if (e.getStudentId().equals(student.getStudentId())) {
-                hasCourses = true;
-                break;
-            }
-        }
-        if (!hasCourses) {
+        if (getEnrolledCourses(student.getStudentId()).isEmpty()) {
             fee = 0;
             dueDate = null;
             student.setTuitionFeeStatus(true);
@@ -259,86 +242,54 @@ public class StudentCoursesManagement {
     private void searchStudentCourse() {
         Student student = ui.getStudent(studentList);
         UI.nextSlide();
-        if (student != null) {
-            DoublyLinkedList<StudentCourseAssociation> registeredCourses = 
-                    getRegisteredCourses(student.getStudentId());
-            if (!registeredCourses.isEmpty()) {
-                ui.displayRegisteredCourses(student, registeredCourses);
-                UI.pressToCont();
-            } else {
-                UI.message("No registered courses found for student ID: " + student.getStudentId());
-            }
-        } else {
+        if (student == null) {
             UI.message("Student not found.");
+            return;
         }
-    }
-
-    private DoublyLinkedList<StudentCourseAssociation> getRegisteredCourses(String studentId) {
-        DoublyLinkedList<StudentCourseAssociation> registeredCourses = new DoublyLinkedList<>();
-        for (StudentCourseAssociation course : studentCourseList) {
-            if (course.getStudentId().equals(studentId)) {
-                registeredCourses.add(course);
-            }
+        DoublyLinkedList<StudentCourseAssociation> enrolledCourses = getEnrolledCourses(student.getStudentId());
+        if (enrolledCourses.isEmpty()) {
+            UI.message("No registered courses found for student ID: " + student.getStudentId());
+            return;
         }
-        return registeredCourses;
+        ui.displayRegisteredCourses(student, enrolledCourses);
+        UI.pressToCont();
     }
 
     private void listStudentCourse() {
         UI.nextSlide();
-        DoublyLinkedList<Student> filterStudent;
-        DoublyLinkedList<String> filterCourse;
-        DoublyLinkedList<StudentCourseAssociation> filterStudentCourse;
-
-        // let user input filter by 
         Filter filter = ui.getFilter();
+        DoublyLinkedList<Student> students = passProgrammeFilter(filter.getProgrammeFilter());
+        students = passTuitionFeeFilter(students, filter.getMinFeeFilter(), filter.getMaxFeeFilter());
+        students = passPaymentStatusFilter(students, filter.getPaymentStatusFilter());
+        DoublyLinkedList<String> courseCodes = passCourseFilter(filter.getCourseFilter());
+        DoublyLinkedList<StudentCourseAssociation> enrolments = generateFilter(students, courseCodes);
 
-        // programme (select one or many programme, or null then no filter on programme), 
-        filterStudent = passProgrammeFilter(filter.getProgrammeFilter());
-
-        // fee(larger than, smaller than, in between, or no filter on student tuition fee), 
-        filterStudent = passTuitionFeeFilter(
-                filterStudent, filter.getMinFeeFilter(), filter.getMaxFeeFilter());
-
-        // payment status (paid, unpaid, no filter on payment status), 
-        filterStudent = passPaymentStatusFilter(
-                filterStudent, filter.getPaymentStatusFilter());
-
-        // course (must choose one or many course to filter, cannot be not filter on course), 
-        filterCourse = passCourseFilter(filter.getCourseFilter());
-        filterStudentCourse = generateFilter(filterStudent, filterCourse);
-
-        // then based on these criteria i display the result(student) to user
         UI.nextSlide();
-        if (!filterStudentCourse.isEmpty()) {
-            ui.displayFilterStudent(filterStudentCourse, filterStudent, filterCourse);
-        } else {
+        if (enrolments.isEmpty()) {
             UI.message("Nothing filter out.");
+        } else {
+            ui.displayFilterStudent(enrolments, students, courseCodes);
         }
-
     }
 
+    /** The students of these programmes, or all students when there are none. */
     private DoublyLinkedList<Student> passProgrammeFilter(DoublyLinkedList<String> programmeFilter) {
-        DoublyLinkedList<Student> filterStudent = new DoublyLinkedList<>();
-
-        if (!programmeFilter.isEmpty()) {
-            for (String p : programmeFilter) {
-                for (Student s : studentList) {
-                    if (s.getChosenProgramme().equals(p)
-                            && !filterStudent.contains(s)) {
-                        filterStudent.add(s);
-                    }
+        if (programmeFilter.isEmpty()) {
+            return studentList;
+        }
+        DoublyLinkedList<Student> result = new DoublyLinkedList<>();
+        for (String programmeId : programmeFilter) {
+            for (Student s : studentList) {
+                if (s.getChosenProgramme().equals(programmeId) && !result.contains(s)) {
+                    result.add(s);
                 }
             }
-        } else {
-            for (Student s : studentList) {
-                filterStudent.add(s);
-            }
         }
-
-        return filterStudent;
+        return result;
     }
 
-    private DoublyLinkedList<Student> passTuitionFeeFilter(DoublyLinkedList<Student> filterStudent, 
+    /** The students with a fee from the minimum to the maximum. 0 is no limit. */
+    private DoublyLinkedList<Student> passTuitionFeeFilter(DoublyLinkedList<Student> filterStudent,
             double minFeeFilter, double maxFeeFilter) {
         DoublyLinkedList<Student> result = new DoublyLinkedList<>();
         for (Student s : filterStudent) {
@@ -353,7 +304,8 @@ public class StudentCoursesManagement {
         return result;
     }
 
-    private DoublyLinkedList<Student> passPaymentStatusFilter(DoublyLinkedList<Student> filterStudent, 
+    /** The students who paid for "1", those who did not for "2", and all for anything else. */
+    private DoublyLinkedList<Student> passPaymentStatusFilter(DoublyLinkedList<Student> filterStudent,
             String paymentStatusFilter) {
         DoublyLinkedList<Student> result = new DoublyLinkedList<>();
         for (Student s : filterStudent) {
@@ -368,52 +320,47 @@ public class StudentCoursesManagement {
         return result;
     }
 
+    /** The codes in the filter that a course or an enrolment has, each once. */
     private DoublyLinkedList<String> passCourseFilter(DoublyLinkedList<String> courseFilter) {
-        DoublyLinkedList<String> filterCourse = new DoublyLinkedList<>();
-        if (courseFilter != null) {
-            for (String f : courseFilter) {
-                for (Course c : courseList) {
-                    if (f.toUpperCase().equals(c.getCourseCode().toUpperCase())
-                            && !filterCourse.contains(c.getCourseCode())) {
-                        filterCourse.add(c.getCourseCode());
-                    }
-                }
-                // A removed course can still have students enrolled in it.
-                for (StudentCourseAssociation e : studentCourseList) {
-                    if (f.equalsIgnoreCase(e.getCourseCode())
-                            && !filterCourse.contains(e.getCourseCode())) {
-                        filterCourse.add(e.getCourseCode());
-                    }
+        DoublyLinkedList<String> codes = new DoublyLinkedList<>();
+        for (String f : courseFilter) {
+            for (Course c : courseList) {
+                if (f.toUpperCase().equals(c.getCourseCode().toUpperCase()) && !codes.contains(c.getCourseCode())) {
+                    codes.add(c.getCourseCode());
                 }
             }
-        } else {
-            for (Course c : courseList) {
-                filterCourse.add(c.getCourseCode());
+            // A removed course can still have students enrolled in it.
+            for (StudentCourseAssociation e : studentCourseList) {
+                if (f.equalsIgnoreCase(e.getCourseCode()) && !codes.contains(e.getCourseCode())) {
+                    codes.add(e.getCourseCode());
+                }
             }
         }
-        return filterCourse;
+        return codes;
     }
 
-    private DoublyLinkedList<StudentCourseAssociation> generateFilter(DoublyLinkedList<Student> filterStudent, 
-            DoublyLinkedList<String> filterCourse) {
-        DoublyLinkedList<StudentCourseAssociation> filterStudentCourse = new DoublyLinkedList<>();
+    /** The enrolments of these students in these courses. */
+    private DoublyLinkedList<StudentCourseAssociation> generateFilter(DoublyLinkedList<Student> students,
+            DoublyLinkedList<String> courseCodes) {
+        DoublyLinkedList<StudentCourseAssociation> enrolments = new DoublyLinkedList<>();
         for (StudentCourseAssociation e : studentCourseList) {
-            for (int i = 0; i < filterStudent.size(); i++) {
-                if (filterCourse.contains(e.getCourseCode())) {
-                    if (e.getStudentId().equals(filterStudent.get(i).getStudentId())) {
-                        filterStudentCourse.add(e);
-                    }
+            if (!courseCodes.contains(e.getCourseCode())) {
+                continue;
+            }
+            for (Student s : students) {
+                if (e.getStudentId().equals(s.getStudentId())) {
+                    enrolments.add(e);
                 }
             }
         }
-        return filterStudentCourse;
+        return enrolments;
     }
 
     private void courseRegistrationHistory() {
-        if (!studentCourseHistory.isEmpty()) {
-            ui.showStudentCourseHistory(studentCourseHistory);
-        } else {
+        if (studentCourseHistory.isEmpty()) {
             UI.message("No student course history in the system.");
+            return;
         }
+        ui.showStudentCourseHistory(studentCourseHistory);
     }
 }
