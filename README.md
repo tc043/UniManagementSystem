@@ -74,6 +74,6 @@ To check everything, with JDK 21, Rust and Python 3.10 or later:
 python3 tools/check.py
 ```
 
-It takes about two minutes. GitHub runs the same checks on every push, and the Rust versions also on macOS and Windows.
+It takes about two minutes. GitHub runs the same checks on every pull request and on `main`, and the Rust versions also on macOS and Windows.
 
 Changing the code? Read [`AGENTS.md`](AGENTS.md) first: a fix has to go into all three versions. The [wiki](docs/agent/wiki/index.md) has a map of the code.
