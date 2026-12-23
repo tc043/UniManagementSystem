@@ -171,11 +171,15 @@ public class StudentManagementUI {
 
     private static boolean isTaken(String name, String email, DoublyLinkedList<Registrant> others) {
         for (Registrant other : others) {
-            if (other.getName().equalsIgnoreCase(name) && other.getEmail().equalsIgnoreCase(email)) {
+            if (isSame(other, name, email)) {
                 return true;
             }
         }
         return false;
+    }
+
+    private static boolean isSame(Registrant person, String name, String email) {
+        return person.getName().equalsIgnoreCase(name) && person.getEmail().equalsIgnoreCase(email);
     }
 
     private boolean retry() {
@@ -196,10 +200,17 @@ public class StudentManagementUI {
         return matcher.matches();
     }
 
-    public Student approveRegistrant(Registrant commingRegistrant) {
+    /** Returns null when the registrant is rejected, as one of these students always is. */
+    public Student approveRegistrant(Registrant commingRegistrant, DoublyLinkedList<Student> students) {
         Student newStudent = null;
         UI.nextSlide();
         System.out.println(commingRegistrant.details());
+        for (Student student : students) {
+            if (isSame(student, commingRegistrant.getName(), commingRegistrant.getEmail())) {
+                UI.message("Already registered as " + student.getStudentId() + ". Registrant Rejected.");
+                return null;
+            }
+        }
         boolean approved = UI.yesOrNo("Approve registrant?");
         UI.nextSlide();
         if (approved) {

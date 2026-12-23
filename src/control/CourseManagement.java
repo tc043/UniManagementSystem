@@ -130,6 +130,15 @@ public class CourseManagement {
             return;
         }
 
+        boolean canRemove = false;
+        for (Course course : courseList) {
+            canRemove |= references.countStudents(faculty, course.getCourseCode()) == 0;
+        }
+        if (!canRemove) {
+            UI.message("No course can be removed: they all have students.");
+            return;
+        }
+
         UI.nextSlide();
         displayCourseList();
 
@@ -149,9 +158,9 @@ public class CourseManagement {
             return;
         }
 
-        int enrolments = references.countEnrolments(courseIdToRemove);
-        if (enrolments > 0) {
-            UI.message("Course '" + courseIdToRemove + "' cannot be removed: it has " + enrolments + " student(s).");
+        int students = references.countStudents(faculty, courseIdToRemove);
+        if (students > 0) {
+            UI.message("Course '" + courseIdToRemove + "' cannot be removed: it has " + students + " student(s).");
             return;
         }
 

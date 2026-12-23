@@ -1,0 +1,23 @@
+university	1
+counters	6	0	0
+registration	open
+rejected	ANN LEE	ANN@x.com	AAA	2026-12-01	F	3.5	60.0	yes	2026-12-15
+rejected	BEA LEE	bea@x.com	AAA	2026-12-01	F	3.5	60.0	yes	2026-12-15
+rejected	Dora Lee	dora@x.com	AAA	2026-12-01	F	3.5	60.0	yes	2026-12-15
+student	S000001	Ann Lee	ann@x.com	AAA	2026-12-01	F	3.5	60.0	yes	2026-12-15	2026-12-02	0.0	yes	\-
+student	S000004	CAT LEE	cat@x.com	AAA	2026-12-01	F	3.5	60.0	yes	2026-12-15	2026-12-23	0.0	yes	\-
+student	S000005	DORA LEE	dora@x.com	AAA	2026-12-01	F	3.5	60.0	yes	2026-12-15	2026-12-23	0.0	yes	\-
+student	S000006	ANN LEE	other@x.com	AAA	2026-12-01	F	3.5	60.0	yes	2026-12-15	2026-12-23	0.0	yes	\-
+student	S000002	BEA LEE	bea@x.com	AAA	2026-12-01	F	3.5	60.0	yes	2026-12-15	2026-12-02	0.0	yes	\-
+student	S000003	CAT LEE	cat@x.com	AAA	2026-12-01	F	3.5	60.0	yes	2026-12-15	2026-12-02	0.0	yes	\-
+students	S000001	S000004	S000005	S000006
+blacklist	S000002
+removed	S000003
+waited
+groups
+faculty	FOCS	COMPUTING
+programme	AAA	First
+programme-groups
+waiting
+faculty	FOET	ENGINEERING
+end

@@ -2,9 +2,10 @@
 //! programme ID or a course code, or that depends on a programme. These
 //! records follow a change to one.
 
-use crate::entity::{ids_of, Faculty, Programme, TutorialGrpCourseAssociation, R};
+use crate::entity::{combine, Faculty, Programme, Student, TutorialGrpCourseAssociation, R};
 use crate::java::DList;
 use crate::university::University;
+use std::collections::HashSet;
 use std::rc::Rc;
 
 pub struct CodeReferences {
@@ -18,6 +19,18 @@ fn rename(field: &mut String, old: &str, new: &str) {
     }
 }
 
+fn has_course(faculty: &R<Faculty>, course_code: &str) -> bool {
+    let courses = faculty.borrow().course_list.clone();
+    let mut courses = courses.iter();
+    courses.any(|course| course.borrow().course_code == course_code)
+}
+
+fn has_programme(faculty: &R<Faculty>, programme_id: &str) -> bool {
+    let programmes = faculty.borrow().programme_list.clone();
+    let mut programmes = programmes.iter();
+    programmes.any(|programme| programme.borrow().programme_id == programme_id)
+}
+
 impl CodeReferences {
     pub fn new(university: University) -> Self {
         Self { university }
@@ -29,11 +42,7 @@ impl CodeReferences {
             if Rc::ptr_eq(&other, faculty) {
                 continue;
             }
-            let courses = other.borrow().course_list.clone();
-            if courses
-                .iter()
-                .any(|c| c.borrow().course_code == course_code)
-            {
+            if has_course(&other, course_code) {
                 return true;
             }
         }
@@ -72,18 +81,41 @@ impl CodeReferences {
         ))
     }
 
-    /// How many times someone is enrolled in a course. Those of removed
-    /// students don't count.
-    pub fn count_enrolments(&self, course_code: &str) -> i32 {
-        let removed = ids_of(&self.university.removed_list);
-        let mut count = 0;
-        for e in self.university.student_course_list.iter() {
+    /// How many students on the roll and on the blacklist take a course of
+    /// this faculty.
+    pub fn count_students(&self, faculty: &R<Faculty>, course_code: &str) -> i32 {
+        let u = &self.university;
+        let mut takers = HashSet::new();
+        for e in u.student_course_list.iter() {
             let e = e.borrow();
-            if e.course_code == course_code && !removed.contains(&e.student_id) {
+            if e.course_code == course_code {
+                takers.insert(e.student_id.clone());
+            }
+        }
+        let mut count = 0;
+        for student in combine(&u.student_list, &u.black_list).iter() {
+            let student = student.borrow();
+            if takers.contains(&student.student_id)
+                && !self.takes_elsewhere(&student, faculty, course_code)
+            {
                 count += 1;
             }
         }
         count
+    }
+
+    /// In an older data file both faculties may use a code. It means the
+    /// course of the student's own faculty.
+    fn takes_elsewhere(&self, student: &Student, faculty: &R<Faculty>, course_code: &str) -> bool {
+        for other in self.university.faculty_list.iter() {
+            if !Rc::ptr_eq(&other, faculty)
+                && has_course(&other, course_code)
+                && has_programme(&other, &student.reg.chosen_programme)
+            {
+                return true;
+            }
+        }
+        false
     }
 
     /// How many times a course is assigned to a tutor or a tutorial group.
@@ -193,6 +225,9 @@ impl CodeReferences {
     pub fn rename_course(&self, old_code: &str, new_code: &str) {
         let u = &self.university;
         for e in u.student_course_list.iter() {
+            rename(&mut e.borrow_mut().course_code, old_code, new_code);
+        }
+        for e in u.student_course_history.iter() {
             rename(&mut e.borrow_mut().course_code, old_code, new_code);
         }
         for e in u.tutor_course_list.iter() {

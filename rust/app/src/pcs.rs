@@ -402,8 +402,23 @@ impl ProgrammeManagement {
             self.display_programme_list();
             return;
         }
+        let mut in_use = Vec::new();
+        for programme in self.programmes().iter() {
+            let id = programme.borrow().programme_id.clone();
+            if self.references.what_programme_has(&id).is_some() {
+                in_use.push(id);
+            }
+        }
+        let free = choices::without(choices::programmes(&self.programmes()), &in_use);
+        if free.is_empty() {
+            ui::message(
+                "No programme can be removed: they all have students, registrants or tutorial groups.",
+            );
+            return;
+        }
         self.display_programme_list();
-        let id_to_remove = self.ask_programme("Enter Programme ID to remove");
+        let question = Question::new("Enter Programme ID to remove", ": ", Kind::Id).with(free);
+        let id_to_remove = upper(&question.ask());
         let mut programme_found = false;
         let mut index_to_remove = -1;
         let programmes = self.programmes();
@@ -998,9 +1013,22 @@ impl CourseManagement {
             self.display_course_list();
             return;
         }
+        let mut in_use = Vec::new();
+        for course in self.course_list.iter() {
+            let code = course.borrow().course_code.clone();
+            if self.references.count_students(&self.faculty, &code) > 0 {
+                in_use.push(code);
+            }
+        }
+        let free = choices::without(choices::courses(&self.course_list), &in_use);
+        if free.is_empty() {
+            ui::message("No course can be removed: they all have students.");
+            return;
+        }
         ui::next_slide();
         self.display_course_list();
-        let course_id_to_remove = self.ask_course("Enter the Course Code to remove", ":\n");
+        let question = Question::new("Enter the Course Code to remove", ":\n", Kind::Id).with(free);
+        let course_id_to_remove = upper(&question.ask());
         let mut course_index_to_remove = -1;
         for i in 0..self.course_list.size() {
             if let Some(course) = self.course_list.get(i) {
@@ -1016,10 +1044,12 @@ impl CourseManagement {
             ));
             return;
         }
-        let enrolments = self.references.count_enrolments(&course_id_to_remove);
-        if enrolments > 0 {
+        let students = self
+            .references
+            .count_students(&self.faculty, &course_id_to_remove);
+        if students > 0 {
             ui::message(&format!(
-                "Course '{course_id_to_remove}' cannot be removed: it has {enrolments} student(s)."
+                "Course '{course_id_to_remove}' cannot be removed: it has {students} student(s)."
             ));
             return;
         }

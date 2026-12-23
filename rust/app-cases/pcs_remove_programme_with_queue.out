@@ -104,17 +104,7 @@ Are you sure you want to remove this programme? (Y/N): [34mMessage: Programme r
  7. View Programme Course List                     8. Programme Course Summary Report
  9. Exit                                          
 
-Enter your option: 
-
-----------------------------------------------------------------------------------------------------------------------
-
-
-:: List of Programmes ::
-
-Programme ID          Programme Name
------------------------------------------------
-RDS                   Data Science
-Enter Programme ID to remove: [34mMessage: Programme 'RDS' cannot be removed: it has 2 student(s), 0 registrant(s) and 0 tutorial group(s).[0m
+Enter your option: [34mMessage: No programme can be removed: they all have students, registrants or tutorial groups.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------

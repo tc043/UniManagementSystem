@@ -108,6 +108,15 @@ public class ProgrammeManagement {
             return;
         }
 
+        boolean canRemove = false;
+        for (Programme programme : faculty.getProgrammeList()) {
+            canRemove |= references.whatProgrammeHas(programme.getProgrammeId()) == null;
+        }
+        if (!canRemove) {
+            UI.message("No programme can be removed: they all have students, registrants or tutorial groups.");
+            return;
+        }
+
         displayProgrammeList();
 
         System.out.print("Enter Programme ID to remove: ");

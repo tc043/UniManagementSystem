@@ -117,7 +117,8 @@ public class StudentManagement {
             do {
                 if (!registrantQueue.isEmpty()) {
                     Registrant commingRegistrant = registrantQueue.dequeue();
-                    newStudent = ui.approveRegistrant(commingRegistrant);
+                    newStudent = ui.approveRegistrant(commingRegistrant,
+                            DoublyLinkedList.combine(studentList, blackList));
                     if (newStudent != null) {
                         studentList.add(newStudent);
                     } else {

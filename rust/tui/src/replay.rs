@@ -50,10 +50,12 @@ const SIZES: [(u16, u16); 5] = [(80, 24), (150, 45), (44, 12), (100, 30), (20, 5
 const SMALLEST: usize = 2;
 /// What the interface offers at the question after these lines. The choice
 /// that Enter gives is in brackets.
-const OFFERS: [(&str, &str); 22] = [
+const OFFERS: [(&str, &str); 24] = [
     // Not what the program would refuse.
     ("1 2 1", "Enter student ID: [S000005] S000006 S000007 S000008 S000009 S000010 S000011 S000012"),
     ("1 2 1 S000005 2 BAET6666", "Enter course code: [BAET2222]"),
+    ("2 1 1 1 ABC NEW y 2", "Enter Programme ID to remove: [ABC]"),
+    ("2 1 2 2", "Enter the Course Code to remove: [BACS3333] BACS6666"),
     ("2 1 1 5 RDS", "Enter course code to add: [done] BACS3333 BACS5555 BACS6666"),
     ("2 1 2 4 1 BACS1111 1", "Enter the number of the material to add: [done] 2 3 4 5 6"),
     ("3 1 1 1 RDS 2 y 3 RDS G0001", "Enter Group ID: [G0005] G0006"),
