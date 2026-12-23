@@ -6,7 +6,7 @@ sources:
   - resource: index.md
 generated:
   by: "claude-code"
-  at: "2026-12-23T02:50:00+00:00"
+  at: "2026-12-23T06:10:00+00:00"
 verified: []
 status: draft
 ---
@@ -24,6 +24,7 @@ status: draft
 - `rust/tui` no longer reads the questions out of the printed text: the port says what it asks ([DECISIONS D-16](../../../rust/DECISIONS.md)).
 - Tidied the Java: no `ArrayList` of its own, records in place of 14 parameters, no dead code. The recordings did not change by it.
 - Added [`tools/check.py`](../../../tools/check.py), which runs every check, a GitHub workflow that runs it on each push, and [`rattle/PROVED`](../../../rattle/PROVED), which tells whether the Rattle port is still the one that was proved. Updated the rules in [index.md](index.md) and [AGENTS.md](../../../AGENTS.md).
+- Two reviews found the course and queue bugs above, and more in the new code: a session could save over what another had saved, saving dropped the file's permissions, and `rust/tui` offered choices that the program refuses. All fixed. Proved the Rattle port again and refreshed [port-status.md](port-status.md).
 - Deleted `build/`, the compiled Java from 2025, and gitignored it. It still had the bugs that were fixed in `src/`. Updated [code-map.md](code-map.md) and [AGENTS.md](../../../AGENTS.md).
 
 ## 2026-12-22

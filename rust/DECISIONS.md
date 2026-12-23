@@ -116,7 +116,7 @@ These differences are known, judged unlikely to matter, and not covered by a cas
 - **Time zone.** `LocalDate.now()` uses the local time zone through chrono, as Java uses the JVM default zone. They agree unless the two are configured differently.
 - **Stack traces.** Only the first line of a crash is reproduced (D-8).
 - **Names of data files.** Without a UTF-8 locale, Java can't open a `UMS_DATA` name with letters outside ASCII. The ports can.
-- **The year 10000.** A due date after 9999-12-31 is written with five digits, and none of the programs loads that file again.
+- **The year 10000.** Java writes a date after 9999-12-31 as `+10000-01-01` and the ports without the `+`, and none of the programs loads a file with one.
 - **Default `toString`.** `entity.Course@0` and the like stand in for Java's identity hash (D-10).
 
 ## D-13. Bugs are fixed in both programs

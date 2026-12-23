@@ -38,7 +38,7 @@ Type the number of a menu option and press Enter.
 
 ## Your data
 
-The program saves what you did every time it shows a menu, in `ums-data.txt` in the folder you start it from. The next time, it goes on from there. All three versions use the same file.
+The program saves what you did every time it shows a menu, in `ums-data.txt` in the folder you start it from. The next time you start it there, it goes on from that file. All versions write the same format, so each can open what another saved.
 
 - To begin again with the sample data, delete or move the file.
 - To keep the file elsewhere, set the environment variable `UMS_DATA` to its name. Set it to nothing and the program saves nothing.

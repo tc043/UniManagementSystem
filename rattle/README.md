@@ -39,7 +39,7 @@ This uses the finished compiler (`build/rattle`) if there is one, else the one f
 rattle/tools/prove.sh PATH/TO/rattle/rattle
 ```
 
-This proves Rattle's standard library, the port and the program, and then checks the machine code against those proofs. It ends with `PROVED` and writes `rattle/build/app-proved`. On 4 cores the first run took about 25 minutes, up to 8 GB of memory and about 7 GB of disk. The library's part is kept in `rattle/build/proof`, so the next run takes about two minutes.
+This proves Rattle's standard library, the port and the program, and then checks the machine code against those proofs. It ends with `PROVED` and writes `rattle/build/app-proved`. On 4 cores the first run took about 25 minutes, up to 8 GB of memory and about 7 GB of disk. The library's part is kept in `rattle/build/proof`, so the next run takes two to five minutes.
 
 It also writes [`PROVED`](PROVED), a checksum of what was proved. Commit it. GitHub can't run the proof, since the compiler takes hours to build, but it fails when the sources and `PROVED` don't match, so an edit without a new proof shows.
 
@@ -93,15 +93,18 @@ On 2026-12-23, built by the stage 2 compiler from Rattle commit `3237c1496`:
 
 | Check | Result |
 |---|---|
-| Recorded cases | 38 of 38 match |
+| Recorded cases | 61 of 61 match |
 | Number and text oracle | 2,385,951 checks, 0 failed |
 | Calendar and time zones | 499 zones, 11 rules, 596,986 questions, 0 wrong |
-| Random sessions against the Rust port | 812 of 812 the same |
-| Random sessions against the Java program | 168 of 168 the same |
+| Random sessions against the Rust port | 166 of 166 the same |
+| Random sessions against the Java program | 82 of 82 the same |
+| Sessions cut in two, with a new start | 32 of 32 the same |
+| Damaged data files | 3,936 against the Rust port and 480 against the Java program, 0 differ |
+| Two sessions at once, links and permissions | 36 of 36 scenarios right, against both |
 
 No case or random session ends in a Java exception, so none of these checks tests a crash.
 
-The proved program, `app-proved`, also matches all 38 cases, and it gave the same as the Java in 288 of 288 random sessions and as the Rust in 1,792 of 1,792.
+The proved program, `app-proved`, passed all of these too.
 
 The proof was tested with two planted faults, each in a copy of `java/date.rt`: a false claim about leap years, and a read past the end of a table. A trial refused both and named the line.
 

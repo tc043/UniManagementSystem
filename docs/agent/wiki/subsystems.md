@@ -14,7 +14,7 @@ sources:
   - resource: ../../../rust/DECISIONS.md
 generated:
   by: "claude-code"
-  at: "2026-12-22T12:00:00+00:00"
+  at: "2026-12-23T06:10:00+00:00"
 verified: []
 status: draft
 tags: [subsystems, menus, cases, bugs]
