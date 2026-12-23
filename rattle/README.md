@@ -105,7 +105,7 @@ The proof was tested with two planted faults, each in a copy of `java/date.rt`: 
 
 | Path | What |
 |---|---|
-| `ums/src/lib.rt` | `Tester` and `UniSystem`: seeds the data, runs the top menu. It is `main.rs` in the Rust. |
+| `ums/src/lib.rt` | `Tester` and `UniSystem`: seeds the data, runs the top menu. It is `lib.rs` in the Rust. |
 | `ums/src/*.rt`, `ums/src/java/*.rt` | One file for each file in [`rust/app/src`](../rust/app/src), with the same name. [`rust/MAP.md`](../rust/MAP.md) says which Java class is where. `java.rt` is `java/mod.rs` in the Rust. |
 | `ums/src/java/zone.rt` | New: the system's time zone. |
 | `app/src/main.rt` | The program: calls `ums::run`. |
@@ -123,6 +123,7 @@ The proof was tested with two planted faults, each in a copy of `java/date.rt`: 
 - **Static counters** in `entity.rt` are fields of one thread-local. In Rattle each thread-local has a type of its own, so one plain function can't take any of them, as the Rust's `increment` does.
 - **Console output** in `java/io.rt` waits in a plain list of bytes, which `flush` writes out. The Rust uses a `BufWriter`.
 - **Small rewordings** that Rattle takes more surely: closures for method names such as `str::to_string`, written-out types, and a `static` for the letter-case table, in `entity.rt` and `java/{io,list,num,text}.rt`.
+- **No `FrontEnd` and no `records.rs`.** They serve the Rust's [full-screen interface](../rust/tui/README.md), which has no Rattle version.
 - **Unit tests** stay in the Rust port. The oracle's checks are a program here.
 
 The Rust port's [known gaps](../rust/DECISIONS.md#d-12-known-gaps) are expected here too, with `java/zone.rt` in place of `chrono` for the time zone.

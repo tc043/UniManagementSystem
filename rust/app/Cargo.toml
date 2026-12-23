@@ -6,6 +6,10 @@ rust-version = "1.87"
 description = "Rust port of the University Management System console application"
 publish = false
 
+[lib]
+name = "ums"
+path = "src/lib.rs"
+
 [[bin]]
 name = "uni-management-system"
 path = "src/main.rs"

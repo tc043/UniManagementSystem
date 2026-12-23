@@ -1,0 +1,3 @@
+# As in the tests of rust/app, a failed unwrap or a panic is a failed test.
+allow-unwrap-in-tests = true
+allow-panic-in-tests = true

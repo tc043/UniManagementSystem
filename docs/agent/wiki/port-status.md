@@ -8,7 +8,7 @@ sources:
   - resource: ../../../rust/app/tests/app_cases.rs
   - resource: ../../../rust/app/src/java/oracle.rs
   - resource: ../../../rust/app-cases/
-  - resource: "cargo fmt --check; cargo clippy --all-targets -- -D warnings; cargo test (run in rust/app, 2026-12-23)"
+  - resource: "cargo fmt --check; cargo clippy --all-targets -- -D warnings; cargo test (run in rust/app and rust/tui, 2026-12-23)"
   - resource: "python3 rust/tools/record.py, full re-record then git status (run 2026-12-22)"
   - resource: "cargo 1.97.0; openjdk 21.0.13.1 (checked 2026-12-22)"
   - resource: ../../../rattle/README.md
@@ -49,6 +49,17 @@ The [Rattle port](#rattle-port) has the same code, file by file. It is proved to
 
 Toolchain: cargo 1.97.0 (the crate needs 1.87 or later), OpenJDK 21.0.13 for recording, Linux x86_64. 15 cases were recorded on 2026-12-23 and the rest, like the last full re-record, on 2026-12-22; `UMS_TODAY` pins the replay of each to its date.
 
+## Full-screen interface
+
+[`rust/tui/`](../../../rust/tui/README.md) runs the Rust port, so everything above holds for what it computes. Format and lint are clean, and `cargo test` there passes 22 tests on 2026-12-23. Two play whole sessions:
+
+| Check | Result |
+|---|---|
+| The recorded cases, played with key presses | 38 of 38 print what the Java printed; 1,650 of 1,690 lines could be given with keys |
+| Random keys, 40 sessions of up to 150 answers | no crash, no dead end; 400 more sessions (54,943 answers) were run once by hand |
+
+It was also driven once in a real terminal, on Linux only: at several sizes, through a resize, quitting, and a planted crash, after which the terminal was usable and showed the Java's exception line.
+
 ## Rattle port
 
 The sources in [`rattle/`](../../../rattle/README.md) cover everything the Rust port does. They are written against Rattle commit `3237c1496`. `prove.sh` proves that a run has **no undefined behavior**, for any input, if what Rattle trusts is right ([rattle/README.md](../../../rattle/README.md#what-it-is-and-isnt)). It proves nothing about the output, so the evidence for that is the checks below. A build by `build.sh` has no proof.
@@ -88,7 +99,7 @@ For the Rust port, listed with reasons in [DECISIONS D-12](../../../rust/DECISIO
 From the repo root, with JDK 21 and Rust on the path (the second needs only JDK 21, the third a Rattle compiler):
 
 ```bash
-cd rust/app && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test
+for d in rust/app rust/tui; do (cd $d && cargo fmt --check && cargo clippy --all-targets -- -D warnings && cargo test) || break; done
 ```
 
 ```bash

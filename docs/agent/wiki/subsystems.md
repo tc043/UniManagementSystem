@@ -5,7 +5,7 @@ description: The four subsystems of the University Management System, their menu
 sources:
   - resource: ../../../src/control/UniSystem.java
   - resource: ../../../src/tester/Tester.java
-  - resource: ../../../rust/app/src/main.rs
+  - resource: ../../../rust/app/src/lib.rs
   - resource: ../../../rust/app/src/srms.rs
   - resource: ../../../rust/app/src/pcs.rs
   - resource: ../../../rust/app/src/tgms.rs

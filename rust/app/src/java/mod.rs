@@ -20,7 +20,7 @@ pub use list::{AList, DList, JObj, Queue};
 /// flush stdout, print `Exception in thread "main" <exception>` to stderr,
 /// exit with status 1.
 pub fn crash(exception: &str) -> ! {
-    io::flush();
+    io::finish();
     eprintln!("Exception in thread \"main\" {exception}");
     std::process::exit(1);
 }
