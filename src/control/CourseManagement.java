@@ -15,7 +15,10 @@ public class CourseManagement {
     private final DoublyLinkedList<Course> courseList;
     private final DoublyLinkedList<String> courseMaterialList;
     private final Faculty faculty;
-    private static final String[] MATERIAL_OPTIONS = {"Lecture Notes", "Lecture Slides", "Tutorial Slides", "Tutorial Questions", "Practical Notes", "Practical Questions"};
+    private static final String[] MATERIAL_OPTIONS = {"Lecture Notes", "Lecture Slides",
+        "Tutorial Slides", "Tutorial Questions", "Practical Notes", "Practical Questions"};
+    private static final double MAX_PRICE = 100000;
+    private static final String PRICE_LIMITS = "Price must be a number from 0 to 100000.";
     private final CodeReferences references;
 
     public CourseManagement(Faculty faculty, CodeReferences references) {
@@ -63,17 +66,19 @@ public class CourseManagement {
             }
         } while (!validCourseCodeFormat);
 
-        for (Course course : courseList) {
-            if (course.getCourseCode().equals(courseCode)) {
-                UI.message("Course Code '" + courseCode + "' already exists.");
-                return;
-            }
+        if (findCourse(courseCode) != null) {
+            UI.message("Course Code '" + courseCode + "' already exists.");
+            return;
+        }
+        if (references.isCourseElsewhere(faculty, courseCode)) {
+            UI.message("Course Code '" + courseCode + "' already exists in another faculty.");
+            return;
         }
 
         String courseName;
         do {
             System.out.println("Enter Course Name: ");
-            courseName = Input.nextLine().toUpperCase();
+            courseName = Input.nextLine().trim().toUpperCase();
             if (courseName.isEmpty()) {
                 UI.message("Course Name cannot be empty.");
             }
@@ -95,7 +100,7 @@ public class CourseManagement {
             if (price >= 0) {
                 break;
             }
-            UI.message("Price must be a number, 0 or more.");
+            UI.message(PRICE_LIMITS);
         }
 
         int creditHour;
@@ -111,9 +116,7 @@ public class CourseManagement {
         Course newCourse = new Course(courseCode, courseName, courseType, price, creditHour);
 
         UI.nextSlide();
-        System.out.println("Are you sure you want to save this course? (Yes/No)");
-        String confirm = Input.nextLine();
-        if (confirm.equalsIgnoreCase("yes")) {
+        if (UI.yesOrNo("Are you sure you want to save this course?")) {
             courseList.add(newCourse);
             UI.message("Course added to list.");
         } else {
@@ -124,6 +127,15 @@ public class CourseManagement {
     private void removeCourse() {
         if (courseList.isEmpty()) {
             displayCourseList();
+            return;
+        }
+
+        boolean canRemove = false;
+        for (Course course : courseList) {
+            canRemove |= references.countStudents(faculty, course.getCourseCode()) == 0;
+        }
+        if (!canRemove) {
+            UI.message("No course can be removed: they all have students.");
             return;
         }
 
@@ -146,11 +158,20 @@ public class CourseManagement {
             return;
         }
 
+        int students = references.countStudents(faculty, courseIdToRemove);
+        if (students > 0) {
+            UI.message("Course '" + courseIdToRemove + "' cannot be removed: it has " + students + " student(s).");
+            return;
+        }
+
         Course courseToRemove = courseList.get(courseIndexToRemove);
+        int assignments = references.countAssignments(faculty, courseIdToRemove);
         UI.nextSlide();
-        System.out.println("Are you sure you want to remove the course " + courseToRemove.getCourseCode() + " - " + courseToRemove.getCourseName() + "? (Yes/No)");
-        String confirm = Input.nextLine();
-        if (confirm.equalsIgnoreCase("yes")) {
+        if (assignments > 0) {
+            UI.message("Its " + assignments + " assignment(s) to tutors and tutorial groups will go too.");
+        }
+        if (UI.yesOrNo("Are you sure you want to remove the course "
+                + courseToRemove.getCourseCode() + " - " + courseToRemove.getCourseName() + "?")) {
             courseList.remove(courseIndexToRemove);
             for (int i = 0; i < faculty.getProgrammeCourseList().size(); i++) {
                 ProgrammeCourseAssociation association = faculty.getProgrammeCourseList().get(i);
@@ -164,6 +185,10 @@ public class CourseManagement {
                     courseMaterialList.remove(i);
                     i--;
                 }
+            }
+
+            if (assignments > 0) {
+                references.removeAssignments(faculty, courseIdToRemove);
             }
 
             UI.message("Course removed successfully.");
@@ -183,14 +208,7 @@ public class CourseManagement {
         System.out.print("Enter the Course Code of the course to edit: ");
         String courseCodeToEdit = Input.nextLine().toUpperCase();
 
-        Course courseToEdit = null;
-        for (int i = 0; i < courseList.size(); i++) {
-            if (courseList.get(i).getCourseCode().equals(courseCodeToEdit)) {
-                courseToEdit = courseList.get(i);
-                break;
-            }
-        }
-
+        Course courseToEdit = findCourse(courseCodeToEdit);
         if (courseToEdit == null) {
             System.out.println("Message: Course Code with " + courseCodeToEdit + " not found!");
             return;
@@ -206,25 +224,21 @@ public class CourseManagement {
             validCourseIdFormat = newCourseCode.matches("[A-Z]{4}\\d{4}");
             if (!validCourseIdFormat) {
                 UI.message("Course Code must be in the format of 4 letters followed by 4 digits without spaces. \n");
-            } else {
-                boolean exists = false;
-                for (Course course : courseList) {
-                    if (course.getCourseCode().equals(newCourseCode) && !newCourseCode.equals(courseCodeToEdit)) {
-                        exists = true;
-                        break;
-                    }
-                }
-                if (exists) {
-                    UI.message("Course ID '" + newCourseCode + "' already exists.");
-                    validCourseIdFormat = false;
-                }
+            } else if (newCourseCode.equals(courseCodeToEdit)) {
+                break;
+            } else if (findCourse(newCourseCode) != null) {
+                UI.message("Course ID '" + newCourseCode + "' already exists.");
+                validCourseIdFormat = false;
+            } else if (references.isCourseElsewhere(faculty, newCourseCode)) {
+                UI.message("Course ID '" + newCourseCode + "' already exists in another faculty.");
+                validCourseIdFormat = false;
             }
         } while (!validCourseIdFormat);
 
         String newCourseName;
         do {
             System.out.print("Enter new course name (current: " + courseToEdit.getCourseName() + "): ");
-            newCourseName = Input.nextLine().toUpperCase();
+            newCourseName = Input.nextLine().trim().toUpperCase();
             if (newCourseName.isEmpty()) {
                 UI.message("Course Name cannot be empty.\n");
             }
@@ -246,7 +260,7 @@ public class CourseManagement {
             if (newPrice >= 0) {
                 break;
             }
-            UI.message("Price must be a number, 0 or more.\n");
+            UI.message(PRICE_LIMITS + "\n");
         }
 
         int newCreditHour;
@@ -260,9 +274,7 @@ public class CourseManagement {
         }
 
         UI.nextSlide();
-        System.out.println("Are you sure you want to save changes? (Yes/No)");
-        String confirm = Input.nextLine();
-        if (confirm.equalsIgnoreCase("yes")) {
+        if (UI.yesOrNo("Are you sure you want to save changes?")) {
             courseToEdit.setCourseCode(newCourseCode);
             courseToEdit.setCourseName(newCourseName);
             courseToEdit.setCourseType(newCourseType);
@@ -280,20 +292,33 @@ public class CourseManagement {
                     courseMaterialList.set(i, newCourseCode + material.substring(courseCodeToEdit.length()));
                 }
             }
-            references.renameCourse(courseCodeToEdit, newCourseCode);
+            int staying = references.renameCourse(faculty, courseCodeToEdit, newCourseCode);
 
             UI.message("Course details updated successfully.");
+            if (staying > 0) {
+                UI.message(staying + " tutor(s) stay with the other faculty's course '" + courseCodeToEdit + "'.");
+            }
         } else {
             UI.message("Changes discarded.");
         }
     }
 
-    /** A finite price of 0 or more, or -1 for anything else. */
+    /** The course with this code, or null. */
+    private Course findCourse(String courseCode) {
+        for (Course course : courseList) {
+            if (course.getCourseCode().equals(courseCode)) {
+                return course;
+            }
+        }
+        return null;
+    }
+
+    /** A price from 0 to the highest one, or -1 for anything else. */
     private static double parsePrice(String input) {
         try {
             double price = Double.parseDouble(input);
             // abs turns -0.0 into 0.0.
-            return Double.isFinite(price) && price >= 0 ? Math.abs(price) : -1;
+            return price >= 0 && price <= MAX_PRICE ? Math.abs(price) : -1;
         } catch (NumberFormatException e) {
             return -1;
         }
@@ -340,14 +365,7 @@ public class CourseManagement {
         System.out.println("Enter the Course Code to add materials:");
         String courseId = Input.nextLine().toUpperCase();
 
-        Course selectedCourse = null;
-        for (Course course : courseList) {
-            if (course.getCourseCode().equals(courseId)) {
-                selectedCourse = course;
-                break;
-            }
-        }
-
+        Course selectedCourse = findCourse(courseId);
         if (selectedCourse == null) {
             UI.message("Course not found.");
             return;
@@ -461,18 +479,25 @@ public class CourseManagement {
             System.out.println("Course ID        : " + course.getCourseCode());
             System.out.println("Course Name      : " + course.getCourseName());
             System.out.println("Course Materials");
-            boolean materialsFound = false;
-            for (String material : courseMaterialList) {
-                if (material.startsWith(course.getCourseCode() + ":")) {
-                    System.out.println("- " + material.substring(material.indexOf(":") + 1));
-                    materialsFound = true;
-                }
+            DoublyLinkedList<String> materials = materialsOf(course);
+            for (String material : materials) {
+                System.out.println("- " + material);
             }
-            if (!materialsFound) {
+            if (materials.isEmpty()) {
                 System.out.println("- No materials found for this course ");
             }
             System.out.println("-------------------------------------------------\n");
         }
+    }
+
+    private DoublyLinkedList<String> materialsOf(Course course) {
+        DoublyLinkedList<String> materials = new DoublyLinkedList<>();
+        for (String material : courseMaterialList) {
+            if (material.startsWith(course.getCourseCode() + ":")) {
+                materials.add(material.substring(material.indexOf(":") + 1));
+            }
+        }
+        return materials;
     }
 
     private void displayCourseListDetails() {
@@ -501,8 +526,7 @@ public class CourseManagement {
             return;
         }
 
-        DoublyLinkedList<ProgrammeCourseAssociation> programmeCourseAssociations = faculty.getProgrammeCourseList();
-        if (programmeCourseAssociations.isEmpty()) {
+        if (faculty.getProgrammeCourseList().isEmpty()) {
             UI.nextSlide();
             System.out.println("Programme hasn't added any course.");
             UI.exit();
@@ -514,37 +538,35 @@ public class CourseManagement {
         for (Programme programme : programmes) {
             System.out.println("Programme ID   : " + programme.getProgrammeId()
                     + "\nProgramme Name : " + programme.getProgrammeName());
-
-            boolean programmeHasCourses = false;
-            for (ProgrammeCourseAssociation association : programmeCourseAssociations) {
-                if (association.getProgrammeId().equals(programme.getProgrammeId())) {
-                    String courseCode = association.getCourseCode();
-                    boolean courseFound = false;
-                    for (Course course : courseList) {
-                        if (course.getCourseCode().equals(courseCode)) {
-                            if (!programmeHasCourses) {
-                                System.out.println(" == Courses for this Programme == ");
-                                programmeHasCourses = true;
-                            }
-                            System.out.println("");
-                            System.out.println("    - Course Code : " + course.getCourseCode()
-                                    + "\n    - Name        : " + course.getCourseName()
-                                    + "\n    - Course Type : " + association.getCourseType());
-                            courseFound = true;
-                            break;
-                        }
-                    }
-                    if (!courseFound) {
-                        System.out.println("    - Course with code " + courseCode + " not found.");
-                    }
-                }
-            }
-            if (!programmeHasCourses) {
-                System.out.println("  No courses found for this programme.");
-            }
+            displayCoursesOf(programme);
             UI.nextSlide();
         }
         UI.pressToCont();
+    }
+
+    private void displayCoursesOf(Programme programme) {
+        boolean programmeHasCourses = false;
+        for (ProgrammeCourseAssociation association : faculty.getProgrammeCourseList()) {
+            if (!association.getProgrammeId().equals(programme.getProgrammeId())) {
+                continue;
+            }
+            Course course = findCourse(association.getCourseCode());
+            if (course == null) {
+                System.out.println("    - Course with code " + association.getCourseCode() + " not found.");
+                continue;
+            }
+            if (!programmeHasCourses) {
+                System.out.println(" == Courses for this Programme == ");
+                programmeHasCourses = true;
+            }
+            System.out.println("");
+            System.out.println("    - Course Code : " + course.getCourseCode()
+                    + "\n    - Name        : " + course.getCourseName()
+                    + "\n    - Course Type : " + association.getCourseType());
+        }
+        if (!programmeHasCourses) {
+            System.out.println("  No courses found for this programme.");
+        }
     }
 
     private void displayCourseList() {
@@ -591,54 +613,30 @@ public class CourseManagement {
         System.out.println("- Practical Questions : " + countMaterial("Practical Questions"));
         System.out.println("\n");
 
-        int totalCourses = courseList.size();
-        int coursesWithMaterials = 0;
-
         if (courseMaterialList.isEmpty()) {
             UI.message("No course materials added.");
-        } else {
-            for (Course course : courseList) {
-                DoublyLinkedList<String> courseMaterials = new DoublyLinkedList<>();
-
-                for (String material : courseMaterialList) {
-                    if (material.startsWith(course.getCourseCode() + ":")) {
-                        courseMaterials.add(material.substring(material.indexOf(":") + 1));
-                    }
-                }
-
-                if (!courseMaterials.isEmpty()) {
-                    coursesWithMaterials++;
-                }
-            }
-        }
-
-        if (courseMaterialList.isEmpty()) {
             return;
         }
+
+        int coursesWithMaterials = 0;
         UI.title("Course's Course Material Details");
         for (Course course : courseList) {
             System.out.println("Course ID: " + course.getCourseCode());
             System.out.println("Course Name: " + course.getCourseName());
             System.out.println("Materials:");
 
-            DoublyLinkedList<String> courseMaterials = new DoublyLinkedList<>();
-
-            for (String material : courseMaterialList) {
-                if (material.startsWith(course.getCourseCode() + ":")) {
-                    courseMaterials.add(material.substring(material.indexOf(":") + 1));
-                }
-            }
-
-            if (courseMaterials.isEmpty()) {
+            DoublyLinkedList<String> materials = materialsOf(course);
+            if (materials.isEmpty()) {
                 System.out.println("- No materials have been added to this course yet!");
             } else {
-                for (String material : courseMaterials) {
+                coursesWithMaterials++;
+                for (String material : materials) {
                     System.out.println("- " + material);
                 }
             }
             System.out.println("-------------------------------------------------\n");
         }
-        System.out.println("\nCourses registered with materials: " + coursesWithMaterials + "/" + totalCourses);
+        System.out.println("\nCourses registered with materials: " + coursesWithMaterials + "/" + courseList.size());
 
         UI.nextSlide();
         UI.pressToCont();

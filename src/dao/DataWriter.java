@@ -1,6 +1,5 @@
 package dao;
 
-import adt.DoublyLinkedList;
 import entity.Course;
 import entity.Faculty;
 import entity.Programme;
@@ -15,6 +14,9 @@ import entity.TutorialGroup;
 import entity.TutorialGrpCourseAssociation;
 import entity.University;
 import java.time.LocalDate;
+import java.util.Collection;
+import java.util.LinkedHashMap;
+import java.util.Map;
 
 /**
  * Makes the text of the data file. A line is a kind and its fields, with a tab
@@ -57,7 +59,7 @@ final class DataWriter {
             end();
         }
 
-        DoublyLinkedList<TutorialGroup> groups = allGroups(university);
+        Collection<TutorialGroup> groups = allGroups(university);
         for (Student student : allStudents(university, groups)) {
             student(student);
         }
@@ -115,43 +117,48 @@ final class DataWriter {
     }
 
     /** Every group once: the university's list, then any only a programme has. */
-    private static DoublyLinkedList<TutorialGroup> allGroups(University university) {
-        DoublyLinkedList<TutorialGroup> groups = new DoublyLinkedList<>();
-        addNew(groups, university.getTutorialGroupList());
+    private static Collection<TutorialGroup> allGroups(University university) {
+        Map<String, TutorialGroup> groups = new LinkedHashMap<>();
+        addGroups(groups, university.getTutorialGroupList());
         for (Faculty faculty : university.getFacultyList()) {
             for (Programme programme : faculty.getProgrammeList()) {
-                addNew(groups, programme.getTutorialGroupList());
+                addGroups(groups, programme.getTutorialGroupList());
             }
         }
-        return groups;
+        return groups.values();
+    }
+
+    private static void addGroups(Map<String, TutorialGroup> groups, Iterable<TutorialGroup> more) {
+        for (TutorialGroup group : more) {
+            groups.putIfAbsent(group.getGroupId(), group);
+        }
     }
 
     /** Every student the data can reach, once. */
-    private static DoublyLinkedList<Student> allStudents(University university, DoublyLinkedList<TutorialGroup> groups) {
-        DoublyLinkedList<Student> students = new DoublyLinkedList<>();
-        addNew(students, university.getStudentList());
-        addNew(students, university.getBlackList());
-        addNew(students, university.getRemovedList());
-        addNew(students, university.getWaitingListHistory());
+    private static Collection<Student> allStudents(University university, Iterable<TutorialGroup> groups) {
+        Map<String, Student> students = new LinkedHashMap<>();
+        addStudents(students, university.getStudentList());
+        addStudents(students, university.getBlackList());
+        addStudents(students, university.getRemovedList());
+        addStudents(students, university.getWaitingListHistory());
         for (TutorialGroup group : groups) {
-            if (group.getGroupRep() != null && !students.contains(group.getGroupRep())) {
-                students.add(group.getGroupRep());
+            Student representative = group.getGroupRep();
+            if (representative != null) {
+                students.putIfAbsent(representative.getStudentId(), representative);
             }
-            addNew(students, group.getEnrolledStudents());
+            addStudents(students, group.getEnrolledStudents());
         }
         for (Faculty faculty : university.getFacultyList()) {
             for (Programme programme : faculty.getProgrammeList()) {
-                addNew(students, programme.getWaitingListQueue());
+                addStudents(students, programme.getWaitingListQueue());
             }
         }
-        return students;
+        return students.values();
     }
 
-    private static <T> void addNew(DoublyLinkedList<T> list, Iterable<T> more) {
-        for (T element : more) {
-            if (!list.contains(element)) {
-                list.add(element);
-            }
+    private static void addStudents(Map<String, Student> students, Iterable<Student> more) {
+        for (Student student : more) {
+            students.putIfAbsent(student.getStudentId(), student);
         }
     }
 

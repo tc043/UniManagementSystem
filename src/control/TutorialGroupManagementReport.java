@@ -42,7 +42,7 @@ public class TutorialGroupManagementReport {
                 "+------------------------- Tutorial Group Summary Report "
                 + "-------------------------+");
         int grandTotalGroups = tutorialGroupList.size();
-        int grantTotalCapacity = 0;
+        long grantTotalCapacity = 0;
         int grantTotalEnrolledStudents = 0;
         // Iterate through each programme
 
@@ -50,7 +50,8 @@ public class TutorialGroupManagementReport {
         System.out.println("\nTutorial Groups By Programme : ");
         for (Programme programme : programmeList) {
             int totalGroups = 0;
-            int totalCapacity = 0;
+            // An older data file can have capacities up to the largest int.
+            long totalCapacity = 0;
             int totalEnrolledStudents = 0;
             System.out.println(String.format("\n%-10s %-10s ",
                     "Programme ", programme.getProgrammeId()));
@@ -63,8 +64,7 @@ public class TutorialGroupManagementReport {
             for (TutorialGroup tutorialGroup : tutorialGroups) {
                 totalGroups++;
                 totalCapacity += tutorialGroup.getCapacity();
-                totalEnrolledStudents
-                        += tutorialGroup.getEnrolledStudents().size();
+                totalEnrolledStudents += tutorialGroup.getEnrolledStudents().size();
             }
 
             System.out.println(String.format(" %-35s %-3d ",

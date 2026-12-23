@@ -59,7 +59,7 @@ Fail to pay tuition fee:
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
 | Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
-| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | RSW        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================
 
@@ -82,8 +82,11 @@ Enter student ID:
 | Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
+This student will be moved to the blacklist.
+The place in tutorial group G0001 will be lost.
+Courses and fees stay.
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -113,8 +116,11 @@ Enter your option: Enter student ID:
 | Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
+This student will be removed for good.
+3 course(s) will be dropped.
+The tuition fee of $2634.00 is still owed.
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -143,7 +149,7 @@ Fail to pay tuition fee:
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
 | Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
-| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | RSW        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================
 
@@ -166,8 +172,11 @@ Enter student ID:
 | Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
+This student will be moved to the blacklist.
+The place in tutorial group G0001 will be lost.
+Courses and fees stay.
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -197,8 +206,11 @@ Enter your option: Enter student ID:
 | Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
+This student will be removed for good.
+3 course(s) will be dropped.
+The tuition fee of $2634.00 is still owed.
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -226,7 +238,7 @@ Fail to pay tuition fee:
 =========================================================================
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
-| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | RSW        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================
 
@@ -240,7 +252,7 @@ Enter student ID:
 |=================================================\
 | Name                    : Lim Jia Cheng         |
 | Email                   : limjc123@gmail.com    |
-| Chosen Program          : REE                   |
+| Chosen Program          : RSW                   |
 | Registration Date       : 03-03-2024            |
 | Gender                  : M                     |
 | High School Result      : 3.7                   |
@@ -249,8 +261,11 @@ Enter student ID:
 | Tuition Fee             : $1857.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
+This student will be moved to the blacklist.
+The place in tutorial group G0002 will be lost.
+Courses and fees stay.
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -271,7 +286,7 @@ Enter your option: Enter student ID:
 |=================================================\
 | Name                    : Lim Jia Cheng         |
 | Email                   : limjc123@gmail.com    |
-| Chosen Program          : REE                   |
+| Chosen Program          : RSW                   |
 | Registration Date       : 03-03-2024            |
 | Gender                  : M                     |
 | High School Result      : 3.7                   |
@@ -280,8 +295,11 @@ Enter your option: Enter student ID:
 | Tuition Fee             : $1857.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
+This student will be removed for good.
+2 course(s) will be dropped.
+The tuition fee of $1857.00 is still owed.
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------

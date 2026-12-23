@@ -96,13 +96,13 @@ Enter your option:
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
 
 [34mMessage: Registrant Rejected.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -127,7 +127,7 @@ Programme List   :
 - RXX: RENAMED
 - RME: Mechanical Engineering
 Chosen Program ID: 
-Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else): 
+Gender (M/F)     : High School CGPA : Registration Fee Paid (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -143,7 +143,7 @@ Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -317,7 +317,7 @@ Enter your option: Enter student ID:
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -417,7 +417,7 @@ Enter the course code to remove (0 to remove all):
 
 Removing Courses for Student ID: S000003
 - BACS4444
-Confirm removal? (Y/Else): [34mMessage: Courses removed successfully.[0m
+Confirm removal? (Y/N): [34mMessage: Courses removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -437,6 +437,9 @@ Enter your option:
 ==============================================================================================
 | Student ID | Course Code     | Type       | Price      | Register Date   | Removed Date    |
 ==============================================================================================
+| S000001    | BACS1111        | main       | 777.0      | 2026-12-23      | 2026-12-23      |
+| S000001    | BACS2222        | elective   | 777.0      | 2026-12-23      | 2026-12-23      |
+| S000001    | BACS4444        | main       | 1080.0     | 2026-12-23      | 2026-12-23      |
 | S000003    | BACS5555        | elective   | 777.0      | 2026-12-23      | 2026-12-23      |
 | S000003    | BACS4444        | main       | 1080.0     | 2026-12-23      | 2027-01-20      |
 ==============================================================================================
@@ -568,21 +571,21 @@ Course Apply Summary:
 -------------------------------------------------------------------------
 Course Code  | Number of Register | Course Price | Subtotal
 -------------------------------------------------------------------------
-BACS1111     | 3                  | 777.00       | 2331.00 
-BACS2222     | 3                  | 777.00       | 2331.00 
-BACS4444     | 4                  | 1080.00      | 4320.00 
+BACS1111     | 2                  | 777.00       | 1554.00 
+BACS2222     | 2                  | 777.00       | 1554.00 
+BACS4444     | 3                  | 1080.00      | 3240.00 
 BACS5555     | 1                  | 777.00       | 777.00  
 -------------------------------------------------------------------------
-                                            Total: 9759.00
+                                            Total: 7125.00
 -------------------------------------------------------------------------
 
 Tuition Fee Summary:
-Average Tuition Fee per Student => $3253.00
+Average Tuition Fee per Student => $2375.00
 ----------------------------------------------
   Amount of Paid         : $0.00
-  Amount of Unpaid       : $9759.00
+  Amount of Unpaid       : $7125.00
 ----------------------------------------------
-  Total Tuition Fee      : $9759.00
+  Total Tuition Fee      : $7125.00
 
 [============================= END of Report =============================]
 
@@ -1046,8 +1049,8 @@ Enter your selection:
 ==============================================================================================
 | Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
 ==============================================================================================
-| G0001    | 24         | Chan Mun Kit                   | 2                    | RDS        |
-| G0002    | 24         | No Group Representative        | 1                    | RSW        |
+| G0001    | 24         | No Group Representative        | 0                    | RDS        |
+| G0002    | 24         | Lim Jia Cheng                  | 1                    | RSW        |
 | G0003    | 24         | No Group Representative        | 0                    | RXX        |
 | G0004    | 24         | No Group Representative        | 0                    | RME        |
 | G0005    | 3          | No Group Representative        | 1                    | RDS        |
@@ -1080,7 +1083,7 @@ Enter Programme ID (eg. RDS) :
 ==============================================================================================
 | Group ID | Capacity   | Group Representative           | Enrolled Students    | Programme  |
 ==============================================================================================
-| G0001    | 24         | Chan Mun Kit                   | 2                    | RDS        |
+| G0001    | 24         | No Group Representative        | 0                    | RDS        |
 | G0005    | 3          | No Group Representative        | 1                    | RDS        |
 | G0006    | 24         | No Group Representative        | 0                    | RDS        |
 ==============================================================================================
@@ -1158,20 +1161,20 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :
 ----------------------------------------------------------------------------------------------------------------------
 
 
-:: Group Representative of G0001 ::
+:: Group Representative of G0002 ::
 
                [Student Information]
 |=================================================\
-| Name                    : Chan Mun Kit          |
-| Email                   : chanmk1@example.com   |
-| Chosen Program          : RDS                   |
+| Name                    : Lim Jia Cheng         |
+| Email                   : limjc123@gmail.com    |
+| Chosen Program          : RXX                   |
 | Registration Date       : 03-03-2024            |
 | Gender                  : M                     |
 | High School Result      : 3.7                   |
 | Registration Fee Payment: Paid                  |
-| Student ID              : S000002               |
-| Tuition Fee             : $2634.00              |
-| Tuition Fee Payment     : Unpaid                |
+| Student ID              : S000003               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
 \=================================================|
 
 
@@ -1186,8 +1189,7 @@ Student List :
 =========================================================================
 | Student Name         | Student ID | Programme  | Registered at        |
 =========================================================================
-| Emily Wong           | S000001    | RDS        | 2024-03-03           |
-| Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | RXX        | 2024-03-03           |
 =========================================================================
 Enter Student ID (eg. S000001): [34mMessage: Student not found or duplicate student.[0m
 
@@ -1214,20 +1216,20 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :
 
                [Student Information]
 |=================================================\
-| Name                    : Chan Mun Kit          |
-| Email                   : chanmk1@example.com   |
-| Chosen Program          : RDS                   |
+| Name                    : Lim Jia Cheng         |
+| Email                   : limjc123@gmail.com    |
+| Chosen Program          : RXX                   |
 | Registration Date       : 03-03-2024            |
 | Gender                  : M                     |
 | High School Result      : 3.7                   |
 | Registration Fee Payment: Paid                  |
-| Student ID              : S000002               |
-| Tuition Fee             : $2634.00              |
-| Tuition Fee Payment     : Unpaid                |
+| Student ID              : S000003               |
+| Tuition Fee             : $0.00                 |
+| Tuition Fee Payment     : Paid                  |
 \=================================================|
- will be removed as group representative of G0001
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
-[0m[34mMessage:  Group representative of G0001 is removed successfully. [0m
+ will be removed as group representative of G0002
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0m[34mMessage:  Group representative of G0002 is removed successfully. [0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -1273,7 +1275,7 @@ Enter Programme ID (eg. RDS) : Number of group to add :
 
 
 1 new tutorial group(s) will be created.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m1 Tutorial group(s) created successfully.
 
 
@@ -1360,8 +1362,23 @@ Enter your option:
 
 :: Add Students To Waiting List Queue ::
 
-Enter Programme ID (eg. RDS) : [34mMessage: Student Not found.[0m
-
+Enter Programme ID (eg. RDS) :                [Student Information]
+|=================================================\
+| Name                    : Chan Mun Kit          |
+| Email                   : chanmk1@example.com   |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.7                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000002               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+Chan Mun Kit will be added to waiting list queue.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0mStudent added to waiting list.
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -1404,9 +1421,9 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :                [Stud
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 Sarah Lee will be added to tutorial group G0006
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mStudent added successfully to tutorial group G0006 Of Programme RDS
-Continue? (Y/Else):                [Student Information]
+Continue? (Y/N):                [Student Information]
 |=================================================\
 | Name                    : BEN LEE               |
 | Email                   : ben@y.com             |
@@ -1420,9 +1437,9 @@ Continue? (Y/Else):                [Student Information]
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 BEN LEE will be added to tutorial group G0006
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mStudent added successfully to tutorial group G0006 Of Programme RDS
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -1523,7 +1540,7 @@ Programme  RDS
 ===============
  Total Number of Tutorial Groups  :  4   
  Total Capacity of Tutorial Groups:  75  
- Total Number of Enrolled Students:  5   
+ Total Number of Enrolled Students:  3   
 -------------------------------------------
 
 
@@ -1562,7 +1579,7 @@ Programme  RME
 ------------------------------------------------
  Total Number of All Tutorial Groups   :  7   
  Total Capacity of All Tutorial Groups :  147 
- Total Number of All Enrolled Students :  6   
+ Total Number of All Enrolled Students :  4   
 ------------------------------------------------
 
 +--------------------------------- End Of Report ---------------------------------+
@@ -1586,13 +1603,13 @@ Enter your option:
 
 Total Of Students In Waiting List Queue :
 
-Programme  RDS          0
+Programme  RDS          1
 Programme  RSW          0
 Programme  AAA          0
 Programme  RXX          0
 Programme  RME          0
 ---------------------------------------------
-Overall                 0
+Overall                 1
 
 +--------------------------------- End Of Report ---------------------------------+
 [34mMessage: Press Enter to continue...[0m
@@ -1648,7 +1665,8 @@ Enter your option:
 
  1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
  3. Search/List Courses by tutor Id                4. Filter Tutor
- 5. Exit                                          
+ 5. Add tutor                                      6. Remove tutor
+ 7. Exit                                          
 
 Enter your option: 
 
@@ -1687,7 +1705,8 @@ Tutorial Group:
 
  1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
  3. Search/List Courses by tutor Id                4. Filter Tutor
- 5. Exit                                          
+ 5. Add tutor                                      6. Remove tutor
+ 7. Exit                                          
 
 Enter your option: 
 
@@ -1763,7 +1782,8 @@ Enter your option: [34mMessage: Exit...
 
  1. Add tutorial Groups to tutor                   2. List tutorial Groups and tutor
  3. Search/List Courses by tutor Id                4. Filter Tutor
- 5. Exit                                          
+ 5. Add tutor                                      6. Remove tutor
+ 7. Exit                                          
 
 Enter your option: [34mMessage: Exit...
 [0m
@@ -1890,7 +1910,7 @@ Courses Covered by Tutors:
 -> BAET2222, Tutors Assigned: 1
 -> BACS6666, Tutors Assigned: 1
 -> BACS3333, Tutors Assigned: 1
--> BACS5555, Tutors Assigned: 3
+-> BACS5555, Tutors Assigned: 2
 =======================================================
 [34mMessage: Press Enter to continue...[0m
 
@@ -1938,7 +1958,7 @@ Number of Tutorial Groups Assigned: 0
 
 Tutor ID: T0005
 Tutor Name: YAP JIE YING
-Number of Courses Assigned: 2
+Number of Courses Assigned: 1
 Number of Tutorial Groups Assigned: 1
 
 =========================================================

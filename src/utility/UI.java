@@ -23,13 +23,27 @@ public class UI {
 
     public static boolean confirmUI(String s) {
         System.out.println(s);
-        System.out.print("Please confirm your action. Proceed? (Y/Else): ");
-        String confirm = Input.nextLine().trim().toUpperCase();
-        if (confirm.equals("Y")) {
+        boolean confirmed = yesOrNo("Please confirm your action. Proceed?");
+        if (confirmed) {
             message("Action Confirmed.\n");
-            return true;
-        } else {
-            return false;
+        }
+        return confirmed;
+    }
+
+    /** Asks until the answer is y or n. An empty line is a no. */
+    public static boolean yesOrNo(String question) {
+        while (true) {
+            System.out.print(question + " (Y/N): ");
+            switch (Input.nextLine().trim().toUpperCase()) {
+                case "Y", "YES" -> {
+                    return true;
+                }
+                case "N", "NO", "" -> {
+                    return false;
+                }
+                default ->
+                    message("Please answer y or n.");
+            }
         }
     }
 

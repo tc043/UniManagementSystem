@@ -1,0 +1,500 @@
+[34mMessage: Loaded the data in ums-data.txt.[0m
+[34mMessage: 2 student(s) who are not on the roll left their tutorial group or waiting list.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management Reports ::
+
+ 1. Generate Tutorial Group Summary Report         2. Generate Student Waiting List Report
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
++------------------------- Tutorial Group Summary Report -------------------------+
+
+Total Tutorial Groups : 6
+
+Tutorial Groups By Programme : 
+
+Programme  RDS        
+===============
+ Total Number of Tutorial Groups  :  3   
+ Total Capacity of Tutorial Groups:  51  
+ Total Number of Enrolled Students:  1   
+-------------------------------------------
+
+
+Programme  RSW        
+===============
+ Total Number of Tutorial Groups  :  1   
+ Total Capacity of Tutorial Groups:  24  
+ Total Number of Enrolled Students:  1   
+-------------------------------------------
+
+
+Programme  AAA        
+===============
+ Total Number of Tutorial Groups  :  0   
+ Total Capacity of Tutorial Groups:  0   
+ Total Number of Enrolled Students:  0   
+-------------------------------------------
+
+
+Programme  RXX        
+===============
+ Total Number of Tutorial Groups  :  1   
+ Total Capacity of Tutorial Groups:  24  
+ Total Number of Enrolled Students:  0   
+-------------------------------------------
+
+
+Programme  RME        
+===============
+ Total Number of Tutorial Groups  :  1   
+ Total Capacity of Tutorial Groups:  24  
+ Total Number of Enrolled Students:  0   
+-------------------------------------------
+
+ Overall Summary    
+------------------------------------------------
+ Total Number of All Tutorial Groups   :  6   
+ Total Capacity of All Tutorial Groups :  123 
+ Total Number of All Enrolled Students :  2   
+------------------------------------------------
+
++--------------------------------- End Of Report ---------------------------------+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management Reports ::
+
+ 1. Generate Tutorial Group Summary Report         2. Generate Student Waiting List Report
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
++-------------------------- Student Waiting List Report --------------------------+
+
+Total Of Students In Waiting List Queue :
+
+Programme  RDS          2
+Programme  RSW          0
+Programme  AAA          0
+Programme  RXX          0
+Programme  RME          0
+---------------------------------------------
+Overall                 2
+
++--------------------------------- End Of Report ---------------------------------+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management Reports ::
+
+ 1. Generate Tutorial Group Summary Report         2. Generate Student Waiting List Report
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Show Tutorial Group List ::
+
+*Sorted by registered date*
+[1]List all groups
+[2]List groups by programme
+[Else]Exit
+Enter your selection: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: Enter student ID: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+               [Student Information]
+|=================================================\
+| Name                    : Chan Mun Kit          |
+| Email                   : chanmk1@example.com   |
+| Chosen Program          : RDS                   |
+| Registration Date       : 03-03-2024            |
+| Gender                  : M                     |
+| High School Result      : 3.7                   |
+| Registration Fee Payment: Paid                  |
+| Student ID              : S000002               |
+| Tuition Fee             : $2634.00              |
+| Tuition Fee Payment     : Unpaid                |
+\=================================================|
+This student will be removed for good.
+3 course(s) will be dropped.
+The tuition fee of $2634.00 is still owed.
+
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management | Blacklist ::
+
+ 1. Show Blacklist                                 2. Add Student to Blacklist
+ 3. Remove Student from Blacklist                  4. Remove Student
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Management ::
+
+ 1. Registration                                   2. About Student
+ 3. Blacklist                                      4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+==============================================================================================
+| Student ID | Course Code     | Type       | Price      | Register Date   | Removed Date    |
+==============================================================================================
+| S000003    | BACS5555        | elective   | 777.0      | 2026-12-23      | 2026-12-23      |
+| S000002    | BACS1111        | main       | 777.0      | 2026-12-23      | 2026-12-23      |
+| S000002    | BACS2222        | elective   | 777.0      | 2026-12-23      | 2026-12-23      |
+| S000002    | BACS4444        | main       | 1080.0     | 2026-12-23      | 2026-12-23      |
+==============================================================================================
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management | Student Courses Management ::
+
+ 1. Course(s) Application                          2. Remove Student Course(s)
+ 3. Search Student Registered Course(s)            4. List Student for Course(s)
+ 5. Course Registration History                    6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Student Registration Management ::
+
+ 1. Student Management                             2. Student Courses Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Show Tutorial Group List ::
+
+*Sorted by registered date*
+[1]List all groups
+[2]List groups by programme
+[Else]Exit
+Enter your selection: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management | Tutorial Group Administration ::
+
+ 1. Creation And Modification                      2. Assign Representative
+ 3. Group Information                              4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management Reports ::
+
+ 1. Generate Tutorial Group Summary Report         2. Generate Student Waiting List Report
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
++------------------------- Tutorial Group Summary Report -------------------------+
+
+Total Tutorial Groups : 6
+
+Tutorial Groups By Programme : 
+
+Programme  RDS        
+===============
+ Total Number of Tutorial Groups  :  3   
+ Total Capacity of Tutorial Groups:  51  
+ Total Number of Enrolled Students:  1   
+-------------------------------------------
+
+
+Programme  RSW        
+===============
+ Total Number of Tutorial Groups  :  1   
+ Total Capacity of Tutorial Groups:  24  
+ Total Number of Enrolled Students:  1   
+-------------------------------------------
+
+
+Programme  AAA        
+===============
+ Total Number of Tutorial Groups  :  0   
+ Total Capacity of Tutorial Groups:  0   
+ Total Number of Enrolled Students:  0   
+-------------------------------------------
+
+
+Programme  RXX        
+===============
+ Total Number of Tutorial Groups  :  1   
+ Total Capacity of Tutorial Groups:  24  
+ Total Number of Enrolled Students:  0   
+-------------------------------------------
+
+
+Programme  RME        
+===============
+ Total Number of Tutorial Groups  :  1   
+ Total Capacity of Tutorial Groups:  24  
+ Total Number of Enrolled Students:  0   
+-------------------------------------------
+
+ Overall Summary    
+------------------------------------------------
+ Total Number of All Tutorial Groups   :  6   
+ Total Capacity of All Tutorial Groups :  123 
+ Total Number of All Enrolled Students :  2   
+------------------------------------------------
+
++--------------------------------- End Of Report ---------------------------------+
+[34mMessage: Press Enter to continue...[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management Reports ::
+
+ 1. Generate Tutorial Group Summary Report         2. Generate Student Waiting List Report
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Tutorial Group Management ::
+
+ 1. Tutorial Group Management                      2. Tutorial Group Student Management
+ 3. Report                                         4. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m[34mMessage: Your changes are saved in ums-data.txt.[0m

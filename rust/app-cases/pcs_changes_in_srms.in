@@ -17,7 +17,7 @@ main
 3
 yes
 2
-bacs2222
+bacs3333
 yes
 7
 1
@@ -34,8 +34,9 @@ rds
 rdx
 data science
 yes
-2
-rsw
+1
+tmp
+temporary
 yes
 9
 3
@@ -46,7 +47,27 @@ yes
 3
 New Kid
 n@k.com
-rsw
+zzz
+n
+6
+4
+4
+2
+1
+1
+2
+tmp
+yes
+9
+3
+6
+1
+1
+1
+3
+New Kid
+n@k.com
+tmp
 r
 abc
 f
@@ -69,6 +90,9 @@ s000013
 y
 1
 s000012
+1
+bacs5555
+n
 2
 s000002
 bacs2222

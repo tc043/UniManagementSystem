@@ -1,0 +1,274 @@
+[34mMessage: Loaded the data in ums-data.txt.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+ABCD1111            WELDING
+ABCD2222            PLUMBING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code of the course to edit: Editing course: ABCD1111 - WELDING
+Enter new course code (current: ABCD1111): Enter new course name (current: WELDING): Enter new course type (current: MAIN): Enter new fee (current: 5.0): Enter new credit hour (current: 3): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to save changes? (Y/N): [34mMessage: Course details updated successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+ABCD1111            WELDING
+ABCD2222            PLUMBING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code of the course to edit: Editing course: ABCD1111 - WELDING
+Enter new course code (current: ABCD1111): Enter new course name (current: WELDING): Enter new course type (current: MAIN): Enter new fee (current: 6.0): Enter new credit hour (current: 3): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to save changes? (Y/N): [34mMessage: Course details updated successfully.[0m
+[34mMessage: 3 tutor(s) stay with the other faculty's course 'ABCD1111'.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+WXYZ7777            WELDING
+ABCD2222            PLUMBING
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code to remove:
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Its 1 assignment(s) to tutors and tutorial groups will go too.[0m
+Are you sure you want to remove the course ABCD2222 - PLUMBING? (Y/N): [34mMessage: Course removed successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course List ::
+
+Course Code         Course Name
+--------------------------------------------------------
+ABCD1111            ONE
+ABCD2222            TWO
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter the Course Code of the course to edit: Editing course: ABCD1111 - ONE
+Enter new course code (current: ABCD1111): Enter new course name (current: ONE): Enter new course type (current: MAIN): Enter new fee (current: 100.0): Enter new credit hour (current: 3): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to save changes? (Y/N): [34mMessage: Course details updated successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Course Management Option List ::
+
+ 1. Add New Course                                 2. Remove Course
+ 3. Edit Course Details                            4. Course Material
+ 5. View Course List Details                       6. View Course Taken By Each Programme
+ 7. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Option Selection ::
+
+ 1. Programme Management                           2. Course Management
+ 3. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: Faculty's Programme and Course Management | Faculty Option selection ::
+
+ 1. FOCS                                           2. FOET
+ 3. Course Taken By Each Faculty                   4. Search for Course Details
+ 5. Faculty Overall Report                         6. Exit
+
+Enter your option: [34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: University Management System ::
+
+ 1. Student Registration Management Subsystem      2. Course Management Subsystem
+ 3. Tutorial Group Management Subsystem            4. Teaching Assignment Subsystem
+ 5. Exit                                          
+
+Enter your option: [34mMessage: Exit...
+[0m[34mMessage: Your changes are saved in ums-data.txt.[0m

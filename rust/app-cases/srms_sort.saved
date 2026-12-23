@@ -2,7 +2,7 @@ university	1
 counters	24	6	4
 registration	open
 student	S000001	Emily Wong	emilywong123@gmail.com	RDS	2024-03-03	F	4.0	60.0	no	2024-03-17	2026-12-23	2634.0	no	2024-03-31
-student	S000003	Lim Jia Cheng	limjc123@gmail.com	REE	2024-03-03	M	3.7	60.0	yes	2024-03-17	2026-12-23	1857.0	no	2024-05-12
+student	S000003	Lim Jia Cheng	limjc123@gmail.com	RSW	2024-03-03	M	3.7	60.0	yes	2024-03-17	2026-12-23	1857.0	no	2024-05-12
 student	S000023	Wong Kah Hui	emilywong123@gmail.com	RME	2024-03-03	F	4.0	60.0	no	2024-03-17	2026-12-23	0.0	yes	\-
 student	S000005	Lewis Milton	michaeltan123@gmail.com	RME	2024-03-04	M	3.5	60.0	yes	2024-03-18	2026-12-23	0.0	yes	\-
 student	S000006	Jason Lau Meng Fai	jasonlau1@example.com	RSW	2024-03-06	M	4.0	60.0	yes	2024-03-20	2026-12-23	0.0	yes	\-
@@ -14,7 +14,7 @@ student	S000011	Sarah Lee	sarahlee123@gmail.com	RDS	2024-03-06	F	3.9	60.0	no	202
 student	S000019	Felicia Chin	sarahlee123@gmail.com	REE	2024-03-06	F	3.9	60.0	no	2024-03-20	2026-12-23	0.0	yes	\-
 student	S000020	Alex Chong	alexchong@example.com	REE	2024-03-06	M	4.0	60.0	yes	2024-03-20	2026-12-23	0.0	yes	\-
 student	S000021	John Lim	johnlim123@gmail.com	RSW	2024-03-06	M	3.9	60.0	yes	2024-03-20	2026-12-23	0.0	yes	\-
-student	S000022	Johnny Pang	johnnyp123@gmail.com	REE	2024-03-06	M	3.5	60.0	yes	2024-03-20	2026-12-23	0.0	yes	\-
+student	S000022	Jamie Pang	jamiepang@example.com	REE	2024-03-06	M	3.5	60.0	yes	2024-03-20	2026-12-23	0.0	yes	\-
 student	S000012	David Lim	davidlim123@gmail.com	RSW	2024-03-07	M	3.27	60.0	no	2024-03-21	2026-12-23	0.0	yes	\-
 student	S000013	Liew Jia Jia	lindatan123@gmail.com	RME	2024-03-08	F	3.6	60.0	yes	2024-03-22	2026-12-23	0.0	yes	\-
 student	S000014	Linda Tan	lindatan123@gmail.com	RDS	2024-03-08	F	3.6	60.0	yes	2024-03-22	2026-12-23	0.0	yes	\-
@@ -28,8 +28,8 @@ student	S000004	Michael Tan	michaeltan123@gmail.com	RSW	2024-03-04	M	3.5	60.0	ye
 students	S000001	S000003	S000023	S000005	S000006	S000007	S000008	S000009	S000010	S000011	S000019	S000020	S000021	S000022	S000012	S000013	S000014	S000015	S000016	S000017	S000018	S000024
 blacklist	S000002	S000004
 removed
-waited	S000001	S000002	S000003
-group	G0001	24	\-	RDS	S000001	S000002
+waited	S000001	S000003
+group	G0001	24	\-	RDS	S000001
 group	G0002	24	\-	RSW	S000003
 group	G0003	24	\-	REE
 group	G0004	24	\-	RME
@@ -50,16 +50,16 @@ waiting
 link	RDS	BACS1111	MAIN
 link	RDS	BACS2222	ELECTIVE
 link	RDS	BACS4444	MAIN
-link	RSW	BACS3333	ELECTIVE
-link	RSW	BACS5555	REPEAT
-link	RSW	BACS6666	MAIN
+link	RSW	BACS3333	REPEAT
+link	RSW	BACS5555	ELECTIVE
+link	RSW	BACS4444	MAIN
 faculty	FOET	FACULTY OF ENGINEERING AND TECHNOLOGY
 course	BAET1111	BASIC ELECTRONIC	MAIN	777.0	3
 course	BAET2222	ELECTRIC CIRCUITS	ELECTIVE	1080.0	4
 course	BAET3333	ENGINEERING MATHEMATICS	MAIN	777.0	3
 course	BAET4444	DIGITAL LOGIC DESIGN	MAIN	888.0	3
 course	BAET5555	MICROPROCESSOR SYSTEM	REPEAT	1080.0	3
-course	BAET6666	ELECTRICAL TECHNOLOGY 	ELECTIVE	777.0	3
+course	BAET6666	ELECTRICAL TECHNOLOGY	ELECTIVE	777.0	3
 programme	REE	Electrical And Electronics Engineering
 programme-groups	G0003
 waiting
@@ -101,15 +101,15 @@ tutor-course	T0005	BACS5555	PRACTICAL
 tutor-course	T0005	BACS5555	LECTURE
 tutor-course	T0006	BACS5555	LECTURE
 group-course	G0001	BACS1111	\-
-group-course	G0001	BAET4444	\-
+group-course	G0001	BACS4444	\-
 group-course	G0002	BACS3333	\-
-group-course	G0002	BAET4444	\-
-group-course	G0003	BACS6666	\-
-group-course	G0003	BAET6666	\-
-group-course	G0004	BACS2222	\-
+group-course	G0002	BACS4444	\-
+group-course	G0003	BAET1111	\-
+group-course	G0003	BAET3333	\-
+group-course	G0004	BAET2222	\-
 group-course	G0004	BAET4444	\-
 group-tutor	G0001	T0001
 group-tutor	G0002	T0002
 group-tutor	G0003	T0003
-group-tutor	G0005	T0005
+group-tutor	G0004	T0005
 end

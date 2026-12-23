@@ -88,8 +88,8 @@ impl Control {
         match &question.kind {
             Kind::Menu { options, .. } => Self::menu(options, is_top),
             Kind::Enter => Self::Buttons(pick(&[("Continue", "")], Some(0))),
-            Kind::YesNo { yes, removes } => {
-                let mut pick = pick(&[("Yes", yes), ("No", "")], Some(1));
+            Kind::YesNo { removes } => {
+                let mut pick = pick(&[("Yes", "y"), ("No", "n")], Some(1));
                 // Starts on No where Yes would take something away.
                 pick.at = usize::from(*removes);
                 Self::Buttons(pick)
@@ -171,12 +171,23 @@ impl Control {
         self
     }
 
+    /// Whether Home and End are for a field or its suggestions, and not for a
+    /// page that scrolls.
+    pub fn has_ends(&self) -> bool {
+        match self {
+            Self::List(_) | Self::Buttons(_) => false,
+            Self::Entry(entry) => !entry.field.is_empty() || !entry.suggestions.is_empty(),
+        }
+    }
+
     /// What `key` does. `None` means that it gave no answer.
     pub fn key(&mut self, key: KeyEvent) -> Option<Reply> {
         match self {
             Self::List(pick) => match key.code {
                 KeyCode::Up => pick.step(-1),
                 KeyCode::Down => pick.step(1),
+                KeyCode::Home => pick.go(0),
+                KeyCode::End => pick.go(usize::MAX),
                 _ => pick.key(key),
             },
             Self::Buttons(pick) => match key.code {
@@ -218,6 +229,11 @@ impl Pick {
     fn step(&mut self, by: isize) -> Option<Reply> {
         let n = self.items.len().max(1);
         self.at = self.at.saturating_add(n).saturating_add_signed(by) % n;
+        None
+    }
+
+    fn go(&mut self, to: usize) -> Option<Reply> {
+        self.at = to.min(self.items.len().saturating_sub(1));
         None
     }
 
@@ -292,6 +308,9 @@ impl Entry {
             KeyCode::Down => self.at = (self.at + 1).min(last),
             KeyCode::Left => self.field.left(),
             KeyCode::Right => self.field.right(),
+            // With nothing typed, they are for the list.
+            KeyCode::Home if self.field.is_empty() => self.at = 0,
+            KeyCode::End if self.field.is_empty() => self.at = last,
             KeyCode::Home => self.field.home(),
             KeyCode::End => self.field.end(),
             KeyCode::Char(c) if with_command(key) => {
@@ -383,18 +402,45 @@ mod tests {
     }
 
     #[test]
+    fn home_and_end_go_to_the_ends() {
+        let question = question(Kind::Menu {
+            title: "Sub".to_string(),
+            options: ["One", "Two", "Exit"].map(String::from).to_vec(),
+        });
+        let mut menu = Control::new(&question, false);
+        assert_eq!(press(&mut menu, KeyCode::End), None);
+        assert_eq!(line(&mut menu, KeyCode::Enter), "3");
+        assert_eq!(press(&mut menu, KeyCode::Home), None);
+        assert_eq!(line(&mut menu, KeyCode::Enter), "1");
+
+        let ids = (1..=30_000).map(|i| Choice::new(&format!("S{i:06}"), ""));
+        let mut question = Question::new("Student", "", Kind::Id);
+        question.choices = ids.collect();
+        let mut entry = Control::new(&question, false);
+        assert!(entry.has_ends());
+        press(&mut entry, KeyCode::End);
+        assert_eq!(line(&mut entry, KeyCode::Enter), "S030000");
+        press(&mut entry, KeyCode::Home);
+        assert_eq!(line(&mut entry, KeyCode::Enter), "S000001");
+        // In what is typed, they move the cursor.
+        press(&mut entry, KeyCode::Char('2'));
+        press(&mut entry, KeyCode::Home);
+        press(&mut entry, KeyCode::Char('1'));
+        press(&mut entry, KeyCode::End);
+        press(&mut entry, KeyCode::Char('3'));
+        assert_eq!(line(&mut entry, KeyCode::Enter), "S000123");
+    }
+
+    #[test]
     fn yes_and_no() {
-        let sure = |removes| {
-            let yes = "yes".to_string();
-            Control::new(&question(Kind::YesNo { yes, removes }), false)
-        };
+        let sure = |removes| Control::new(&question(Kind::YesNo { removes }), false);
         let mut c = sure(false);
-        assert_eq!(line(&mut c, KeyCode::Enter), "yes");
-        assert_eq!(line(&mut c, KeyCode::Char('n')), "");
-        assert_eq!(line(&mut c, KeyCode::Esc), "");
+        assert_eq!(line(&mut c, KeyCode::Enter), "y");
+        assert_eq!(line(&mut c, KeyCode::Char('n')), "n");
+        assert_eq!(line(&mut c, KeyCode::Esc), "n");
         let mut c = sure(true);
-        assert_eq!(line(&mut c, KeyCode::Enter), "");
-        assert_eq!(line(&mut c, KeyCode::Char('Y')), "yes");
+        assert_eq!(line(&mut c, KeyCode::Enter), "n");
+        assert_eq!(line(&mut c, KeyCode::Char('Y')), "y");
         let mut c = Control::new(&question(Kind::Retry), false);
         assert_eq!(line(&mut c, KeyCode::Char('g')), "");
         assert_eq!(line(&mut c, KeyCode::Char('t')), "R");

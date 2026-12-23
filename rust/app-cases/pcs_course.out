@@ -75,7 +75,7 @@ Course Fee   : RM1080.0
 Credit Hours : 3
 
 Course Code  : BAET6666
-Name         : ELECTRICAL TECHNOLOGY 
+Name         : ELECTRICAL TECHNOLOGY
 Course Type  : ELECTIVE
 Course Fee   : RM777.0
 Credit Hours : 3
@@ -129,7 +129,7 @@ Programme Name : Mechanical Engineering
     - Course Type : MAIN
 
     - Course Code : BAET6666
-    - Name        : ELECTRICAL TECHNOLOGY 
+    - Name        : ELECTRICAL TECHNOLOGY
     - Course Type : ELECTIVE
 
 
@@ -169,7 +169,7 @@ Enter Course Type (Main, Elective, Repeat):
 [34mMessage: Course Type must be either 'Main' or 'Elective'or 'Repeat'.[0m
 Enter Course Type (Main, Elective, Repeat): 
 Enter Price(RM): 
-[34mMessage: Price must be a number, 0 or more.[0m
+[34mMessage: Price must be a number from 0 to 100000.[0m
 Enter Price(RM): 
 Enter Credit Hour(s): 
 [34mMessage: Credit Hours must be a whole number, 1 or more.[0m
@@ -179,8 +179,7 @@ Enter Credit Hour(s):
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to save this course? (Yes/No)
-[34mMessage: Course added to list.[0m
+Are you sure you want to save this course? (Y/N): [34mMessage: Course added to list.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -226,7 +225,7 @@ BAET2222            ELECTRIC CIRCUITS
 BAET3333            ENGINEERING MATHEMATICS
 BAET4444            DIGITAL LOGIC DESIGN
 BAET5555            MICROPROCESSOR SYSTEM
-BAET6666            ELECTRICAL TECHNOLOGY 
+BAET6666            ELECTRICAL TECHNOLOGY
 BAET7777            NAME X
 
 
@@ -236,15 +235,14 @@ BAET7777            NAME X
 Enter the Course Code of the course to edit: Editing course: BAET7777 - NAME X
 Enter new course code (current: BAET7777): [34mMessage: Course ID 'BAET1111' already exists.[0m
 Enter new course code (current: BAET7777): Enter new course name (current: NAME X): [34mMessage: Course Name cannot be empty.
-[0mEnter new course name (current: NAME X): Enter new course type (current: MAIN): Enter new fee (current: 500.0): [34mMessage: Price must be a number, 0 or more.
+[0mEnter new course name (current: NAME X): Enter new course type (current: MAIN): Enter new fee (current: 500.0): [34mMessage: Price must be a number from 0 to 100000.
 [0mEnter new fee (current: 500.0): Enter new credit hour (current: 3): [34mMessage: Credit Hours must be a whole number, 1 or more.
 [0mEnter new credit hour (current: 3): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to save changes? (Yes/No)
-[34mMessage: Course details updated successfully.[0m
+Are you sure you want to save changes? (Y/N): [34mMessage: Course details updated successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -271,7 +269,7 @@ BAET2222            ELECTRIC CIRCUITS
 BAET3333            ENGINEERING MATHEMATICS
 BAET4444            DIGITAL LOGIC DESIGN
 BAET5555            MICROPROCESSOR SYSTEM
-BAET6666            ELECTRICAL TECHNOLOGY 
+BAET6666            ELECTRICAL TECHNOLOGY
 BAET8888            NEW NAME
 
 
@@ -310,7 +308,7 @@ BAET2222            ELECTRIC CIRCUITS
 BAET3333            ENGINEERING MATHEMATICS
 BAET4444            DIGITAL LOGIC DESIGN
 BAET5555            MICROPROCESSOR SYSTEM
-BAET6666            ELECTRICAL TECHNOLOGY 
+BAET6666            ELECTRICAL TECHNOLOGY
 BAET8888            NEW NAME
 
 
@@ -323,8 +321,7 @@ Enter the Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove the course BAET8888 - NEW NAME? (Yes/No)
-[34mMessage: Course removed successfully.[0m
+Are you sure you want to remove the course BAET8888 - NEW NAME? (Y/N): [34mMessage: Course removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -356,7 +353,7 @@ BAET2222            ELECTRIC CIRCUITS
 BAET3333            ENGINEERING MATHEMATICS
 BAET4444            DIGITAL LOGIC DESIGN
 BAET5555            MICROPROCESSOR SYSTEM
-BAET6666            ELECTRICAL TECHNOLOGY 
+BAET6666            ELECTRICAL TECHNOLOGY
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -395,7 +392,7 @@ BAET2222            ELECTRIC CIRCUITS
 BAET3333            ENGINEERING MATHEMATICS
 BAET4444            DIGITAL LOGIC DESIGN
 BAET5555            MICROPROCESSOR SYSTEM
-BAET6666            ELECTRICAL TECHNOLOGY 
+BAET6666            ELECTRICAL TECHNOLOGY
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -407,8 +404,8 @@ Enter the Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove the course BAET4444 - DIGITAL LOGIC DESIGN? (Yes/No)
-[34mMessage: Removal cancelled.[0m
+[34mMessage: Its 3 assignment(s) to tutors and tutorial groups will go too.[0m
+Are you sure you want to remove the course BAET4444 - DIGITAL LOGIC DESIGN? (Y/N): [34mMessage: Removal cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -454,7 +451,7 @@ Course Fee   : RM1080.0
 Credit Hours : 3
 
 Course Code  : BAET6666
-Name         : ELECTRICAL TECHNOLOGY 
+Name         : ELECTRICAL TECHNOLOGY
 Course Type  : ELECTIVE
 Course Fee   : RM777.0
 Credit Hours : 3
@@ -497,7 +494,7 @@ BAET2222            ELECTRIC CIRCUITS
 BAET3333            ENGINEERING MATHEMATICS
 BAET4444            DIGITAL LOGIC DESIGN
 BAET5555            MICROPROCESSOR SYSTEM
-BAET6666            ELECTRICAL TECHNOLOGY 
+BAET6666            ELECTRICAL TECHNOLOGY
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -563,7 +560,7 @@ BAET2222            ELECTRIC CIRCUITS
 BAET3333            ENGINEERING MATHEMATICS
 BAET4444            DIGITAL LOGIC DESIGN
 BAET5555            MICROPROCESSOR SYSTEM
-BAET6666            ELECTRICAL TECHNOLOGY 
+BAET6666            ELECTRICAL TECHNOLOGY
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -621,7 +618,7 @@ Course Materials
 -------------------------------------------------
 
 Course ID        : BAET6666
-Course Name      : ELECTRICAL TECHNOLOGY 
+Course Name      : ELECTRICAL TECHNOLOGY
 Course Materials
 - No materials found for this course 
 -------------------------------------------------
@@ -690,7 +687,7 @@ Materials:
 -------------------------------------------------
 
 Course ID: BAET6666
-Course Name: ELECTRICAL TECHNOLOGY 
+Course Name: ELECTRICAL TECHNOLOGY
 Materials:
 - No materials have been added to this course yet!
 -------------------------------------------------
@@ -728,7 +725,7 @@ BAET2222            ELECTRIC CIRCUITS
 BAET3333            ENGINEERING MATHEMATICS
 BAET4444            DIGITAL LOGIC DESIGN
 BAET5555            MICROPROCESSOR SYSTEM
-BAET6666            ELECTRICAL TECHNOLOGY 
+BAET6666            ELECTRICAL TECHNOLOGY
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -764,7 +761,7 @@ BAET2222            ELECTRIC CIRCUITS
 BAET3333            ENGINEERING MATHEMATICS
 BAET4444            DIGITAL LOGIC DESIGN
 BAET5555            MICROPROCESSOR SYSTEM
-BAET6666            ELECTRICAL TECHNOLOGY 
+BAET6666            ELECTRICAL TECHNOLOGY
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -799,7 +796,7 @@ BAET2222            ELECTRIC CIRCUITS
 BAET3333            ENGINEERING MATHEMATICS
 BAET4444            DIGITAL LOGIC DESIGN
 BAET5555            MICROPROCESSOR SYSTEM
-BAET6666            ELECTRICAL TECHNOLOGY 
+BAET6666            ELECTRICAL TECHNOLOGY
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -834,7 +831,7 @@ BAET2222            ELECTRIC CIRCUITS
 BAET3333            ENGINEERING MATHEMATICS
 BAET4444            DIGITAL LOGIC DESIGN
 BAET5555            MICROPROCESSOR SYSTEM
-BAET6666            ELECTRICAL TECHNOLOGY 
+BAET6666            ELECTRICAL TECHNOLOGY
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -869,7 +866,7 @@ BAET2222            ELECTRIC CIRCUITS
 BAET3333            ENGINEERING MATHEMATICS
 BAET4444            DIGITAL LOGIC DESIGN
 BAET5555            MICROPROCESSOR SYSTEM
-BAET6666            ELECTRICAL TECHNOLOGY 
+BAET6666            ELECTRICAL TECHNOLOGY
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -940,7 +937,7 @@ Materials:
 -------------------------------------------------
 
 Course ID: BAET6666
-Course Name: ELECTRICAL TECHNOLOGY 
+Course Name: ELECTRICAL TECHNOLOGY
 Materials:
 - No materials have been added to this course yet!
 -------------------------------------------------

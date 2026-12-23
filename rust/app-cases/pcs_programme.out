@@ -79,9 +79,9 @@ Programme ID        Course ID          Course Type
 RDS                 BACS1111           MAIN
 RDS                 BACS2222           ELECTIVE
 RDS                 BACS4444           MAIN
-RSW                 BACS3333           ELECTIVE
-RSW                 BACS5555           REPEAT
-RSW                 BACS6666           MAIN
+RSW                 BACS3333           REPEAT
+RSW                 BACS5555           ELECTIVE
+RSW                 BACS4444           MAIN
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -132,11 +132,11 @@ Number of courses associated with this programme: 3
 --------------------|-------------------|-------------------
     RDS             |    BACS4444       |    MAIN
 --------------------|-------------------|-------------------
-    RSW             |    BACS3333       |    ELECTIVE
+    RSW             |    BACS3333       |    REPEAT
 --------------------|-------------------|-------------------
-    RSW             |    BACS5555       |    REPEAT
+    RSW             |    BACS5555       |    ELECTIVE
 --------------------|-------------------|-------------------
-    RSW             |    BACS6666       |    MAIN
+    RSW             |    BACS4444       |    MAIN
 --------------------|-------------------|-------------------
 
 
@@ -192,8 +192,7 @@ Enter Programme ID (Format: XXX): Enter Programme Name:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to add this programme? (Yes/No)
-[34mMessage: Programme added successfully.[0m
+Are you sure you want to add this programme? (Y/N): [34mMessage: Programme added successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -236,8 +235,7 @@ Enter Programme ID (Format: XXX): Enter Programme Name:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to add this programme? (Yes/No)
-[34mMessage: Programme addition cancelled.[0m
+Are you sure you want to add this programme? (Y/N): [34mMessage: Programme addition cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -268,7 +266,7 @@ Enter Programme ID to edit: Enter new Programme ID (Format: XXX, Current: XYZ): 
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to update the programme details? (Yes/No): [34mMessage: Programme details updated successfully.[0m
+Are you sure you want to update the programme details? (Y/N): [34mMessage: Programme details updated successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -391,7 +389,7 @@ Enter Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove this course from the programme? (Yes/No): [34mMessage: Course removed successfully from the programme.[0m
+Are you sure you want to remove this course from the programme? (Y/N): [34mMessage: Course removed successfully from the programme.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -457,9 +455,9 @@ Enter Programme ID to remove course: :: Programme - Software Engineering ::
 
 Course Code          Course Type
 -----------------------------------------------
-BACS3333             ELECTIVE
-BACS5555             REPEAT
-BACS6666             MAIN
+BACS3333             REPEAT
+BACS5555             ELECTIVE
+BACS4444             MAIN
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -470,7 +468,34 @@ Enter Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove this course from the programme? (Yes/No): [34mMessage: Course removal cancelled.[0m
+[34mMessage: 1 tutorial group(s) of the programme will lose this course too.[0m
+Are you sure you want to remove this course from the programme? (Y/N): [34mMessage: Course removal cancelled.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of Programmes ::
+
+Programme ID          Programme Name
+-----------------------------------------------
+RDS                   Data Science
+RSW                   Software Engineering
+XYA                   NEW NAME
+Enter Programme ID to remove: [34mMessage: Programme 'RDS' cannot be removed: it has 4 student(s), 2 registrant(s) and 1 tutorial group(s).[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -501,8 +526,7 @@ Enter Programme ID to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove this programme? (Yes/No)
-[34mMessage: Programme removal cancelled.[0m
+Are you sure you want to remove this programme? (Y/N): [34mMessage: Programme removal cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -528,9 +552,9 @@ Programme ID        Course ID          Course Type
 RDS                 BACS1111           MAIN
 RDS                 BACS2222           ELECTIVE
 RDS                 BACS4444           MAIN
-RSW                 BACS3333           ELECTIVE
-RSW                 BACS5555           REPEAT
-RSW                 BACS6666           MAIN
+RSW                 BACS3333           REPEAT
+RSW                 BACS5555           ELECTIVE
+RSW                 BACS4444           MAIN
 XYA                 BACS6666           MAIN
 
 
@@ -588,11 +612,11 @@ Number of courses associated with this programme: 1
 --------------------|-------------------|-------------------
     RDS             |    BACS4444       |    MAIN
 --------------------|-------------------|-------------------
-    RSW             |    BACS3333       |    ELECTIVE
+    RSW             |    BACS3333       |    REPEAT
 --------------------|-------------------|-------------------
-    RSW             |    BACS5555       |    REPEAT
+    RSW             |    BACS5555       |    ELECTIVE
 --------------------|-------------------|-------------------
-    RSW             |    BACS6666       |    MAIN
+    RSW             |    BACS4444       |    MAIN
 --------------------|-------------------|-------------------
     XYA             |    BACS6666       |    MAIN
 --------------------|-------------------|-------------------

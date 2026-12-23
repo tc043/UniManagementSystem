@@ -16,6 +16,9 @@ import entity.TutorialGrpCourseAssociation;
 import entity.University;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
+import java.util.Arrays;
+import java.util.HashMap;
+import java.util.Map;
 import utility.Dates;
 
 /**
@@ -41,9 +44,9 @@ final class DataReader {
     private String[] fields;
     private int fieldsRead;
     private final University university = new University();
-    // All that have been defined so far, so that one ID is always one object.
-    private final DoublyLinkedList<Student> students = new DoublyLinkedList<>();
-    private final DoublyLinkedList<TutorialGroup> groups = new DoublyLinkedList<>();
+    // All that have been defined so far, by ID, so that one ID is always one object.
+    private final Map<String, Student> students = new HashMap<>();
+    private final Map<String, TutorialGroup> groups = new HashMap<>();
 
     private DataReader(String[] lines) {
         this.lines = lines;
@@ -61,6 +64,9 @@ final class DataReader {
      * not, something in the file would get lost.
      */
     private static void checkSame(byte[] file, byte[] again) throws DamagedException {
+        if (Arrays.equals(file, again)) {
+            return;
+        }
         // In this charset every byte is one character.
         String[] fileLines = new String(file, StandardCharsets.ISO_8859_1).split("\n", -1);
         String[] againLines = new String(again, StandardCharsets.ISO_8859_1).split("\n", -1);
@@ -151,10 +157,10 @@ final class DataReader {
     private void student() throws DamagedException {
         expect("student", 14);
         String id = givenId("S%06d", Student.getLastNumber());
-        if (findStudent(id) != null) {
+        if (students.containsKey(id)) {
             throw damaged();
         }
-        students.add(new Student(id, person(), date(), decimal(), either("yes", "no"), dateOrNull()));
+        students.put(id, new Student(id, person(), date(), decimal(), either("yes", "no"), dateOrNull()));
     }
 
     /** The rest of the line: the IDs of students that have been defined. */
@@ -167,7 +173,7 @@ final class DataReader {
     private void group() throws DamagedException {
         expect("group");
         String id = givenId("G%04d", TutorialGroup.getLastNumber());
-        if (findGroup(id) != null) {
+        if (groups.containsKey(id)) {
             throw damaged();
         }
         int capacity = integer();
@@ -178,13 +184,13 @@ final class DataReader {
             group.setGroupRep(knownStudent(representative));
         }
         students(group.getEnrolledStudents());
-        groups.add(group);
+        groups.put(id, group);
     }
 
     /** The rest of the line: the IDs of groups that have been defined. */
     private void groups(DoublyLinkedList<TutorialGroup> list) throws DamagedException {
         while (hasMoreFields()) {
-            TutorialGroup group = findGroup(words());
+            TutorialGroup group = groups.get(words());
             if (group == null) {
                 throw damaged();
             }
@@ -236,30 +242,12 @@ final class DataReader {
         university.getTutorList().add(new Tutor(id, words(), integer(), words(), words()));
     }
 
-    private Student findStudent(String id) {
-        for (Student student : students) {
-            if (student.getStudentId().equals(id)) {
-                return student;
-            }
-        }
-        return null;
-    }
-
     private Student knownStudent(String id) throws DamagedException {
-        Student student = findStudent(id);
+        Student student = students.get(id);
         if (student == null) {
             throw damaged();
         }
         return student;
-    }
-
-    private TutorialGroup findGroup(String id) {
-        for (TutorialGroup group : groups) {
-            if (group.getGroupId().equals(id)) {
-                return group;
-            }
-        }
-        return null;
     }
 
     /** The current line is damaged. */

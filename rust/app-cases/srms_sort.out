@@ -56,7 +56,7 @@ Enter your option:
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -76,7 +76,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -92,7 +92,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -112,7 +112,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -128,7 +128,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -148,7 +148,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -164,7 +164,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -184,7 +184,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -200,7 +200,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -220,7 +220,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -236,7 +236,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -256,7 +256,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -272,7 +272,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Unpaid                |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -292,7 +292,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -308,7 +308,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -328,7 +328,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -344,7 +344,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -364,15 +364,15 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
 
               [Registrant Information]
 |=================================================\
-| Name                    : Johnny Pang           |
-| Email                   : johnnyp123@gmail.com  |
+| Name                    : Jamie Pang            |
+| Email                   : jamiepang@example...  |
 | Chosen Program          : REE                   |
 | Registration Date       : 06-03-2024            |
 | Gender                  : M                     |
@@ -380,15 +380,15 @@ Continue? (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
 
                [Student Information]
 |=================================================\
-| Name                    : Johnny Pang           |
-| Email                   : johnnyp123@gmail.com  |
+| Name                    : Jamie Pang            |
+| Email                   : jamiepang@example...  |
 | Chosen Program          : REE                   |
 | Registration Date       : 06-03-2024            |
 | Gender                  : M                     |
@@ -400,7 +400,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -416,7 +416,7 @@ Continue? (Y/Else):
 | Registration Fee Payment: Unpaid                |
 \=================================================|
 
-Approve registrant? (Y/Else): 
+Approve registrant? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -436,7 +436,7 @@ Approve registrant? (Y/Else):
 \=================================================|
 
 [34mMessage: Registrant Approved.[0m
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -490,7 +490,7 @@ Fail to pay tuition fee:
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
 | Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
-| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | RSW        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================
 
@@ -513,8 +513,11 @@ Enter student ID:
 | Tuition Fee             : $2634.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
+This student will be moved to the blacklist.
+The place in tutorial group G0001 will be lost.
+Courses and fees stay.
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -561,7 +564,7 @@ Programme List   :
 - REE: Electrical And Electronics Engineering
 - RME: Mechanical Engineering
 Chosen Program ID: 
-Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else): 
+Gender (M/F)     : High School CGPA : Registration Fee Paid (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -577,7 +580,7 @@ Gender (M/F)     : High School CGPA : Registration Fee Paid  (Y/Else):
 | Registration Fee Payment: Paid                  |
 \=================================================|
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -645,7 +648,7 @@ All Students:
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
-| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | RSW        | 2024-03-03           |
 | Wong Kah Hui         | S000023    | RME        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 | Lewis Milton         | S000005    | RME        | 2024-03-04           |
@@ -658,7 +661,7 @@ All Students:
 | Felicia Chin         | S000019    | REE        | 2024-03-06           |
 | Alex Chong           | S000020    | REE        | 2024-03-06           |
 | John Lim             | S000021    | RSW        | 2024-03-06           |
-| Johnny Pang          | S000022    | REE        | 2024-03-06           |
+| Jamie Pang           | S000022    | REE        | 2024-03-06           |
 | David Lim            | S000012    | RSW        | 2024-03-07           |
 | Liew Jia Jia         | S000013    | RME        | 2024-03-08           |
 | Linda Tan            | S000014    | RDS        | 2024-03-08           |
@@ -728,7 +731,7 @@ Fail to pay tuition fee:
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
-| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | RSW        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================
 
@@ -751,8 +754,10 @@ Enter student ID:
 | Tuition Fee             : $1857.00              |
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
+This student will be moved to the blacklist.
+Courses and fees stay.
 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -838,9 +843,9 @@ Avg Admission CGPA  => 3.75             Avg Rejection CGPA  => 0.00
 Programme Summary:
 --------------------------------------
   RDS        | 6 (27%)
-  REE        | 7 (31%)
+  RSW        | 6 (27%)
   RME        | 4 (18%)
-  RSW        | 5 (22%)
+  REE        | 6 (27%)
 --------------------------------------
 
 Registration Fee Payment Summary:
@@ -877,21 +882,21 @@ Course Apply Summary:
 -------------------------------------------------------------------------
 Course Code  | Number of Register | Course Price | Subtotal
 -------------------------------------------------------------------------
-BACS1111     | 2                  | 777.00       | 1554.00 
-BACS2222     | 2                  | 777.00       | 1554.00 
-BACS4444     | 4                  | 1080.00      | 4320.00 
-BACS5555     | 2                  | 777.00       | 1554.00 
+BACS1111     | 1                  | 777.00       | 777.00  
+BACS2222     | 1                  | 777.00       | 777.00  
+BACS4444     | 2                  | 1080.00      | 2160.00 
+BACS5555     | 1                  | 777.00       | 777.00  
 -------------------------------------------------------------------------
-                                            Total: 8982.00
+                                            Total: 4491.00
 -------------------------------------------------------------------------
 
 Tuition Fee Summary:
-Average Tuition Fee per Student => $4491.00
+Average Tuition Fee per Student => $2245.50
 ----------------------------------------------
   Amount of Paid         : $0.00
-  Amount of Unpaid       : $8982.00
+  Amount of Unpaid       : $4491.00
 ----------------------------------------------
-  Total Tuition Fee      : $8982.00
+  Total Tuition Fee      : $4491.00
 
 [============================= END of Report =============================]
 

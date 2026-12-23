@@ -53,7 +53,7 @@ Enter Programme ID (eg. RDS) : Number of group to add :
 
 
 1 new tutorial group(s) will be created.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m1 Tutorial group(s) created successfully.
 
 
@@ -95,7 +95,7 @@ Enter Group ID (eg. G0001) : Enter new capacity:
 | Program                 : RDS                      |
 \----------------------------------------------------/
 The capacity of tutorial Group G0005 will be customized.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mThe capacity of tutorial Group G0005 has been customized to 1.
 
 
@@ -178,9 +178,9 @@ Enter Programme ID (eg. RDS) :                [Student Information]
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 Kong Yu Han will be added to waiting list queue.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mStudent added to waiting list.
-Continue? (Y/Else):                [Student Information]
+Continue? (Y/N):                [Student Information]
 |=================================================\
 | Name                    : Sarah Lee             |
 | Email                   : sarahlee123@gmail...  |
@@ -194,9 +194,9 @@ Continue? (Y/Else):                [Student Information]
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 Sarah Lee will be added to waiting list queue.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mStudent added to waiting list.
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -239,9 +239,9 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :                [Stud
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 Kong Yu Han will be added to tutorial group G0005
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mStudent added successfully to tutorial group G0005 Of Programme RDS
-Continue? (Y/Else): [34mMessage: Out of capacity. [0m
+Continue? (Y/N): [34mMessage: Out of capacity. [0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -275,9 +275,9 @@ Enter Programme ID (eg. RDS) : Enter Group ID (eg. G0001) :                [Stud
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 Sarah Lee will be added to tutorial group G0001
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mStudent added successfully to tutorial group G0001 Of Programme RDS
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -353,7 +353,7 @@ Enter Student ID (eg. S000001):
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 Kong Yu Han will be assigned as group representative of G0005
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage: 
 Group representative of G0005 is assigned successfully. [0m
 
@@ -443,7 +443,7 @@ Enter Group ID (eg. G0001) :                [Student Information]
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 Kong Yu Han will be changed from tutorial group G0005 to G0001
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Changing tutorial groups for student is cancelled.[0m
+Please confirm your action. Proceed? (Y/N): [34mMessage: Changing tutorial groups for student is cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -478,7 +478,7 @@ Enter Group ID (eg. G0001) :                [Student Information]
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 Kong Yu Han will be changed from tutorial group G0005 to G0001
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mStudent is changed successfully to tutorial group G0001 Of Programme RDS
 
 
@@ -699,7 +699,7 @@ Enter Student ID (eg. S000001):
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 Sarah Lee will be assigned as group representative of G0001
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage: 
 Group representative of G0001 is assigned successfully. [0m
 
@@ -776,7 +776,7 @@ Enter Student ID (eg. S000001):                [Student Information]
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 Sarah Lee will be removed from tutorial group G0001
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mStudent is removed successfully from tutorial group G0001 Of Programme RDS
 
 
@@ -826,9 +826,9 @@ Enter Programme ID (eg. RDS) :                [Student Information]
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 Sarah Lee will be added to waiting list queue.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mStudent added to waiting list.
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -910,8 +910,9 @@ Enter Group ID (eg. G0001) :
 | Students Enrolled       : 3                        |
 | Program                 : RDS                      |
 \----------------------------------------------------/
-Tutorial Group G0001 will be removed
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Tutorial Group G0001 will be removed.
+2 course(s) and 1 tutor(s) will lose this group.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mTutorial Group G0001 is removed successfully. 
 
 
@@ -1043,9 +1044,9 @@ Enter Programme ID (eg. RDS) :                [Student Information]
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 Emily Wong will be added to waiting list queue.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mStudent added to waiting list.
-Continue? (Y/Else):                [Student Information]
+Continue? (Y/N):                [Student Information]
 |=================================================\
 | Name                    : Chan Mun Kit          |
 | Email                   : chanmk1@example.com   |
@@ -1059,9 +1060,9 @@ Continue? (Y/Else):                [Student Information]
 | Tuition Fee Payment     : Unpaid                |
 \=================================================|
 Chan Mun Kit will be added to waiting list queue.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mStudent added to waiting list.
-Continue? (Y/Else):                [Student Information]
+Continue? (Y/N):                [Student Information]
 |=================================================\
 | Name                    : Kong Yu Han           |
 | Email                   : kongyh1@example.com   |
@@ -1075,9 +1076,9 @@ Continue? (Y/Else):                [Student Information]
 | Tuition Fee Payment     : Paid                  |
 \=================================================|
 Kong Yu Han will be added to waiting list queue.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mStudent added to waiting list.
-Continue? (Y/Else): 
+Continue? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 

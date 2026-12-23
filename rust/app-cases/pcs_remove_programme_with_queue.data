@@ -1,0 +1,19 @@
+university	1
+counters	2	0	0
+registration	open
+student	S000001	ANN	ann@x.com	RDS	2026-12-01	F	3.5	60.0	yes	2026-12-15	2026-12-02	0.0	yes	\-
+student	S000002	BEA	bea@x.com	RDS	2026-12-01	F	3.5	60.0	yes	2026-12-15	2026-12-02	0.0	yes	\-
+students	S000001	S000002
+blacklist
+removed
+waited	S000001	S000002
+groups
+faculty	FOCS	COMPUTING
+programme	RDS	Data Science
+programme-groups
+waiting	S000001
+programme	RSW	Software
+programme-groups
+waiting	S000002
+faculty	FOET	ENGINEERING
+end

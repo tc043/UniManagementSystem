@@ -6,7 +6,10 @@ import boundary.StudentManagementUI;
 import entity.Programme;
 import entity.Registrant;
 import entity.Student;
+import entity.StudentCourseAssociation;
+import entity.TutorialGroup;
 import entity.University;
+import utility.Dates;
 import utility.UI;
 
 public class StudentManagement {
@@ -18,6 +21,9 @@ public class StudentManagement {
     private final DoublyLinkedList<Student> blackList;
     private final DoublyLinkedList<Student> removedList;
     private final DoublyLinkedList<Programme> programmeList;
+    private final DoublyLinkedList<TutorialGroup> tutorialGroupList;
+    private final DoublyLinkedList<StudentCourseAssociation> studentCourseList;
+    private final DoublyLinkedList<StudentCourseAssociation> studentCourseHistory;
     private final University university;
 
     public StudentManagement(University university) {
@@ -28,6 +34,9 @@ public class StudentManagement {
         this.blackList = university.getBlackList();
         this.removedList = university.getRemovedList();
         this.programmeList = university.getProgrammeList();
+        this.tutorialGroupList = university.getTutorialGroupList();
+        this.studentCourseList = university.getStudentCourseList();
+        this.studentCourseHistory = university.getStudentCourseHistory();
     }
 
     public void run() {
@@ -71,7 +80,7 @@ public class StudentManagement {
     private void addNewRegistrant() {
         UI.nextSlide();
         if (university.getRegisStatus()) {
-            Registrant newRegistrant = ui.inputRegistrantDetails(programmeList);
+            Registrant newRegistrant = ui.inputRegistrantDetails(programmeList, everyoneBut(null));
             if (newRegistrant == null) {
                 UI.message("Invalid new registrant.");
             } else {
@@ -88,13 +97,28 @@ public class StudentManagement {
 
     }
 
+    /** The registrants in the queue and the students on the roll and on the blacklist, without one of them. */
+    private DoublyLinkedList<Registrant> everyoneBut(Student one) {
+        DoublyLinkedList<Registrant> others = new DoublyLinkedList<>();
+        for (Registrant registrant : registrantQueue) {
+            others.add(registrant);
+        }
+        for (Student student : DoublyLinkedList.combine(studentList, blackList)) {
+            if (student != one) {
+                others.add(student);
+            }
+        }
+        return others;
+    }
+
     private void addNewStudent(boolean manual) {
         Student newStudent;
         if (!manual) {
             do {
                 if (!registrantQueue.isEmpty()) {
                     Registrant commingRegistrant = registrantQueue.dequeue();
-                    newStudent = ui.approveRegistrant(commingRegistrant);
+                    newStudent = ui.approveRegistrant(commingRegistrant,
+                            DoublyLinkedList.combine(studentList, blackList));
                     if (newStudent != null) {
                         studentList.add(newStudent);
                     } else {
@@ -108,7 +132,7 @@ public class StudentManagement {
 
         } else {
             UI.nextSlide();
-            Registrant newRegistrant = ui.inputRegistrantDetails(programmeList);
+            Registrant newRegistrant = ui.inputRegistrantDetails(programmeList, everyoneBut(null));
             if (newRegistrant == null) {
                 UI.message("Invalid new registrant.");
             } else {
@@ -164,7 +188,7 @@ public class StudentManagement {
     private void amendStudentDetails() {
         Student getStudent = ui.getStudent(studentList);
         if (getStudent != null) {
-            if (ui.amendStudentDetails(getStudent)) {
+            if (ui.amendStudentDetails(getStudent, everyoneBut(getStudent))) {
                 UI.message("Student amend successful.");
             } else {
                 UI.message("Student amend cancelled.");
@@ -209,7 +233,9 @@ public class StudentManagement {
         Student blackListStudent = ui.addToBlackList(studentList);
         if (blackListStudent != null) {
             UI.nextSlide();
-            if (UI.confirmUI(blackListStudent.details())) {
+            if (UI.confirmUI(blackListStudent.details() + "This student will be moved to the blacklist.\n"
+                    + describePlaces(blackListStudent) + "Courses and fees stay.\n")) {
+                university.leavePlaces(blackListStudent);
                 blackList.add(blackListStudent);
                 studentList.remove(studentList.positionOf(blackListStudent));
             } else {
@@ -245,7 +271,10 @@ public class StudentManagement {
             Student blackListStudent = ui.getStudent(blackList);
             if (blackListStudent != null) {
                 UI.nextSlide();
-                if (UI.confirmUI(blackListStudent.details())) {
+                if (UI.confirmUI(blackListStudent.details() + "This student will be removed for good.\n"
+                        + describePlaces(blackListStudent) + describeCourses(blackListStudent))) {
+                    university.leavePlaces(blackListStudent);
+                    dropCourses(blackListStudent);
                     removedList.add(blackListStudent);
                     blackList.remove(blackList.positionOf(blackListStudent));
                 } else {
@@ -256,6 +285,58 @@ public class StudentManagement {
             }
         } else {
             UI.message("No student in blacklist.");
+        }
+    }
+
+    /** The places that the student will lose, a line for each. */
+    private String describePlaces(Student student) {
+        StringBuilder places = new StringBuilder();
+        for (TutorialGroup group : tutorialGroupList) {
+            if (group.getEnrolledStudents().contains(student)) {
+                places.append("The place in tutorial group ").append(group.getGroupId()).append(" will be lost");
+                places.append(student.equals(group.getGroupRep()) ? ", also as representative.\n" : ".\n");
+            }
+        }
+        for (Programme programme : programmeList) {
+            if (isWaiting(student, programme)) {
+                places.append("The place in the waiting list of ").append(programme.getProgrammeId());
+                places.append(" will be lost.\n");
+            }
+        }
+        return places.toString();
+    }
+
+    private static boolean isWaiting(Student student, Programme programme) {
+        for (Student e : programme.getWaitingListQueue()) {
+            if (e.equals(student)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private String describeCourses(Student student) {
+        int courses = 0;
+        for (StudentCourseAssociation e : studentCourseList) {
+            if (e.getStudentId().equals(student.getStudentId())) {
+                courses++;
+            }
+        }
+        String lost = courses == 0 ? "" : courses + " course(s) will be dropped.\n";
+        if (student.getTuitionFeeStatus() || student.getTuitionFee() == 0) {
+            return lost;
+        }
+        return lost + "The tuition fee of $" + String.format("%.2f", student.getTuitionFee()) + " is still owed.\n";
+    }
+
+    /** Moves the courses to the history. The fee stays, as a debt. */
+    private void dropCourses(Student student) {
+        for (StudentCourseAssociation e : studentCourseList) {
+            if (e.getStudentId().equals(student.getStudentId())) {
+                e.setRemovedDate(Dates.today());
+                studentCourseHistory.add(e);
+                studentCourseList.remove(studentCourseList.positionOf(e));
+            }
         }
     }
 }

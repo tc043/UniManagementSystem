@@ -107,7 +107,31 @@ Enter Programme ID to edit: Enter new Programme ID (Format: XXX, Current: RDS): 
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to update the programme details? (Yes/No): [34mMessage: Programme details updated successfully.[0m
+Are you sure you want to update the programme details? (Y/N): [34mMessage: Programme details updated successfully.[0m
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter Programme ID (Format: XXX): Enter Programme Name: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Are you sure you want to add this programme? (Y/N): [34mMessage: Programme added successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -132,13 +156,65 @@ Programme ID          Programme Name
 -----------------------------------------------
 RDS                   RENAMED
 RSW                   Software Engineering
+TMP                   TEMPORARY
+Enter Programme ID to add course: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of Courses ::
+
+Course Code          Course Type     
+-----------------------------------------------
+BACS1111              MAIN
+BACS2222              ELECTIVE
+BACS3333              REPEAT
+BACS4444              MAIN
+BACS5555              ELECTIVE
+BACS6666              MAIN
+
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+Enter course code to add (or 'done' to finish): [34mMessage: Course 'BACS2222' added to programme successfully.
+[0mEnter course code to add (or 'done' to finish): 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+[34mMessage: Exit...
+[0m
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+::  Programme Management Option ::
+
+ 1. Add Programme                                  2. Remove Programme
+ 3. Edit Programme Details                         4. View Programme List
+ 5. Add course to programme                        6. Remove course from programme
+ 7. View Programme Course List                     8. Programme Course Summary Report
+ 9. Exit                                          
+
+Enter your option: 
+
+----------------------------------------------------------------------------------------------------------------------
+
+
+:: List of Programmes ::
+
+Programme ID          Programme Name
+-----------------------------------------------
+RDS                   RENAMED
+RSW                   Software Engineering
+TMP                   TEMPORARY
 Enter Programme ID to remove: 
 
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove this programme? (Yes/No)
-[34mMessage: Programme removal cancelled.[0m
+Are you sure you want to remove this programme? (Y/N): [34mMessage: Programme removal cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -164,9 +240,10 @@ Programme ID        Course ID          Course Type
 RDS                 BACS1111           MAIN
 RDS                 BACS2222           ELECTIVE
 RDS                 BACS4444           MAIN
-RSW                 BACS3333           ELECTIVE
-RSW                 BACS5555           REPEAT
-RSW                 BACS6666           MAIN
+RSW                 BACS3333           REPEAT
+RSW                 BACS5555           ELECTIVE
+RSW                 BACS4444           MAIN
+TMP                 BACS2222           ELECTIVE
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -248,14 +325,14 @@ Choose materials to add ('done' to finish):
 5. Practical Notes
 6. Practical Questions
 Enter the number of the material to add:
-[34mMessage: Material 'Lecture Notes' added to course 'BACS1111'.
+[34mMessage: Material 'Lecture Notes' added to course 'BACS6666'.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
 
 
 Enter the number of the material to add:
-[34mMessage: Material 'Lecture Slides' added to course 'BACS1111'.
+[34mMessage: Material 'Lecture Slides' added to course 'BACS6666'.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -334,7 +411,7 @@ Choose materials to add ('done' to finish):
 Enter the number of the material to add:
 [34mMessage: Material 'Lecture Notes' has already been added to the course.
 [0mEnter the number of the material to add:
-[34mMessage: Material 'Tutorial Slides' added to course 'BACS1111'.
+[34mMessage: Material 'Tutorial Slides' added to course 'BACS6666'.
 [0m
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -465,9 +542,7 @@ Total number of course materials assigned: 3
 Course ID: BACS1111
 Course Name: DATA SCIENCE
 Materials:
-- Lecture Notes
-- Lecture Slides
-- Tutorial Slides
+- No materials have been added to this course yet!
 -------------------------------------------------
 
 Course ID: BACS2222
@@ -497,7 +572,9 @@ Materials:
 Course ID: BACS6666
 Course Name: NATURAL LANGUAGE PROCESSING
 Materials:
-- No materials have been added to this course yet!
+- Lecture Notes
+- Lecture Slides
+- Tutorial Slides
 -------------------------------------------------
 
 
@@ -552,14 +629,13 @@ BACS6666            NATURAL LANGUAGE PROCESSING
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Enter the Course Code of the course to edit: Editing course: BACS1111 - DATA SCIENCE
-Enter new course code (current: BACS1111): Enter new course name (current: DATA SCIENCE): Enter new course type (current: MAIN): Enter new fee (current: 777.0): Enter new credit hour (current: 3): 
+Enter the Course Code of the course to edit: Editing course: BACS6666 - NATURAL LANGUAGE PROCESSING
+Enter new course code (current: BACS6666): Enter new course name (current: NATURAL LANGUAGE PROCESSING): Enter new course type (current: MAIN): Enter new fee (current: 7777.0): Enter new credit hour (current: 3): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to save changes? (Yes/No)
-[34mMessage: Course details updated successfully.[0m
+Are you sure you want to save changes? (Y/N): [34mMessage: Course details updated successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -590,12 +666,10 @@ Enter your option:
 
 :: Course List with Materials ::
 
-Course ID        : BACS9999
-Course Name      : X
+Course ID        : BACS1111
+Course Name      : DATA SCIENCE
 Course Materials
-- Lecture Notes
-- Lecture Slides
-- Tutorial Slides
+- No materials found for this course 
 -------------------------------------------------
 
 Course ID        : BACS2222
@@ -622,10 +696,12 @@ Course Materials
 - No materials found for this course 
 -------------------------------------------------
 
-Course ID        : BACS6666
-Course Name      : NATURAL LANGUAGE PROCESSING
+Course ID        : BACS9999
+Course Name      : X
 Course Materials
-- No materials found for this course 
+- Lecture Notes
+- Lecture Slides
+- Tutorial Slides
 -------------------------------------------------
 
 
@@ -666,12 +742,12 @@ Enter your option:
 
 Course Code         Course Name
 --------------------------------------------------------
-BACS9999            X
+BACS1111            DATA SCIENCE
 BACS2222            ARTIFICIAL INTELLIGENCE
 BACS3333            STATISTICS FOR DATA SCIENCE
 BACS4444            DATABASE MANAGEMENT
 BACS5555            CYBER SECURITY
-BACS6666            NATURAL LANGUAGE PROCESSING
+BACS9999            X
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -683,8 +759,8 @@ Enter the Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to remove the course BACS9999 - X? (Yes/No)
-[34mMessage: Course removed successfully.[0m
+[34mMessage: Its 1 assignment(s) to tutors and tutorial groups will go too.[0m
+Are you sure you want to remove the course BACS9999 - X? (Y/N): [34mMessage: Course removed successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------

@@ -37,7 +37,8 @@ public class DataFile {
         this.name = name;
         this.university = university;
         this.known = known;
-        this.lastSaved = DataWriter.write(university);
+        // DataReader has seen to it that writing the data gives the file again.
+        this.lastSaved = known == null ? DataWriter.write(university) : new String(known, StandardCharsets.UTF_8);
     }
 
     /**
@@ -59,6 +60,16 @@ public class DataFile {
             }
             DataFile dataFile = new DataFile(name, DataReader.read(found), found);
             UI.message("Loaded the data in " + name + ".");
+            // After the file was compared, so this counts as a change.
+            int count = dataFile.university.clearPlaces();
+            if (count > 0) {
+                UI.message(count + " student(s) who are not on the roll left their tutorial group or waiting list.");
+            }
+            count = dataFile.university.clearHistory();
+            if (count > 0) {
+                UI.message(count + " student(s) were marked as placed, but are in no tutorial group or waiting list."
+                        + " The mark is gone.");
+            }
             return dataFile;
         } catch (IOException | InvalidPathException e) {
             UI.message(name + " could not be read. Move it away to start with the sample data.");

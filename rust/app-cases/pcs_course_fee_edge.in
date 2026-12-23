@@ -18,6 +18,18 @@ bacs1111
 X
 main
 1.005e7d
+100000.01
+1.005e4d
+1
+yes
+5
+
+3
+bacs1111
+bacs1111
+X
+main
+100000
 1
 yes
 5
@@ -51,6 +63,7 @@ yes
 bacs7777
 Y
 elective
+100000.01
 12.50
 3
 yes

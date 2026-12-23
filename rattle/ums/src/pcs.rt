@@ -12,11 +12,14 @@ use crate::ui::{self, Kind, Menu, Question};
 use crate::university::University;
 use std::rc::Rc;
 
-/// A finite price of 0 or more (`-0.0` becomes `0.0`).
+const MAX_PRICE: f64 = 100_000.0;
+const PRICE_LIMITS: &str = "Price must be a number from 0 to 100000.";
+
+/// A price from 0 to the highest one (`-0.0` becomes `0.0`).
 fn parse_price(input: &str) -> Option<f64> {
     parse_double(input)
         .ok()
-        .filter(|v| v.is_finite() && *v >= 0.0)
+        .filter(|v| (0.0..=MAX_PRICE).contains(v))
         .map(f64::abs)
 }
 
@@ -32,12 +35,6 @@ fn after_colon(material: &str) -> String {
         Some(i) => material[i + 1..].to_string(),
         None => material.to_string(),
     }
-}
-
-/// Asks a question that only `yes` answers with yes.
-fn ask_yes(text: &str, end: &str, removes: bool) -> bool {
-    let yes = "yes".to_string();
-    eq_ignore_case(&ui::ask(text, end, Kind::YesNo { yes, removes }), "yes")
 }
 
 /// A message that the console prints without the colour.
@@ -385,18 +382,14 @@ impl ProgrammeManagement {
                 return;
             }
         }
-        let name = upper(&ui::ask("Enter Programme Name", ": ", Kind::Text));
+        let name = upper(&trim(&ui::ask("Enter Programme Name", ": ", Kind::Text)));
         if name.is_empty() {
             ui::message("Programme Name cannot be empty.");
             return;
         }
         let new_programme = Programme::new(&programme_id, &name);
         ui::next_slide();
-        if ask_yes(
-            "Are you sure you want to add this programme?",
-            " (Yes/No)\n",
-            false,
-        ) {
+        if ui::yes_or_no("Are you sure you want to add this programme?", false) {
             self.programmes().add(new_programme);
             ui::message("Programme added successfully.");
         } else {
@@ -409,8 +402,23 @@ impl ProgrammeManagement {
             self.display_programme_list();
             return;
         }
+        let mut in_use = Vec::new();
+        for programme in self.programmes().iter() {
+            let id = programme.borrow().programme_id.clone();
+            if self.references.what_programme_has(&id).is_some() {
+                in_use.push(id);
+            }
+        }
+        let free = choices::without(choices::programmes(&self.programmes()), &in_use);
+        if free.is_empty() {
+            ui::message(
+                "No programme can be removed: they all have students, registrants or tutorial groups.",
+            );
+            return;
+        }
         self.display_programme_list();
-        let id_to_remove = self.ask_programme("Enter Programme ID to remove");
+        let question = Question::new("Enter Programme ID to remove", ": ", Kind::Id).with(free);
+        let id_to_remove = upper(&question.ask());
         let mut programme_found = false;
         let mut index_to_remove = -1;
         let programmes = self.programmes();
@@ -428,12 +436,14 @@ impl ProgrammeManagement {
             ui::next_slide();
             return;
         }
+        if let Some(has) = self.references.what_programme_has(&id_to_remove) {
+            ui::message(&format!(
+                "Programme '{id_to_remove}' cannot be removed: it has {has}."
+            ));
+            return;
+        }
         ui::next_slide();
-        if ask_yes(
-            "Are you sure you want to remove this programme?",
-            " (Yes/No)\n",
-            true,
-        ) {
+        if ui::yes_or_no("Are you sure you want to remove this programme?", true) {
             let associations_to_remove: DList<R<ProgrammeCourseAssociation>> = DList::new();
             for association in self.associations().iter() {
                 if association.borrow().programme_id == id_to_remove {
@@ -502,15 +512,14 @@ impl ProgrammeManagement {
             Kind::Text,
         )
         .current(&current);
-        let new_programme_name = upper(&question.ask());
+        let new_programme_name = upper(&trim(&question.ask()));
         if new_programme_name.is_empty() {
             ui::message("Programme Name cannot be empty.\n");
             return;
         }
         ui::next_slide();
-        if ask_yes(
+        if ui::yes_or_no(
             "Are you sure you want to update the programme details?",
-            " (Yes/No): ",
             false,
         ) {
             {
@@ -701,10 +710,18 @@ impl ProgrammeManagement {
             ));
             return;
         };
+        let groups = self
+            .references
+            .groups_with_course(&programme_id, &course_code);
         ui::next_slide();
-        if ask_yes(
+        if !groups.is_empty() {
+            ui::message(&format!(
+                "{} tutorial group(s) of the programme will lose this course too.",
+                groups.size()
+            ));
+        }
+        if ui::yes_or_no(
             "Are you sure you want to remove this course from the programme?",
-            " (Yes/No): ",
             true,
         ) {
             let associations = self.associations();
@@ -724,6 +741,7 @@ impl ProgrammeManagement {
                 return;
             }
             associations.remove(index_to_remove);
+            self.references.remove_from_groups(&groups);
             ui::message("Course removed successfully from the programme.");
         } else {
             ui::message("Course removal cancelled.");
@@ -915,6 +933,11 @@ impl CourseManagement {
         ui::exit();
     }
 
+    fn has_course(&self, course_code: &str) -> bool {
+        let mut courses = self.course_list.iter();
+        courses.any(|c| c.borrow().course_code == course_code)
+    }
+
     fn add_course(&self) {
         let mut course_code;
         loop {
@@ -931,15 +954,22 @@ impl CourseManagement {
                 "Course Code must be in the format of 4 letters with 4 digits without spaces.",
             );
         }
-        for course in self.course_list.iter() {
-            if course.borrow().course_code == course_code {
-                ui::message(&format!("Course Code '{course_code}' already exists."));
-                return;
-            }
+        if self.has_course(&course_code) {
+            ui::message(&format!("Course Code '{course_code}' already exists."));
+            return;
+        }
+        if self
+            .references
+            .is_course_elsewhere(&self.faculty, &course_code)
+        {
+            ui::message(&format!(
+                "Course Code '{course_code}' already exists in another faculty."
+            ));
+            return;
         }
         let mut course_name;
         loop {
-            course_name = upper(&ui::ask("Enter Course Name", ": \n", Kind::Text));
+            course_name = upper(&trim(&ui::ask("Enter Course Name", ": \n", Kind::Text)));
             if !course_name.is_empty() {
                 break;
             }
@@ -959,7 +989,7 @@ impl CourseManagement {
             if let Some(v) = parse_price(&ui::ask("Enter Price(RM)", ": \n", Kind::Number)) {
                 break v;
             }
-            ui::message("Price must be a number, 0 or more.");
+            ui::message(PRICE_LIMITS);
         };
         let credit_hour = loop {
             let input = ui::ask("Enter Credit Hour(s)", ": \n", Kind::Number);
@@ -970,11 +1000,7 @@ impl CourseManagement {
         };
         let new_course = Course::new(&course_code, &course_name, &course_type, price, credit_hour);
         ui::next_slide();
-        if ask_yes(
-            "Are you sure you want to save this course?",
-            " (Yes/No)\n",
-            false,
-        ) {
+        if ui::yes_or_no("Are you sure you want to save this course?", false) {
             self.course_list.add(new_course);
             ui::message("Course added to list.");
         } else {
@@ -987,9 +1013,22 @@ impl CourseManagement {
             self.display_course_list();
             return;
         }
+        let mut in_use = Vec::new();
+        for course in self.course_list.iter() {
+            let code = course.borrow().course_code.clone();
+            if self.references.count_students(&self.faculty, &code) > 0 {
+                in_use.push(code);
+            }
+        }
+        let free = choices::without(choices::courses(&self.course_list), &in_use);
+        if free.is_empty() {
+            ui::message("No course can be removed: they all have students.");
+            return;
+        }
         ui::next_slide();
         self.display_course_list();
-        let course_id_to_remove = self.ask_course("Enter the Course Code to remove", ":\n");
+        let question = Question::new("Enter the Course Code to remove", ":\n", Kind::Id).with(free);
+        let course_id_to_remove = upper(&question.ask());
         let mut course_index_to_remove = -1;
         for i in 0..self.course_list.size() {
             if let Some(course) = self.course_list.get(i) {
@@ -1005,10 +1044,27 @@ impl CourseManagement {
             ));
             return;
         }
+        let students = self
+            .references
+            .count_students(&self.faculty, &course_id_to_remove);
+        if students > 0 {
+            ui::message(&format!(
+                "Course '{course_id_to_remove}' cannot be removed: it has {students} student(s)."
+            ));
+            return;
+        }
         let Some(course_to_remove) = self.course_list.get(course_index_to_remove) else {
             return;
         };
+        let assignments = self
+            .references
+            .count_assignments(&self.faculty, &course_id_to_remove);
         ui::next_slide();
+        if assignments > 0 {
+            ui::message(&format!(
+                "Its {assignments} assignment(s) to tutors and tutorial groups will go too."
+            ));
+        }
         let sure = {
             let c = course_to_remove.borrow();
             format!(
@@ -1016,7 +1072,7 @@ impl CourseManagement {
                 c.course_code, c.course_name
             )
         };
-        if ask_yes(&sure, " (Yes/No)\n", true) {
+        if ui::yes_or_no(&sure, true) {
             self.course_list.remove(course_index_to_remove);
             let associations = self.associations();
             let mut i: i32 = 0;
@@ -1039,6 +1095,10 @@ impl CourseManagement {
                     }
                 }
                 i += 1;
+            }
+            if assignments > 0 {
+                self.references
+                    .remove_assignments(&self.faculty, &course_id_to_remove);
             }
             ui::message("Course removed successfully.");
         } else {
@@ -1080,27 +1140,22 @@ impl CourseManagement {
         let question = change_question("Enter new course code", &course_code_to_edit, Kind::Text);
         loop {
             new_course_code = upper(&trim(&question.ask()));
-            let mut valid = is_course_code(&new_course_code);
-            if !valid {
+            if !is_course_code(&new_course_code) {
                 ui::message(
                     "Course Code must be in the format of 4 letters followed by 4 digits without spaces. \n",
                 );
+            } else if new_course_code == course_code_to_edit {
+                break;
+            } else if self.has_course(&new_course_code) {
+                ui::message(&format!("Course ID '{new_course_code}' already exists."));
+            } else if self
+                .references
+                .is_course_elsewhere(&self.faculty, &new_course_code)
+            {
+                ui::message(&format!(
+                    "Course ID '{new_course_code}' already exists in another faculty."
+                ));
             } else {
-                let mut exists = false;
-                for course in self.course_list.iter() {
-                    if course.borrow().course_code == new_course_code
-                        && new_course_code != course_code_to_edit
-                    {
-                        exists = true;
-                        break;
-                    }
-                }
-                if exists {
-                    ui::message(&format!("Course ID '{new_course_code}' already exists."));
-                    valid = false;
-                }
-            }
-            if valid {
                 break;
             }
         }
@@ -1108,7 +1163,7 @@ impl CourseManagement {
         let current = course_to_edit.borrow().course_name.clone();
         let question = change_question("Enter new course name", &current, Kind::Text);
         loop {
-            new_course_name = upper(&question.ask());
+            new_course_name = upper(&trim(&question.ask()));
             if !new_course_name.is_empty() {
                 break;
             }
@@ -1132,7 +1187,7 @@ impl CourseManagement {
             if let Some(v) = parse_price(&question.ask()) {
                 break v;
             }
-            ui::message("Price must be a number, 0 or more.\n");
+            ui::message(&format!("{PRICE_LIMITS}\n"));
         };
         let current = course_to_edit.borrow().credit_hour.to_string();
         let question = change_question("Enter new credit hour", &current, Kind::Number);
@@ -1143,11 +1198,7 @@ impl CourseManagement {
             ui::message("Credit Hours must be a whole number, 1 or more.\n");
         };
         ui::next_slide();
-        if ask_yes(
-            "Are you sure you want to save changes?",
-            " (Yes/No)\n",
-            false,
-        ) {
+        if ui::yes_or_no("Are you sure you want to save changes?", false) {
             {
                 let mut c = course_to_edit.borrow_mut();
                 c.course_code = new_course_code.clone();
@@ -1174,9 +1225,17 @@ impl CourseManagement {
                     }
                 }
             }
-            self.references
-                .rename_course(&course_code_to_edit, &new_course_code);
+            let staying = self.references.rename_course(
+                &self.faculty,
+                &course_code_to_edit,
+                &new_course_code,
+            );
             ui::message("Course details updated successfully.");
+            if staying > 0 {
+                ui::message(&format!(
+                    "{staying} tutor(s) stay with the other faculty's course '{course_code_to_edit}'."
+                ));
+            }
         } else {
             ui::message("Changes discarded.");
         }

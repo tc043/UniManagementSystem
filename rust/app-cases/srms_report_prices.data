@@ -1,0 +1,114 @@
+university	1
+counters	12	6	4
+registration	open
+registrant	Liew Jia Jia	lindatan123@gmail.com	RME	2024-03-08	F	3.6	60.0	yes	2024-03-22
+registrant	Linda Tan	lindatan123@gmail.com	RDS	2024-03-08	F	3.6	60.0	yes	2024-03-22
+registrant	Max Low	maryng123@gmail.com	RME	2024-03-09	M	4.0	60.0	yes	2024-03-23
+registrant	Mary Ng	maryng123@gmail.com	RDS	2024-03-09	F	4.0	60.0	yes	2024-03-23
+registrant	John Tay	stevenchew123@gmail.com	REE	2024-03-10	M	3.8	60.0	yes	2024-03-24
+registrant	Steven Chew	stevenchew123@gmail.com	RSW	2024-03-10	M	3.8	60.0	yes	2024-03-24
+registrant	Felicia Chin	sarahlee123@gmail.com	REE	2024-03-06	F	3.9	60.0	no	2024-03-20
+registrant	Alex Chong	alexchong@example.com	REE	2024-03-06	M	4.0	60.0	yes	2024-03-20
+registrant	John Lim	johnlim123@gmail.com	RSW	2024-03-06	M	3.9	60.0	yes	2024-03-20
+registrant	Johnny Pang	johnnyp123@gmail.com	REE	2024-03-06	M	3.5	60.0	yes	2024-03-20
+registrant	Wong Kah Hui	emilywong123@gmail.com	RME	2024-03-03	F	4.0	60.0	no	2024-03-17
+student	S000001	Emily Wong	emilywong123@gmail.com	RDS	2024-03-03	F	4.0	60.0	no	2024-03-17	2026-12-23	2634.0	no	2024-03-31
+student	S000002	Chan Mun Kit	chanmk1@example.com	RDS	2024-03-03	M	3.7	60.0	yes	2024-03-17	2026-12-23	2634.0	no	2024-04-28
+student	S000003	Lim Jia Cheng	limjc123@gmail.com	REE	2024-03-03	M	3.7	60.0	yes	2024-03-17	2026-12-23	1857.0	no	2024-05-12
+student	S000004	Michael Tan	michaeltan123@gmail.com	RSW	2024-03-04	M	3.5	60.0	yes	2024-03-18	2026-12-23	1857.0	no	2024-05-23
+student	S000005	Lewis Milton	michaeltan123@gmail.com	RME	2024-03-04	M	3.5	60.0	yes	2024-03-18	2026-12-23	0.0	yes	\-
+student	S000006	Jason Lau Meng Fai	jasonlau1@example.com	RSW	2024-03-06	M	4.0	60.0	yes	2024-03-20	2026-12-23	0.0	yes	\-
+student	S000007	Kong Yu Han	kongyh1@example.com	RDS	2024-03-06	M	3.5	60.0	yes	2024-03-20	2026-12-23	0.0	yes	\-
+student	S000008	Wong Shi Lu	johnlim123@gmail.com	REE	2024-03-06	F	3.9	60.0	yes	2024-03-20	2026-12-23	0.0	yes	\-
+student	S000009	Tong Kah Seng	tongks1@example.com	RSW	2024-03-06	M	4.0	60.0	yes	2024-03-20	2026-12-23	0.0	yes	\-
+student	S000010	Johnny Pang	johnnyp123@gmail.com	REE	2024-03-06	M	3.5	60.0	yes	2024-03-20	2026-12-23	0.0	yes	\-
+student	S000011	Sarah Lee	sarahlee123@gmail.com	RDS	2024-03-06	F	3.9	60.0	no	2024-03-20	2026-12-23	0.0	yes	\-
+student	S000012	David Lim	davidlim123@gmail.com	RSW	2024-03-07	M	3.27	60.0	no	2024-03-21	2026-12-23	0.0	yes	\-
+students	S000001	S000002	S000003	S000004	S000005	S000006	S000007	S000008	S000009	S000010	S000011	S000012
+blacklist
+removed
+waited	S000001	S000002	S000003
+group	G0001	24	\-	RDS	S000001	S000002
+group	G0002	24	\-	RSW	S000003
+group	G0003	24	\-	REE
+group	G0004	24	\-	RME
+groups	G0001	G0002	G0003	G0004
+faculty	FOCS	FACULTY OF COMPUTING AND INFORMATION TECHNOLOGY
+course	BACS1111	DATA SCIENCE	MAIN	777.0	3
+course	BACS2222	ARTIFICIAL INTELLIGENCE	ELECTIVE	777.0	4
+course	BACS3333	STATISTICS FOR DATA SCIENCE	REPEAT	777.0	3
+course	BACS4444	DATABASE MANAGEMENT	MAIN	1080.0	3
+course	BACS5555	CYBER SECURITY	ELECTIVE	777.0	4
+course	BACS6666	NATURAL LANGUAGE PROCESSING	MAIN	7777.0	3
+programme	RDS	Data Science
+programme-groups	G0001
+waiting
+programme	RSW	Software Engineering
+programme-groups	G0002
+waiting
+link	RDS	BACS1111	MAIN
+link	RDS	BACS2222	ELECTIVE
+link	RDS	BACS4444	MAIN
+link	RSW	BACS3333	ELECTIVE
+link	RSW	BACS5555	REPEAT
+link	RSW	BACS6666	MAIN
+faculty	FOET	FACULTY OF ENGINEERING AND TECHNOLOGY
+course	BAET1111	BASIC ELECTRONIC	MAIN	777.0	3
+course	BAET2222	ELECTRIC CIRCUITS	ELECTIVE	1080.0	4
+course	BAET3333	ENGINEERING MATHEMATICS	MAIN	777.0	3
+course	BAET4444	DIGITAL LOGIC DESIGN	MAIN	888.0	3
+course	BAET5555	MICROPROCESSOR SYSTEM	REPEAT	1080.0	3
+course	BAET6666	ELECTRICAL TECHNOLOGY 	ELECTIVE	777.0	3
+programme	REE	Electrical And Electronics Engineering
+programme-groups	G0003
+waiting
+programme	RME	Mechanical Engineering
+programme-groups	G0004
+waiting
+link	REE	BAET1111	MAIN
+link	REE	BAET3333	MAIN
+link	REE	BAET5555	REPEAT
+link	RME	BAET2222	ELECTIVE
+link	RME	BAET4444	MAIN
+link	RME	BAET6666	ELECTIVE
+enrolment	S000001	BACS1111	main	777.0	2026-12-23	\-
+enrolment	S000001	BACS2222	elective	777.0	2026-12-23	\-
+enrolment	S000001	BACS4444	main	1080.0	2026-12-23	\-
+enrolment	S000002	BACS1111	main	777.0	2026-12-23	\-
+enrolment	S000002	BACS2222	elective	777.0	2026-12-23	\-
+enrolment	S000002	BACS4444	main	1080.0	2026-12-23	\-
+enrolment	S000003	BACS4444	main	1080.0	2026-12-23	\-
+enrolment	S000003	BACS5555	elective	777.0	2026-12-23	\-
+enrolment	S000004	BACS4444	main	1080.0	2026-12-23	\-
+enrolment	S000004	BACS9999	elective	777.0	2026-12-23	\-
+tutor	T0001	CHAN WEI KIEN	30	M	DEGREE
+tutor	T0002	CHONG WEI LE	40	M	DEGREE
+tutor	T0003	KONG JIA XIN	25	M	MASTER
+tutor	T0004	JEERY TAY KIEN MUN	35	F	DOCTORATE
+tutor	T0005	YAP JIE YING	30	F	DOCTORATE
+tutor	T0006	WONG JIA MEI	50	F	MASTER
+tutor-course	T0001	BACS1111	TUTORIAL
+tutor-course	T0001	BAET1111	PRACTICAL
+tutor-course	T0001	BAET4444	LECTURE
+tutor-course	T0002	BACS1111	TUTORIAL
+tutor-course	T0002	BAET2222	PRACTICAL
+tutor-course	T0002	BACS6666	LECTURE
+tutor-course	T0003	BAET4444	PRACTICAL
+tutor-course	T0004	BACS3333	LECTURE
+tutor-course	T0004	BAET1111	PRACTICAL
+tutor-course	T0005	BACS5555	PRACTICAL
+tutor-course	T0005	BACS5555	LECTURE
+tutor-course	T0006	BACS5555	LECTURE
+group-course	G0001	BACS1111	\-
+group-course	G0001	BAET4444	\-
+group-course	G0002	BACS3333	\-
+group-course	G0002	BAET4444	\-
+group-course	G0003	BACS6666	\-
+group-course	G0003	BAET6666	\-
+group-course	G0004	BACS2222	\-
+group-course	G0004	BAET4444	\-
+group-tutor	G0001	T0001
+group-tutor	G0002	T0002
+group-tutor	G0003	T0003
+group-tutor	G0005	T0005
+end

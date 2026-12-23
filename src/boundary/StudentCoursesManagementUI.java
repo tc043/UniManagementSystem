@@ -4,6 +4,8 @@ import adt.DoublyLinkedList;
 import entity.Filter;
 import entity.Student;
 import entity.StudentCourseAssociation;
+import java.util.HashSet;
+import java.util.Set;
 import utility.Input;
 import utility.Menu;
 import utility.UI;
@@ -151,9 +153,7 @@ public class StudentCoursesManagementUI {
     }
 
     public boolean confirmRemoval() {
-        System.out.print("Confirm removal? (Y/Else): ");
-        String input = Input.nextLine().trim().toUpperCase();
-        return input.equals("Y");
+        return UI.yesOrNo("Confirm removal?");
     }
 
     public void displayRegisteredCourses(Student student, DoublyLinkedList<StudentCourseAssociation> registeredCourses) {
@@ -224,15 +224,18 @@ public class StudentCoursesManagementUI {
         return new Filter(programmeFilter, minFeeFilter, maxFeeFilter, paymentStatusFilter, courseFilter);
     }
 
-    public void displayFilterStudent(DoublyLinkedList<StudentCourseAssociation> filterStudentCourse, DoublyLinkedList<Student> filterStudents, DoublyLinkedList<String> filterCourse) {
-        for (String s : filterCourse) {
-            if (getCurrentPrice(filterStudentCourse, s) != -1) {
-                System.out.println("Course " + s + "($" + String.format("%.2f", getCurrentPrice(filterStudentCourse, s)) + ") :");
+    public void displayFilterStudent(DoublyLinkedList<StudentCourseAssociation> filterStudentCourse, DoublyLinkedList<Student> filterStudents, DoublyLinkedList<String> filterCourse, DoublyLinkedList<String> prices) {
+        for (int i = 0; i < filterCourse.size(); i++) {
+            String s = filterCourse.get(i);
+            if (hasRecord(filterStudentCourse, s)) {
+                String price = prices.get(i).equals("-") ? "-" : "$" + prices.get(i);
+                System.out.println("Course " + s + "(" + price + ") :");
                 System.out.println("=============================================================================");
                 System.out.println("| Student ID | Name                      | Programme | Tuition Fee | Status |");
                 System.out.println("=============================================================================");
+                Set<String> enrolled = studentsIn(filterStudentCourse, s);
                 for (Student student : filterStudents) {
-                    if (studentHasCourse(filterStudentCourse, student, s)) {
+                    if (enrolled.contains(student.getStudentId())) {
                         String studentId = student.getStudentId();
                         String name = student.getName();
                         String programme = student.getChosenProgramme();
@@ -256,22 +259,24 @@ public class StudentCoursesManagementUI {
         }
     }
 
-    private double getCurrentPrice(DoublyLinkedList<StudentCourseAssociation> filterStudentCourse, String courseCode) {
+    private boolean hasRecord(DoublyLinkedList<StudentCourseAssociation> filterStudentCourse, String courseCode) {
         for (StudentCourseAssociation e : filterStudentCourse) {
             if (e.getCourseCode().equals(courseCode)) {
-                return e.getPrice();
-            }
-        }
-        return -1;
-    }
-
-    private boolean studentHasCourse(DoublyLinkedList<StudentCourseAssociation> filterStudentCourse, Student student, String courseCode) {
-        for (StudentCourseAssociation e : filterStudentCourse) {
-            if (e.getStudentId().equals(student.getStudentId()) && e.getCourseCode().equals(courseCode)) {
                 return true;
             }
         }
         return false;
+    }
+
+    /** The IDs of the students enrolled in a course. */
+    private static Set<String> studentsIn(DoublyLinkedList<StudentCourseAssociation> enrolments, String courseCode) {
+        Set<String> studentIds = new HashSet<>();
+        for (StudentCourseAssociation e : enrolments) {
+            if (e.getCourseCode().equals(courseCode)) {
+                studentIds.add(e.getStudentId());
+            }
+        }
+        return studentIds;
     }
 
     public void showStudentCourseHistory(DoublyLinkedList<StudentCourseAssociation> studentCourseHistory) {

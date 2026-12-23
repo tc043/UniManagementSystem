@@ -8,6 +8,7 @@ use crate::java::text::{left, or_null};
 use crate::java::{num, DList, JObj, LocalDate, Queue};
 use crate::ui::truncate_string;
 use std::cell::{Cell, RefCell};
+use std::collections::HashSet;
 use std::rc::Rc;
 
 /// A shared, mutable Java object reference.
@@ -378,6 +379,32 @@ impl JObj for R<Student> {
     }
 }
 
+/// The IDs of these students, to look one up fast.
+pub fn ids_of(students: &DList<R<Student>>) -> HashSet<String> {
+    let mut ids = HashSet::new();
+    for student in students.iter() {
+        ids.insert(student.borrow().student_id.clone());
+    }
+    ids
+}
+
+/// `DoublyLinkedList.combine(list1, list2)`: the first list, and what only
+/// the second one has. The Java uses it only for students.
+pub fn combine(list1: &DList<R<Student>>, list2: &DList<R<Student>>) -> DList<R<Student>> {
+    let result = DList::new();
+    for student in list1.iter() {
+        result.add(student);
+    }
+    let mut ids = ids_of(list1);
+    for student in list2.iter() {
+        let id = student.borrow().student_id.clone();
+        if ids.insert(id) {
+            result.add(student);
+        }
+    }
+    result
+}
+
 // ------------------------------------------------- StudentCourseAssociation
 
 pub struct StudentCourseAssociation {
@@ -447,6 +474,19 @@ impl Tutor {
             gender: gender.to_string(),
             education_level: education_level.to_string(),
         })
+    }
+
+    /// `details(...)`: of someone who may become a tutor, and so has no ID yet.
+    pub fn details(name: &str, age: i32, gender: &str, education_level: &str) -> String {
+        let mut sb = String::new();
+        sb.push_str("                Tutor Information\n");
+        sb.push_str("/-------------------------------------------------\\\n");
+        sb.push_str(&row22(" Tutor Name", &truncate_string(name, 22)));
+        sb.push_str(&row22(" Age", &age.to_string()));
+        sb.push_str(&row22(" Gender", gender));
+        sb.push_str(&row22(" Education Level", education_level));
+        sb.push_str("\\-------------------------------------------------/\n");
+        sb
     }
 }
 

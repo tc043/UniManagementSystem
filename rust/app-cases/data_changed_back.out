@@ -41,7 +41,7 @@ Enter your option:
  5. Set Registration Status                        6. Exit
 
 Enter your option: [34mMessage: Registration now is open.[0m
-Switch registration status? (Y/Else): 
+Switch registration status? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -53,7 +53,7 @@ Switch registration status? (Y/Else):
  5. Set Registration Status                        6. Exit
 
 Enter your option: [34mMessage: Registration now is close.[0m
-Switch registration status? (Y/Else): 
+Switch registration status? (Y/N): 
 
 ----------------------------------------------------------------------------------------------------------------------
 

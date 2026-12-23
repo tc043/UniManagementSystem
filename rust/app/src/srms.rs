@@ -5,13 +5,17 @@
 
 use crate::choices;
 use crate::entity::{
-    Course, Faculty, Filter, Programme, Registrant, Student, StudentCourseAssociation, R,
+    combine, ids_of, Course, Faculty, Filter, Programme, Registrant, Student,
+    StudentCourseAssociation, TutorialGroup, R,
 };
 use crate::java::num::{fixed, parse_double, parse_int};
-use crate::java::text::{eq_ignore_case, jlen, left, lower, right, split, trim, upper};
-use crate::java::{npe, print, println, DList, LocalDate, Queue};
+use crate::java::text::{eq_ignore_case, is_email, jlen, left, lower, right, split, trim, upper};
+use crate::java::{npe, print, println, DList, JObj, LocalDate, Queue};
+use crate::tgms::is_rep;
 use crate::ui::{self, Choice, Kind, Menu, Question};
 use crate::university::University;
+use std::collections::{HashMap, HashSet};
+use std::rc::Rc;
 
 fn student_header() -> String {
     format!(
@@ -26,6 +30,19 @@ fn student_header() -> String {
 /// `name.matches("^[a-zA-Z ]+$") && name.length() < 25`.
 fn valid_name(name: &str) -> bool {
     !name.is_empty() && name.chars().all(|c| c.is_ascii_alphabetic() || c == ' ') && jlen(name) < 25
+}
+
+const TAKEN: &str = "Someone with this name and email is already registered.";
+
+/// The name and email of someone who is in the university.
+type Known = (String, String);
+
+fn is_taken(name: &str, email: &str, others: &[Known]) -> bool {
+    others.iter().any(|other| is_same(other, name, email))
+}
+
+fn is_same(person: &Known, name: &str, email: &str) -> bool {
+    eq_ignore_case(&person.0, name) && eq_ignore_case(&person.1, email)
 }
 
 /// `percent(part, whole)`: `part * 100 / whole` in `int`, or 0 for an
@@ -118,31 +135,52 @@ impl StudentManagementUi {
         decision == "R"
     }
 
+    /// `askName`: `None` when the user gives up.
+    fn ask_name(&mut self, question: &Question, email: &str, others: &[Known]) -> Option<String> {
+        loop {
+            let name = upper(&trim(&question.ask()));
+            if !valid_name(&name) {
+                ui::message("Invalid name format.");
+            } else if is_taken(&name, email, others) {
+                ui::message(TAKEN);
+            } else {
+                return Some(name);
+            }
+            if !self.retry() {
+                return None;
+            }
+        }
+    }
+
+    /// `askEmail`: `None` when the user gives up.
+    fn ask_email(&mut self, question: &Question, name: &str, others: &[Known]) -> Option<String> {
+        loop {
+            let email = trim(&question.ask());
+            if !is_email(&email) {
+                ui::message("Invalid email format.");
+            } else if is_taken(name, &email, others) {
+                ui::message(TAKEN);
+            } else {
+                return Some(email);
+            }
+            if !self.retry() {
+                return None;
+            }
+        }
+    }
+
+    /// `None` when the user gives up. No one in `others` may have the same
+    /// name and email.
     fn input_registrant_details(
         &mut self,
         programme_list: &DList<R<Programme>>,
+        others: &[Known],
     ) -> Option<Registrant> {
         ui::heading("Registrant Details");
-        let name = loop {
-            let name = upper(&ui::ask("Registrant Name", "  : ", Kind::Text));
-            if valid_name(&name) {
-                break name;
-            }
-            ui::message("Invalid name format.");
-            if !self.retry() {
-                return None;
-            }
-        };
-        let email = loop {
-            let email = trim(&ui::ask("Registrant Email", " : ", Kind::Text));
-            if crate::java::text::is_email(&email) {
-                break email;
-            }
-            ui::message("Invalid email format.");
-            if !self.retry() {
-                return None;
-            }
-        };
+        let question = Question::new("Registrant Name", "  : ", Kind::Text);
+        let name = self.ask_name(&question, "", others)?;
+        let question = Question::new("Registrant Email", " : ", Kind::Text);
+        let email = self.ask_email(&question, &name, others)?;
         println("\nProgramme List   :");
         for e in programme_list.iter() {
             let e = e.borrow();
@@ -181,7 +219,7 @@ impl StudentManagementUi {
             match parse_double(&ui::ask("High School CGPA", " : ", Kind::Number)) {
                 Ok(v) => {
                     if (0.0..=4.0).contains(&v) {
-                        break v;
+                        break v.abs(); // -0.0 becomes 0.0
                     }
                     ui::note("Invalid CGPA.");
                 }
@@ -192,7 +230,7 @@ impl StudentManagementUi {
             }
         };
         let registration_date = LocalDate::now();
-        let regis_fee_status = ui::ask_y("Registration Fee Paid ", false);
+        let regis_fee_status = ui::yes_or_no("Registration Fee Paid", false);
         Some(Registrant::new(
             &name,
             &email,
@@ -204,14 +242,29 @@ impl StudentManagementUi {
         ))
     }
 
-    fn approve_registrant(&mut self, registrant: &R<Registrant>) -> Option<R<Student>> {
+    /// `None` when the registrant is rejected, as one of these students always
+    /// is.
+    fn approve_registrant(
+        &mut self,
+        registrant: &R<Registrant>,
+        students: &DList<R<Student>>,
+    ) -> Option<R<Student>> {
         ui::next_slide();
         println(&registrant.borrow().details());
+        for student in students.iter() {
+            let student = student.borrow();
+            let registrant = registrant.borrow();
+            let known = (student.reg.name.clone(), student.reg.email.clone());
+            if is_same(&known, &registrant.name, &registrant.email) {
+                ui::message(&format!(
+                    "Already registered as {}. Registrant Rejected.",
+                    student.student_id
+                ));
+                return None;
+            }
+        }
         // Any answer takes the registrant out of the queue, so none of them is a way back.
-        let question = Question::new("Approve registrant?", " (Y/Else): ", Kind::Value)
-            .or("Y", "Approve")
-            .or("N", "Reject");
-        let approved = upper(&trim(&question.ask())) == "Y";
+        let approved = ui::either("Approve registrant?", "Approve", "Reject");
         ui::next_slide();
         if approved {
             let new_student = Student::from_registrant(&registrant.borrow());
@@ -225,7 +278,7 @@ impl StudentManagementUi {
     }
 
     fn next_student(&mut self) -> bool {
-        ui::ask_y("Continue?", false)
+        ui::yes_or_no("Continue?", false)
     }
 
     fn print_table(title: &str, body: &str) {
@@ -333,7 +386,7 @@ impl StudentManagementUi {
 
     fn set_to_reject(&mut self, regis_status: bool) -> bool {
         Self::show_regis_status(regis_status);
-        if ui::ask_y("Switch registration status?", false) {
+        if ui::yes_or_no("Switch registration status?", false) {
             !regis_status
         } else {
             regis_status
@@ -352,17 +405,19 @@ impl StudentManagementUi {
         ui::next_slide();
         println(&format!("Original: {original}"));
         println(&format!("New     : {new}"));
-        ui::ask_y("Confirm modification?", false)
+        ui::yes_or_no("Confirm modification?", false)
     }
 
     fn switch_status(&mut self, label: &str, paid: bool) -> bool {
         ui::next_slide();
         let paid = if paid { "Paid" } else { "Unpaid" };
         println(&format!("{label}: {paid}"));
-        ui::ask_y("Switch this payment status?", false)
+        ui::yes_or_no("Switch this payment status?", false)
     }
 
-    fn amend_student_details(&mut self, s: &R<Student>) -> bool {
+    /// Whether the student was changed. No one in `others` may have the same
+    /// name and email.
+    fn amend_student_details(&mut self, s: &R<Student>, others: &[Known]) -> bool {
         let mut edited = false;
         let mut exit = false;
         while !exit {
@@ -382,15 +437,9 @@ impl StudentManagementUi {
                             let question =
                                 Question::new("Enter new name for student", ": ", Kind::Text)
                                     .current(&original);
-                            let new_name = loop {
-                                let n = upper(&question.ask());
-                                if valid_name(&n) {
-                                    break n;
-                                }
-                                ui::message("Invalid name format.");
-                                if !self.retry() {
-                                    return false;
-                                }
+                            let email = s.borrow().reg.email.clone();
+                            let Some(new_name) = self.ask_name(&question, &email, others) else {
+                                return false;
                             };
                             if self.confirm_change(&original, &new_name) {
                                 s.borrow_mut().reg.name = new_name;
@@ -405,15 +454,9 @@ impl StudentManagementUi {
                             let question =
                                 Question::new("Enter new email for student", ": ", Kind::Text)
                                     .current(&original);
-                            let new_email = loop {
-                                let e = trim(&question.ask());
-                                if crate::java::text::is_email(&e) {
-                                    break e;
-                                }
-                                ui::message("Invalid email format.");
-                                if !self.retry() {
-                                    return false;
-                                }
+                            let name = s.borrow().reg.name.clone();
+                            let Some(new_email) = self.ask_email(&question, &name, others) else {
+                                return false;
                             };
                             if self.confirm_change(&original, &new_email) {
                                 s.borrow_mut().reg.email = new_email;
@@ -443,6 +486,10 @@ impl StudentManagementUi {
                         }
                         "2" => {
                             let paid = s.borrow().tuition_fee_status;
+                            if paid && s.borrow().tuition_fee == 0.0 {
+                                ui::message("This student has no tuition fee to pay.");
+                                return false;
+                            }
                             if self.switch_status("Tuition Fee Payment Status", paid) {
                                 s.borrow_mut().tuition_fee_status = !paid;
                                 edited = true;
@@ -473,13 +520,14 @@ impl StudentManagementUi {
         let mut black_list_student = None;
         student_list.sort();
         let mut potential = false;
+        let today = LocalDate::now();
         let list1: DList<R<Student>> = DList::new();
         for e in student_list.iter() {
             let (paid, due) = {
                 let s = e.borrow();
                 (s.reg.regis_fee_status, s.reg.regis_fee_due_date)
             };
-            if !paid && due.is_before(LocalDate::now()) {
+            if !paid && due.is_before(today) {
                 list1.add(e);
             }
         }
@@ -495,7 +543,7 @@ impl StudentManagementUi {
                 let s = e.borrow();
                 (s.tuition_fee_status, s.tuition_fee_due_date)
             };
-            if !paid && due.is_some_and(|d| d.is_before(LocalDate::now())) {
+            if !paid && due.is_some_and(|d| d.is_before(today)) {
                 list2.add(e);
             }
         }
@@ -506,7 +554,7 @@ impl StudentManagementUi {
             potential = true;
         }
         if potential {
-            let combined = DList::combine(&list1, &list2);
+            let combined = combine(&list1, &list2);
             println("\n*Search for adding to blacklist*");
             black_list_student = get_student(&combined);
         } else {
@@ -545,7 +593,11 @@ struct StudentManagement {
     black_list: DList<R<Student>>,
     removed_list: DList<R<Student>>,
     programme_list: DList<R<Programme>>,
+    tutorial_group_list: DList<R<TutorialGroup>>,
+    student_course_list: DList<R<StudentCourseAssociation>>,
+    student_course_history: DList<R<StudentCourseAssociation>>,
     regis_status: R<bool>,
+    university: University,
 }
 
 impl StudentManagement {
@@ -581,11 +633,34 @@ impl StudentManagement {
         ui::exit();
     }
 
+    /// `everyoneBut`: the registrants in the queue and the students on the
+    /// roll and on the blacklist, without one of them.
+    fn everyone_but(&self, one: Option<&R<Student>>) -> Vec<Known> {
+        let mut others = Vec::new();
+        for registrant in self.registrant_queue.iter() {
+            let registrant = registrant.borrow();
+            others.push((registrant.name.clone(), registrant.email.clone()));
+        }
+        for list in [&self.student_list, &self.black_list] {
+            for student in list.iter() {
+                if !one.is_some_and(|one| Rc::ptr_eq(one, &student)) {
+                    let student = student.borrow();
+                    others.push((student.reg.name.clone(), student.reg.email.clone()));
+                }
+            }
+        }
+        others
+    }
+
     fn add_new_registrant(&mut self) {
         ui::next_slide();
         let is_open = *self.regis_status.borrow();
         if is_open {
-            match self.ui.input_registrant_details(&self.programme_list) {
+            let others = self.everyone_but(None);
+            match self
+                .ui
+                .input_registrant_details(&self.programme_list, &others)
+            {
                 None => ui::message("Invalid new registrant."),
                 Some(new) => {
                     ui::next_slide();
@@ -604,7 +679,11 @@ impl StudentManagement {
     fn add_new_student(&mut self, manual: bool) {
         if manual {
             ui::next_slide();
-            match self.ui.input_registrant_details(&self.programme_list) {
+            let others = self.everyone_but(None);
+            match self
+                .ui
+                .input_registrant_details(&self.programme_list, &others)
+            {
                 None => ui::message("Invalid new registrant."),
                 Some(new) => {
                     ui::next_slide();
@@ -621,7 +700,10 @@ impl StudentManagement {
         } else {
             loop {
                 match self.registrant_queue.dequeue() {
-                    Some(coming) => match self.ui.approve_registrant(&coming) {
+                    Some(coming) => match self
+                        .ui
+                        .approve_registrant(&coming, &combine(&self.student_list, &self.black_list))
+                    {
                         Some(s) => {
                             self.student_list.add(s);
                         }
@@ -671,7 +753,8 @@ impl StudentManagement {
     fn amend_student_details(&mut self) {
         match get_student(&self.student_list) {
             Some(s) => {
-                if self.ui.amend_student_details(&s) {
+                let others = self.everyone_but(Some(&s));
+                if self.ui.amend_student_details(&s, &others) {
                     ui::message("Student amend successful.");
                 } else {
                     ui::message("Student amend cancelled.");
@@ -692,11 +775,8 @@ impl StudentManagement {
                     }
                 }
                 2 => self.add_to_black_list(),
-                3 => {
-                    self.move_from_black_list(&self.student_list.clone(), "Student move cancelled.")
-                }
-                4 => self
-                    .move_from_black_list(&self.removed_list.clone(), "Student remove cancelled."),
+                3 => self.remove_from_black_list(),
+                4 => self.remove_student(),
                 5 => break,
                 _ => {}
             }
@@ -710,7 +790,11 @@ impl StudentManagement {
             Some(s) => {
                 ui::next_slide();
                 let details = s.borrow().details();
-                if ui::confirm_removal_ui(&details) {
+                if ui::confirm_removal_ui(&format!(
+                    "{details}This student will be moved to the blacklist.\n{}Courses and fees stay.\n",
+                    self.describe_places(&s)
+                )) {
+                    self.university.leave_places(&s);
                     self.black_list.add(s.clone());
                     self.student_list.remove(self.student_list.position_of(&s));
                 } else {
@@ -721,9 +805,7 @@ impl StudentManagement {
         }
     }
 
-    /// `removeFromBlackList()` (to `studentList`) and `removeStudent()`
-    /// (to `removedList`) share their shape.
-    fn move_from_black_list(&mut self, target: &DList<R<Student>>, cancelled: &str) {
+    fn remove_from_black_list(&mut self) {
         if self.black_list.is_empty() {
             ui::message("No student in blacklist.");
             return;
@@ -733,13 +815,101 @@ impl StudentManagement {
                 ui::next_slide();
                 let details = s.borrow().details();
                 if ui::confirm_removal_ui(&details) {
-                    target.add(s.clone());
+                    self.student_list.add(s.clone());
                     self.black_list.remove(self.black_list.position_of(&s));
                 } else {
-                    ui::message(cancelled);
+                    ui::message("Student move cancelled.");
                 }
             }
             None => ui::message("Student ID not found."),
+        }
+    }
+
+    fn remove_student(&mut self) {
+        if self.black_list.is_empty() {
+            ui::message("No student in blacklist.");
+            return;
+        }
+        match get_student(&self.black_list) {
+            Some(s) => {
+                ui::next_slide();
+                let details = s.borrow().details();
+                if ui::confirm_removal_ui(&format!(
+                    "{details}This student will be removed for good.\n{}{}",
+                    self.describe_places(&s),
+                    self.describe_courses(&s)
+                )) {
+                    self.university.leave_places(&s);
+                    self.drop_courses(&s);
+                    self.removed_list.add(s.clone());
+                    self.black_list.remove(self.black_list.position_of(&s));
+                } else {
+                    ui::message("Student remove cancelled.");
+                }
+            }
+            None => ui::message("Student ID not found."),
+        }
+    }
+
+    /// The places that the student will lose, a line for each.
+    fn describe_places(&self, student: &R<Student>) -> String {
+        let mut places = String::new();
+        for group in self.tutorial_group_list.iter() {
+            if group.borrow().enrolled_students.contains(student) {
+                let end = if is_rep(&group, student) {
+                    ", also as representative."
+                } else {
+                    "."
+                };
+                places.push_str(&format!(
+                    "The place in tutorial group {} will be lost{end}\n",
+                    group.borrow().group_id
+                ));
+            }
+        }
+        for programme in self.programme_list.iter() {
+            let programme = programme.borrow();
+            if programme.waiting_list_queue.iter().any(|e| e.jeq(student)) {
+                places.push_str(&format!(
+                    "The place in the waiting list of {} will be lost.\n",
+                    programme.programme_id
+                ));
+            }
+        }
+        places
+    }
+
+    fn describe_courses(&self, student: &R<Student>) -> String {
+        let student = student.borrow();
+        let mut courses: i32 = 0;
+        for e in self.student_course_list.iter() {
+            if e.borrow().student_id == student.student_id {
+                courses = courses.wrapping_add(1);
+            }
+        }
+        let mut text = String::new();
+        if courses != 0 {
+            text.push_str(&format!("{courses} course(s) will be dropped.\n"));
+        }
+        if !student.tuition_fee_status && student.tuition_fee != 0.0 {
+            text.push_str(&format!(
+                "The tuition fee of ${} is still owed.\n",
+                fixed(student.tuition_fee, 2)
+            ));
+        }
+        text
+    }
+
+    /// Moves the courses to the history. The fee stays, as a debt.
+    fn drop_courses(&self, student: &R<Student>) {
+        let student_id = student.borrow().student_id.clone();
+        for e in self.student_course_list.iter() {
+            if e.borrow().student_id == student_id {
+                e.borrow_mut().removed_date = Some(LocalDate::now());
+                self.student_course_history.add(e.clone());
+                self.student_course_list
+                    .remove(self.student_course_list.position_of(&e));
+            }
         }
     }
 }
@@ -914,7 +1084,7 @@ impl StudentCoursesManagementUi {
     }
 
     fn confirm_removal(&mut self) -> bool {
-        ui::ask_y("Confirm removal?", true)
+        ui::yes_or_no("Confirm removal?", true)
     }
 
     fn display_registered_courses(
@@ -1015,25 +1185,33 @@ impl StudentCoursesManagementUi {
         filter_student_course: &DList<R<StudentCourseAssociation>>,
         filter_students: &DList<R<Student>>,
         filter_course: &DList<String>,
+        course_list: &DList<R<Course>>,
     ) {
         for s in filter_course.iter() {
-            let price = Self::current_price(filter_student_course, &s);
-            if price == -1.0 {
+            let has_record = filter_student_course
+                .iter()
+                .any(|e| e.borrow().course_code == s);
+            if !has_record {
                 println("");
                 ui::message(&format!("No record in course {s}.\n\n"));
                 continue;
             }
             let bar =
                 "=============================================================================";
-            println(&format!("Course {s}(${}) :", fixed(price, 2)));
+            let mut price = price_now(course_list, &s);
+            if price != "-" {
+                price.insert(0, '$');
+            }
+            println(&format!("Course {s}({price}) :"));
             println(bar);
             println(
                 "| Student ID | Name                      | Programme | Tuition Fee | Status |",
             );
             println(bar);
+            let enrolled = Self::students_in(filter_student_course, &s);
             for student in filter_students.iter() {
-                if Self::student_has_course(filter_student_course, &student, &s) {
-                    let st = student.borrow();
+                let st = student.borrow();
+                if enrolled.contains(&st.student_id) {
                     println(&format!(
                         "| {} | {} | {} | {} | {} |",
                         left(&st.student_id, 10),
@@ -1055,25 +1233,16 @@ impl StudentCoursesManagementUi {
         }
     }
 
-    fn current_price(list: &DList<R<StudentCourseAssociation>>, code: &str) -> f64 {
+    /// The IDs of the students enrolled in a course.
+    fn students_in(list: &DList<R<StudentCourseAssociation>>, code: &str) -> HashSet<String> {
+        let mut ids = HashSet::new();
         for e in list.iter() {
-            if e.borrow().course_code == code {
-                return e.borrow().price;
+            let e = e.borrow();
+            if e.course_code == code {
+                ids.insert(e.student_id.clone());
             }
         }
-        -1.0
-    }
-
-    fn student_has_course(
-        list: &DList<R<StudentCourseAssociation>>,
-        student: &R<Student>,
-        code: &str,
-    ) -> bool {
-        let id = student.borrow().student_id.clone();
-        list.iter().any(|e| {
-            let e = e.borrow();
-            e.student_id == id && e.course_code == code
-        })
+        ids
     }
 
     fn show_student_course_history(history: &DList<R<StudentCourseAssociation>>) {
@@ -1098,6 +1267,25 @@ impl StudentCoursesManagementUi {
 }
 
 // ======================================================= StudentCoursesManagement
+
+/// The price of a course, or `-` for one that is not there any more.
+fn price_now(course_list: &DList<R<Course>>, course_code: &str) -> String {
+    for c in course_list.iter() {
+        if c.borrow().course_code == course_code {
+            return fixed(c.borrow().price, 2);
+        }
+    }
+    "-".to_string()
+}
+
+/// A fee that is still to pay. Nothing to pay, as with free courses only,
+/// counts as paid.
+fn set_fee(student: &R<Student>, fee: f64, due_date: Option<LocalDate>) {
+    let mut s = student.borrow_mut();
+    s.tuition_fee = fee;
+    s.tuition_fee_status = fee == 0.0;
+    s.tuition_fee_due_date = if fee == 0.0 { None } else { due_date };
+}
 
 struct StudentCoursesManagement {
     ui: StudentCoursesManagementUi,
@@ -1134,9 +1322,13 @@ impl StudentCoursesManagement {
     }
 
     fn course_application(&mut self) {
+        let mut enrolled = HashSet::new();
+        for e in self.student_course_list.iter() {
+            enrolled.insert(e.borrow().student_id.clone());
+        }
         let without_courses = DList::new();
         for s in self.student_list.iter() {
-            if s.borrow().tuition_fee == 0.0 {
+            if !enrolled.contains(&s.borrow().student_id) {
                 without_courses.add(s);
             }
         }
@@ -1146,7 +1338,7 @@ impl StudentCoursesManagement {
             ui::message("Student not found.");
             return;
         };
-        if student.borrow().tuition_fee != 0.0 {
+        if enrolled.contains(&student.borrow().student_id) {
             ui::message("Student already registered for courses, any addition are not allowed.");
             return;
         }
@@ -1229,7 +1421,7 @@ impl StudentCoursesManagement {
             }
         }
         ui::next_slide();
-        if fee == 0.0 {
+        if main_courses.is_empty() && picked.is_empty() {
             return None;
         }
         let id = student.borrow().student_id.clone();
@@ -1246,10 +1438,7 @@ impl StudentCoursesManagement {
             }
         }
         if StudentCoursesManagementUi::show_selected_courses(student, &enrolments, fee) {
-            let mut s = student.borrow_mut();
-            s.tuition_fee = fee;
-            s.tuition_fee_status = false;
-            s.tuition_fee_due_date = Some(LocalDate::now().plus_weeks(2));
+            set_fee(student, fee, Some(LocalDate::now().plus_weeks(2)));
             return Some(enrolments);
         }
         None
@@ -1272,7 +1461,11 @@ impl StudentCoursesManagement {
             ui::message("Student not found.");
             return;
         };
-        if student.borrow().tuition_fee_status {
+        let has_paid = {
+            let s = student.borrow();
+            s.tuition_fee_status && s.tuition_fee > 0.0
+        };
+        if has_paid {
             ui::message("Student paid tuition fee any modification are not allowed.");
             return;
         }
@@ -1317,16 +1510,10 @@ impl StudentCoursesManagement {
     }
 
     fn remove_courses_from_student(&mut self, student: &R<Student>, to_remove: &DList<String>) {
-        let mut fee = student.borrow().tuition_fee;
-        let mut due_date = Some(LocalDate::now().plus_weeks(2));
         let id = student.borrow().student_id.clone();
-        for e in self.student_course_list.iter() {
-            let (sid, code, price) = {
-                let a = e.borrow();
-                (a.student_id.clone(), a.course_code.clone(), a.price)
-            };
-            if sid == id && to_remove.contains(&code) {
-                fee -= price;
+        for e in self.enrolled_courses(&id).iter() {
+            let code = e.borrow().course_code.clone();
+            if to_remove.contains(&code) {
                 e.borrow_mut().removed_date = Some(LocalDate::now());
                 self.student_course_history.add(e);
             }
@@ -1337,18 +1524,14 @@ impl StudentCoursesManagement {
                     .remove(self.student_course_list.position_of(&e));
             }
         }
-        let has_courses = self
-            .student_course_list
-            .iter()
-            .any(|e| e.borrow().student_id == id);
-        let mut s = student.borrow_mut();
-        if !has_courses {
-            fee = 0.0;
-            due_date = None;
-            s.tuition_fee_status = true;
+        // Summed again: subtracting prices would leave rounding errors.
+        let mut fee = 0.0;
+        for e in self.enrolled_courses(&id).iter() {
+            fee += e.borrow().price;
         }
-        s.tuition_fee = fee;
-        s.tuition_fee_due_date = due_date;
+        // Dropping a course gives no extra time to pay.
+        let due_date = student.borrow().tuition_fee_due_date;
+        set_fee(student, fee, due_date);
     }
 
     fn search_student_course(&mut self) {
@@ -1393,6 +1576,7 @@ impl StudentCoursesManagement {
                 &filter_student_course,
                 &filter_student,
                 &filter_course,
+                &self.course_list,
             );
         }
     }
@@ -1404,9 +1588,11 @@ impl StudentCoursesManagement {
                 list.add(s);
             }
         } else {
+            let mut found = HashSet::new();
             for p in programme_filter.iter() {
                 for s in self.student_list.iter() {
-                    if s.borrow().reg.chosen_programme == p && !list.contains(&s) {
+                    let id = s.borrow().student_id.clone();
+                    if s.borrow().reg.chosen_programme == p && found.insert(id) {
                         list.add(s);
                     }
                 }
@@ -1474,20 +1660,14 @@ impl StudentCoursesManagement {
         filter_course: &DList<String>,
     ) -> DList<R<StudentCourseAssociation>> {
         let list = DList::new();
+        let ids = ids_of(filter_student);
         for e in self.student_course_list.iter() {
-            for i in 0..filter_student.size() {
-                let (sid, code) = {
-                    let a = e.borrow();
-                    (a.student_id.clone(), a.course_code.clone())
-                };
-                if filter_course.contains(&code) {
-                    let Some(s) = filter_student.get(i) else {
-                        npe("Cannot invoke \"entity.Student.getStudentId()\" because the return value of \"adt.DoublyLinkedList.get(int)\" is null");
-                    };
-                    if sid == s.borrow().student_id {
-                        list.add(e.clone());
-                    }
-                }
+            let is_wanted = {
+                let a = e.borrow();
+                filter_course.contains(&a.course_code) && ids.contains(&a.student_id)
+            };
+            if is_wanted {
+                list.add(e);
             }
         }
         list
@@ -1679,45 +1859,46 @@ impl Report {
     fn financial_summary_report(&self) {
         let num_courses = self.course_list.size();
         let num_students = self.student_list.size();
-        let mut num_registered = 0;
-        for e in self.student_list.iter() {
-            if e.borrow().tuition_fee != 0.0 {
-                num_registered += 1;
-            }
+        let mut on_roll = HashMap::new();
+        for s in self.student_list.iter() {
+            let s = s.borrow();
+            on_roll.insert(s.student_id.clone(), s.tuition_fee_status);
         }
-        let num_unregistered = num_students - num_registered;
+        let mut registered = HashSet::new();
+        let mut num_registered = 0;
         let codes: DList<String> = DList::new();
         let regs: DList<i32> = DList::new();
-        let prices: DList<f64> = DList::new();
+        let subtotals: DList<f64> = DList::new();
+        let (mut paid_amount, mut unpaid_amount) = (0.0, 0.0);
         for e in self.student_course_list.iter() {
-            let (code, price) = {
-                let a = e.borrow();
-                (a.course_code.clone(), a.price)
-            };
-            let index = codes.position_of(&code);
-            if index == -1 {
-                codes.add(code);
-                regs.add(1);
-                prices.add(price);
-            } else {
-                let v = regs.get(index).unwrap_or(0);
-                regs.set(index, v.wrapping_add(1));
-            }
-        }
-        let mut paid_amount = 0.0;
-        for e in self.student_list.iter() {
             let e = e.borrow();
-            if e.tuition_fee_status {
-                paid_amount += e.tuition_fee;
+            let Some(paid) = on_roll.get(&e.student_id) else {
+                continue;
+            };
+            if registered.insert(e.student_id.clone()) {
+                num_registered += 1;
+            }
+            // The price of a course can change, so each enrolment has its own.
+            if *paid {
+                paid_amount += e.price;
+            } else {
+                unpaid_amount += e.price;
+            }
+            let index = codes.position_of(&e.course_code);
+            if index == -1 {
+                codes.add(e.course_code.clone());
+                regs.add(1);
+                subtotals.add(e.price);
+            } else {
+                regs.set(index, regs.get(index).unwrap_or(0).wrapping_add(1));
+                subtotals.set(index, subtotals.get(index).unwrap_or(0.0) + e.price);
             }
         }
 
         // StudentRegistrationManagementReportUI.generateRegistrationReport
         ui::next_slide();
-        let mut total_tuition = 0.0;
-        for i in 0..codes.size() {
-            total_tuition += f64::from(regs.get(i).unwrap_or(0)) * prices.get(i).unwrap_or(0.0);
-        }
+        let num_unregistered = num_students - num_registered;
+        let total_tuition = paid_amount + unpaid_amount;
         let average = average(total_tuition, num_registered);
         let dash = "-------------------------------------------------------------------------";
         println("[===================== Courses Registration Report =====================]\n");
@@ -1744,22 +1925,22 @@ impl Report {
             left("Subtotal", 8)
         ));
         println(dash);
-        let mut total = 0.0;
         for i in 0..codes.size() {
-            let n = regs.get(i).unwrap_or(0);
-            let price = prices.get(i).unwrap_or(0.0);
-            let subtotal = f64::from(n) * price;
+            let code = codes.get(i).unwrap_or_default();
             print(&format!(
                 "{} | {} | {} | {}\n",
-                left(&codes.get(i).unwrap_or_default(), 12),
-                left(&n.to_string(), 18),
-                left(&fixed(price, 2), 12),
-                left(&fixed(subtotal, 2), 8)
+                left(&code, 12),
+                left(&regs.get(i).unwrap_or(0).to_string(), 18),
+                left(&price_now(&self.course_list, &code), 12),
+                left(&fixed(subtotals.get(i).unwrap_or(0.0), 2), 8)
             ));
-            total += subtotal;
         }
         println(dash);
-        print(&format!("{} {}\n", right("Total:", 50), fixed(total, 2)));
+        print(&format!(
+            "{} {}\n",
+            right("Total:", 50),
+            fixed(total_tuition, 2)
+        ));
         println(dash);
         println("");
         println("Tuition Fee Summary:");
@@ -1774,7 +1955,7 @@ impl Report {
         ));
         println(&format!(
             "  Amount of Unpaid       : ${}",
-            fixed(total_tuition - paid_amount, 2)
+            fixed(unpaid_amount, 2)
         ));
         println("----------------------------------------------");
         println(&format!(
@@ -1809,12 +1990,16 @@ impl StudentRegistrationManagementSubsystem {
             ),
             student_management: StudentManagement {
                 ui: StudentManagementUi::new(),
+                university: d.clone(),
                 registrant_queue: d.registrant_queue,
                 student_list: d.student_list.clone(),
                 rejected_list: d.rejected_list.clone(),
                 black_list: d.black_list,
                 removed_list: d.removed_list,
                 programme_list: d.programme_list.clone(),
+                tutorial_group_list: d.tutorial_group_list,
+                student_course_list: d.student_course_list.clone(),
+                student_course_history: d.student_course_history.clone(),
                 regis_status: d.regis_status,
             },
             student_courses_management: StudentCoursesManagement {

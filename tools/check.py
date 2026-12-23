@@ -27,6 +27,8 @@ import time
 from pathlib import Path
 from typing import Callable, NamedTuple
 
+import rules
+
 ROOT = Path(__file__).resolve().parents[1]
 CASES = ROOT / "rust" / "app-cases"
 TABLE = ROOT / "rust" / "app" / "src" / "java" / "number_oracle.tsv"
@@ -85,6 +87,10 @@ def run(*command: object, folder: Path = ROOT, **env: str) -> str:
     return done.stdout
 
 
+# In .notes, for each part in its own thread: how long it waited for what is made once.
+WAITED = threading.local()
+
+
 def once(make: Callable[[], Path]) -> Callable[[], Path]:
     """For what more than one part needs. Only the first part to ask reports a failure."""
     lock = threading.Lock()
@@ -92,6 +98,7 @@ def once(make: Callable[[], Path]) -> Callable[[], Path]:
     failed: list[Failed] = []
 
     def get() -> Path:
+        begun = time.monotonic()
         with lock:
             if failed:
                 raise Skipped(f"{make.__doc__} failed, as another part says")
@@ -101,6 +108,9 @@ def once(make: Callable[[], Path]) -> Callable[[], Path]:
                 except Failed as problem:
                     failed.append(problem)
                     raise
+            seconds = time.monotonic() - begun
+            if seconds >= 1:
+                WAITED.notes.append(f"{seconds:.0f} s of it {make.__doc__}")
             return made[0]
 
     return get
@@ -202,9 +212,9 @@ def restart() -> str:
     return f"Rust: {rust}; Java: {java}"
 
 
-@part("random", "random sessions on the Java and the Rust", "javac java cargo", 2)
+@part("random", "random sessions on the Java and the Rust, and the rules for the data they leave", "javac java cargo", 2)
 def random_sessions() -> str:
-    return sessions(rust_program(), java_command(), seconds=20)
+    return sessions(rust_program(), java_command(), "--rules", seconds=20)
 
 
 @part("damaged", "damaged data files on the Java and the Rust", "javac java cargo", 2)
@@ -215,6 +225,11 @@ def damaged() -> str:
 @part("saving", "two sessions at once, links and permissions, on the Java and the Rust", "javac java cargo", 2)
 def saving() -> str:
     return data_file_scenarios(rust_program(), java_command())
+
+
+@part("big", "each action stays fast with 40,000 students, in the Java and the Rust", "javac java cargo", 2)
+def big() -> str:
+    return big_file(rust_program(), java_command())
 
 
 @part("cases", "recording the cases again gives the committed files", "javac java", 2)
@@ -234,6 +249,26 @@ def cases() -> str:
         advice = "If the new recordings are right, run python3 rust/tools/record.py and commit them."
         raise Failed("\n".join([*problems, advice]))
     return f"{len(list(CASES.glob('*.in')))} cases, {len(recorded)} files"
+
+
+@part("rules", "the recorded data files keep the rules in tools/rules.py", "cargo")
+def recorded_rules() -> str:
+    program = [str(rust_program())]
+    problems = []
+    checked = 0
+    for saved in sorted(CASES.glob("*.saved")):
+        # A file that the program refused is still there as it was.
+        if text_of(saved.with_suffix(".exit")).split("\n")[0] != "0":
+            continue
+        checked += 1
+        data = saved.with_suffix(".data")
+        before = {(one.rule, one.who) for one in rules.check(data.read_bytes())} if data.exists() else set()
+        for one in rules.check(saved.read_bytes(), program):
+            if (one.rule, one.who) not in before:
+                problems.append(f"{saved.name}: {one.rule}: {one.text}")
+    if problems:
+        raise Failed("\n".join(problems))
+    return f"{checked} files, {len(rules.RULES)} rules"
 
 
 @part("table", "the table of Java's numbers and text can be made again", "javac java sh")
@@ -313,6 +348,7 @@ def rattle() -> str:
     notes.append("with the Rust, " + sessions(app, rust_program(), seconds=20))
     notes.append(damaged_files(ROOT / app, rust_program(), seconds=15))
     notes.append(data_file_scenarios(ROOT / app, rust_program()))
+    notes.append(big_file(app, rust_program()))
     notes.append(sessions("--restart", app, rust_program(), seconds=15))
     return "\n".join(notes)
 
@@ -340,6 +376,12 @@ def damaged_files(*programs: object, seconds: int) -> str:
     script = "rust/tools/damaged_files.py"
     output = run(sys.executable, script, *programs, "--seconds", seconds, "--jobs", 2)
     return output.strip().splitlines()[-1]
+
+
+def big_file(*programs: object) -> str:
+    if not sys.platform.startswith("linux"):
+        raise Skipped("needs Linux")
+    return run(sys.executable, "rust/tools/big_file.py", *programs).strip().splitlines()[-1]
 
 
 def data_file_scenarios(*programs: object) -> str:
@@ -404,11 +446,14 @@ class Outcome(NamedTuple):
 
 def play(part: Part, named: bool) -> Outcome:
     begun = time.monotonic()
+    WAITED.notes = []
     try:
         missing = [tool for tool in part.tools if not shutil.which(tool)]
         if missing:
             raise Skipped(f"there is no {' and no '.join(missing)} here")
         word, text = "passed", part.check()
+        first, *more = text.split("\n")
+        text = "\n".join([", ".join([first, *WAITED.notes]), *more])
     except Skipped as reason:
         word, text = ("FAILED", f"could not run: {reason}") if named else ("skipped", str(reason))
     except Failed as problem:

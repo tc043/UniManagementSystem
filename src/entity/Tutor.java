@@ -1,6 +1,7 @@
 package entity;
 
 import java.util.concurrent.atomic.AtomicInteger;
+import utility.UI;
 
 public class Tutor {
     private static final AtomicInteger idGenerator = new AtomicInteger(0);
@@ -39,6 +40,19 @@ public class Tutor {
     private static String generateTutorId() {
         int id = idGenerator.incrementAndGet();
         return "T" + String.format("%04d",id);
+    }
+
+    /** The details of someone who may become a tutor, and so has no ID yet. */
+    public static String details(String tutorName, int tutorAge, String gender, String educationLevel) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("                Tutor Information\n");
+        sb.append("/-------------------------------------------------\\\n");
+        sb.append(String.format("|%-25s: %-22s|\n", " Tutor Name", UI.truncateString(tutorName, 22)));
+        sb.append(String.format("|%-25s: %-22s|\n", " Age", tutorAge));
+        sb.append(String.format("|%-25s: %-22s|\n", " Gender", gender));
+        sb.append(String.format("|%-25s: %-22s|\n", " Education Level", educationLevel));
+        sb.append("\\-------------------------------------------------/\n");
+        return sb.toString();
     }
 
     public String getTutorId() {

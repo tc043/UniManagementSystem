@@ -88,7 +88,7 @@ Enter Programme ID to edit: Enter new Programme ID (Format: XXX, Current: BBB): 
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Are you sure you want to update the programme details? (Yes/No): [34mMessage: Programme details updated successfully.[0m
+Are you sure you want to update the programme details? (Y/N): [34mMessage: Programme details updated successfully.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -317,7 +317,7 @@ Enter new email for student:
 
 Original: eve\t\-	\\😀é@x.com\
 New     : eve@x.com
-Confirm modification? (Y/Else): [34mMessage: Student amend successful.[0m
+Confirm modification? (Y/N): [34mMessage: Student amend successful.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------

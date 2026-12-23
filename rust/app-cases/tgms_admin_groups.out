@@ -53,7 +53,7 @@ Enter Programme ID (eg. RDS) : Number of group to add :
 
 
 2 new tutorial group(s) will be created.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m2 Tutorial group(s) created successfully.
 
 
@@ -98,7 +98,7 @@ Enter Programme ID (eg. RDS) : Number of group to add :
 
 
 1 new tutorial group(s) will be created.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Group creation cancelled.[0m
+Please confirm your action. Proceed? (Y/N): [34mMessage: Group creation cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -163,8 +163,9 @@ Enter Group ID (eg. G0001) :
 | Students Enrolled       : 0                        |
 | Program                 : RDS                      |
 \----------------------------------------------------/
-Tutorial Group G0005 will be removed
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Tutorial Group G0005 will be removed.
+0 course(s) and 0 tutor(s) will lose this group.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mTutorial Group G0005 is removed successfully. 
 
 
@@ -232,8 +233,9 @@ Enter Group ID (eg. G0001) :
 | Students Enrolled       : 0                        |
 | Program                 : RDS                      |
 \----------------------------------------------------/
-Tutorial Group G0006 will be removed
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Group removal cancelled.[0m
+Tutorial Group G0006 will be removed.
+0 course(s) and 0 tutor(s) will lose this group.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Group removal cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -261,7 +263,7 @@ Group List :
 | G0006    | 24         | No Group Representative        | 0                    | RDS        |
 ==============================================================================================
 Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : Tutorial Groups G0001 and G0006 will be merged. 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage:  Merge successful.[0m
 
 
@@ -313,7 +315,7 @@ Enter Programme ID (eg. RDS) : Number of group to add :
 
 
 1 new tutorial group(s) will be created.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m1 Tutorial group(s) created successfully.
 
 
@@ -341,7 +343,7 @@ Group List :
 | G0007    | 100        | No Group Representative        | 2                    | RDS        |
 | G0008    | 24         | No Group Representative        | 0                    | RDS        |
 ==============================================================================================
-Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : [34mMessage: Invalid capacity.[0m
+Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : [34mMessage: Capacity must be from 1 to 1000.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -369,7 +371,7 @@ Group List :
 | G0008    | 24         | No Group Representative        | 0                    | RDS        |
 ==============================================================================================
 Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : Tutorial Groups G0007 and G0008 will be merged. 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0m[34mMessage: Merge failed: Total enrolled students exceed capacity.[0m
 
 
@@ -398,7 +400,7 @@ Group List :
 | G0008    | 24         | No Group Representative        | 0                    | RDS        |
 ==============================================================================================
 Enter Group ID (eg. G0001) : Enter Group ID (eg. G0001) : Enter New Capacity For Merged Group : Tutorial Groups G0007 and G0008 will be merged. 
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Merge cancelled. [0m
+Please confirm your action. Proceed? (Y/N): [34mMessage: Merge cancelled. [0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -465,7 +467,7 @@ Enter Group ID (eg. G0001) : Enter new capacity:
 | Program                 : RSW                      |
 \----------------------------------------------------/
 The capacity of tutorial Group G0002 will be customized.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Action Confirmed.
+Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
 [0mThe capacity of tutorial Group G0002 has been customized to 30.
 
 
@@ -492,7 +494,7 @@ Group List :
 ==============================================================================================
 | G0002    | 30         | No Group Representative        | 1                    | RSW        |
 ==============================================================================================
-Enter Group ID (eg. G0001) : Enter new capacity: [34mMessage: Invalid capacity.[0m
+Enter Group ID (eg. G0001) : Enter new capacity: [34mMessage: Capacity must be from 1 to 1000.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -532,7 +534,7 @@ Enter Group ID (eg. G0001) : Enter new capacity:
 | Program                 : RME                      |
 \----------------------------------------------------/
 The capacity of tutorial Group G0004 will be customized.
-Please confirm your action. Proceed? (Y/Else): [34mMessage: Customization cancelled.[0m
+Please confirm your action. Proceed? (Y/N): [34mMessage: Customization cancelled.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------

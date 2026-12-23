@@ -8,6 +8,10 @@ import entity.Course;
 import entity.Registrant;
 import entity.Student;
 import entity.StudentCourseAssociation;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.Map;
+import java.util.Set;
 import utility.UI;
 
 public class StudentRegistrationManagementReport {
@@ -116,39 +120,46 @@ public class StudentRegistrationManagementReport {
     }
 
     private void financialSummaryReport() {
-        int numCourses = courseList.size();
-        int numStudents = studentList.size();
-        int numRegisteredStudents = 0;
+        Map<String, Student> onRoll = new HashMap<>();
         for (Student e : studentList) {
-            if (e.getTuitionFee() != 0) {
-                numRegisteredStudents++;
-            }
+            onRoll.put(e.getStudentId(), e);
         }
-        int numUnregisteredStudents = numStudents - numRegisteredStudents;
+        Set<String> registered = new HashSet<>();
         DoublyLinkedList<String> courseCodes = new DoublyLinkedList<>();
         DoublyLinkedList<Integer> numRegistrations = new DoublyLinkedList<>();
-        DoublyLinkedList<Double> coursePrices = new DoublyLinkedList<>();
+        DoublyLinkedList<Double> subtotals = new DoublyLinkedList<>();
+        double paidAmount = 0;
+        double unpaidAmount = 0;
         for (StudentCourseAssociation e : studentCourseList) {
+            Student student = onRoll.get(e.getStudentId());
+            if (student == null) {
+                continue;
+            }
+            registered.add(e.getStudentId());
+            // The price of a course can change, so each enrolment has its own.
+            double price = e.getPrice();
+            if (student.getTuitionFeeStatus()) {
+                paidAmount += price;
+            } else {
+                unpaidAmount += price;
+            }
             int index = courseCodes.positionOf(e.getCourseCode());
-            if(index == -1){
+            if (index == -1) {
                 courseCodes.add(e.getCourseCode());
                 numRegistrations.add(1);
-                coursePrices.add(e.getPrice());
+                subtotals.add(price);
             } else {
-                numRegistrations.set(index, numRegistrations.get(index)+1);
+                numRegistrations.set(index, numRegistrations.get(index) + 1);
+                subtotals.set(index, subtotals.get(index) + price);
             }
         }
-        
-        double paidAmount = 0;
-        for (Student e : studentList) {
-            if (e.getTuitionFeeStatus()) {
-                paidAmount += e.getTuitionFee();
-            }
+        DoublyLinkedList<String> coursePrices = new DoublyLinkedList<>();
+        for (String code : courseCodes) {
+            coursePrices.add(StudentCoursesManagement.priceNow(courseList, code));
         }
 
-        ui.generateRegistrationReport(new Registrations(numCourses, numStudents,
-                numRegisteredStudents, numUnregisteredStudents,
-                courseCodes, numRegistrations, coursePrices, paidAmount));
+        ui.generateRegistrationReport(new Registrations(courseList.size(), studentList.size(), registered.size(),
+                courseCodes, numRegistrations, coursePrices, subtotals, paidAmount, unpaidAmount));
     }
 
     private static double average(double total, int count) {
