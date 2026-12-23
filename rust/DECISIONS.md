@@ -71,6 +71,7 @@ A bug is fixed in the Java and in both ports in one change, and the cases are re
 | PCS | Removing a programme dropped its course links before it was confirmed, and its queue stayed marked as waiting. A programme could be renamed to an ID in use. | `pcs_programme_course_fixes`, `pcs_remove_programme_with_queue` |
 | PCS | Adding a course refused decimal prices. Editing one took `NaN` and negative prices. | `pcs_course_fee_edge` |
 | PCS | Material counts never went down. A material could be added twice, and outlive or lose its course. | `pcs_material_counts`, `pcs_programme_course_fixes` |
+| PCS | A programme or course could be removed while people still used it. It stays now while a student on the roll or blacklisted has it, and a programme also for a registrant or a tutorial group. A course that goes takes its links to tutors and tutorial groups with it. | `pcs_remove_in_use` |
 | PCS | A course could be given a code that the other faculty uses, and then enrolments and links could mean either. | `pcs_code_elsewhere` |
 | TGMS | Numbers of 11 or more digits crashed. Any number of groups could be added at once; the limit is 100 now. | `tgms_big_numbers` |
 | TGMS | A capacity could go below the number enrolled, and the queue ignored it. A student could change to the same group, stay representative after leaving, never queue again, or be in two groups. Cancelling used up group IDs. | `tgms_group_fixes`, `tgms_admin_groups` |
@@ -88,7 +89,7 @@ A blank line at a menu is therefore an invalid choice, and `1,000` is not a numb
 
 The faculties own the programmes and courses. The other subsystems hold combined lists, which `University` fills again when PCS returns to the top menu. `CodeReferences` carries a rename to the students, registrants, tutorial groups, enrolments and tutor links.
 
-Removing a programme or course leaves those records alone, since nobody asked to lose them: a student stays in a removed programme and keeps the enrolments and the fee. Only its queue goes, and those students can queue again.
+A programme or course can only be removed when no student, registrant or tutorial group has it. Rejected registrants, removed students and past enrolments keep its code, as history. Older versions let it go sooner, so in an older data file a student may have a programme or course that is not there.
 
 **Known limit.** In an older data file both faculties may use one course code, and an enrolment or tutor link holds only the code. So a rename in one faculty also renames the links to the other's course.
 

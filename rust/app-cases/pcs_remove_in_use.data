@@ -1,0 +1,43 @@
+university	1
+counters	3	1	1
+registration	open
+registrant	DORA	dora@x.com	AAA	2026-12-01	F	3.5	60.0	yes	2026-12-15
+rejected	EVE	eve@x.com	CCC	2026-12-01	F	3.5	60.0	yes	2026-12-15
+student	S000001	ANN	ann@x.com	AAA	2026-12-01	F	3.5	60.0	yes	2026-12-15	2026-12-02	100.0	no	2027-01-06
+student	S000002	BEA	bea@x.com	BBB	2026-12-01	F	3.5	60.0	yes	2026-12-15	2026-12-02	200.0	no	2027-01-06
+student	S000003	CAT	cat@x.com	CCC	2026-12-01	F	3.5	60.0	yes	2026-12-15	2026-12-02	300.0	no	2027-01-06
+students	S000001
+blacklist	S000002
+removed	S000003
+waited
+group	G0001	24	\-	DDD
+groups	G0001
+faculty	FOCS	COMPUTING
+course	ABCD1111	ONE	MAIN	100.0	3
+course	ABCD2222	TWO	MAIN	200.0	3
+course	ABCD3333	THREE	MAIN	300.0	3
+programme	AAA	First
+programme-groups
+waiting
+programme	BBB	Second
+programme-groups
+waiting
+programme	CCC	Third
+programme-groups
+waiting
+programme	DDD	Fourth
+programme-groups	G0001
+waiting
+link	AAA	ABCD1111	MAIN
+link	CCC	ABCD3333	MAIN
+link	DDD	ABCD3333	MAIN
+faculty	FOET	ENGINEERING
+enrolment	S000001	ABCD1111	main	100.0	2026-12-02	\-
+enrolment	S000002	ABCD2222	main	200.0	2026-12-02	\-
+enrolment	S000003	ABCD3333	main	300.0	2026-12-02	\-
+enrolment	S000003	ABCD9999	main	10.0	2026-12-02	\-
+tutor	T0001	CHAN	30	M	DEGREE
+tutor-course	T0001	ABCD1111	LECTURE
+tutor-course	T0001	ABCD3333	LECTURE
+group-course	G0001	ABCD3333	T0001
+end

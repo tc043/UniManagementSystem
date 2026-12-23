@@ -147,8 +147,20 @@ public class CourseManagement {
             return;
         }
 
+        int enrolments = references.countEnrolments(courseIdToRemove);
+        if (enrolments > 0) {
+            UI.message("Course '" + courseIdToRemove + "' cannot be removed: it has " + enrolments + " student(s).");
+            return;
+        }
+
         Course courseToRemove = courseList.get(courseIndexToRemove);
+        // In an older data file the other faculty may use the code too. Then the assignments stay with its course.
+        int assignments = references.isCourseElsewhere(faculty, courseIdToRemove)
+                ? 0 : references.countAssignments(courseIdToRemove);
         UI.nextSlide();
+        if (assignments > 0) {
+            UI.message("Its " + assignments + " assignment(s) to tutors and tutorial groups will go too.");
+        }
         if (UI.yesOrNo("Are you sure you want to remove the course "
                 + courseToRemove.getCourseCode() + " - " + courseToRemove.getCourseName() + "?")) {
             courseList.remove(courseIndexToRemove);
@@ -164,6 +176,10 @@ public class CourseManagement {
                     courseMaterialList.remove(i);
                     i--;
                 }
+            }
+
+            if (assignments > 0) {
+                references.removeAssignments(courseIdToRemove);
             }
 
             UI.message("Course removed successfully.");

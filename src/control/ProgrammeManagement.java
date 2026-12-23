@@ -129,6 +129,12 @@ public class ProgrammeManagement {
             return;
         }
 
+        String has = references.whatProgrammeHas(idToRemove);
+        if (has != null) {
+            UI.message("Programme '" + idToRemove + "' cannot be removed: it has " + has + ".");
+            return;
+        }
+
         UI.nextSlide();
         if (UI.yesOrNo("Are you sure you want to remove this programme?")) {
             DoublyLinkedList<ProgrammeCourseAssociation> associationsToRemove = new DoublyLinkedList<>();

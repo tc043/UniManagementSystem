@@ -418,6 +418,12 @@ impl ProgrammeManagement {
             ui::next_slide();
             return;
         }
+        if let Some(has) = self.references.what_programme_has(&id_to_remove) {
+            ui::message(&format!(
+                "Programme '{id_to_remove}' cannot be removed: it has {has}."
+            ));
+            return;
+        }
         ui::next_slide();
         if ui::yes_or_no("Are you sure you want to remove this programme?", true) {
             let associations_to_remove: DList<R<ProgrammeCourseAssociation>> = DList::new();
@@ -997,10 +1003,32 @@ impl CourseManagement {
             ));
             return;
         }
+        let enrolments = self.references.count_enrolments(&course_id_to_remove);
+        if enrolments > 0 {
+            ui::message(&format!(
+                "Course '{course_id_to_remove}' cannot be removed: it has {enrolments} student(s)."
+            ));
+            return;
+        }
         let Some(course_to_remove) = self.course_list.get(course_index_to_remove) else {
             return;
         };
+        // In an older data file the other faculty may use the code too. Then the assignments stay
+        // with its course.
+        let is_elsewhere = self
+            .references
+            .is_course_elsewhere(&self.faculty, &course_id_to_remove);
+        let assignments = if is_elsewhere {
+            0
+        } else {
+            self.references.count_assignments(&course_id_to_remove)
+        };
         ui::next_slide();
+        if assignments > 0 {
+            ui::message(&format!(
+                "Its {assignments} assignment(s) to tutors and tutorial groups will go too."
+            ));
+        }
         let sure = {
             let c = course_to_remove.borrow();
             format!(
@@ -1031,6 +1059,9 @@ impl CourseManagement {
                     }
                 }
                 i += 1;
+            }
+            if assignments > 0 {
+                self.references.remove_assignments(&course_id_to_remove);
             }
             ui::message("Course removed successfully.");
         } else {

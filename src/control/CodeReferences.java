@@ -60,6 +60,74 @@ public class CodeReferences {
         return false;
     }
 
+    /** Who and what belongs to a programme, or null if there is nothing. It has to stay then. */
+    public String whatProgrammeHas(String programmeId) {
+        int students = 0;
+        for (Student student : studentList) {
+            students += student.getChosenProgramme().equals(programmeId) ? 1 : 0;
+        }
+        for (Student student : blackList) {
+            students += student.getChosenProgramme().equals(programmeId) ? 1 : 0;
+        }
+        int registrants = 0;
+        for (Registrant registrant : registrantQueue) {
+            registrants += registrant.getChosenProgramme().equals(programmeId) ? 1 : 0;
+        }
+        int groups = 0;
+        for (TutorialGroup group : tutorialGroupList) {
+            groups += group.getProgrammeId().equals(programmeId) ? 1 : 0;
+        }
+        if (students + registrants + groups == 0) {
+            return null;
+        }
+        return students + " student(s), " + registrants + " registrant(s) and " + groups + " tutorial group(s)";
+    }
+
+    /** How many times someone is enrolled in a course. Those of removed students don't count. */
+    public int countEnrolments(String courseCode) {
+        int count = 0;
+        for (StudentCourseAssociation e : studentCourseList) {
+            if (e.getCourseCode().equals(courseCode) && !isRemoved(e.getStudentId())) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private boolean isRemoved(String studentId) {
+        for (Student student : removedList) {
+            if (student.getStudentId().equals(studentId)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /** How many times a course is assigned to a tutor or a tutorial group. */
+    public int countAssignments(String courseCode) {
+        int count = 0;
+        for (TutorCourseAssociation e : tutorCourseList) {
+            count += e.getCourseCode().equals(courseCode) ? 1 : 0;
+        }
+        for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
+            count += e.getCourseCode().equals(courseCode) ? 1 : 0;
+        }
+        return count;
+    }
+
+    public void removeAssignments(String courseCode) {
+        for (TutorCourseAssociation e : tutorCourseList) {
+            if (e.getCourseCode().equals(courseCode)) {
+                tutorCourseList.remove(tutorCourseList.positionOf(e));
+            }
+        }
+        for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
+            if (e.getCourseCode().equals(courseCode)) {
+                tutorialGrpCourseList.remove(tutorialGrpCourseList.positionOf(e));
+            }
+        }
+    }
+
     public void renameProgramme(String oldId, String newId) {
         for (Registrant registrant : registrantQueue) {
             renameProgramme(registrant, oldId, newId);

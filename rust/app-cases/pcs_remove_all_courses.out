@@ -1,3 +1,4 @@
+[34mMessage: Loaded the data in ums-data.txt.[0m
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -73,6 +74,7 @@ Enter the Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
+[34mMessage: Its 2 assignment(s) to tutors and tutorial groups will go too.[0m
 Are you sure you want to remove the course BACS1111 - DATA SCIENCE? (Y/N): [34mMessage: Course removed successfully.[0m
 
 
@@ -158,6 +160,7 @@ Enter the Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
+[34mMessage: Its 1 assignment(s) to tutors and tutorial groups will go too.[0m
 Are you sure you want to remove the course BACS3333 - STATISTICS FOR DATA SCIENCE? (Y/N): [34mMessage: Course removed successfully.[0m
 
 
@@ -239,6 +242,7 @@ Enter the Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
+[34mMessage: Its 3 assignment(s) to tutors and tutorial groups will go too.[0m
 Are you sure you want to remove the course BACS5555 - CYBER SECURITY? (Y/N): [34mMessage: Course removed successfully.[0m
 
 
@@ -278,6 +282,7 @@ Enter the Course Code to remove:
 ----------------------------------------------------------------------------------------------------------------------
 
 
+[34mMessage: Its 1 assignment(s) to tutors and tutorial groups will go too.[0m
 Are you sure you want to remove the course BACS6666 - NATURAL LANGUAGE PROCESSING? (Y/N): [34mMessage: Course removed successfully.[0m
 
 

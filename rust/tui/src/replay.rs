@@ -69,10 +69,10 @@ const OFFERS: [(&str, &str); 19] = [
     ("3 1 1 1 RDS 2 y 3 RDS G0001 G0005 30", "Please confirm your action. Proceed?: Yes [No], Esc: No"),
     ("4 1 6 T0001", "Please confirm your action. Proceed?: Yes [No], Esc: No"),
     ("1 1 1 1 ALICE a@b.com RDS F 3.5 y y 2", "Approve registrant?: [Approve] Reject"),
-    // Old values, and a removed course that still has students.
+    // Old values, and no course that was removed.
     ("2 1 1 3 RDS", "Enter new Programme ID (Format: XXX) (current: RDS): [RDS]"),
     ("3 1 1 4 RDS G0001", "Enter new capacity (current: 24): [24]"),
-    ("2 1 2 2 BACS1111 yes 7 3 6 1 2 4 0 0 0 0", "Enter course codes (separated by commas) to filter: [all] BACS2222 BACS3333 BACS4444 BACS5555 BACS6666 BAET1111 BAET2222 BAET3333 BAET4444 BAET5555 BAET6666 BACS1111"),
+    ("2 1 2 2 BACS3333 yes 7 3 6 1 2 4 0 0 0 0", "Enter course codes (separated by commas) to filter: [all] BACS1111 BACS2222 BACS4444 BACS5555 BACS6666 BAET1111 BAET2222 BAET3333 BAET4444 BAET5555 BAET6666"),
 ];
 /// How many random sessions to play, and how many answers each may give.
 const RANDOM_SESSIONS: u64 = 40;
