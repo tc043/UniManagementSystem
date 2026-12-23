@@ -16,7 +16,7 @@ sources:
   - resource: ../../../rattle/tools/prove.sh
   - resource: ../../../rattle/oracle/src/main.rt
   - resource: "rattle/tools/check.py, zones.py, random_sessions.py and the oracle program on a build of rattle/ by Rattle's stage 1 compiler (run 2026-12-22)"
-  - resource: "the steps of rattle/tools/prove.sh with Rattle's stage 2 compiler (run 2026-12-23)"
+  - resource: "rattle/tools/prove.sh with Rattle's stage 2 compiler (run 2026-12-23)"
 generated:
   by: "claude-code"
   at: "2026-12-23T02:50:00+00:00"
@@ -56,7 +56,7 @@ The sources in [`rattle/`](../../../rattle/README.md) cover everything the Rust 
 | Check | Result, 2026-12-22, and the proof 2026-12-23 |
 |---|---|
 | Compiles with the stage 1 compiler: `rattle/tools/build.sh PATH/TO/rattle/rattle` | yes |
-| Proof of no undefined behavior: `rattle/tools/prove.sh PATH/TO/rattle/rattle` | proved, with no axioms |
+| Proof of no undefined behavior: `rattle/tools/prove.sh PATH/TO/rattle/rattle` | proved, with no axioms; two runs gave the same program, byte for byte |
 | Recorded cases: `python3 rattle/tools/check.py rattle/build/app` | 38 of 38 match, and with `app-proved` too |
 | Number and text oracle: `rattle/build/oracle rust/app/src/java/number_oracle.tsv` | 2,385,951 checks, 0 failed |
 | Calendar and time zones: `python3 rattle/tools/zones.py rattle/build/oracle` | 499 zones, 11 rules, 596,986 questions, 0 wrong |

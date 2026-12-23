@@ -39,7 +39,7 @@ This uses the finished compiler (`build/rattle`) if there is one, else the one f
 rattle/tools/prove.sh PATH/TO/rattle/rattle
 ```
 
-This proves Rattle's standard library, the port and the program, and then checks the machine code against those proofs. It ends with `PROVED` and writes `rattle/build/app-proved`. On 4 cores the first run took about 25 minutes, and up to 8 GB. The library's part is kept in `rattle/build/proof`, so the next run takes about two minutes.
+This proves Rattle's standard library, the port and the program, and then checks the machine code against those proofs. It ends with `PROVED` and writes `rattle/build/app-proved`. On 4 cores the first run took about 25 minutes, up to 8 GB of memory and about 7 GB of disk. The library's part is kept in `rattle/build/proof`, so the next run takes about two minutes.
 
 After an edit, a trial shows in about a minute what the port leaves open. It is no proof. `--only java-date-` narrows it to one module:
 
