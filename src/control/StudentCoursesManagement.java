@@ -8,7 +8,6 @@ import entity.Filter;
 import entity.ProgrammeCourseAssociation;
 import entity.Student;
 import entity.StudentCourseAssociation;
-import java.time.LocalDate;
 import utility.Dates;
 import utility.UI;
 
@@ -210,12 +209,8 @@ public class StudentCoursesManagement {
     }
 
     private void removeCoursesFromStudent(Student student, DoublyLinkedList<String> coursesToRemove) {
-        double fee = student.getTuitionFee();
-        LocalDate dueDate = Dates.today().plusWeeks(2);
-
         for (StudentCourseAssociation e : getEnrolledCourses(student.getStudentId())) {
             if (coursesToRemove.contains(e.getCourseCode())) {
-                fee -= e.getPrice();
                 e.setRemovedDate(Dates.today());
                 studentCourseHistory.add(e);
             }
@@ -229,14 +224,17 @@ public class StudentCoursesManagement {
             }
         }
 
-        if (getEnrolledCourses(student.getStudentId()).isEmpty()) {
-            fee = 0;
-            dueDate = null;
-            student.setTuitionFeeStatus(true);
+        // Summed again: subtracting prices would leave rounding errors.
+        double fee = 0;
+        for (StudentCourseAssociation e : getEnrolledCourses(student.getStudentId())) {
+            fee += e.getPrice();
         }
-
         student.setTuitionFee(fee);
-        student.setTuitionFeeDueDate(dueDate);
+        // The due date stays, unless there is nothing left to pay.
+        if (fee == 0) {
+            student.setTuitionFeeStatus(true);
+            student.setTuitionFeeDueDate(null);
+        }
     }
 
     private void searchStudentCourse() {

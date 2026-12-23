@@ -273,10 +273,10 @@ def money(data: Data) -> Found:
             yield who, f"{who} has {what} of {amount}"
 
 
-@rule("price", "A course has a price above 0, and 1 credit hour or more.")
+@rule("price", "A course has a price from 0 to 100000, and 1 credit hour or more.")
 def price(data: Data) -> Found:
     for course in [course for faculty in data.faculties for course in faculty.courses]:
-        if not course.price > 0 or course.hours < 1:
+        if not 0 <= course.price <= 100_000 or course.hours < 1:
             yield course.code, f"{course.code} costs {course.price} and gives {course.hours} credit hours"
 
 
@@ -629,7 +629,7 @@ SAMPLE = {
 }
 # Not kept yet. Fix the programs, then take the rule out of here.
 OPEN = set(
-    "fee-is-the-sum money price unpaid gone enrolled-once own-courses unique programme-exists group-exists links "
+    "unpaid gone enrolled-once own-courses unique programme-exists group-exists links "
     "names people one-person reports".split()
 )
 

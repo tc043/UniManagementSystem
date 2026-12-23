@@ -169,7 +169,7 @@ Enter Course Type (Main, Elective, Repeat):
 [34mMessage: Course Type must be either 'Main' or 'Elective'or 'Repeat'.[0m
 Enter Course Type (Main, Elective, Repeat): 
 Enter Price(RM): 
-[34mMessage: Price must be a number, 0 or more.[0m
+[34mMessage: Price must be a number from 0 to 100000.[0m
 Enter Price(RM): 
 Enter Credit Hour(s): 
 [34mMessage: Credit Hours must be a whole number, 1 or more.[0m
@@ -235,7 +235,7 @@ BAET7777            NAME X
 Enter the Course Code of the course to edit: Editing course: BAET7777 - NAME X
 Enter new course code (current: BAET7777): [34mMessage: Course ID 'BAET1111' already exists.[0m
 Enter new course code (current: BAET7777): Enter new course name (current: NAME X): [34mMessage: Course Name cannot be empty.
-[0mEnter new course name (current: NAME X): Enter new course type (current: MAIN): Enter new fee (current: 500.0): [34mMessage: Price must be a number, 0 or more.
+[0mEnter new course name (current: NAME X): Enter new course type (current: MAIN): Enter new fee (current: 500.0): [34mMessage: Price must be a number from 0 to 100000.
 [0mEnter new fee (current: 500.0): Enter new credit hour (current: 3): [34mMessage: Credit Hours must be a whole number, 1 or more.
 [0mEnter new credit hour (current: 3): 
 

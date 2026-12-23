@@ -1314,16 +1314,10 @@ impl StudentCoursesManagement {
     }
 
     fn remove_courses_from_student(&mut self, student: &R<Student>, to_remove: &DList<String>) {
-        let mut fee = student.borrow().tuition_fee;
-        let mut due_date = Some(LocalDate::now().plus_weeks(2));
         let id = student.borrow().student_id.clone();
-        for e in self.student_course_list.iter() {
-            let (sid, code, price) = {
-                let a = e.borrow();
-                (a.student_id.clone(), a.course_code.clone(), a.price)
-            };
-            if sid == id && to_remove.contains(&code) {
-                fee -= price;
+        for e in self.enrolled_courses(&id).iter() {
+            let code = e.borrow().course_code.clone();
+            if to_remove.contains(&code) {
                 e.borrow_mut().removed_date = Some(LocalDate::now());
                 self.student_course_history.add(e);
             }
@@ -1334,18 +1328,18 @@ impl StudentCoursesManagement {
                     .remove(self.student_course_list.position_of(&e));
             }
         }
-        let has_courses = self
-            .student_course_list
-            .iter()
-            .any(|e| e.borrow().student_id == id);
-        let mut s = student.borrow_mut();
-        if !has_courses {
-            fee = 0.0;
-            due_date = None;
-            s.tuition_fee_status = true;
+        // Summed again: subtracting prices would leave rounding errors.
+        let mut fee = 0.0;
+        for e in self.enrolled_courses(&id).iter() {
+            fee += e.borrow().price;
         }
+        let mut s = student.borrow_mut();
         s.tuition_fee = fee;
-        s.tuition_fee_due_date = due_date;
+        // The due date stays, unless there is nothing left to pay.
+        if fee == 0.0 {
+            s.tuition_fee_status = true;
+            s.tuition_fee_due_date = None;
+        }
     }
 
     fn search_student_course(&mut self) {
