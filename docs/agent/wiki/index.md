@@ -10,7 +10,7 @@ Format: Google's Open Knowledge Format (OKF) v0.2. Every page has YAML frontmatt
 
 ## What this repo is
 
-A university management console program written in Java (NetBeans project, entry point `tester.Tester`) by four students, and two ports of it. The Rust port under `rust/` reproduces it byte for byte. The Rattle port under `rattle/` follows the Rust file by file, in Anthropic's Rust-like language, and is proved to have no undefined behavior, which says nothing about its output. The Java is the reference; both ports are checked against recordings of it. Bugs are fixed in all three together.
+A university management console program written in Java (NetBeans project, entry point `tester.Tester`) by four students, and two ports of it. The Rust port under `rust/` reproduces it byte for byte, and `rust/tui/` is a full-screen interface over that port. The Rattle port under `rattle/` follows the Rust file by file, in Anthropic's Rust-like language, and is proved to have no undefined behavior, which says nothing about its output. The Java is the reference; both ports are checked against recordings of it. Bugs are fixed in all three together.
 
 ## Pages
 
@@ -29,7 +29,7 @@ Standing rules, from [AGENTS.md](../../../AGENTS.md) and [rust/RULES.md](../../.
 2. Never hand-edit a recording (`rust/app-cases/*.out`, `.exit`, `.today`) or `rust/app/src/java/number_oracle.tsv`. Regenerate them from Java.
 3. When a port and the Java disagree, fix the port, unless the Java has the bug. Then fix all three, re-record and add it to [DECISIONS D-13](../../../rust/DECISIONS.md).
 4. A behaviour change goes to all three programs, with a recorded case, in the same change.
-5. Before committing Rust: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` and `cargo test` in `rust/app` all pass.
+5. Before committing Rust: `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings` and `cargo test` all pass, in `rust/app` and in `rust/tui`.
 6. Before committing Rattle: build it, replay the cases and run the oracle, as [rattle/README.md](../../../rattle/README.md) says. Keep each `.rt` file close to its `.rs` twin.
 7. Keep answers short and plain.
 

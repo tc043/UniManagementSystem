@@ -8,14 +8,15 @@ sources:
   - resource: ../../../rust/README.md
   - resource: ../../../rust/MAP.md
   - resource: ../../../rust/app/Cargo.toml
+  - resource: ../../../rust/tui/README.md
   - resource: ../../../rust/tools/record.py
   - resource: ../../../rattle/README.md
   - resource: ../../../rattle/ums/src/
   - resource: ../../../rattle/tools/build.sh
-  - resource: "git ls-files (run 2026-12-22)"
+  - resource: "git ls-files (run 2026-12-23)"
 generated:
   by: "claude-code"
-  at: "2026-12-23T02:50:00+00:00"
+  at: "2026-12-23T03:30:00+00:00"
 verified: []
 status: draft
 tags: [code, layout, port]
@@ -33,7 +34,8 @@ tags: [code, layout, port]
 | [`README.md`](../../../README.md) | The front page: what the program does and how to run each version. |
 | `build.xml`, `manifest.mf`, `nbproject/` | NetBeans/Ant project files for the Java. |
 | `build/` | Compiled Java classes committed by the authors. Not used by the recorder, which compiles `src/` itself. |
-| [`rust/`](../../../rust/) | The Rust port, its tests, recordings, tools and docs. |
+| [`docs/images/`](../../images/) | The pictures in the READMEs. |
+| [`rust/`](../../../rust/) | The Rust port, its full-screen interface, tests, recordings, tools and docs. |
 | [`rattle/`](../../../rattle/) | The Rattle port, its tools and its README. It uses the Rust port's recordings and oracle table. |
 | [`AGENTS.md`](../../../AGENTS.md) | Rules for agent sessions. |
 | [`docs/agent/wiki/`](index.md) | This wiki. |
@@ -54,17 +56,19 @@ tags: [code, layout, port]
 
 | Path | What it is |
 |---|---|
-| [`rust/app/src/main.rs`](../../../rust/app/src/main.rs) | `Tester` + `UniSystem` + the top menu. [`code_references.rs`](../../../rust/app/src/code_references.rs) is `CodeReferences`, which carries renames to other records. |
+| [`rust/app/src/lib.rs`](../../../rust/app/src/lib.rs) | `Tester` + `UniSystem` + the top menu, as `ums::run`. [`main.rs`](../../../rust/app/src/main.rs) is the console program, which calls it. [`code_references.rs`](../../../rust/app/src/code_references.rs) is `CodeReferences`, which carries renames to other records. |
 | [`rust/app/src/srms.rs`](../../../rust/app/src/srms.rs), [`pcs.rs`](../../../rust/app/src/pcs.rs), [`tgms.rs`](../../../rust/app/src/tgms.rs), [`tas.rs`](../../../rust/app/src/tas.rs) | The four subsystems, each with its `control` and `boundary` classes merged. See [subsystems](subsystems.md). |
 | [`rust/app/src/entity.rs`](../../../rust/app/src/entity.rs), [`dao.rs`](../../../rust/app/src/dao.rs), [`ui.rs`](../../../rust/app/src/ui.rs) | The `entity`, `dao` and `utility` packages. |
-| [`rust/app/src/java/`](../../../rust/app/src/java/) | The JDK behaviour the output depends on: `io.rs` (line input, `System.out`), `num.rs` (`Double.toString`, `%.Nf`, `parseInt`, `parseDouble`), `text.rs` (case mapping, `equalsIgnoreCase`, padding), `date.rs` (`LocalDate`, `UMS_TODAY`), `list.rs` (the `adt` package), `mod.rs` (`crash`, `npe`). |
+| [`rust/app/src/java/`](../../../rust/app/src/java/) | The JDK behaviour the output depends on: `io.rs` (line input, `System.out`, and the `FrontEnd` that can replace both), `num.rs` (`Double.toString`, `%.Nf`, `parseInt`, `parseDouble`), `text.rs` (case mapping, `equalsIgnoreCase`, padding), `date.rs` (`LocalDate`, `UMS_TODAY`), `list.rs` (the `adt` package), `mod.rs` (`crash`, `npe`). |
 | [`rust/app/src/java/oracle.rs`](../../../rust/app/src/java/oracle.rs) + `number_oracle.tsv` | Unit tests that check `java/` against a table Java generated. **Generated: never edit the TSV.** |
 | [`rust/app/tests/app_cases.rs`](../../../rust/app/tests/app_cases.rs) | Replays every recorded case against the Rust binary. |
 | [`rust/app-cases/`](../../../rust/app-cases/) | Recorded Java sessions: `NAME.in`, `.out`, `.exit`, `.today`. **Generated: never edit by hand.** |
 | [`rust/tools/record.py`](../../../rust/tools/record.py) | Records cases by running the Java program on them. Needs JDK 21. |
 | [`rust/tools/oracle/`](../../../rust/tools/oracle/) | `NumberOracle.java` and `regen.sh`, which regenerate `number_oracle.tsv`. |
 | [`rust/README.md`](../../../rust/README.md), [`RULES.md`](../../../rust/RULES.md), [`DECISIONS.md`](../../../rust/DECISIONS.md), [`MAP.md`](../../../rust/MAP.md), [`GLOSSARY.md`](../../../rust/GLOSSARY.md) | The port's own docs: how to run and test, rules, design decisions, the Java-to-Rust map, terms. |
-| `rust/app/target/` | Cargo build output, gitignored. |
+| [`rust/app/src/records.rs`](../../../rust/app/src/records.rs) | The IDs a front end can offer. Not in the Java. |
+| [`rust/tui/`](../../../rust/tui/) | The full-screen interface: a `FrontEnd` that reads the port's text back and shows it with lists and buttons ([DECISIONS D-16](../../../rust/DECISIONS.md)). Its [README](../../../rust/tui/README.md) says what each file does. |
+| `rust/app/target/`, `rust/tui/target/` | Cargo build output, gitignored. |
 
 ## Rattle port in `rattle/`
 
@@ -72,8 +76,8 @@ Three crates in Rattle's Rust dialect: `ums` holds all the code, `app` and `orac
 
 | Path | What it is |
 |---|---|
-| [`rattle/ums/src/`](../../../rattle/ums/src/) | One `.rt` file for each `.rs` file in `rust/app/src/`, with the same name, except as below. Seven are the same text in both. |
-| [`rattle/ums/src/lib.rt`](../../../rattle/ums/src/lib.rt), [`rattle/app/src/main.rt`](../../../rattle/app/src/main.rt) | `main.rs` in the Rust: `ums::run` does the work and `app` calls it. |
+| [`rattle/ums/src/`](../../../rattle/ums/src/) | One `.rt` file for each `.rs` file in `rust/app/src/`, with the same name, except as below. `records.rs` has none. Seven are the same text in both. |
+| [`rattle/ums/src/lib.rt`](../../../rattle/ums/src/lib.rt), [`rattle/app/src/main.rt`](../../../rattle/app/src/main.rt) | `lib.rs` and `main.rs` in the Rust: `ums::run` does the work and `app` calls it. |
 | [`rattle/ums/src/java.rt`](../../../rattle/ums/src/java.rt) | `java/mod.rs` in the Rust. |
 | [`rattle/ums/src/java/zone.rt`](../../../rattle/ums/src/java/zone.rt), [`date.rt`](../../../rattle/ums/src/java/date.rt) | The time zone and the calendar, written for this port. The Rust uses `chrono`. |
 | [`rattle/oracle/src/main.rt`](../../../rattle/oracle/src/main.rt) | `java/oracle.rs` in the Rust: checks the port against `number_oracle.tsv`, here as a program. |

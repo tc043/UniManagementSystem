@@ -1,5 +1,7 @@
 //! `System.out`, and `utility.Input`: the one `Scanner` over `System.in`.
+//! A [`FrontEnd`] can take the place of both.
 
+use crate::records::Records;
 use std::cell::RefCell;
 use std::io::{BufRead, Write};
 
@@ -7,10 +9,41 @@ thread_local! {
     static OUT: RefCell<std::io::BufWriter<std::io::Stdout>> =
         RefCell::new(std::io::BufWriter::with_capacity(1 << 16, std::io::stdout()));
     static INPUT: RefCell<Scanner> = const { RefCell::new(Scanner::new()) };
+    static FRONT: RefCell<Option<Box<dyn FrontEnd>>> = const { RefCell::new(None) };
+}
+
+/// What stands in for the console. It is dropped before the program prints a
+/// crash or ends, so `drop` is the place to give the terminal back.
+pub trait FrontEnd {
+    /// The program's records, once, before the first line is read.
+    fn start(&mut self, records: Records);
+
+    /// Everything the console would show, in order.
+    fn print(&mut self, text: &str);
+
+    /// The next line without its line ending, or `None` at end of input.
+    fn read_line(&mut self) -> Option<String>;
+}
+
+/// Puts `front` in place of the console.
+pub fn attach(front: Box<dyn FrontEnd>) {
+    FRONT.with(|f| *f.borrow_mut() = Some(front));
+}
+
+/// Gives the front end, if there is one, the program's records.
+pub fn hand_over(records: Records) {
+    with_front(|front| front.start(records));
+}
+
+fn with_front<T>(f: impl FnOnce(&mut dyn FrontEnd) -> T) -> Option<T> {
+    FRONT.with(|front| front.borrow_mut().as_mut().map(|front| f(front.as_mut())))
 }
 
 /// `System.out.print(s)`.
 pub fn print(s: &str) {
+    if with_front(|front| front.print(s)).is_some() {
+        return;
+    }
     OUT.with(|out| {
         // A closed stdout is ignored, as PrintStream ignores write errors.
         let _ = out.borrow_mut().write_all(s.as_bytes());
@@ -28,6 +61,13 @@ pub fn flush() {
     OUT.with(|out| {
         let _ = out.borrow_mut().flush();
     });
+}
+
+/// The end of all output: flushes it, and lets go of the front end.
+pub fn finish() {
+    flush();
+    let front = FRONT.with(|f| f.borrow_mut().take());
+    drop(front);
 }
 
 /// One read of the console: the next line including its terminator, or
@@ -49,10 +89,11 @@ fn is_line_separator(c: char) -> bool {
 
 /// `Input.nextLine()`. Ends the program when there is no input left.
 pub fn next_line() -> String {
-    let line = INPUT.with(|input| input.borrow_mut().next_line());
+    let line = with_front(|front| front.read_line())
+        .unwrap_or_else(|| INPUT.with(|input| input.borrow_mut().next_line()));
     line.unwrap_or_else(|| {
         println("\nEnd of input.");
-        flush();
+        finish();
         std::process::exit(0);
     })
 }

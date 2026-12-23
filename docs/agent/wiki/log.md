@@ -18,6 +18,7 @@ status: draft
 - Proved that the Rattle port has no undefined behavior, with the new `rattle/tools/prove.sh` and Rattle's stage 2 compiler. The port's code didn't change. [index.md](index.md), [code-map.md](code-map.md), [port-status.md](port-status.md) and [AGENTS.md](../../../AGENTS.md) no longer say that nothing is proved.
 - `ReadMe.txt` became [`README.md`](../../../README.md), rewritten in Markdown. Updated [code-map.md](code-map.md).
 - Removed the four contributors' names: the `@author` lines in `src/`, and four sample applicants, who have made-up names and `example.com` addresses now, in all three programs. Re-recorded the 15 cases that show them, regenerated `RegistrantInitializer.class` in `build/`, proved the Rattle port again and refreshed [port-status.md](port-status.md).
+- Added the full-screen interface [`rust/tui/`](../../../rust/tui/README.md). For it, `rust/app` became a library, `ums` (`lib.rs`), with a small console program (`main.rs`), and got `FrontEnd` and `records.rs` ([DECISIONS D-16](../../../rust/DECISIONS.md)). The console output did not change. Updated [index.md](index.md), [code-map.md](code-map.md), [port-status.md](port-status.md) and [AGENTS.md](../../../AGENTS.md).
 
 ## 2026-12-22
 

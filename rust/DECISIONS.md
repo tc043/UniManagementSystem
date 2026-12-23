@@ -153,3 +153,11 @@ Removing a programme or course does not touch those records. A student stays in 
 **Why.** The combined lists were built once at start-up, so a new programme could not be chosen when registering a student. Once the lists are refreshed, a rename that left the old code in other records would orphan them. Deleting people's records because a course was withdrawn would lose history nobody asked to lose.
 
 **Cost of undoing.** The subsystems would disagree about which courses exist.
+
+## D-16. The full-screen interface stands in for the console
+
+**Decision.** `rust/tui` is a program of its own over the Rust port. The port hands a `FrontEnd` (`java/io.rs`) the text it would print, and asks it for each line it would read. The front end reads the menus and questions back out of the text and answers with the line someone would type. `Records` lets it look up IDs to offer. The console program, the Java and the Rattle port don't change.
+
+**Why.** The rules live between the prompts, in the four subsystem files, which are the same text as in the Rattle port. A second set of screens over the entities would copy those rules, and the recordings could not check the copy. This way the recordings check the interface too: played with key presses, they must print the same bytes. The text is safe to read back, because `ui.rs` prints every menu, message and screen break in one form.
+
+**Cost.** The interface can do only what the console can. A form that the console can't leave halfway can't be left here either. A changed prompt may lose its list or buttons and fall back to a text field; the replay test fails if that happens often.

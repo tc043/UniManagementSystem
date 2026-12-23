@@ -8,10 +8,10 @@ The original splits each feature into a `control` class and a `boundary` (UI) cl
 
 | Java | Rust |
 |---|---|
-| `tester.Tester` | `main.rs` `main()`: builds the lists, as `Tester.main` does |
-| `control.UniSystem` | `main.rs` `main()`: creates the four subsystems, runs the top menu and refills the combined lists after PCS |
+| `tester.Tester` | `lib.rs` `run()`, which `main.rs` calls: builds the lists, as `Tester.main` does |
+| `control.UniSystem` | `lib.rs` `run()`: creates the four subsystems, runs the top menu and refills the combined lists after PCS |
 | `control.CodeReferences` | `code_references.rs` `CodeReferences` |
-| `boundary.UniSystemUI` | `main.rs` `main()`: the top `ui::Menu` |
+| `boundary.UniSystemUI` | `lib.rs` `run()`: the top `ui::Menu` |
 
 ## `adt`
 
@@ -126,6 +126,7 @@ All in `dao.rs`, one function per initializer.
 |---|---|
 | `System.out.print`/`println`, flushing | `java/io.rs` `print`, `println`, `flush` |
 | `java.util.Scanner.nextLine` on `System.in` | `java/io.rs` `Scanner`, private to `next_line` |
+| nothing | `java/io.rs` `FrontEnd` and `records.rs`, for the [full-screen interface](tui/README.md) |
 | uncaught exception in `main` | `java/mod.rs` `crash`, `npe` |
 | `Double.toString`, `String.valueOf(double)` | `java/num.rs` `double_to_string` |
 | `String.format("%.Nf")` | `java/num.rs` `fixed` |

@@ -36,6 +36,18 @@ Or open the folder as a project in NetBeans, IntelliJ IDEA or Eclipse, and run t
 
 Type the number of a menu option and press Enter.
 
+## Full-screen version
+
+Arrow keys, lists to pick from and scrolling, in the terminal. It needs [Rust](https://rustup.rs) 1.88 or later:
+
+```bash
+cd rust/tui && cargo run --release
+```
+
+![A menu on the left and a table of tutors on the right](docs/images/tui-menu.png)
+
+It is the Rust version below with another screen in front, so it follows the same rules. [More about it](rust/tui/README.md).
+
 ## Three versions
 
 The same program is here in three languages. The Java is the original, and the other two are tested to give exactly the same output.

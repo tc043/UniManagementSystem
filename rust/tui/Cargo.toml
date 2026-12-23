@@ -1,0 +1,29 @@
+[package]
+name = "uni-management-tui"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+description = "Full-screen terminal interface for the University Management System"
+publish = false
+
+[[bin]]
+name = "uni-management-tui"
+path = "src/main.rs"
+
+[dependencies]
+ratatui = "0.30"
+ums = { package = "uni-management-system", path = "../app" }
+unicode-segmentation = "1"
+unicode-width = "0.2"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+
+# The replay test draws tens of thousands of screens.
+[profile.test]
+opt-level = 1
