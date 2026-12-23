@@ -43,6 +43,6 @@ cd rust/tui && cargo test
 
 - **Recorded sessions.** Every session in [`../app-cases`](../app-cases) is played with key presses, and the program must print what the Java printed. At least 98% of the lines must come from keys. The rest, such as `x` in a menu, go to the program directly.
 - **Random keys.** 40 sessions of up to 150 answers must not crash or get stuck. `UMS_TUI_SEED=1000 cargo test random` tries others.
-- **What is offered.** For 16 questions, exactly the choices that the program takes.
+- **What is offered.** For 24 questions, exactly the choices that the program takes.
 
 All of them draw to a test screen, not to a real terminal.

@@ -7,7 +7,7 @@ sources:
   - resource: ../../../rattle/
 generated:
   by: "claude-code"
-  at: "2026-12-23T10:15:00+00:00"
+  at: "2026-12-23T11:22:00+00:00"
 verified: []
 status: draft
 ---
@@ -27,6 +27,7 @@ status: draft
 | [`rattle/tools/`](../../../rattle/tools/) | `build.sh`, `prove.sh` and the checks |
 | [`rattle/PROVED`](../../../rattle/PROVED) | Which sources were proved last |
 | [`tools/check.py`](../../../tools/check.py) | Runs every check, also [on GitHub](../../../.github/workflows/check.yml) |
+| [`tools/rules.py`](../../../tools/rules.py) | The rules for the data and the reports, whatever the programs do. It reads a data file on its own |
 | `build.xml`, `manifest.mf`, `nbproject/` | NetBeans project files for the Java |
 
 ## From Java to Rust
@@ -40,9 +41,9 @@ The Java has a `control` class for each feature and a `boundary` class, named `.
 | `ProgrammeCourseSubsystem`, `FacultyManagement`, `ProgrammeManagement`, `CourseManagement` | `pcs.rs` |
 | `TutorialGroupManagementSubsystem`, `TutorialGroupAdministration`, `TutorialGroupStudentManagement`, `TutorialGroupManagementReport` | `tgms.rs` |
 | `TeachingAssignmentSubsystem`, `TutorManagement`, `CourseTutorManagement`, `TeachingAssignmentReport` | `tas.rs` |
-| `control.CodeReferences`, which carries renames to other records | `code_references.rs` |
+| `control.CodeReferences`: who and what has a programme or course, and what a rename or removal changes elsewhere | `code_references.rs` |
 | `entity` | `entity.rs`, the same names. A `Student` holds its `Registrant` in `reg` |
-| `entity.University`, all the data | `university.rs` |
+| `entity.University`: all the data. `leavePlaces` takes a student out of the group and the queue, and `clearPlaces` does it for everyone not on the roll when a file is loaded | `university.rs` |
 | `dao`: `SampleData` and the `...Initializer` classes | `dao.rs` |
 | `dao`: `DataFile`, `DataReader`, `DataWriter` | `data_file.rs`, and `java/file.rs` for the disk |
 | `adt` | `java/list.rs`: `DList` and `Queue` |

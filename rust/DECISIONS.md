@@ -6,6 +6,8 @@ Why the ports are built the way they are. An entry is a choice that someone coul
 
 Correct means: the same bytes, exit status and exception as the Java for the same input. Recorded sessions in `app-cases/` check that, not tests written from reading the Java. The output is full of small details, such as column widths, number formats and blank lines. Reading the source misses some of them, running it does not.
 
+A bug in the Java passes that. So `tools/rules.py` also checks the data and the reports against rules that take nothing from the programs.
+
 ## D-3. `UMS_TODAY` pins the date
 
 All programs take the date from the environment variable `UMS_TODAY` (`yyyy-MM-dd`), and use the real date if it is not set or not a real day. Due dates and registration dates reach the output, so without this the recordings would go stale overnight. A case's date is in `NAME.today`.
@@ -62,37 +64,31 @@ A bug is fixed in the Java and in both ports in one change, and the cases are re
 
 | Area | What was wrong | Cases |
 |---|---|---|
-| List | Sorting lost elements. | `srms_sort` |
-| SRMS | Blacklisting a student with no due date crashed. | `srms_blacklist_no_due_date` |
-| SRMS | The ten newest or oldest of fewer students came with `null` rows. | `srms_student_list_short` |
-| SRMS | The minimum fee did nothing without a maximum. "Paid" let unpaid students through. A repeated code repeated the rows. Removing all courses left an unpaid $0 fee. | `srms_fee_filter_min`, `srms_course_filters` |
-| SRMS | The reports divided by zero. | |
-| SRMS | A course code that both faculties use enrolled a student twice, charged for both courses, or left no way out of the electives form. A programme's course is now the one of its own faculty. | `srms_same_main`, `srms_same_elective`, `srms_enrolled_twice` |
-| SRMS | A blacklisted student stayed in the tutorial group and in the queue, and counted there. One removed for good kept the courses. The place in the queue in an older data file could then be filled, or offered for ever. | `srms_blacklist_places`, `srms_blacklist_old_data`, `data_older_places` |
-| PCS | Removing a programme dropped its course links before it was confirmed, and its queue stayed marked as waiting. A programme could be renamed to an ID in use. | `pcs_programme_course_fixes`, `pcs_remove_programme_with_queue` |
-| PCS | Adding a course refused decimal prices. Editing one took `NaN` and negative prices. | `pcs_course_fee_edge` |
-| PCS | Material counts never went down. A material could be added twice, and outlive or lose its course. | `pcs_material_counts`, `pcs_programme_course_fixes` |
-| PCS | A programme or course could be removed while people still used it. It stays now while a student on the roll or blacklisted has it, and a programme also for a registrant or a tutorial group. A course that goes takes its links to tutors and tutorial groups with it. | `pcs_remove_in_use`, `pcs_code_in_both` |
-| PCS | Renaming a course left the past enrolments on the old code, which a new course could then take. | `pcs_code_in_both` |
-| PCS | A course could be given a code that the other faculty uses, and then enrolments and links could mean either. | `pcs_code_elsewhere` |
-| SRMS, PCS | A name could be blank or start and end with blanks. A CGPA of -0 was kept as -0.0. | `blank_names` |
-| SRMS | One person could be registered twice. The name and email of someone in the queue, on the roll or blacklisted are refused now, for a new registrant and for a change. A registrant in the queue who is a student already is rejected without a question. A removed student can come back. | `srms_registered_twice`, `srms_approve_twice` |
-| TGMS | Numbers of 11 or more digits crashed. Any number of groups could be added at once; the limit is 100 now. Large capacities added up to less than 0 in the report: one is 1 to 1000 now. | `tgms_big_numbers`, `data_older_places` |
-| TGMS | A capacity could go below the number enrolled, and the queue ignored it. A student could change to the same group, stay representative after leaving, never queue again, or be in two groups. Cancelling used up group IDs. | `tgms_group_fixes`, `tgms_admin_groups` |
-| TGMS | A removed or merged group left its courses and tutors to a group that was gone. A merge lost the representative. | `tgms_group_links` |
-| TGMS | After a no, adding students to the waiting list went on to the next one, with no way out. | `tgms_students` |
-| TAS | An age that is not a number crashed. "Total Courses" counted assignments. A missing tutor printed as `null`. | `tas_age_invalid` |
-| SRMS | Dropping a course took its price off the fee: a price like 1e20 could leave a fee below 0. A price is 100,000 at most now, and the fee is summed again. Dropping one also gave two more weeks to pay. | `srms_fee_sum`, `pcs_course_fee_edge` |
-| SRMS | The registration report took the price of a course's first enrolment for all of them, counted a student with a free course as not registered, and added up the courses of blacklisted students. | `srms_report_prices`, `srms_sort` |
-| SRMS | A fee of 0 stood for "not enrolled". A form with free courses only was cancelled, and a student with one could enrol again and be in a course twice. | `srms_free_course` |
-| SRMS | A student without a tuition fee could be switched to unpaid. | `srms_no_fee_to_pay` |
-| TAS | The reports counted a tutor who has a course as lecturer and for the tutorials twice. | `tas_course` |
-| TAS | A new or merged group could not get a tutor for any course. The refusal did not say why. For a course that no tutor has, it asked for a tutor and refused every one. | `tas_new_groups`, `tas_no_groups`, `tas_course` |
-| SRMS | The list of students by course showed the price that the first student paid as that of the course. | `srms_report_prices`, `pcs_changes_in_srms` |
-| PCS | A course that was removed from a programme stayed with the tutorial groups of the programme. | `pcs_remove_course_from_programme` |
-| Sample data | A student was in a group and in courses of another programme. Groups had courses of other programmes, and one tutor had a group that does not exist. Two courses had another type in their programme. One person was registered twice. | `data_save`, `tas_course` |
 | All | Piped input was lost, and the end of input crashed (D-14). | `main_eof_immediately`, `tas_age_eof` |
 | All | Changes in PCS did not show in the other subsystems (D-15). | `pcs_changes_in_srms`, `pcs_changes_in_tgms_tas` |
+| All | A name could be blank or have blanks around it. A CGPA of -0 was kept as -0.0. | `blank_names` |
+| List | Sorting lost elements. | `srms_sort` |
+| SRMS | Blacklisting a student with no due date crashed. The ten newest or oldest of fewer students came with `null` rows. | `srms_blacklist_no_due_date`, `srms_student_list_short` |
+| SRMS | One person could be registered twice. The same name and email are refused now, unless that student was removed. | `srms_registered_twice`, `srms_approve_twice` |
+| SRMS | A blacklisted student kept the place in the tutorial group and the queue, and one removed for good the courses. | `srms_blacklist_places`, `srms_blacklist_old_data`, `data_older_places` |
+| SRMS | A course code of both faculties enrolled a student twice, charged for both courses, or left no way out of the electives form. A programme's course is now the one of its own faculty. | `srms_same_main`, `srms_same_elective`, `srms_enrolled_twice` |
+| SRMS | A fee of 0 stood for "not enrolled". A form with free courses only was cancelled, and a student with one could be in a course twice. | `srms_free_course` |
+| SRMS | Dropping a course could leave a fee below 0 after a price like 1e20, and gave two more weeks to pay. The fee is summed again now, and a price is 100,000 at most. | `srms_fee_sum`, `pcs_course_fee_edge` |
+| SRMS | Dropping all courses left an unpaid fee of 0, and a student without a fee could be switched to unpaid. | `srms_course_filters`, `srms_no_fee_to_pay` |
+| SRMS | The minimum fee did nothing without a maximum. "Paid" let unpaid students through. A repeated code repeated the rows. | `srms_fee_filter_min`, `srms_course_filters` |
+| SRMS | The reports divided by zero (no case), took the first enrolment's price for all, left out students with free courses, and counted the courses of blacklisted ones. | `srms_report_prices`, `srms_sort`, `pcs_changes_in_srms` |
+| PCS | Removing a programme dropped its course links before it was confirmed, and its queue stayed marked as waiting. A programme could be renamed to an ID in use. | `pcs_programme_course_fixes`, `pcs_remove_programme_with_queue` |
+| PCS | A programme or course could be removed while in use, and left its links behind. One taken from a programme stayed with its tutorial groups. | `pcs_remove_in_use`, `pcs_code_in_both`, `pcs_remove_course_from_programme` |
+| PCS | A course could take a code of the other faculty. Renaming one left the past enrolments on the old code. | `pcs_code_elsewhere`, `pcs_code_in_both` |
+| PCS | Adding a course refused decimal prices. Editing one took `NaN` and negative prices. | `pcs_course_fee_edge` |
+| PCS | Material counts never went down. A material could be added twice, and outlive or lose its course. | `pcs_material_counts`, `pcs_programme_course_fixes` |
+| TGMS | Numbers of 11 or more digits crashed. Any number of groups could be added at once, and large capacities added up to less than 0. Both have a limit now. | `tgms_big_numbers`, `data_older_places` |
+| TGMS | A capacity could go below the number enrolled, and the queue ignored it. A student could change to the same group, stay representative after leaving, never queue again, or be in two groups. Cancelling used up group IDs. | `tgms_group_fixes`, `tgms_admin_groups` |
+| TGMS | A removed or merged group left its courses and tutors behind. A merge lost the representative. | `tgms_group_links` |
+| TGMS | After a no, adding students to the waiting list went on to the next one, with no way out. | `tgms_students` |
+| TAS | An age that is not a number crashed. A missing tutor printed as `null`. The reports counted assignments, not courses, and a tutor with two roles in a course twice. | `tas_age_invalid`, `tas_course` |
+| TAS | A new or merged group could not get a tutor for any course, and the refusal did not say why. For a course that no tutor has, it asked for one and refused all. | `tas_new_groups`, `tas_no_groups`, `tas_course` |
+| Sample data | People, groups and tutors had courses or groups of another programme, or that don't exist. Two courses had the wrong type in their programme. One person was registered twice. | `data_save`, `tas_course` |
 
 Not a bug: "Add New Student Manually" works while registration is closed. It is the office's own way in.
 
@@ -102,17 +98,21 @@ Not a bug: "Add New Student Manually" works while registration is closed. It is 
 
 A blank line at a menu is therefore an invalid choice, and `1,000` is not a number.
 
-## D-15. PCS changes reach the other subsystems
+## D-15. A change reaches everything that depends on it
 
-The faculties own the programmes and courses. The other subsystems hold combined lists, which `University` fills again when PCS returns to the top menu. `CodeReferences` carries a rename to the students, registrants, tutorial groups, enrolments, past enrolments and tutor links.
+The faculties own the programmes and courses. The other subsystems hold combined lists, which `University` fills again when PCS returns to the top menu. `CodeReferences` carries a rename to everything that holds the ID or code, past enrolments too.
 
-A programme or course can only be removed when no student, registrant or tutorial group has it. Rejected registrants, removed students and past enrolments keep its code, as history. Older versions let it go sooner, so in an older data file a student may have a programme or course that is not there.
+What is in use can't be removed, since nobody asked to lose the records that need it. What does go takes its links along, so nothing points to something that is gone. The wiki has [the list](../docs/agent/wiki/subsystems.md#what-goes-along). Some of it is a choice:
 
-A removed tutorial group takes its links to courses and tutors with it. A merge gives them to the new group, each once. If both groups have a representative, or a tutor for one course, the first group's stays.
+- An unpaid fee is still owed after a blacklisting, and after a removal for good.
+- Rejected registrants, removed students and past enrolments keep the code of what is gone, as history.
+- If both groups of a merge have a representative, or a tutor for one course, the first group's stays.
 
-A blacklisted student leaves the tutorial group and the queue, and keeps the courses and the fee: one who comes back still owes them. Removing the student for good moves the courses to the history. An unpaid fee stays, as a debt.
+**Known limits.**
 
-**Known limit.** In an older data file both faculties may use one course code, and an enrolment or tutor link holds only the code. An enrolment then counts for the faculty of the student's programme when a course is removed, but a rename in one faculty also renames the links to the other's course.
+- A new course can take the code of a removed one. Past enrolments then seem to be of the new course.
+- In an older data file, both faculties may use one course code. Renaming one of the two courses then changes the links to the other too. Such a file may also hold a student whose programme or course is gone.
+- Dropping all courses and enrolling again gives two new weeks to pay.
 
 ## D-16. The full-screen interface stands in for the console
 

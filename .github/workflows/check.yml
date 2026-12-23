@@ -33,7 +33,7 @@ jobs:
         with:
           distribution: temurin
           java-version: "21"
-      - run: python3 tools/check.py java cases table random damaged saving restart big shared docs
+      - run: python3 tools/check.py java cases rules table random damaged saving restart big shared docs
 
   # The proof itself takes a compiler that takes hours to build. This only tells whether the
   # Rattle port has changed since rattle/tools/prove.sh wrote rattle/PROVED.
