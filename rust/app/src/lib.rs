@@ -1,6 +1,6 @@
 //! University Management System: Rust port of the Java console application
-//! in `src/` (entry point `tester.Tester`). See `rust/MAP.md` for the
-//! file-by-file mapping and `rust/DECISIONS.md` for why it is built this way.
+//! in `src/` (entry point `tester.Tester`). `docs/agent/wiki/code-map.md` says
+//! which Java class is where, and `rust/DECISIONS.md` why it is built this way.
 
 mod choices;
 mod code_references;
