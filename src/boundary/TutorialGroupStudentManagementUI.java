@@ -54,7 +54,7 @@ public class TutorialGroupStudentManagementUI {
         return s;
     }
 
-    public TutorialGroup getTutorialGroup(String programmeId, DoublyLinkedList<TutorialGroup> tutorialGroupList) {
+    public TutorialGroup getTutorialGroup(DoublyLinkedList<TutorialGroup> tutorialGroupList) {
         TutorialGroup s = null;
         System.out.print("Enter Group ID (eg. G0001) : ");
         String groupId = Input.nextLine().trim().toUpperCase();

@@ -4,7 +4,7 @@
 
 use crate::choices;
 use crate::entity::{
-    Course, Tutor, TutorCourseAssociation, TutorTutorialGrpAssociation, TutorialGroup,
+    Course, Faculty, Tutor, TutorCourseAssociation, TutorTutorialGrpAssociation, TutorialGroup,
     TutorialGrpCourseAssociation, R,
 };
 use crate::java::num::parse_int;
@@ -159,6 +159,7 @@ impl TeachingAssignmentSubsystem {
                 tutorial_grp_course_list: data.tutorial_grp_course_list.clone(),
                 tutorial_group_list: data.tutorial_group_list.clone(),
                 course_list: data.course_list,
+                faculty_list: data.faculty_list,
             },
             tutor_management: TutorManagement {
                 menu: Menu::of(
@@ -604,6 +605,7 @@ struct CourseTutorManagement {
     tutorial_grp_course_list: DList<R<TutorialGrpCourseAssociation>>,
     tutorial_group_list: DList<R<TutorialGroup>>,
     course_list: DList<R<Course>>,
+    faculty_list: DList<R<Faculty>>,
 }
 
 impl CourseTutorManagement {
@@ -672,11 +674,7 @@ impl CourseTutorManagement {
             return;
         };
         let code = check_course.borrow().course_code.clone();
-        let already_assigned = self.tutor_course_list.iter().any(|e| {
-            let e = e.borrow();
-            e.course_code == code && e.tutor_id == tid
-        });
-        if already_assigned {
+        if self.teaches(&tid, &code) {
             ui::next_slide();
             ui::message("This tutor is already assigned to this course.");
             return;
@@ -715,7 +713,7 @@ impl CourseTutorManagement {
             ui::message("No tutors in the list.");
             return;
         }
-        if self.tutorial_grp_course_list.is_empty() {
+        if self.tutorial_group_list.is_empty() {
             ui::next_slide();
             ui::message("No tutorial group in the list.");
             return;
@@ -724,20 +722,30 @@ impl CourseTutorManagement {
         self.display_tutorial_grp_course_list();
         let need_tutor = DList::new();
         for group in self.tutorial_group_list.iter() {
-            let needs = self.tutorial_grp_course_list.iter().any(|e| {
-                let e = e.borrow();
-                e.tutor_id.is_none() && e.group_id == group.borrow().group_id
-            });
-            if needs {
+            if !self.courses_without_tutor(&group).is_empty() {
                 need_tutor.add(group);
             }
         }
         let groups = choices::groups(&need_tutor);
-        let Some(selected_group) = get_tutorial_group(&self.tutorial_group_list, groups) else {
+        let Some(group) = get_tutorial_group(&self.tutorial_group_list, groups) else {
             ui::next_slide();
             ui::message("Tutorial group not found.");
             return;
         };
+        let (group_id, programme_id) = {
+            let g = group.borrow();
+            (g.group_id.clone(), g.programme_id.clone())
+        };
+        let without_tutor = self.courses_without_tutor(&group);
+        if without_tutor.is_empty() {
+            ui::next_slide();
+            if self.courses_of(&programme_id).is_empty() {
+                ui::message(&format!("Programme {programme_id} has no courses yet."));
+            } else {
+                ui::message("Every course of this group has a tutor.");
+            }
+            return;
+        }
         ui::next_slide();
         ui::title("List tutor course Contents:");
         println("Tutor id         Course code");
@@ -745,72 +753,115 @@ impl CourseTutorManagement {
             let tc = tutor_course.borrow();
             println(&format!("{}               {}", tc.tutor_id, tc.course_code));
         }
-        let gid = selected_group.borrow().group_id.clone();
-        let without_tutor: Vec<R<TutorialGrpCourseAssociation>> = self
-            .tutorial_grp_course_list
-            .iter()
-            .filter(|e| {
-                let e = e.borrow();
-                e.tutor_id.is_none() && e.group_id == gid
-            })
-            .collect();
-        if without_tutor.is_empty() {
+        ui::next_slide();
+        ui::title(&format!("Courses of {group_id} without a tutor"));
+        for code in without_tutor.iter() {
+            println(&code);
+        }
+        let courses = choices::courses_with(&without_tutor, &self.course_list);
+        let course_code = ask_id("Enter Course Code", ": ", courses);
+        if !without_tutor.contains(&course_code) {
             ui::next_slide();
-            ui::message("Invalid tutor to tutorial group assignment.");
+            ui::message(&self.why_not(&course_code, &group_id, &programme_id));
             return;
         }
-        let codes = DList::new();
-        for e in &without_tutor {
-            codes.add(e.borrow().course_code.clone());
-        }
-        let courses = choices::courses_with(&codes, &self.course_list);
-        let course_code = ask_id("Enter Course Code", ": ", courses);
         let teachers = DList::new();
         for tutor in self.tutor_list.iter() {
-            let teaches = self.tutor_course_list.iter().any(|e| {
-                let e = e.borrow();
-                e.course_code == course_code && e.tutor_id == tutor.borrow().tutor_id
-            });
-            if teaches {
-                teachers.add(tutor);
+            if self.teaches(&tutor.borrow().tutor_id, &course_code) {
+                teachers.add(tutor.clone());
             }
         }
         let tutor_id = ask_id("Enter Tutor Id", ": ", choices::tutors(&teachers));
-        let add_tutor_to_tut_grp =
-            TutorialGrpCourseAssociation::new(&gid, &course_code, Some(&tutor_id));
-        let valid_tutor = self.tutor_course_list.iter().any(|e| {
-            let e = e.borrow();
-            e.course_code == course_code && e.tutor_id == tutor_id
-        });
-        if !valid_tutor {
+        if !self.teaches(&tutor_id, &course_code) {
             ui::next_slide();
             ui::message("This tutor is invalid for this course.");
             return;
         }
-        let mut add_tutor = false;
-        for e in without_tutor {
-            let hit = {
-                let a = e.borrow();
-                a.course_code == course_code && a.group_id == gid
-            };
-            if hit {
-                ui::next_slide();
-                let details = add_tutor_to_tut_grp.borrow().details();
-                if ui::confirm_ui(&details) {
-                    self.tutorial_grp_course_list
-                        .add(add_tutor_to_tut_grp.clone());
-                    self.tutorial_grp_course_list
-                        .remove(self.tutorial_grp_course_list.position_of(&e));
-                } else {
-                    ui::message("Assign tutor cancelled.");
+        let with_tutor =
+            TutorialGrpCourseAssociation::new(&group_id, &course_code, Some(&tutor_id));
+        ui::next_slide();
+        let details = with_tutor.borrow().details();
+        if !ui::confirm_ui(&details) {
+            ui::message("Assign tutor cancelled.");
+            return;
+        }
+        self.tutorial_grp_course_list.add(with_tutor);
+        self.remove_row_without_tutor(&group_id, &course_code);
+    }
+
+    fn teaches(&self, tutor_id: &str, course_code: &str) -> bool {
+        self.tutor_course_list.iter().any(|e| {
+            let e = e.borrow();
+            e.course_code == course_code && e.tutor_id == tutor_id
+        })
+    }
+
+    /// The codes of the courses that a programme has, each once.
+    fn courses_of(&self, programme_id: &str) -> DList<String> {
+        let codes = DList::new();
+        for faculty in self.faculty_list.iter() {
+            let f = faculty.borrow();
+            for link in f.programme_course_list.iter() {
+                let link = link.borrow();
+                if link.programme_id == programme_id && !codes.contains(&link.course_code) {
+                    codes.add(link.course_code.clone());
                 }
-                add_tutor = true;
-                break;
             }
         }
-        if !add_tutor {
-            ui::next_slide();
-            ui::message("Invalid tutor to tutorial group assignment.");
+        codes
+    }
+
+    /// The codes of the courses that a group needs a tutor for: its rows
+    /// without one, then the courses of its programme that it has no row for.
+    fn courses_without_tutor(&self, group: &R<TutorialGroup>) -> DList<String> {
+        let group = group.borrow();
+        let without_tutor = DList::new();
+        let with_tutor = DList::new();
+        for row in self.tutorial_grp_course_list.iter() {
+            let row = row.borrow();
+            if row.group_id != group.group_id {
+                continue;
+            }
+            let codes = if row.tutor_id.is_none() {
+                &without_tutor
+            } else {
+                &with_tutor
+            };
+            if !codes.contains(&row.course_code) {
+                codes.add(row.course_code.clone());
+            }
+        }
+        for code in self.courses_of(&group.programme_id).iter() {
+            if !without_tutor.contains(&code) && !with_tutor.contains(&code) {
+                without_tutor.add(code);
+            }
+        }
+        without_tutor
+    }
+
+    /// Why a course that is not among those without a tutor can't get one.
+    fn why_not(&self, course_code: &str, group_id: &str, programme_id: &str) -> String {
+        for row in self.tutorial_grp_course_list.iter() {
+            let row = row.borrow();
+            if row.group_id == group_id && row.course_code == course_code {
+                let tutor_id = row.tutor_id.as_deref().unwrap_or("null");
+                return format!("This course already has a tutor in this group: {tutor_id}.");
+            }
+        }
+        format!("This course is not in programme {programme_id}.")
+    }
+
+    fn remove_row_without_tutor(&self, group_id: &str, course_code: &str) {
+        let list = &self.tutorial_grp_course_list;
+        for e in list.iter() {
+            let found = {
+                let e = e.borrow();
+                e.tutor_id.is_none() && e.group_id == group_id && e.course_code == course_code
+            };
+            if found {
+                list.remove(list.position_of(&e));
+                return;
+            }
         }
     }
 
