@@ -2,7 +2,7 @@
 //!
 //! These are ported node for node (see DECISIONS D-6).
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::collections::VecDeque;
 use std::rc::Rc;
 
@@ -103,6 +103,8 @@ struct Inner<T> {
     head: Link,
     tail: Link,
     size: i32,
+    /// Where the last look by index ended: the index and the node.
+    visited: Cell<Option<(i32, usize)>>,
 }
 
 /// `adt.DoublyLinkedList<T>`; cloning the handle aliases the same list,
@@ -135,16 +137,21 @@ impl<T: JObj> Inner<T> {
         self.nodes.len() - 1
     }
 
-    /// `getNodeAtIndex(index)`: walks `index` links from `head`; the result
-    /// may be `null` when the chain is shorter than `size`.
+    /// `getNodeAtIndex(index)`: walks from `head`, or on from the last look if
+    /// it can. The result may be `null` when the chain is shorter than `size`.
     fn node_at(&self, index: i32) -> Link {
-        let mut current = self.head;
-        for _ in 0..index {
+        let (mut at, mut current) = match self.visited.get() {
+            Some((at, node)) if at <= index => (at, Some(node)),
+            _ => (0, self.head),
+        };
+        while at < index {
             match current {
                 Some(c) => current = self.nodes[c].next,
                 None => npe_next_current(),
             }
+            at += 1;
         }
+        self.visited.set(current.map(|node| (at, node)));
         current
     }
 
@@ -163,23 +170,34 @@ impl<T: JObj> Inner<T> {
     }
 
     fn merge(&mut self, left: Link, right: Link) -> Link {
-        let Some(l) = left else { return right };
-        let Some(r) = right else { return left };
-        let result;
-        if self.nodes[l].data.jcmp(&self.nodes[r].data) <= 0 {
-            result = l;
-            let rest = self.merge(self.nodes[l].next, right);
-            self.nodes[result].next = rest;
-        } else {
-            result = r;
-            let rest = self.merge(left, self.nodes[r].next);
-            self.nodes[result].next = rest;
+        let (mut left, mut right) = (left, right);
+        let mut start = None;
+        let mut last = None;
+        while let (Some(l), Some(r)) = (left, right) {
+            let next = if self.nodes[l].data.jcmp(&self.nodes[r].data) <= 0 {
+                left = self.nodes[l].next;
+                l
+            } else {
+                right = self.nodes[r].next;
+                r
+            };
+            self.join(last, next);
+            start = start.or(Some(next));
+            last = Some(next);
         }
-        match self.nodes[result].next {
-            Some(n) => self.nodes[n].prev = Some(result),
-            None => super::npe("Cannot assign field \"prev\" because \"result.next\" is null"),
+        let rest = left.or(right);
+        if let Some(rest) = rest {
+            self.join(last, rest);
         }
-        Some(result)
+        start.or(rest)
+    }
+
+    /// Lets `next` follow `last`, or begin a chain if there is no `last`.
+    fn join(&mut self, last: Link, next: usize) {
+        if let Some(last) = last {
+            self.nodes[last].next = Some(next);
+        }
+        self.nodes[next].prev = last;
     }
 
     fn get_middle(&self, head: Link) -> Link {
@@ -202,6 +220,7 @@ impl<T: JObj> DList<T> {
             head: None,
             tail: None,
             size: 0,
+            visited: Cell::new(None),
         })))
     }
 
@@ -246,6 +265,9 @@ impl<T: JObj> DList<T> {
                 None => super::npe("Cannot assign field \"next\" because \"prevNode\" is null"),
             }
             l.nodes[current].prev = Some(new);
+        }
+        if index < l.size {
+            l.visited.set(None);
         }
         l.size += 1;
         true
@@ -300,6 +322,7 @@ impl<T: JObj> DList<T> {
                 None => super::npe("Cannot assign field \"prev\" because \"current.next\" is null"),
             }
         }
+        l.visited.set(None);
         l.size -= 1;
         match removed {
             Some(r) => Some(l.nodes[r].data.clone()),
@@ -314,6 +337,7 @@ impl<T: JObj> DList<T> {
         l.head = None;
         l.tail = None;
         l.size = 0;
+        l.visited.set(None);
     }
 
     /// `size()`.
@@ -377,6 +401,7 @@ impl<T: JObj> DList<T> {
     /// `sort()`: merge-sorts the chain, then resets `head` and `tail`.
     pub fn sort(&self) {
         let mut l = self.0.borrow_mut();
+        l.visited.set(None);
         let head = l.head;
         let size = l.size;
         let head = l.merge_sort(head, size);
@@ -412,20 +437,6 @@ impl<T: JObj> DList<T> {
             sb.push('\n');
         }
         sb
-    }
-
-    /// `DoublyLinkedList.combine(list1, list2)`.
-    pub fn combine(list1: &Self, list2: &Self) -> Self {
-        let result = Self::new();
-        for e in list1.iter() {
-            result.add(e);
-        }
-        for e in list2.iter() {
-            if !result.contains(&e) {
-                result.add(e);
-            }
-        }
-        result
     }
 }
 
@@ -521,6 +532,46 @@ mod tests {
             assert_eq!(l.size(), i32::try_from(input.len()).unwrap_or(0) + 2);
             assert_eq!(l.get(0), Some(0), "add at 0 after sort of {input:?}");
         }
+    }
+
+    /// A look by index goes on from the last one, unless the list has changed
+    /// before that place.
+    #[test]
+    fn get_finds_the_element_after_any_change() {
+        let l: DList<i32> = DList::new();
+        let mut expected: Vec<i32> = Vec::new();
+        let check = |expected: &[i32], change: &str| {
+            for i in [1, 0, 2, 2, 3, 4, 1] {
+                let found = l.get(i);
+                let right = usize::try_from(i).ok().and_then(|i| expected.get(i));
+                assert_eq!(found.as_ref(), right, "get({i}) after {change}");
+            }
+        };
+        for v in [5, 3, 4, 1, 2] {
+            l.add(v);
+            expected.push(v);
+            check(&expected, "add at the end");
+        }
+        l.add_at(9, 2);
+        expected.insert(2, 9);
+        check(&expected, "add in the middle");
+        l.add_at(8, 0);
+        expected.insert(0, 8);
+        check(&expected, "add at the start");
+        for i in [3, 0] {
+            assert_eq!(l.remove(i), Some(expected.remove(i as usize)));
+            check(&expected, "remove");
+        }
+        l.set(1, 7);
+        expected[1] = 7;
+        check(&expected, "set");
+        l.sort();
+        expected.sort_unstable();
+        check(&expected, "sort");
+        l.clear();
+        check(&[], "clear");
+        l.add(6);
+        check(&[6], "clear and add");
     }
 
     #[test]

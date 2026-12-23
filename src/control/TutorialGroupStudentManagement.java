@@ -6,6 +6,8 @@ import boundary.TutorialGroupStudentManagementUI;
 import entity.Programme;
 import entity.Student;
 import entity.TutorialGroup;
+import java.util.HashSet;
+import java.util.Set;
 import utility.UI;
 
 public class TutorialGroupStudentManagement {
@@ -249,9 +251,10 @@ public class TutorialGroupStudentManagement {
         }
 
         boolean added = false;
+        Set<Student> waited = new HashSet<>();
+        waitingListHistory.forEach(waited::add);
         for (Student student : studentList) {
-            if (!student.getChosenProgramme().equals(programme.getProgrammeId())
-                    || waitingListHistory.contains(student)) {
+            if (!student.getChosenProgramme().equals(programme.getProgrammeId()) || waited.contains(student)) {
                 continue;
             }
             if (!UI.confirmUI(student.details() + student.getName() + " will be added to waiting list queue.")) {
@@ -260,6 +263,7 @@ public class TutorialGroupStudentManagement {
             }
             programme.getWaitingListQueue().enqueue(student);
             waitingListHistory.add(student);
+            waited.add(student);
             added = true;
             System.out.println("Student added to waiting list.");
             if (!ui.nextStudent()) {

@@ -84,8 +84,7 @@ public class Student extends Registrant {
 
     @Override
     public int hashCode() {
-        int hash = 7;
-        return hash;
+        return Objects.hashCode(studentId);
     }
 
     @Override

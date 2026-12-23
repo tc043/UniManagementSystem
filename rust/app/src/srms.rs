@@ -5,13 +5,15 @@
 
 use crate::choices;
 use crate::entity::{
-    Course, Faculty, Filter, Programme, Registrant, Student, StudentCourseAssociation, R,
+    combine, ids_of, Course, Faculty, Filter, Programme, Registrant, Student,
+    StudentCourseAssociation, R,
 };
 use crate::java::num::{fixed, parse_double, parse_int};
 use crate::java::text::{eq_ignore_case, jlen, left, lower, right, split, trim, upper};
 use crate::java::{npe, print, println, DList, LocalDate, Queue};
 use crate::ui::{self, Choice, Kind, Menu, Question};
 use crate::university::University;
+use std::collections::HashSet;
 
 fn student_header() -> String {
     format!(
@@ -473,13 +475,14 @@ impl StudentManagementUi {
         let mut black_list_student = None;
         student_list.sort();
         let mut potential = false;
+        let today = LocalDate::now();
         let list1: DList<R<Student>> = DList::new();
         for e in student_list.iter() {
             let (paid, due) = {
                 let s = e.borrow();
                 (s.reg.regis_fee_status, s.reg.regis_fee_due_date)
             };
-            if !paid && due.is_before(LocalDate::now()) {
+            if !paid && due.is_before(today) {
                 list1.add(e);
             }
         }
@@ -495,7 +498,7 @@ impl StudentManagementUi {
                 let s = e.borrow();
                 (s.tuition_fee_status, s.tuition_fee_due_date)
             };
-            if !paid && due.is_some_and(|d| d.is_before(LocalDate::now())) {
+            if !paid && due.is_some_and(|d| d.is_before(today)) {
                 list2.add(e);
             }
         }
@@ -506,7 +509,7 @@ impl StudentManagementUi {
             potential = true;
         }
         if potential {
-            let combined = DList::combine(&list1, &list2);
+            let combined = combine(&list1, &list2);
             println("\n*Search for adding to blacklist*");
             black_list_student = get_student(&combined);
         } else {
@@ -1031,9 +1034,10 @@ impl StudentCoursesManagementUi {
                 "| Student ID | Name                      | Programme | Tuition Fee | Status |",
             );
             println(bar);
+            let enrolled = Self::students_in(filter_student_course, &s);
             for student in filter_students.iter() {
-                if Self::student_has_course(filter_student_course, &student, &s) {
-                    let st = student.borrow();
+                let st = student.borrow();
+                if enrolled.contains(&st.student_id) {
                     println(&format!(
                         "| {} | {} | {} | {} | {} |",
                         left(&st.student_id, 10),
@@ -1064,16 +1068,16 @@ impl StudentCoursesManagementUi {
         -1.0
     }
 
-    fn student_has_course(
-        list: &DList<R<StudentCourseAssociation>>,
-        student: &R<Student>,
-        code: &str,
-    ) -> bool {
-        let id = student.borrow().student_id.clone();
-        list.iter().any(|e| {
+    /// The IDs of the students enrolled in a course.
+    fn students_in(list: &DList<R<StudentCourseAssociation>>, code: &str) -> HashSet<String> {
+        let mut ids = HashSet::new();
+        for e in list.iter() {
             let e = e.borrow();
-            e.student_id == id && e.course_code == code
-        })
+            if e.course_code == code {
+                ids.insert(e.student_id.clone());
+            }
+        }
+        ids
     }
 
     fn show_student_course_history(history: &DList<R<StudentCourseAssociation>>) {
@@ -1404,9 +1408,11 @@ impl StudentCoursesManagement {
                 list.add(s);
             }
         } else {
+            let mut found = HashSet::new();
             for p in programme_filter.iter() {
                 for s in self.student_list.iter() {
-                    if s.borrow().reg.chosen_programme == p && !list.contains(&s) {
+                    let id = s.borrow().student_id.clone();
+                    if s.borrow().reg.chosen_programme == p && found.insert(id) {
                         list.add(s);
                     }
                 }
@@ -1474,20 +1480,14 @@ impl StudentCoursesManagement {
         filter_course: &DList<String>,
     ) -> DList<R<StudentCourseAssociation>> {
         let list = DList::new();
+        let ids = ids_of(filter_student);
         for e in self.student_course_list.iter() {
-            for i in 0..filter_student.size() {
-                let (sid, code) = {
-                    let a = e.borrow();
-                    (a.student_id.clone(), a.course_code.clone())
-                };
-                if filter_course.contains(&code) {
-                    let Some(s) = filter_student.get(i) else {
-                        npe("Cannot invoke \"entity.Student.getStudentId()\" because the return value of \"adt.DoublyLinkedList.get(int)\" is null");
-                    };
-                    if sid == s.borrow().student_id {
-                        list.add(e.clone());
-                    }
-                }
+            let is_wanted = {
+                let a = e.borrow();
+                filter_course.contains(&a.course_code) && ids.contains(&a.student_id)
+            };
+            if is_wanted {
+                list.add(e);
             }
         }
         list

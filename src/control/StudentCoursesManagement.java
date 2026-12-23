@@ -9,6 +9,8 @@ import entity.ProgrammeCourseAssociation;
 import entity.Student;
 import entity.StudentCourseAssociation;
 import java.time.LocalDate;
+import java.util.HashSet;
+import java.util.Set;
 import utility.Dates;
 import utility.UI;
 
@@ -278,9 +280,10 @@ public class StudentCoursesManagement {
             return studentList;
         }
         DoublyLinkedList<Student> result = new DoublyLinkedList<>();
+        Set<Student> found = new HashSet<>();
         for (String programmeId : programmeFilter) {
             for (Student s : studentList) {
-                if (s.getChosenProgramme().equals(programmeId) && !result.contains(s)) {
+                if (s.getChosenProgramme().equals(programmeId) && found.add(s)) {
                     result.add(s);
                 }
             }
@@ -343,14 +346,13 @@ public class StudentCoursesManagement {
     private DoublyLinkedList<StudentCourseAssociation> generateFilter(DoublyLinkedList<Student> students,
             DoublyLinkedList<String> courseCodes) {
         DoublyLinkedList<StudentCourseAssociation> enrolments = new DoublyLinkedList<>();
+        Set<String> studentIds = new HashSet<>();
+        for (Student s : students) {
+            studentIds.add(s.getStudentId());
+        }
         for (StudentCourseAssociation e : studentCourseList) {
-            if (!courseCodes.contains(e.getCourseCode())) {
-                continue;
-            }
-            for (Student s : students) {
-                if (e.getStudentId().equals(s.getStudentId())) {
-                    enrolments.add(e);
-                }
+            if (courseCodes.contains(e.getCourseCode()) && studentIds.contains(e.getStudentId())) {
+                enrolments.add(e);
             }
         }
         return enrolments;

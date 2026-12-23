@@ -4,6 +4,8 @@ import adt.DoublyLinkedList;
 import entity.Filter;
 import entity.Student;
 import entity.StudentCourseAssociation;
+import java.util.HashSet;
+import java.util.Set;
 import utility.Input;
 import utility.Menu;
 import utility.UI;
@@ -231,8 +233,9 @@ public class StudentCoursesManagementUI {
                 System.out.println("=============================================================================");
                 System.out.println("| Student ID | Name                      | Programme | Tuition Fee | Status |");
                 System.out.println("=============================================================================");
+                Set<String> enrolled = studentsIn(filterStudentCourse, s);
                 for (Student student : filterStudents) {
-                    if (studentHasCourse(filterStudentCourse, student, s)) {
+                    if (enrolled.contains(student.getStudentId())) {
                         String studentId = student.getStudentId();
                         String name = student.getName();
                         String programme = student.getChosenProgramme();
@@ -265,13 +268,15 @@ public class StudentCoursesManagementUI {
         return -1;
     }
 
-    private boolean studentHasCourse(DoublyLinkedList<StudentCourseAssociation> filterStudentCourse, Student student, String courseCode) {
-        for (StudentCourseAssociation e : filterStudentCourse) {
-            if (e.getStudentId().equals(student.getStudentId()) && e.getCourseCode().equals(courseCode)) {
-                return true;
+    /** The IDs of the students enrolled in a course. */
+    private static Set<String> studentsIn(DoublyLinkedList<StudentCourseAssociation> enrolments, String courseCode) {
+        Set<String> studentIds = new HashSet<>();
+        for (StudentCourseAssociation e : enrolments) {
+            if (e.getCourseCode().equals(courseCode)) {
+                studentIds.add(e.getStudentId());
             }
         }
-        return false;
+        return studentIds;
     }
 
     public void showStudentCourseHistory(DoublyLinkedList<StudentCourseAssociation> studentCourseHistory) {

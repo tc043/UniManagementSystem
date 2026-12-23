@@ -8,6 +8,7 @@ use crate::java::text::{left, or_null};
 use crate::java::{num, DList, JObj, LocalDate, Queue};
 use crate::ui::truncate_string;
 use std::cell::{Cell, RefCell};
+use std::collections::HashSet;
 use std::rc::Rc;
 
 /// A shared, mutable Java object reference.
@@ -382,6 +383,32 @@ impl JObj for R<Student> {
             .registration_date
             .compare_to(other.borrow().reg.registration_date)
     }
+}
+
+/// The IDs of these students, to look one up fast.
+pub fn ids_of(students: &DList<R<Student>>) -> HashSet<String> {
+    let mut ids = HashSet::new();
+    for student in students.iter() {
+        ids.insert(student.borrow().student_id.clone());
+    }
+    ids
+}
+
+/// `DoublyLinkedList.combine(list1, list2)`: the first list, and what only
+/// the second one has. The Java uses it only for students.
+pub fn combine(list1: &DList<R<Student>>, list2: &DList<R<Student>>) -> DList<R<Student>> {
+    let result = DList::new();
+    for student in list1.iter() {
+        result.add(student);
+    }
+    let mut ids = ids_of(list1);
+    for student in list2.iter() {
+        let id = student.borrow().student_id.clone();
+        if ids.insert(id) {
+            result.add(student);
+        }
+    }
+    result
 }
 
 // ------------------------------------------------- StudentCourseAssociation

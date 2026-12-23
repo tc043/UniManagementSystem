@@ -1,6 +1,8 @@
 package adt;
 
+import java.util.HashSet;
 import java.util.Iterator;
+import java.util.Set;
 
 /**
  *
@@ -12,6 +14,9 @@ public class DoublyLinkedList<T> implements ListInterface<T>, Iterable<T> {
     private Node<T> head;
     private Node<T> tail;
     private int size;
+    /** Where the last look by index ended, or null. The next one goes on from there if it can. */
+    private Node<T> visited;
+    private int visitedIndex;
 
     private static class Node<T> {
 
@@ -65,6 +70,9 @@ public class DoublyLinkedList<T> implements ListInterface<T>, Iterable<T> {
             prevNode.next = newNode;
             current.prev = newNode;
         }
+        if (index < size) {
+            visited = null;
+        }
         size++;
         return true;
     }
@@ -93,6 +101,7 @@ public class DoublyLinkedList<T> implements ListInterface<T>, Iterable<T> {
             current.prev.next = current.next;
             current.next.prev = current.prev;
         }
+        visited = null;
         size--;
         return removedNode.data;
     }
@@ -102,6 +111,7 @@ public class DoublyLinkedList<T> implements ListInterface<T>, Iterable<T> {
         head = null;
         tail = null;
         size = 0;
+        visited = null;
     }
 
     @Override
@@ -157,15 +167,20 @@ public class DoublyLinkedList<T> implements ListInterface<T>, Iterable<T> {
     }
 
     private Node<T> getNodeAtIndex(int index) {
-        Node<T> current = head;
-        for (int i = 0; i < index; i++) {
-            current = current.next;
+        if (visited == null || visitedIndex > index) {
+            visited = head;
+            visitedIndex = 0;
         }
-        return current;
+        while (visitedIndex < index) {
+            visited = visited.next;
+            visitedIndex++;
+        }
+        return visited;
     }
 
     @Override
     public void sort() {
+        visited = null;
         head = mergeSort(head, size);
         if (head != null) {
             head.prev = null;
@@ -227,6 +242,7 @@ public class DoublyLinkedList<T> implements ListInterface<T>, Iterable<T> {
     }
 
     public void reverse() {
+        visited = null;
         Node<T> current = head;
         while (current != null) {
             Node<T> next = current.next;
@@ -271,18 +287,15 @@ public class DoublyLinkedList<T> implements ListInterface<T>, Iterable<T> {
 
     public static <T> DoublyLinkedList<T> combine(DoublyLinkedList<T> list1, DoublyLinkedList<T> list2) {
         DoublyLinkedList<T> result = new DoublyLinkedList<>();
-        Node<T> current = list1.head;
-        while (current != null) {
-            result.add(current.data);
-            current = current.next;
+        Set<T> found = new HashSet<>();
+        for (T element : list1) {
+            result.add(element);
+            found.add(element);
         }
-
-        current = list2.head;
-        while (current != null) {
-            if (!result.contains(current.data)) {
-                result.add(current.data);
+        for (T element : list2) {
+            if (found.add(element)) {
+                result.add(element);
             }
-            current = current.next;
         }
         return result;
     }

@@ -4,7 +4,7 @@
 //! their boundary classes.
 
 use crate::choices;
-use crate::entity::{Programme, Student, TutorialGroup, R};
+use crate::entity::{combine, ids_of, Programme, Student, TutorialGroup, R};
 use crate::java::num::parse_int;
 use crate::java::text::{is_ascii_digits, left, right, trim, upper};
 use crate::java::{print, println, DList, JObj};
@@ -446,7 +446,7 @@ impl TutorialGroupAdministration {
             return;
         }
         let merged_group = TutorialGroup::new(&programme_id(&programme));
-        let merge_student_list = DList::combine(&enrolled(&group1), &enrolled(&group2));
+        let merge_student_list = combine(&enrolled(&group1), &enrolled(&group2));
         {
             let mut m = merged_group.borrow_mut();
             m.enrolled_students = merge_student_list;
@@ -957,8 +957,10 @@ impl TutorialGroupStudentManagement {
                 eligible_students.add(student);
             }
         }
+        let mut waited = ids_of(&self.waiting_list_history);
         for student in eligible_students.iter() {
-            if !self.waiting_list_history.contains(&student) {
+            let student_id = student.borrow().student_id.clone();
+            if !waited.contains(&student_id) {
                 if ui::confirm_ui(&format!(
                     "{}{} will be added to waiting list queue.",
                     student_details(&student),
@@ -969,6 +971,7 @@ impl TutorialGroupStudentManagement {
                         .waiting_list_queue
                         .enqueue(student.clone());
                     self.waiting_list_history.add(student);
+                    waited.insert(student_id);
                     no_of_student_add += 1;
                     ui::note("Student added to waiting list.");
                     if !next_student() {
