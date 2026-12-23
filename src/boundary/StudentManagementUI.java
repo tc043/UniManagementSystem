@@ -199,100 +199,83 @@ public class StudentManagementUI {
 
     public void showStudentList(DoublyLinkedList<Student> studentList) {
         DoublyLinkedList<Student> sortedStudentList = new DoublyLinkedList<>();
-        for(int i = 0; i < studentList.size(); i++){
-            sortedStudentList.add(studentList.get(i));
+        for (Student e : studentList) {
+            sortedStudentList.add(e);
         }
-        boolean exit = false;
-        while (!exit) {
+        while (true) {
             sortedStudentList.sort();
             System.out.println("*Sorted by registered date*");
-            switch (select("[1]All\n[2]Recent Ten(10)\n[3]Oldest Ten(10)\n[4]Fail Registration Fee Payment\n"
-                    + "[5]Fail Tuition Fee Payment\n[Else]Exit")) {
-                case "1" -> {
-                    UI.nextSlide();
-                    sortedStudentList.sort();
-                    System.out.println("All Students:");
-                    System.out.println("=========================================================================");
-                    System.out.println(String.format("| %-20s | %-10s | %-10s | %-20s |", "Student Name", "Student ID", "Programme", "Registration Date"));
-                    System.out.println("=========================================================================");
-                    System.out.print(sortedStudentList);
-                    System.out.println("=========================================================================");
-                }
+            String choice = select("[1]All\n[2]Recent Ten(10)\n[3]Oldest Ten(10)\n[4]Fail Registration Fee Payment\n"
+                    + "[5]Fail Tuition Fee Payment\n[Else]Exit");
+            switch (choice) {
+                case "1" ->
+                    showStudents("All Students:", sortedStudentList);
                 case "2" -> {
-                    UI.nextSlide();
+                    // Stays reversed, which decides the order within a day.
                     sortedStudentList.reverse();
-                    DoublyLinkedList<Student> topTenStudentList = new DoublyLinkedList<>();
-                    for (int i = 0; i < Math.min(10, sortedStudentList.size()); i++) {
-                        topTenStudentList.add(sortedStudentList.get(i));
-                    }
-                    System.out.println("Recent Ten Students:");
-                    System.out.println("=========================================================================");
-                    System.out.println(String.format("| %-20s | %-10s | %-10s | %-20s |", "Student Name", "Student ID", "Programme", "Registration Date"));
-                    System.out.println("=========================================================================");
-                    System.out.print(topTenStudentList);
-                    System.out.println("=========================================================================");
+                    showStudents("Recent Ten Students:", firstTen(sortedStudentList));
                 }
-                case "3" -> {
-                    UI.nextSlide();
-                    sortedStudentList.sort();
-                    DoublyLinkedList<Student> bottomTenStudentList = new DoublyLinkedList<>();
-                    for (int i = 0; i < Math.min(10, sortedStudentList.size()); i++) {
-                        bottomTenStudentList.add(sortedStudentList.get(i));
-                    }
-                    System.out.println("Oldest Ten Students:");
-                    System.out.println("=========================================================================");
-                    System.out.println(String.format("| %-20s | %-10s | %-10s | %-20s |", "Student Name", "Student ID", "Programme", "Registration Date"));
-                    System.out.println("=========================================================================");
-                    System.out.print(bottomTenStudentList);
-                    System.out.println("=========================================================================");
+                case "3" ->
+                    showStudents("Oldest Ten Students:", firstTen(sortedStudentList));
+                case "4" ->
+                    showUnpaid("Students who Fail Registration Fee Payment:", unpaidRegisFee(sortedStudentList));
+                case "5" ->
+                    showUnpaid("Students who Fail Tuition Fee Payment:", unpaidTuitionFee(sortedStudentList));
+                default -> {
+                    return;
                 }
-                case "4" -> {
-                    UI.nextSlide();
-                    sortedStudentList.sort();
-                    DoublyLinkedList<Student> unPaidStudentList = new DoublyLinkedList<>();
-                    for (Student e : sortedStudentList) {
-                        if (!(e.getRegisFeeStatus())) {
-                            unPaidStudentList.add(e);
-                        }
-                    }
-                    if (!unPaidStudentList.isEmpty()) {
-                        System.out.println("Students who Fail Registration Fee Payment:");
-                        System.out.println("=========================================================================");
-                        System.out.println(String.format("| %-20s | %-10s | %-10s | %-20s |", "Student Name", "Student ID", "Programme", "Registration Date"));
-                        System.out.println("=========================================================================");
-                        System.out.print(unPaidStudentList);
-                        System.out.println("=========================================================================");
-                    } else {
-                        UI.message("Nothing.");
-                        System.out.println("");
-                    }
-
-                }
-                case "5" -> {
-                    UI.nextSlide();
-                    sortedStudentList.sort();
-                    DoublyLinkedList<Student> unPaidStudentList = new DoublyLinkedList<>();
-                    for (Student e : sortedStudentList) {
-                        if (!(e.getTuitionFeeStatus())) {
-                            unPaidStudentList.add(e);
-                        }
-                    }
-                    if (!unPaidStudentList.isEmpty()) {
-                        System.out.println("Students who Fail Tuition Fee Payment:");
-                        System.out.println("=========================================================================");
-                        System.out.println(String.format("| %-20s | %-10s | %-10s | %-20s |", "Student Name", "Student ID", "Programme", "Registration Date"));
-                        System.out.println("=========================================================================");
-                        System.out.print(unPaidStudentList);
-                        System.out.println("=========================================================================");
-                    } else {
-                        UI.message("Nothing.");
-                        System.out.println("");
-                    }
-                }
-                default ->
-                    exit = true;
             }
         }
+    }
+
+    private static DoublyLinkedList<Student> firstTen(DoublyLinkedList<Student> students) {
+        DoublyLinkedList<Student> firstTen = new DoublyLinkedList<>();
+        for (int i = 0; i < Math.min(10, students.size()); i++) {
+            firstTen.add(students.get(i));
+        }
+        return firstTen;
+    }
+
+    private static DoublyLinkedList<Student> unpaidRegisFee(DoublyLinkedList<Student> students) {
+        DoublyLinkedList<Student> unpaid = new DoublyLinkedList<>();
+        for (Student e : students) {
+            if (!e.getRegisFeeStatus()) {
+                unpaid.add(e);
+            }
+        }
+        return unpaid;
+    }
+
+    private static DoublyLinkedList<Student> unpaidTuitionFee(DoublyLinkedList<Student> students) {
+        DoublyLinkedList<Student> unpaid = new DoublyLinkedList<>();
+        for (Student e : students) {
+            if (!e.getTuitionFeeStatus()) {
+                unpaid.add(e);
+            }
+        }
+        return unpaid;
+    }
+
+    private static void showUnpaid(String title, DoublyLinkedList<Student> students) {
+        if (!students.isEmpty()) {
+            showStudents(title, students);
+            return;
+        }
+        UI.nextSlide();
+        UI.message("Nothing.");
+        System.out.println("");
+    }
+
+    private static void showStudents(String title, DoublyLinkedList<Student> students) {
+        String line = "=========================================================================";
+        UI.nextSlide();
+        System.out.println(title);
+        System.out.println(line);
+        System.out.println(String.format("| %-20s | %-10s | %-10s | %-20s |",
+                "Student Name", "Student ID", "Programme", "Registration Date"));
+        System.out.println(line);
+        System.out.print(students);
+        System.out.println(line);
     }
 
     public boolean setToReject(boolean regisStatus) {
