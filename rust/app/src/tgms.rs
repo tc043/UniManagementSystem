@@ -13,6 +13,7 @@ use crate::java::text::{is_ascii_digits, left, right, trim, upper};
 use crate::java::{print, println, DList, JObj};
 use crate::ui::{self, Choice, Kind, Menu, Question};
 use crate::university::University;
+use std::collections::HashSet;
 use std::rc::Rc;
 
 // ============================================================ shared prompts
@@ -1070,6 +1071,18 @@ fn report_row(label: &str, n: i32) -> String {
     format!(" {} {} ", left(label, 35), left(&n.to_string(), 3))
 }
 
+/// An older data file can have blacklisted students in a group. They don't
+/// count.
+fn count_on_roll(group: &R<TutorialGroup>, on_roll: &HashSet<String>) -> i32 {
+    let mut count: i32 = 0;
+    for student in enrolled(group).iter() {
+        if on_roll.contains(&student.borrow().student_id) {
+            count = count.wrapping_add(1);
+        }
+    }
+    count
+}
+
 impl TutorialGroupManagementReport {
     fn run(&mut self) {
         let mut exit = false;
@@ -1092,6 +1105,7 @@ impl TutorialGroupManagementReport {
         let grand_total_groups = self.tutorial_group_list.size();
         let mut grant_total_capacity: i32 = 0;
         let mut grant_total_enrolled_students: i32 = 0;
+        let on_roll = ids_of(&self.student_list);
         println(&format!("\nTotal Tutorial Groups : {grand_total_groups}"));
         println("\nTutorial Groups By Programme : ");
         for programme in self.programme_list.iter() {
@@ -1108,7 +1122,7 @@ impl TutorialGroupManagementReport {
                 total_groups = total_groups.wrapping_add(1);
                 total_capacity = total_capacity.wrapping_add(group.borrow().capacity);
                 total_enrolled_students =
-                    total_enrolled_students.wrapping_add(self.count_on_roll(&group));
+                    total_enrolled_students.wrapping_add(count_on_roll(&group, &on_roll));
             }
             println(&report_row(
                 "Total Number of Tutorial Groups  : ",
@@ -1146,18 +1160,6 @@ impl TutorialGroupManagementReport {
             "+--------------------------------- End Of Report ---------------------------------+",
         );
         ui::press_to_cont();
-    }
-
-    /// An older data file can have blacklisted students in a group. They don't
-    /// count.
-    fn count_on_roll(&self, group: &R<TutorialGroup>) -> i32 {
-        let mut count: i32 = 0;
-        for student in enrolled(group).iter() {
-            if self.student_list.contains(&student) {
-                count = count.wrapping_add(1);
-            }
-        }
-        count
     }
 
     fn generate_student_waiting_list_report(&self) {

@@ -5,6 +5,8 @@ import boundary.TutorialGroupManagementReportUI;
 import entity.Programme;
 import entity.Student;
 import entity.TutorialGroup;
+import java.util.HashSet;
+import java.util.Set;
 import utility.UI;
 
 public class TutorialGroupManagementReport {
@@ -48,6 +50,10 @@ public class TutorialGroupManagementReport {
         int grandTotalGroups = tutorialGroupList.size();
         int grantTotalCapacity = 0;
         int grantTotalEnrolledStudents = 0;
+        Set<Student> onRoll = new HashSet<>();
+        for (Student student : studentList) {
+            onRoll.add(student);
+        }
         // Iterate through each programme
 
         System.out.println("\nTotal Tutorial Groups : " + grandTotalGroups);
@@ -67,7 +73,7 @@ public class TutorialGroupManagementReport {
             for (TutorialGroup tutorialGroup : tutorialGroups) {
                 totalGroups++;
                 totalCapacity += tutorialGroup.getCapacity();
-                totalEnrolledStudents += countOnRoll(tutorialGroup);
+                totalEnrolledStudents += countOnRoll(tutorialGroup, onRoll);
             }
 
             System.out.println(String.format(" %-35s %-3d ",
@@ -108,10 +114,10 @@ public class TutorialGroupManagementReport {
     }
 
     /** An older data file can have blacklisted students in a group. They don't count. */
-    private int countOnRoll(TutorialGroup tutorialGroup) {
+    private static int countOnRoll(TutorialGroup tutorialGroup, Set<Student> onRoll) {
         int count = 0;
         for (Student student : tutorialGroup.getEnrolledStudents()) {
-            if (studentList.contains(student)) {
+            if (onRoll.contains(student)) {
                 count++;
             }
         }

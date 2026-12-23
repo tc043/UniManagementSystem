@@ -10,6 +10,8 @@ import entity.TutorCourseAssociation;
 import entity.TutorialGroup;
 import entity.TutorialGrpCourseAssociation;
 import entity.University;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * Everything outside the faculties that stores a programme ID or a course code,
@@ -72,9 +74,23 @@ public class CodeReferences {
 
     /** Before a programme is removed: the students in its queue can be queued again. */
     public void clearQueue(Programme programme) {
+        // How often each one is in the queue: more than once only in an edited data file.
+        Map<Student, Integer> leaving = new HashMap<>();
         while (!programme.getWaitingListQueue().isEmpty()) {
-            waitingListHistory.remove(
-                    waitingListHistory.positionOf(programme.getWaitingListQueue().dequeue()));
+            leaving.merge(programme.getWaitingListQueue().dequeue(), 1, Integer::sum);
+        }
+        DoublyLinkedList<Student> staying = new DoublyLinkedList<>();
+        for (Student student : waitingListHistory) {
+            int times = leaving.getOrDefault(student, 0);
+            if (times == 0) {
+                staying.add(student);
+            } else {
+                leaving.put(student, times - 1);
+            }
+        }
+        waitingListHistory.clear();
+        for (Student student : staying) {
+            waitingListHistory.add(student);
         }
     }
 

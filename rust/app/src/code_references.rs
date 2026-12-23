@@ -4,6 +4,7 @@
 
 use crate::entity::{Programme, R};
 use crate::university::University;
+use std::collections::HashMap;
 
 pub struct CodeReferences {
     university: University,
@@ -54,9 +55,28 @@ impl CodeReferences {
     /// Before a programme is removed: the students in its queue can be queued
     /// again.
     pub fn clear_queue(&self, programme: &R<Programme>) {
-        let history = &self.university.waiting_list_history;
+        // How often each one is in the queue: more than once only in an edited
+        // data file.
+        let mut leaving: HashMap<String, i32> = HashMap::new();
         while let Some(student) = programme.borrow().waiting_list_queue.dequeue() {
-            history.remove(history.position_of(&student));
+            let id = student.borrow().student_id.clone();
+            let times = leaving.get(&id).copied().unwrap_or(0);
+            leaving.insert(id, times.wrapping_add(1));
+        }
+        let history = &self.university.waiting_list_history;
+        let mut staying = Vec::new();
+        for student in history.iter() {
+            let id = student.borrow().student_id.clone();
+            let times = leaving.get(&id).copied().unwrap_or(0);
+            if times == 0 {
+                staying.push(student);
+            } else {
+                leaving.insert(id, times.wrapping_sub(1));
+            }
+        }
+        history.clear();
+        for student in staying {
+            history.add(student);
         }
     }
 
