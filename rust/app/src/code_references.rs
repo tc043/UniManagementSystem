@@ -2,8 +2,9 @@
 //! programme ID or a course code, or that depends on a programme. These
 //! records follow a change to one.
 
-use crate::entity::{Programme, R};
+use crate::entity::{Faculty, Programme, R};
 use crate::university::University;
+use std::rc::Rc;
 
 pub struct CodeReferences {
     university: University,
@@ -19,6 +20,23 @@ fn rename(field: &mut String, old: &str, new: &str) {
 impl CodeReferences {
     pub fn new(university: University) -> Self {
         Self { university }
+    }
+
+    /// Whether a faculty other than this one has a course with this code.
+    pub fn is_course_elsewhere(&self, faculty: &R<Faculty>, course_code: &str) -> bool {
+        for other in self.university.faculty_list.iter() {
+            if Rc::ptr_eq(&other, faculty) {
+                continue;
+            }
+            let courses = other.borrow().course_list.clone();
+            if courses
+                .iter()
+                .any(|c| c.borrow().course_code == course_code)
+            {
+                return true;
+            }
+        }
+        false
     }
 
     pub fn rename_programme(&self, old_id: &str, new_id: &str) {

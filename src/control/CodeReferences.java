@@ -2,6 +2,8 @@ package control;
 
 import adt.DoublyLinkedList;
 import adt.LinkedQueue;
+import entity.Course;
+import entity.Faculty;
 import entity.Programme;
 import entity.Registrant;
 import entity.Student;
@@ -27,6 +29,7 @@ public class CodeReferences {
     private final DoublyLinkedList<TutorCourseAssociation> tutorCourseList;
     private final DoublyLinkedList<TutorialGrpCourseAssociation> tutorialGrpCourseList;
     private final DoublyLinkedList<Student> waitingListHistory;
+    private final DoublyLinkedList<Faculty> facultyList;
 
     public CodeReferences(University university) {
         this.registrantQueue = university.getRegistrantQueue();
@@ -39,6 +42,22 @@ public class CodeReferences {
         this.tutorCourseList = university.getTutorCourseList();
         this.tutorialGrpCourseList = university.getTutorialGrpCourseList();
         this.waitingListHistory = university.getWaitingListHistory();
+        this.facultyList = university.getFacultyList();
+    }
+
+    /** Whether a faculty other than this one has a course with this code. */
+    public boolean isCourseElsewhere(Faculty faculty, String courseCode) {
+        for (Faculty other : facultyList) {
+            if (other == faculty) {
+                continue;
+            }
+            for (Course course : other.getCourseList()) {
+                if (course.getCourseCode().equals(courseCode)) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 
     public void renameProgramme(String oldId, String newId) {

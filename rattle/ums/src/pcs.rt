@@ -899,6 +899,11 @@ impl CourseManagement {
         ui::exit();
     }
 
+    fn has_course(&self, course_code: &str) -> bool {
+        let mut courses = self.course_list.iter();
+        courses.any(|c| c.borrow().course_code == course_code)
+    }
+
     fn add_course(&self) {
         let mut course_code;
         loop {
@@ -915,11 +920,18 @@ impl CourseManagement {
                 "Course Code must be in the format of 4 letters with 4 digits without spaces.",
             );
         }
-        for course in self.course_list.iter() {
-            if course.borrow().course_code == course_code {
-                ui::message(&format!("Course Code '{course_code}' already exists."));
-                return;
-            }
+        if self.has_course(&course_code) {
+            ui::message(&format!("Course Code '{course_code}' already exists."));
+            return;
+        }
+        if self
+            .references
+            .is_course_elsewhere(&self.faculty, &course_code)
+        {
+            ui::message(&format!(
+                "Course Code '{course_code}' already exists in another faculty."
+            ));
+            return;
         }
         let mut course_name;
         loop {
@@ -1060,27 +1072,22 @@ impl CourseManagement {
         let question = change_question("Enter new course code", &course_code_to_edit, Kind::Text);
         loop {
             new_course_code = upper(&trim(&question.ask()));
-            let mut valid = is_course_code(&new_course_code);
-            if !valid {
+            if !is_course_code(&new_course_code) {
                 ui::message(
                     "Course Code must be in the format of 4 letters followed by 4 digits without spaces. \n",
                 );
+            } else if new_course_code == course_code_to_edit {
+                break;
+            } else if self.has_course(&new_course_code) {
+                ui::message(&format!("Course ID '{new_course_code}' already exists."));
+            } else if self
+                .references
+                .is_course_elsewhere(&self.faculty, &new_course_code)
+            {
+                ui::message(&format!(
+                    "Course ID '{new_course_code}' already exists in another faculty."
+                ));
             } else {
-                let mut exists = false;
-                for course in self.course_list.iter() {
-                    if course.borrow().course_code == new_course_code
-                        && new_course_code != course_code_to_edit
-                    {
-                        exists = true;
-                        break;
-                    }
-                }
-                if exists {
-                    ui::message(&format!("Course ID '{new_course_code}' already exists."));
-                    valid = false;
-                }
-            }
-            if valid {
                 break;
             }
         }

@@ -64,11 +64,13 @@ public class CourseManagement {
             }
         } while (!validCourseCodeFormat);
 
-        for (Course course : courseList) {
-            if (course.getCourseCode().equals(courseCode)) {
-                UI.message("Course Code '" + courseCode + "' already exists.");
-                return;
-            }
+        if (findCourse(courseCode) != null) {
+            UI.message("Course Code '" + courseCode + "' already exists.");
+            return;
+        }
+        if (references.isCourseElsewhere(faculty, courseCode)) {
+            UI.message("Course Code '" + courseCode + "' already exists in another faculty.");
+            return;
         }
 
         String courseName;
@@ -197,18 +199,14 @@ public class CourseManagement {
             validCourseIdFormat = newCourseCode.matches("[A-Z]{4}\\d{4}");
             if (!validCourseIdFormat) {
                 UI.message("Course Code must be in the format of 4 letters followed by 4 digits without spaces. \n");
-            } else {
-                boolean exists = false;
-                for (Course course : courseList) {
-                    if (course.getCourseCode().equals(newCourseCode) && !newCourseCode.equals(courseCodeToEdit)) {
-                        exists = true;
-                        break;
-                    }
-                }
-                if (exists) {
-                    UI.message("Course ID '" + newCourseCode + "' already exists.");
-                    validCourseIdFormat = false;
-                }
+            } else if (newCourseCode.equals(courseCodeToEdit)) {
+                break;
+            } else if (findCourse(newCourseCode) != null) {
+                UI.message("Course ID '" + newCourseCode + "' already exists.");
+                validCourseIdFormat = false;
+            } else if (references.isCourseElsewhere(faculty, newCourseCode)) {
+                UI.message("Course ID '" + newCourseCode + "' already exists in another faculty.");
+                validCourseIdFormat = false;
             }
         } while (!validCourseIdFormat);
 
