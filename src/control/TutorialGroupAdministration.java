@@ -4,7 +4,10 @@ import adt.DoublyLinkedList;
 import boundary.TutorialGroupAdministrationUI;
 import entity.Programme;
 import entity.Student;
+import entity.TutorTutorialGrpAssociation;
 import entity.TutorialGroup;
+import entity.TutorialGrpCourseAssociation;
+import entity.University;
 import utility.UI;
 
 public class TutorialGroupAdministration {
@@ -14,13 +17,15 @@ public class TutorialGroupAdministration {
     private final DoublyLinkedList<TutorialGroup> tutorialGroupList;
     private final DoublyLinkedList<Programme> programmeList;
     private final DoublyLinkedList<Student> waitingListHistory;
+    private final DoublyLinkedList<TutorialGrpCourseAssociation> tutorialGrpCourseList;
+    private final DoublyLinkedList<TutorTutorialGrpAssociation> tutorialGrpsTutorList;
 
-    public TutorialGroupAdministration(DoublyLinkedList<TutorialGroup> tutorialGroupList,
-            DoublyLinkedList<Programme> programmeList,
-            DoublyLinkedList<Student> waitingListHistory) {
-        this.tutorialGroupList = tutorialGroupList;
-        this.programmeList = programmeList;
-        this.waitingListHistory = waitingListHistory;
+    public TutorialGroupAdministration(University university) {
+        this.tutorialGroupList = university.getTutorialGroupList();
+        this.programmeList = university.getProgrammeList();
+        this.waitingListHistory = university.getWaitingListHistory();
+        this.tutorialGrpCourseList = university.getTutorialGrpCourseList();
+        this.tutorialGrpsTutorList = university.getTutorialGrpsTutorList();
     }
 
     public void run() {
@@ -89,6 +94,60 @@ public class TutorialGroupAdministration {
         tutorialGroupList.remove(tutorialGroupList.positionOf(group));
     }
 
+    /** The courses and tutors of a group go with it. */
+    private void removeLinks(String groupId) {
+        for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
+            if (e.getGroupId().equals(groupId)) {
+                tutorialGrpCourseList.remove(tutorialGrpCourseList.positionOf(e));
+            }
+        }
+        for (TutorTutorialGrpAssociation e : tutorialGrpsTutorList) {
+            if (e.getGroupId().equals(groupId)) {
+                tutorialGrpsTutorList.remove(tutorialGrpsTutorList.positionOf(e));
+            }
+        }
+    }
+
+    /** Gives the courses and tutors of one group to another, each once. */
+    private void moveLinks(String fromId, String toId) {
+        for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
+            if (!e.getGroupId().equals(fromId)) {
+                continue;
+            }
+            TutorialGrpCourseAssociation same = findCourse(toId, e.getCourseCode());
+            if (same == null) {
+                e.setGroupId(toId);
+            } else if (same.getTutorid() == null) {
+                same.setTutorid(e.getTutorid());
+            }
+        }
+        for (TutorTutorialGrpAssociation e : tutorialGrpsTutorList) {
+            if (e.getGroupId().equals(fromId) && !hasTutor(toId, e.getTutorId())) {
+                e.setGroupId(toId);
+            }
+        }
+        // What the other group had already.
+        removeLinks(fromId);
+    }
+
+    private TutorialGrpCourseAssociation findCourse(String groupId, String courseCode) {
+        for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
+            if (e.getGroupId().equals(groupId) && e.getCourseCode().equals(courseCode)) {
+                return e;
+            }
+        }
+        return null;
+    }
+
+    private boolean hasTutor(String groupId, String tutorId) {
+        for (TutorTutorialGrpAssociation e : tutorialGrpsTutorList) {
+            if (e.getGroupId().equals(groupId) && e.getTutorId().equals(tutorId)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private void createTutorialGroup() {
         UI.nextSlide();
         UI.title("Create Tutorial Group");
@@ -134,6 +193,7 @@ public class TutorialGroupAdministration {
             return;
         }
         removeFromLists(group, programme);
+        removeLinks(group.getGroupId());
         // Its students can be queued again.
         for (Student student : group.getEnrolledStudents()) {
             waitingListHistory.remove(waitingListHistory.positionOf(student));
@@ -184,6 +244,8 @@ public class TutorialGroupAdministration {
         addToLists(merged, programme);
         removeFromLists(group1, programme);
         removeFromLists(group2, programme);
+        moveLinks(group1.getGroupId(), merged.getGroupId());
+        moveLinks(group2.getGroupId(), merged.getGroupId());
         UI.message(" Merge successful.");
     }
 

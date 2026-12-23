@@ -24,6 +24,10 @@ public class TutorialGrpCourseAssociation {
         return groupId;
     }
 
+    public void setGroupId(String groupId) {
+        this.groupId = groupId;
+    }
+
     public String getCourseCode() {
         return CourseCode;
     }

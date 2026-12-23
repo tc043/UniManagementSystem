@@ -4,7 +4,9 @@
 //! their boundary classes.
 
 use crate::choices;
-use crate::entity::{Programme, Student, TutorialGroup, R};
+use crate::entity::{
+    Programme, Student, TutorTutorialGrpAssociation, TutorialGroup, TutorialGrpCourseAssociation, R,
+};
 use crate::java::num::parse_int;
 use crate::java::text::{is_ascii_digits, left, right, trim, upper};
 use crate::java::{print, println, DList, JObj};
@@ -169,11 +171,7 @@ impl TutorialGroupManagementSubsystem {
                     "Exit",
                 ],
             ),
-            administration: TutorialGroupAdministration::new(
-                data.tutorial_group_list.clone(),
-                data.programme_list.clone(),
-                data.waiting_list_history.clone(),
-            ),
+            administration: TutorialGroupAdministration::new(data.clone()),
             student_management: TutorialGroupStudentManagement {
                 menu: Menu::of(
                     "Tutorial Group Student Management",
@@ -238,14 +236,12 @@ struct TutorialGroupAdministration {
     tutorial_group_list: DList<R<TutorialGroup>>,
     programme_list: DList<R<Programme>>,
     waiting_list_history: DList<R<Student>>,
+    tutorial_grp_course_list: DList<R<TutorialGrpCourseAssociation>>,
+    tutorial_grps_tutor_list: DList<R<TutorTutorialGrpAssociation>>,
 }
 
 impl TutorialGroupAdministration {
-    fn new(
-        tutorial_group_list: DList<R<TutorialGroup>>,
-        programme_list: DList<R<Programme>>,
-        waiting_list_history: DList<R<Student>>,
-    ) -> Self {
+    fn new(data: University) -> Self {
         Self {
             menu: Menu::of(
                 "Tutorial Group Management | Tutorial Group Administration",
@@ -275,9 +271,11 @@ impl TutorialGroupAdministration {
                     "Exit",
                 ],
             ),
-            tutorial_group_list,
-            programme_list,
-            waiting_list_history,
+            tutorial_group_list: data.tutorial_group_list,
+            programme_list: data.programme_list,
+            waiting_list_history: data.waiting_list_history,
+            tutorial_grp_course_list: data.tutorial_grp_course_list,
+            tutorial_grps_tutor_list: data.tutorial_grps_tutor_list,
         }
     }
 
@@ -308,6 +306,65 @@ impl TutorialGroupAdministration {
             }
         }
         ui::exit();
+    }
+
+    /// The courses and tutors of a group go with it.
+    fn remove_links(&self, group_id: &str) {
+        for e in self.tutorial_grp_course_list.iter() {
+            if e.borrow().group_id == group_id {
+                self.tutorial_grp_course_list
+                    .remove(self.tutorial_grp_course_list.position_of(&e));
+            }
+        }
+        for e in self.tutorial_grps_tutor_list.iter() {
+            if e.borrow().group_id == group_id {
+                self.tutorial_grps_tutor_list
+                    .remove(self.tutorial_grps_tutor_list.position_of(&e));
+            }
+        }
+    }
+
+    /// Gives the courses and tutors of one group to another, each once.
+    fn move_links(&self, from_id: &str, to_id: &str) {
+        for e in self.tutorial_grp_course_list.iter() {
+            if e.borrow().group_id != from_id {
+                continue;
+            }
+            let course_code = e.borrow().course_code.clone();
+            match self.find_course(to_id, &course_code) {
+                None => e.borrow_mut().group_id = to_id.to_string(),
+                Some(same) => {
+                    let mut same = same.borrow_mut();
+                    if same.tutor_id.is_none() {
+                        same.tutor_id = e.borrow().tutor_id.clone();
+                    }
+                }
+            }
+        }
+        for e in self.tutorial_grps_tutor_list.iter() {
+            let tutor_id = e.borrow().tutor_id.clone();
+            if e.borrow().group_id == from_id && !self.has_tutor(to_id, &tutor_id) {
+                e.borrow_mut().group_id = to_id.to_string();
+            }
+        }
+        // What the other group had already.
+        self.remove_links(from_id);
+    }
+
+    fn find_course(
+        &self,
+        group_id: &str,
+        course_code: &str,
+    ) -> Option<R<TutorialGrpCourseAssociation>> {
+        self.tutorial_grp_course_list
+            .iter()
+            .find(|e| e.borrow().group_id == group_id && e.borrow().course_code == course_code)
+    }
+
+    fn has_tutor(&self, group_id: &str, tutor_id: &str) -> bool {
+        self.tutorial_grps_tutor_list
+            .iter()
+            .any(|e| e.borrow().group_id == group_id && e.borrow().tutor_id == tutor_id)
     }
 
     fn create_tutorial_group(&self) {
@@ -388,6 +445,7 @@ impl TutorialGroupAdministration {
             group_list.remove(group_list.position_of(&group_to_remove));
             self.tutorial_group_list
                 .remove(self.tutorial_group_list.position_of(&group_to_remove));
+            self.remove_links(&gid);
             // Its students can be queued again.
             for student in enrolled(&group_to_remove).iter() {
                 self.waiting_list_history
@@ -452,6 +510,7 @@ impl TutorialGroupAdministration {
             m.enrolled_students = merge_student_list;
             m.capacity = capacity;
         }
+        let merged_id = group_id(&merged_group);
         groups_of(&programme).add(merged_group.clone());
         self.tutorial_group_list.add(merged_group);
         group_list.remove(group_list.position_of(&group1));
@@ -460,6 +519,8 @@ impl TutorialGroupAdministration {
         group_list.remove(group_list.position_of(&group2));
         self.tutorial_group_list
             .remove(self.tutorial_group_list.position_of(&group2));
+        self.move_links(&group_id(&group1), &merged_id);
+        self.move_links(&group_id(&group2), &merged_id);
         ui::message(" Merge successful.");
     }
 

@@ -17,6 +17,10 @@ public class TutorTutorialGrpAssociation {
         return groupId;
     }
 
+    public void setGroupId(String groupId) {
+        this.groupId = groupId;
+    }
+
     public String details() {
         StringBuilder sb = new StringBuilder();
         sb.append("       Add tutor to tutorial Group Information\n");
