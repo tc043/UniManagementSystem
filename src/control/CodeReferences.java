@@ -125,6 +125,28 @@ public class CodeReferences {
         }
     }
 
+    /** The rows of the tutorial groups of a programme that have a course. */
+    public DoublyLinkedList<TutorialGrpCourseAssociation> groupsWithCourse(String programmeId, String courseCode) {
+        DoublyLinkedList<TutorialGrpCourseAssociation> rows = new DoublyLinkedList<>();
+        for (TutorialGroup group : tutorialGroupList) {
+            if (!group.getProgrammeId().equals(programmeId)) {
+                continue;
+            }
+            for (TutorialGrpCourseAssociation e : tutorialGrpCourseList) {
+                if (e.getGroupId().equals(group.getGroupId()) && e.getCourseCode().equals(courseCode)) {
+                    rows.add(e);
+                }
+            }
+        }
+        return rows;
+    }
+
+    public void removeFromGroups(DoublyLinkedList<TutorialGrpCourseAssociation> rows) {
+        for (TutorialGrpCourseAssociation e : rows) {
+            tutorialGrpCourseList.remove(tutorialGrpCourseList.positionOf(e));
+        }
+    }
+
     public void renameProgramme(String oldId, String newId) {
         for (Registrant registrant : registrantQueue) {
             renameProgramme(registrant, oldId, newId);

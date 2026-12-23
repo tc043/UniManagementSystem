@@ -14,7 +14,7 @@ public class RegistrantInitializer {
         registrantQueue.enqueue(
                 new Registrant("Chan Mun Kit", "chanmk1@example.com", "RDS", LocalDate.parse("03-03-2024", DateTimeFormatter.ofPattern("dd-MM-yyyy")), "M", 3.7, true));
         registrantQueue.enqueue(
-                new Registrant("Lim Jia Cheng", "limjc123@gmail.com", "REE", LocalDate.parse("03-03-2024", DateTimeFormatter.ofPattern("dd-MM-yyyy")), "M", 3.7, true));
+                new Registrant("Lim Jia Cheng", "limjc123@gmail.com", "RSW", LocalDate.parse("03-03-2024", DateTimeFormatter.ofPattern("dd-MM-yyyy")), "M", 3.7, true));
         registrantQueue.enqueue(
                 new Registrant("Michael Tan", "michaeltan123@gmail.com", "RSW", LocalDate.parse("04-03-2024", DateTimeFormatter.ofPattern("dd-MM-yyyy")), "M", 3.5, true));
         registrantQueue.enqueue(
@@ -52,7 +52,7 @@ public class RegistrantInitializer {
         registrantQueue.enqueue(
                 new Registrant("John Lim", "johnlim123@gmail.com", "RSW", LocalDate.parse("06-03-2024", DateTimeFormatter.ofPattern("dd-MM-yyyy")), "M", 3.9, true));
         registrantQueue.enqueue(
-                new Registrant("Johnny Pang", "johnnyp123@gmail.com", "REE", LocalDate.parse("06-03-2024", DateTimeFormatter.ofPattern("dd-MM-yyyy")), "M", 3.5, true));
+                new Registrant("Jamie Pang", "jamiepang@example.com", "REE", LocalDate.parse("06-03-2024", DateTimeFormatter.ofPattern("dd-MM-yyyy")), "M", 3.5, true));
         registrantQueue.enqueue(
                 new Registrant("Wong Kah Hui", "emilywong123@gmail.com", "RME", LocalDate.parse("03-03-2024", DateTimeFormatter.ofPattern("dd-MM-yyyy")), "F", 4, false));
 

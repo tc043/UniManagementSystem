@@ -57,7 +57,7 @@ All Students:
 =========================================================================
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
 | Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
-| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | RSW        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 | Lewis Milton         | S000005    | RME        | 2024-03-04           |
 | Jason Lau Meng Fai   | S000006    | RSW        | 2024-03-06           |
@@ -93,7 +93,7 @@ Recent Ten Students:
 | Jason Lau Meng Fai   | S000006    | RSW        | 2024-03-06           |
 | Lewis Milton         | S000005    | RME        | 2024-03-04           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
-| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | RSW        | 2024-03-03           |
 =========================================================================
 *Sorted by registered date*
 [1]All
@@ -111,7 +111,7 @@ Oldest Ten Students:
 =========================================================================
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
-| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | RSW        | 2024-03-03           |
 | Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
 | Lewis Milton         | S000005    | RME        | 2024-03-04           |
@@ -158,7 +158,7 @@ Students who Fail Tuition Fee Payment:
 =========================================================================
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
-| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | RSW        | 2024-03-03           |
 | Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
 | Emily Wong           | S000001    | RDS        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
@@ -653,7 +653,7 @@ Enter your option: Enter student ID:
 |=================================================\
 | Name                    : Lim Jia Cheng         |
 | Email                   : limjc123@gmail.com    |
-| Chosen Program          : REE                   |
+| Chosen Program          : RSW                   |
 | Registration Date       : 03-03-2024            |
 | Gender                  : M                     |
 | High School Result      : 3.7                   |
@@ -710,7 +710,7 @@ Students who Fail Tuition Fee Payment:
 | Student Name         | Student ID | Programme  | Registration Date    |
 =========================================================================
 | Chan Mun Kit         | S000002    | RDS        | 2024-03-03           |
-| Lim Jia Cheng        | S000003    | REE        | 2024-03-03           |
+| Lim Jia Cheng        | S000003    | RSW        | 2024-03-03           |
 | Michael Tan          | S000004    | RSW        | 2024-03-04           |
 =========================================================================
 *Sorted by registered date*

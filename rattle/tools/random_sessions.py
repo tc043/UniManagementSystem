@@ -471,15 +471,12 @@ class Outcome(NamedTuple):
     counts: dict[str, int] = {}  # what to add up over all sessions
 
 
-def broken_rules(program: list[str], saved: bytes) -> tuple[list[str], Counter[str]]:
-    """The breaks in a data file that are not known, and how many rules in it are known to break."""
+def broken_rules(program: list[str], saved: bytes) -> list[str]:
     try:
         found = rules.check(saved, program)
     except (ValueError, IndexError, KeyError, subprocess.TimeoutExpired) as problem:
-        return [f"tools/rules.py cannot check the data file: {problem}"], Counter()
-    new = [f"breaks the rule {one.rule}: {one.text}" for one in found if not rules.known(one)]
-    open_rules = {one.rule for one in found if one.rule in rules.OPEN and not rules.in_sample(one)}
-    return new, Counter(f"files that break {name}, a rule not kept yet" for name in sorted(open_rules))
+        return [f"tools/rules.py cannot check the data file: {problem}"]
+    return [f"breaks the rule {one.rule}: {one.text}" for one in found]
 
 
 def compare(programs: list[list[str]], seed: int, with_rules: bool) -> Outcome:
@@ -493,7 +490,7 @@ def compare(programs: list[list[str]], seed: int, with_rules: bool) -> Outcome:
     saved = a.files[DATA]
     counts: Counter[str] = Counter()
     if with_rules:
-        problems, counts = broken_rules(programs[0], saved)
+        problems = broken_rules(programs[0], saved)
         counts["files checked for broken rules"] = 1
         if problems:
             return Outcome(problems, [a.stdout], counts)

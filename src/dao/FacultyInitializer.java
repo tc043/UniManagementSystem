@@ -30,14 +30,14 @@ public class FacultyInitializer {
         Course course3FOET = new Course("BAET3333", "ENGINEERING MATHEMATICS", "MAIN", 777, 3);
         Course course4FOET = new Course("BAET4444", "DIGITAL LOGIC DESIGN", "MAIN", 888, 3);
         Course course5FOET = new Course("BAET5555", "MICROPROCESSOR SYSTEM", "REPEAT", 1080, 3);
-        Course course6FOET = new Course("BAET6666", "ELECTRICAL TECHNOLOGY ", "ELECTIVE", 777, 3);
+        Course course6FOET = new Course("BAET6666", "ELECTRICAL TECHNOLOGY", "ELECTIVE", 777, 3);
 
         ProgrammeCourseAssociation association1FOCS = new ProgrammeCourseAssociation("RDS", "BACS1111", "MAIN");
         ProgrammeCourseAssociation association2FOCS = new ProgrammeCourseAssociation("RDS", "BACS2222", "ELECTIVE");
         ProgrammeCourseAssociation association3FOCS = new ProgrammeCourseAssociation("RDS", "BACS4444", "MAIN");
-        ProgrammeCourseAssociation association4FOCS = new ProgrammeCourseAssociation("RSW", "BACS3333", "ELECTIVE");
-        ProgrammeCourseAssociation association5FOCS = new ProgrammeCourseAssociation("RSW", "BACS5555", "REPEAT");
-        ProgrammeCourseAssociation association6FOCS = new ProgrammeCourseAssociation("RSW", "BACS6666", "MAIN");
+        ProgrammeCourseAssociation association4FOCS = new ProgrammeCourseAssociation("RSW", "BACS3333", "REPEAT");
+        ProgrammeCourseAssociation association5FOCS = new ProgrammeCourseAssociation("RSW", "BACS5555", "ELECTIVE");
+        ProgrammeCourseAssociation association6FOCS = new ProgrammeCourseAssociation("RSW", "BACS4444", "MAIN");
         ProgrammeCourseAssociation association1FOET = new ProgrammeCourseAssociation("REE", "BAET1111", "MAIN");
         ProgrammeCourseAssociation association2FOET = new ProgrammeCourseAssociation("REE", "BAET3333", "MAIN");
         ProgrammeCourseAssociation association3FOET = new ProgrammeCourseAssociation("REE", "BAET5555", "REPEAT");

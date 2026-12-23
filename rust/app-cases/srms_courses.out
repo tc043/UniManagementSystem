@@ -87,8 +87,8 @@ Programme   : RSW
 Student ID  : S000006
 
 Main Courses:
-- BACS6666
-Tuition Fee : $7777.00
+- BACS4444
+Tuition Fee : $1080.00
 
 Elective Courses:
 - BACS5555
@@ -101,9 +101,9 @@ Enter the number of elective courses you want to select: Enter course code:
 [Student Enrollment Summary]
 Programme        : RSW
 Student ID       : S000006
-Total Tuition Fee: $8554.00
+Total Tuition Fee: $1857.00
 Selected Courses :
-- BACS6666 main
+- BACS4444 main
 - BACS5555 elective
 
 Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
@@ -162,8 +162,8 @@ Programme   : RSW
 Student ID  : S000009
 
 Main Courses:
-- BACS6666
-Tuition Fee : $7777.00
+- BACS4444
+Tuition Fee : $1080.00
 
 Elective Courses:
 - BACS5555
@@ -176,9 +176,9 @@ Enter the number of elective courses you want to select: Enter course code:
 [Student Enrollment Summary]
 Programme        : RSW
 Student ID       : S000009
-Total Tuition Fee: $8554.00
+Total Tuition Fee: $1857.00
 Selected Courses :
-- BACS6666 main
+- BACS4444 main
 - BACS5555 elective
 
 Please confirm your action. Proceed? (Y/N): [34mMessage: Student course registration cancelled.[0m
@@ -226,7 +226,7 @@ Enter your option: Enter student ID:
 
 
 = Enrolled Courses =
-- BACS6666 main
+- BACS4444 main
 - BACS5555 elective
 Enter the course code to remove (0 to remove all): 
 
@@ -234,7 +234,7 @@ Enter the course code to remove (0 to remove all):
 
 
 Removing Courses for Student ID: S000006
-- BACS6666
+- BACS4444
 - BACS5555
 Confirm removal? (Y/N): [34mMessage: Removal cancelled. No courses removed.[0m
 
@@ -254,7 +254,7 @@ Enter your option: Enter student ID:
 
 
 = Enrolled Courses =
-- BACS6666 main
+- BACS4444 main
 - BACS5555 elective
 Enter the course code to remove (0 to remove all): 
 
@@ -262,7 +262,7 @@ Enter the course code to remove (0 to remove all):
 
 
 Removing Courses for Student ID: S000006
-- BACS6666
+- BACS4444
 - BACS5555
 Confirm removal? (Y/N): [34mMessage: Courses removed successfully.[0m
 
@@ -518,7 +518,7 @@ Enter your option:
 | Student ID | Course Code     | Type       | Price      | Register Date   | Removed Date    |
 ==============================================================================================
 | S000005    | BAET2222        | elective   | 1080.0     | 2026-12-23      | 2026-12-23      |
-| S000006    | BACS6666        | main       | 7777.0     | 2026-12-23      | 2026-12-23      |
+| S000006    | BACS4444        | main       | 1080.0     | 2026-12-23      | 2026-12-23      |
 | S000006    | BACS5555        | elective   | 777.0      | 2026-12-23      | 2026-12-23      |
 ==============================================================================================
 [34mMessage: Press Enter to continue...[0m

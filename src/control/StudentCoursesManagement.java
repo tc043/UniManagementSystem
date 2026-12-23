@@ -270,8 +270,22 @@ public class StudentCoursesManagement {
         if (enrolments.isEmpty()) {
             UI.message("Nothing filter out.");
         } else {
-            ui.displayFilterStudent(enrolments, students, courseCodes);
+            DoublyLinkedList<String> prices = new DoublyLinkedList<>();
+            for (String code : courseCodes) {
+                prices.add(priceNow(courseList, code));
+            }
+            ui.displayFilterStudent(enrolments, students, courseCodes, prices);
         }
+    }
+
+    /** The price of a course, or "-" for one that is not there any more. */
+    static String priceNow(DoublyLinkedList<Course> courseList, String courseCode) {
+        for (Course c : courseList) {
+            if (c.getCourseCode().equals(courseCode)) {
+                return String.format("%.2f", c.getPrice());
+            }
+        }
+        return "-";
     }
 
     /** The students of these programmes, or all students when there are none. */

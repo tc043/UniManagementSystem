@@ -62,8 +62,8 @@ BACS6666            NATURAL LANGUAGE PROCESSING
 ----------------------------------------------------------------------------------------------------------------------
 
 
-Enter the Course Code of the course to edit: Editing course: BACS6666 - NATURAL LANGUAGE PROCESSING
-Enter new course code (current: BACS6666): Enter new course name (current: NATURAL LANGUAGE PROCESSING): Enter new course type (current: MAIN): Enter new fee (current: 7777.0): Enter new credit hour (current: 3): 
+Enter the Course Code of the course to edit: Editing course: BACS4444 - DATABASE MANAGEMENT
+Enter new course code (current: BACS4444): Enter new course name (current: DATABASE MANAGEMENT): Enter new course type (current: MAIN): Enter new fee (current: 1080.0): Enter new credit hour (current: 3): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
@@ -93,9 +93,9 @@ Course Code         Course Name
 BACS1111            DATA SCIENCE
 BACS2222            ARTIFICIAL INTELLIGENCE
 BACS3333            STATISTICS FOR DATA SCIENCE
-BACS4444            DATABASE MANAGEMENT
+BACS4444            X
 BACS5555            CYBER SECURITY
-BACS6666            X
+BACS6666            NATURAL LANGUAGE PROCESSING
 
 
 ----------------------------------------------------------------------------------------------------------------------
@@ -186,7 +186,7 @@ Programme   : RSW
 Student ID  : S000006
 
 Main Courses:
-- BACS6666
+- BACS4444
 Tuition Fee : $0.00
 
 Elective Courses:
@@ -202,7 +202,7 @@ Programme        : RSW
 Student ID       : S000006
 Total Tuition Fee: $0.00
 Selected Courses :
-- BACS6666 main
+- BACS4444 main
 - BACS5555 elective
 
 Please confirm your action. Proceed? (Y/N): [34mMessage: Action Confirmed.
@@ -240,7 +240,7 @@ Enter your option: Enter student ID:
 
 
 Registered Courses for Student ID: S000006
-- Course Code: BACS6666
+- Course Code: BACS4444
   Course Type: main
 - Course Code: BACS5555
   Course Type: elective
@@ -262,7 +262,7 @@ Enter your option: Enter student ID:
 
 
 = Enrolled Courses =
-- BACS6666 main
+- BACS4444 main
 - BACS5555 elective
 Enter the course code to remove (0 to remove all): 
 
@@ -289,14 +289,14 @@ Enter your option: Enter student ID:
 
 
 = Enrolled Courses =
-- BACS6666 main
+- BACS4444 main
 Enter the course code to remove (0 to remove all): 
 
 ----------------------------------------------------------------------------------------------------------------------
 
 
 Removing Courses for Student ID: S000006
-- BACS6666
+- BACS4444
 Confirm removal? (Y/N): [34mMessage: Removal cancelled. No courses removed.[0m
 
 
@@ -365,9 +365,8 @@ Course Code  | Number of Register | Course Price | Subtotal
 -------------------------------------------------------------------------
 BACS1111     | 2                  | 777.00       | 1554.00 
 BACS2222     | 2                  | 777.00       | 1554.00 
-BACS4444     | 4                  | 1080.00      | 4320.00 
+BACS4444     | 5                  | 0.00         | 4320.00 
 BACS5555     | 2                  | 0.00         | 1554.00 
-BACS6666     | 1                  | 0.00         | 0.00    
 -------------------------------------------------------------------------
                                             Total: 8982.00
 -------------------------------------------------------------------------
